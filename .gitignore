@@ -1,0 +1,69 @@
+# ── Python ──────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+.eggs/
+
+# ── Conda environments ───────────────────────────────
+env_isaaclab/
+oscbf/
+*.conda
+
+# ── Isaac Lab / Isaac Sim ────────────────────────────
+_isaac_sim/
+isaac_sim-*/
+*.usd
+*.usdc
+*.usdz
+kit/
+
+# ── Build artifacts ──────────────────────────────────
+build/
+install/
+log/
+_build/
+
+# ── RL training outputs ──────────────────────────────
+logs/
+runs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+# ── Large media / data ───────────────────────────────
+*.bag
+*.db3
+*.mp4
+*.avi
+*.png
+*.jpg
+*.jpeg
+
+# ── pip / uv caches ──────────────────────────────────
+.cache/
+pip_cache/
+uv_cache/
+
+# ── Editor ───────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*~
+
+# ── OS ───────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Binary data / numpy arrays ───────────────────────
+*.npz
+*.npy
+*.part
+
+# ── Backup files ─────────────────────────────────────
+*.bak
+
+# ── Lock files (optional but large) ──────────────────
+uv.lock
