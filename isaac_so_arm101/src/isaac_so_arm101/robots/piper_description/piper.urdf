@@ -10,10 +10,10 @@
   <link name="dummy_link"/>
   <joint name="base_to_dummy" type="fixed">
     <parent link="dummy_link"/>
-    <child link="arm_base"/>
+    <child link="base_link"/>
     <origin rpy="0 0 0" xyz="0 0 0"/>
   </joint>
-  <link name="arm_base">
+  <link name="base_link">
     <inertial>
       <origin rpy="0 0 0" xyz="-0.00473641164191482 2.56829134630247E-05 0.041451518036016"/>
       <mass value="1.02"/>
@@ -59,7 +59,7 @@
   </link>
   <joint name="joint1" type="revolute">
     <origin rpy="0 0 0" xyz="0 0 0.123"/>
-    <parent link="arm_base"/>
+    <parent link="base_link"/>
     <child link="link1"/>
     <axis xyz="0 0 1"/>
     <limit effort="100" lower="-2.618" upper="2.618" velocity="5"/>
@@ -293,24 +293,35 @@
     <child link="link8"/>
   </joint>
   <!-- Camera mounting point (the threaded screw hole in the bottom) -->
-  <link name="zed_camera_link"/>
+  <link name="zed_camera_link">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <mass value="0.001"/>
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09"/>
+    </inertial>
+  </link>
   <!-- Camera Center -->
   <link name="zed_camera_center">
     <visual>
       <origin rpy="0 0 0" xyz="0.0 0 -0.016"/>
       <geometry>
-        <box size="0.0303 0.175 0.0431"/>
+        <box size="0.03 0.163 0.037"/>
       </geometry>
       <material name="zed_mat">
-        <color rgba="0.0 1.0 0.0 1.0"/>
+        <color rgba="0.25 0.25 0.25 1.0"/>
       </material>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0.0 0 -0.016"/>
       <geometry>
-        <box size="0.0303 0.175 0.0431"/>
+        <box size="0.03 0.163 0.037"/>
       </geometry>
     </collision>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.0 0.0 -0.016"/>
+      <mass value="0.24"/>
+      <inertia ixx="0.00004538" ixy="0.0" ixz="0.0" iyy="0.00055876" iyz="0.0" izz="0.00054938"/>
+    </inertial>
   </link>
   <joint name="zed_camera_center_joint" type="fixed">
     <parent link="zed_camera_link"/>
@@ -319,13 +330,24 @@
   </joint>
   <!-- Left Camera -->
   <link name="zed_left_camera_frame">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <mass value="0.001"/>
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09"/>
+    </inertial>
   </link>
   <joint name="zed_left_camera_joint" type="fixed">
     <parent link="zed_camera_center"/>
     <child link="zed_left_camera_frame"/>
     <origin rpy="0 0 0" xyz="-0.01 0.06 0"/>
   </joint>
-  <link name="zed_left_camera_frame_optical"/>
+  <link name="zed_left_camera_frame_optical">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <mass value="0.001"/>
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09"/>
+    </inertial>
+  </link>
   <joint name="zed_left_camera_joint_optical" type="fixed">
     <origin rpy="-1.5707963267948966 0.0 -1.5707963267948966" xyz="0 0 0"/>
     <parent link="zed_left_camera_frame"/>
@@ -333,13 +355,24 @@
   </joint>
   <!-- Right Camera -->
   <link name="zed_right_camera_frame">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <mass value="0.001"/>
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09"/>
+    </inertial>
   </link>
   <joint name="zed_right_camera_joint" type="fixed">
     <parent link="zed_camera_center"/>
     <child link="zed_right_camera_frame"/>
     <origin rpy="0 0 0" xyz="-0.01 -0.06 0"/>
   </joint>
-  <link name="zed_right_camera_frame_optical"/>
+  <link name="zed_right_camera_frame_optical">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <mass value="0.001"/>
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09"/>
+    </inertial>
+  </link>
   <joint name="zed_right_camera_joint_optical" type="fixed">
     <origin rpy="-1.5707963267948966 0.0 -1.5707963267948966" xyz="0 0 0"/>
     <parent link="zed_right_camera_frame"/>
@@ -348,6 +381,6 @@
   <joint name="zed_mount_joint" type="fixed">
     <parent link="link6"/>
     <child link="zed_camera_link"/>
-    <origin rpy="0 -1.5708 0.7854" xyz="-0.03 -0.03 0.045"/>
+    <origin rpy="0 0 0.7854" xyz="-0.03 -0.03 0.045"/>
   </joint>
 </robot>

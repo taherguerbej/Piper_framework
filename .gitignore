@@ -67,3 +67,23 @@ Thumbs.db
 
 # ── Lock files (optional but large) ──────────────────
 uv.lock
+
+# ── External installs / environments ─────────────────
+miniconda3/
+miniconda_install.sh
+isaacsim/
+IsaacLab/
+IsaacLab-v2.3.0/
+isaac-sim-*.zip
+uv/
+cache/
+.Trash-1000/
+.pip_cache/
+oscbf-piper-fork.worktrees/
+
+# ── External repos (not our work) ────────────────────
+cbfpy/
+piper_control/
+robotics-agent-skills/
+zed_ros2_ws/
+agx_arm_urdf/

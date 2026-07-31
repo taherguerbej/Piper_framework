@@ -28,22 +28,19 @@ ORANGE_SPHERE_VIS_CFG = VisualizationMarkersCfg(
 
 
 ##
-# Observations — existing 25-D vector + 3-D camera-based target detection
+# Observations — proprioception + 3-D camera-based target detection (no pose_command)
 ##
 
 
 @configclass
 class VisualObservationsCfg:
-    """Observation config that appends camera target obs to the base reach obs."""
+    """Observation config: proprioception + camera target only — no privileged target pose."""
 
     @configclass
     class PolicyCfg(ObsGroup):
-        # --- original 25-D terms (order preserved) ---
         joint_pos = ObsTerm(func=mdp.joint_pos_rel, noise=Unoise(n_min=-0.01, n_max=0.01))
         joint_vel = ObsTerm(func=mdp.joint_vel_rel, noise=Unoise(n_min=-0.01, n_max=0.01))
-        pose_command = ObsTerm(func=mdp.generated_commands, params={"command_name": "ee_pose"})
         actions = ObsTerm(func=mdp.last_action)
-        # --- new 3-D camera target term ---
         camera_target = ObsTerm(
             func=target_in_camera,
             params={"sensor_cfg": SceneEntityCfg("zed_cam"), "command_name": "ee_pose"},
@@ -63,7 +60,7 @@ class VisualObservationsCfg:
 
 @configclass
 class PiperVisualReachEnvCfg(Piper_ReachEnvCfg):
-    """Piper reach with ZED camera and vision-based target detection (28-D obs)."""
+    """Piper reach with ZED camera; target xyz only from camera (21-D obs, no pose_command)."""
 
     observations: VisualObservationsCfg = VisualObservationsCfg()
 

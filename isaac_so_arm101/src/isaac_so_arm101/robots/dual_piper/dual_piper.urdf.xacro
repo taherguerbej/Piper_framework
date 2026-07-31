@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<robot name="dual_piper" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:include filename="piper_arm_macro.urdf.xacro"/>
+
+  <!-- Shared base. Arms attach 0.3 m apart on Y (left +0.15, right -0.15). -->
+  <link name="base_link"/>
+
+  <!-- LEFT arm = camera arm (Arm A): holds the ZED camera. -->
+  <xacro:piper_arm prefix="left_"
+                   parent="base_link"
+                   xyz="0 0.15 0"
+                   rpy="0 0 0"
+                   include_camera="true"/>
+
+  <!-- RIGHT arm = task arm (Arm B): no camera. -->
+  <xacro:piper_arm prefix="right_"
+                   parent="base_link"
+                   xyz="0 -0.15 0"
+                   rpy="0 0 0"
+                   include_camera="false"/>
+
+</robot>

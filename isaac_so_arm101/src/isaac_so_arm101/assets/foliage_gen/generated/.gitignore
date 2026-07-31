@@ -1,0 +1,4 @@
+# Generated foliage instances are reproducible from a seed -- do not commit.
+*.usd
+*.usda
+*.meta.json

@@ -1,0 +1,37 @@
+# Stable interface names for the dual-Piper candleLight CAN adapters.
+#
+# WHY: canN is assigned by USB enumeration order, so which arm lands on can0 vs
+# can1 changes across reboots and replugs (seen swapped 2026-07-21 and again
+# 2026-07-23). Commands then go to the WRONG ARM.
+#
+# KEY: each candleLight adapter (bytewerk 1d50:606f, gs_usb driver) has a unique
+# USB serial that follows the adapter into any port, any host, any boot.
+#
+# NOTE: this pins the ADAPTER, not the arm. The invariant is "this adapter is
+# cabled to this arm" - label the adapters physically and do not move the CAN
+# cables between them. If you ever re-cable, update the serials here AND in
+# oscbf/dual_arm/can_ports.py (ARM_SERIALS), which must agree.
+#
+# Names are deliberately OUTSIDE the kernel's canN namespace: udev cannot
+# reliably swap can0 <-> can1 (renaming into a name the other adapter currently
+# holds is a namespace collision), so can_left/can_right sidesteps it entirely.
+#
+# This file must sort BEFORE 80-net-setup-link.rules, whose rename line is
+# `NAME=="", ENV{ID_NET_NAME}!="", NAME="$env{ID_NET_NAME}"` - it only assigns
+# when NAME is still unset, so a 70- rule wins. Do not renumber above 80.
+#
+# INSTALL:
+#   sudo cp tools/70-piper-can.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules
+#   # then unplug and replug BOTH adapters (or reboot); renaming only happens
+#   # on ACTION=="add", so a reload alone will not rename live interfaces.
+#
+# VERIFY:
+#   ip -br link show type can        # expect can_left and can_right
+#   python -m oscbf.dual_arm.can_ports
+#
+# READ THE SERIAL of a connected adapter:
+#   cat /sys/class/net/<iface>/device/../serial
+
+SUBSYSTEM=="net", ACTION=="add", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="606f", ATTRS{serial}=="003E00365746570F20383839", NAME="can_left"
+SUBSYSTEM=="net", ACTION=="add", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="606f", ATTRS{serial}=="001D00375746571620383839", NAME="can_right"

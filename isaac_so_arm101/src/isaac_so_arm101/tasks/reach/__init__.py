@@ -13,6 +13,9 @@ import gymnasium as gym
 
 from . import agents
 
+# Registers Isaac-Dual-Piper-Teacher-* gym IDs (Stage 1 privileged teacher).
+from isaac_so_arm101 import training  # noqa: F401
+
 ##
 # Register Gym environments.
 ##
@@ -112,6 +115,26 @@ gym.register(
     kwargs={
         "env_cfg_entry_point": f"{__name__}.piper_visual_reach_env_cfg:PiperVisualReachEnvCfg_PLAY",
         "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:ReachPPORunnerCfg",
+    },
+    disable_env_checker=True,
+)
+
+gym.register(
+    id="Isaac-Dual-Piper-Visual-Reach-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.dual_piper_joint_pos_env_cfg:DualPiperVisualReachJointPosEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:DualPiperVisualPPORunnerCfg",
+    },
+    disable_env_checker=True,
+)
+
+gym.register(
+    id="Isaac-Dual-Piper-Visual-Reach-Play-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.dual_piper_joint_pos_env_cfg:DualPiperVisualReachJointPosEnvCfg_PLAY",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:DualPiperVisualPPORunnerCfg",
     },
     disable_env_checker=True,
 )

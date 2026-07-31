@@ -66,3 +66,27 @@ def target_in_camera(
     depth_norm = torch.where(no_det, torch.zeros_like(depth_norm), depth_norm)
 
     return torch.stack([px_err, py_err, depth_norm], dim=-1)  # (N, 3)
+
+
+def rgbd_image(
+    env: ManagerBasedRLEnv,
+    sensor_cfg: SceneEntityCfg = SceneEntityCfg("zed_cam"),
+    depth_max: float = 5.0,
+) -> torch.Tensor:
+    """Stack RGB + depth from the camera into a (N, H, W, 4) float32 tensor in [0, 1].
+
+    - rgb: drop alpha, cast to float, /255 → [0, 1]
+    - depth (`distance_to_camera`): clamp to [0, depth_max], scrub inf/nan, /depth_max → [0, 1]
+    """
+    sensor = env.scene.sensors[sensor_cfg.name]
+    rgb = sensor.data.output["rgb"]                   # (N, H, W, 4) uint8 RGBA
+    depth = sensor.data.output["distance_to_camera"]  # (N, H, W, 1) float
+
+    rgb_f = rgb[..., :3].to(dtype=torch.float32) / 255.0
+
+    depth_sq = depth.squeeze(-1) if depth.ndim == 4 else depth  # (N, H, W)
+    depth_sq = torch.nan_to_num(depth_sq, nan=0.0, posinf=depth_max, neginf=0.0)
+    depth_n = depth_sq.clamp(0.0, depth_max) / depth_max
+    depth_n = depth_n.unsqueeze(-1)  # (N, H, W, 1)
+
+    return torch.cat([rgb_f, depth_n], dim=-1)  # (N, H, W, 4)

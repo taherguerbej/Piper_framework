@@ -14,3 +14,4 @@ from .trs_so101.so_arm101 import *
 from .piper_description.piper import *
 from .nero_description.nero import *
 from .dual_nero.dual_nero import *
+from .dual_piper.dual_piper import *

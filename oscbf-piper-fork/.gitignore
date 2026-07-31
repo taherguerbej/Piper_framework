@@ -1,9 +1,6 @@
-*.egg-info/*
-__pycache__
-.python-version
-site/
-.vscode/
-
-# Genesis demo outputs
-*.mp4
-*.png
+__pycache__/
+*.pyc
+*.npz
+.pytest_cache/
+/*.png
+/*.png
