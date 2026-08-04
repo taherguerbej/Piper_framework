@@ -18,6 +18,7 @@ as a test failure rather than a broken UI.
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import shlex
@@ -99,9 +100,45 @@ def assert_introspectable(argv: list[str]) -> None:
             "not describe it. Launch it with no flags instead.")
 
 
+CACHE_PATH = Path(__file__).resolve().parent / ".argspec_cache.json"
+
+
+def _cache_key(argv: list[str]) -> str | None:
+    """Identity of a script's help output: its argv plus its source mtime."""
+    src = module_source(argv)
+    if src is None:
+        return None
+    return f"{' '.join(argv)}@{int(src.stat().st_mtime)}"
+
+
+def _cache_load() -> dict:
+    try:
+        return json.loads(CACHE_PATH.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def _cache_store(cache: dict) -> None:
+    try:
+        CACHE_PATH.write_text(json.dumps(cache, indent=1))
+    except OSError:
+        pass
+
+
 def _run_help(argv: list[str], timeout: float = 90.0) -> str:
-    """`python -m <module> [sub] --help`, in the robot env, capturing text."""
+    """`python -m <module> [sub] --help`, in the robot env, capturing text.
+
+    Cached on (argv, source mtime): each of these imports jax/torch, so a cold
+    startup cost ~60 s for seven entry points. Editing a script changes its
+    mtime and invalidates its entry, so the cache cannot serve stale flags.
+    Only the raw help TEXT is cached, never the parsed Spec — improving the
+    parser must not require busting the cache.
+    """
     assert_introspectable(argv)
+    key = _cache_key(argv)
+    cache = _cache_load() if key else {}
+    if key and key in cache:
+        return cache[key]
     env = dict(os.environ, PYTHONUNBUFFERED="1")
     p = subprocess.run([PYTHON, *argv, "--help"], cwd=REPO, env=env,
                        capture_output=True, text=True, timeout=timeout)
@@ -111,6 +148,9 @@ def _run_help(argv: list[str], timeout: float = 90.0) -> str:
         raise NotIntrospectable(
             f"{' '.join(argv)} --help did not produce argparse output; "
             "refusing to treat whatever it printed as a flag list")
+    if key:
+        cache[key] = text
+        _cache_store(cache)
     return text
 
 
