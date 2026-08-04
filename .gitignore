@@ -6,6 +6,18 @@ __pycache__/
 dist/
 .eggs/
 
+# ── Operator GUI (gui/README.md) ─────────────────────
+# Its own venv, deliberately separate from the oscbf conda env so a web
+# framework's dependency resolver never lands in the environment that runs
+# the arms. Recreate it, don't commit it.
+#
+# NOTE the patterns below have NO internal slash on purpose. A pattern like
+# `gui/.venv/` contains a slash and is therefore anchored to THIS file's
+# directory (/mnt/data), so it would not match oscbf-piper-fork/gui/.venv/ —
+# the same anchoring subtlety that let `oscbf/` swallow the deployment package.
+.venv/
+gui_logs/
+
 # ── Conda environments ───────────────────────────────
 env_isaaclab/
 # ANCHORED (2026-08-04): this was `oscbf/`, which matches a directory of that

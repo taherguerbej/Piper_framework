@@ -68,7 +68,16 @@ def gated_enable(env: Any, auto_yes: bool = False) -> bool:
         except (KeyboardInterrupt, EOFError):
             print("\n[safety] aborted; arm left untouched (not enabled).")
             return False
-        if answer.strip().lower() != "yes":
+        # EXACT match, deliberately (2026-08-04). The prompt above asks for
+        # 'yes' in lower case; the check used to be `.strip().lower()`, which
+        # silently also accepted "YES"/"Yes". For the one gate that stands
+        # between a keypress and both arms depowering, the accepted input
+        # should be exactly what the prompt asked for — a confirmation gate
+        # that is looser than it looks is the wrong kind of surprise.
+        # NOTE: __main__.py:250, dual_enable.py:120 and dual_off.py:177 still
+        # use `.strip().lower()`; they were left alone to keep this change to
+        # the single gate it was scoped to. See the GUI report.
+        if answer.strip() != "yes":
             print("[safety] not confirmed; arm left untouched (not enabled).")
             return False
 
