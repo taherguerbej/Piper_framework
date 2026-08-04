@@ -8,7 +8,13 @@ dist/
 
 # ── Conda environments ───────────────────────────────
 env_isaaclab/
-oscbf/
+# ANCHORED (2026-08-04): this was `oscbf/`, which matches a directory of that
+# name at ANY depth — so it silently swallowed oscbf-piper-fork/oscbf/, the
+# entire dual-arm deployment package. 114 source files controlling a real robot
+# were unversioned, `git status` was clean no matter what changed, and a
+# validated trajectory was overwritten with no way to recover or even detect it.
+# The leading slash pins this to the top-level conda env only.
+/oscbf/
 *.conda
 
 # ── Isaac Lab / Isaac Sim ────────────────────────────

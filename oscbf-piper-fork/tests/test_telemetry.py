@@ -61,6 +61,12 @@ def test_zeros_then_real_waits_for_population():
     assert arm.calls > 8, "should have kept polling through the zero phase"
 
 
+def test_default_timeout_allows_slow_sdk_receive_thread_startup():
+    """A brief post-connect zero phase must not make normal startup flaky."""
+    arm = FakeArm([ZEROS] * 125 + [REAL])  # 2.5 s at the default 20 ms poll
+    np.testing.assert_allclose(settled(arm), REAL)
+
+
 def test_partial_frame_rejected_until_complete():
     """j4-j6 zero-filled is a partial CAN frame, not a pose."""
     arm = FakeArm([PARTIAL] * 6 + [REAL])
@@ -136,3 +142,32 @@ def test_dual_read_reports_which_arm_failed():
         read_dual_positions_settled(good, bad, port_left="can1", port_right="can0",
                                     timeout=0.5, sleep=clock.sleep,
                                     monotonic=clock.monotonic)
+
+
+# --- 2026-08-04: frame grouping is PAIRS, not triples -----------------------
+# The Piper sends joint feedback as 0x2A5->j1,j2  0x2A6->j3,j4  0x2A7->j5,j6.
+# telemetry.py originally encoded ((0,3),(3,6)). It still rejected bad reads,
+# but named the wrong joints, which misdirected the encoder investigation.
+
+CAN1_20260804 = [0.0, 0.0, 0.0, 0.0, 0.0173, -0.1966]  # 2A5+2A6 dead, 2A7 live
+GOOD_J4_ZERO = [-0.0058, 0.4705, -0.4792, 0.0, 0.1065, -0.7187]  # runA_replay_v3
+
+
+def test_frame_groups_are_joint_pairs():
+    from oscbf.robot_ops.telemetry import FRAME_GROUPS, FRAME_GROUP_NAMES
+    assert FRAME_GROUPS == ((0, 2), (2, 4), (4, 6))
+    assert FRAME_GROUP_NAMES == ("j1-j2", "j3-j4", "j5-j6")
+
+
+def test_partial_frame_names_the_correct_joints():
+    """The real 2026-08-04 can1 read must blame j1-j2/j3-j4, not j1-j3."""
+    arm = FakeArm([CAN1_20260804])
+    clock = FakeClock()
+    with pytest.raises(TelemetryTimeout, match=r"j1-j2, j3-j4 still zero-filled"):
+        read_joint_positions_settled(arm, timeout=0.5, sleep=clock.sleep,
+                                     monotonic=clock.monotonic)
+
+
+def test_genuine_zero_j4_still_accepted():
+    """j4 reads exactly 0.0 on this rig; pair grouping must not reject it."""
+    np.testing.assert_allclose(settled(FakeArm([GOOD_J4_ZERO])), GOOD_J4_ZERO)
