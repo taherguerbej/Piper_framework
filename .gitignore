@@ -105,3 +105,6 @@ piper_control/
 robotics-agent-skills/
 zed_ros2_ws/
 agx_arm_urdf/
+
+# generated: introspection cache, keyed on source mtimes (machine-local)
+.argspec_cache.json
