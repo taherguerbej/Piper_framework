@@ -23,6 +23,9 @@ Three things here are safety-relevant rather than cosmetic:
 Output is read with os.read() on the raw fd, not readline(), because a blocking
 prompt like `input("Type 'yes': ")` emits NO trailing newline — readline() would
 block forever and the operator would never see the prompt.
+
+`self.output` accumulates the COMPLETE run and is what gets written to disk.
+What the UI is handed is `tail()`, not that — see TAIL_LINES.
 """
 
 from __future__ import annotations
@@ -40,6 +43,14 @@ from prompts import UNKNOWN_PROMPT_IDLE_S, match as match_prompt
 
 REPO = Path(os.environ.get("OSCBF_REPO", "/mnt/data/oscbf-piper-fork"))
 LOG_DIR = REPO / "gui_logs"
+
+# How much of the live output the browser is given per poll. The log pane
+# refreshes every POLL_S=0.5 s and Gradio re-sends the WHOLE textbox value each
+# time, so an uncapped tail means a 200 Hz run with per-step prints pushes
+# megabytes over the websocket twice a second — jank during exactly the runs
+# worth watching. The full text is still kept in memory and still written to
+# the log file; only the on-screen slice is bounded.
+TAIL_LINES = 400
 
 IDLE = "idle"
 RUNNING = "running"
@@ -213,9 +224,22 @@ class Session:
             self._write_log_locked()
             return str(self.log_path) if self.log_path else None
 
+    def tail(self, n: int = TAIL_LINES) -> str:
+        """The last `n` lines, for display. NOT what gets logged to disk."""
+        lines = self.output.splitlines()
+        if len(lines) <= n:
+            return self.output
+        shown = lines[-n:]
+        hidden = len(lines) - n
+        return (f"[gui] … {hidden} earlier lines not shown — the full run is in "
+                f"{self.log_path.name if self.log_path else 'the session log'}\n"
+                + "\n".join(shown))
+
     def snapshot(self) -> tuple[str, str, str, str]:
+        """State + the DISPLAY tail. `self.output` remains the complete run."""
         with self._lock:
-            return self.state, self.output, self.prompt_label, self.prompt_context
+            return (self.state, self.tail(), self.prompt_label,
+                    self.prompt_context)
 
 
 SESSION = Session()

@@ -69,6 +69,46 @@ at once is a hazard, not a UX wart. The Status tab's polling deliberately runs
 *outside* this slot — it is read-only — and pauses while a command runs so it
 cannot contend for the CAN bus.
 
+**The mirror is also exempt**, and that is deliberate (`gui/mirror.py`).
+Single-flight exists because two processes *commanding* the arms is a hazard; a
+read-only observer is not a second commander, and the moment you most want the
+twin is while a command is running. It neither takes nor blocks the slot.
+
+## The header
+
+Always visible, on every tab:
+
+- **`LEFT can1 · RIGHT can0` + a resolution timestamp.** The interface names are
+  assigned by USB enumeration order and have swapped three times (2026-07-21,
+  -07-23, -08-04). This is the fact most likely to be silently wrong, so it is
+  not buried in a tab. Every control that names a port picks from a **labelled**
+  dropdown resolved by adapter serial — nothing offers a bare `canN`, and a
+  failed resolution offers *nothing* rather than a plausible default.
+- **🪞 Mirror toggle.** Starts/stops `mirror_dual_in_sim` as a standing,
+  single-instance process. If it crashes or you close the PyBullet window, the
+  toggle flips itself back off on the next poll — it never claims a live view
+  that isn't there.
+
+## Status polling is two-speed, never off
+
+10 s while the Status tab is open, 60 s otherwise. The obvious design was to
+disable it off-tab, but that stops watching CAN exactly when the operator is
+looking elsewhere — the condition under which a telemetry failure goes
+unnoticed longest. It slows to a heartbeat instead (~85% fewer connections).
+
+## Tabs
+
+`Record` authors a trajectory (policy runs in sim, joint path saved);
+`Deploy` executes one — open-loop `replay` plus the closed-loop
+`dual_policy_deploy`, with a **margin chip** on the trajectory selector. The
+chip runs `tools/check_traj_margin.py` on whatever replay is about to run, and
+warns when a recording ends pinned on the CBF envelope (`track_err` reads clean
+while the end effector jitters). It does **not** block: replaying a knowingly
+pinned recording is legitimate.
+
+> Note `--from-real` performs read-only CAN reads even under `--mode sim`, so a
+> sim preview still needs both arms plugged in. It is not an offline preview.
+
 ## Ladder discipline
 
 `--mode` defaults to the safest value each script offers (`sim` where it exists,
@@ -76,6 +116,19 @@ otherwise `dry`), and `--backend` defaults to `sim`. Selecting `live`, `hold`, o
 `--backend real` is **refused** unless you tick that panel's "Unlock hardware
 modes" box first. The UI structure mirrors the sim → dry → hold → live ladder
 rather than presenting the modes as equal-weight choices.
+
+The unlock box is **per action, not per session**: every click of that panel's
+Run button clears it again, including clicks that were refused. It used to stay
+ticked, which meant one live run silently unlocked every later launch from that
+panel — the second live command has to cost the same deliberate action as the
+first.
+
+## Live output
+
+The log pane shows the last 400 lines (`runner.TAIL_LINES`). The full run is
+kept in memory and written to `gui_logs/` in its entirety — only the on-screen
+slice is bounded, because Gradio re-sends the whole textbox on every 0.5 s poll
+and an uncapped 200 Hz run pushes megabytes twice a second.
 
 ## Logs
 
