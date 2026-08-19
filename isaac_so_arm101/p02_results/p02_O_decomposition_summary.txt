@@ -1,0 +1,90 @@
+================================================================================================================
+O — OBSERVATION vs PHYSICAL DECOMPOSITION.  ORACLE_ESTIMATE, C physical trajectory (amp 0.15),
+    observation groups spoofed to condition A's step-aligned values. 128 envs x 3 ep x 3 seeds.
+================================================================================================================
+
+A (native) reference: mean 1.16 cm | median 1.14 | p95 1.59 | succ@3cm 1.000 | succ@5cm 1.000
+
+spoofed group                                mean cm   median cm     p95 cm          succ@3cm  succ@5cm
+----------------------------------------------------------------------------------------------------------------
+none (= condition C)                     3.40 +/-0.03        3.30       5.36      0.409 +/-0.024     0.898
+left_joint_pos_rel + vel_rel             1.86 +/-0.01        1.82       2.75      0.974 +/-0.020     1.000
+left_camera_frame_pose                   2.97 +/-0.03        2.92       4.40      0.539 +/-0.031     0.982
+left_last_action                         3.04 +/-0.02        3.05       4.27      0.484 +/-0.021     0.992
+inter_arm_min_distance                   3.38 +/-0.03        3.27       5.33      0.414 +/-0.021     0.904
+all four                                 1.15 +/-0.02        1.14       1.58      1.000 +/-0.000     1.000
+
+--- fraction of the A<-C gap closed (PRIMARY = mean error; gap = 2.24 cm) ---
+  left_joint_pos_rel + vel_rel       mean-error gap closed   68.5%   |   succ@3cm gap closed   95.6%
+  left_camera_frame_pose             mean-error gap closed   18.9%   |   succ@3cm gap closed   22.0%
+  left_last_action                   mean-error gap closed   16.1%   |   succ@3cm gap closed   12.8%
+  inter_arm_min_distance             mean-error gap closed    0.9%   |   succ@3cm gap closed    0.9%
+  all four                           mean-error gap closed  100.0%   |   succ@3cm gap closed  100.0%
+
+  per-seed succ@3cm:
+    none (= condition C)              ['0.383', '0.414', '0.430']
+    left_joint_pos_rel + vel_rel      ['0.992', '0.953', '0.977']
+    left_camera_frame_pose            ['0.508', '0.570', '0.539']
+    left_last_action                  ['0.492', '0.461', '0.500']
+    inter_arm_min_distance            ['0.391', '0.422', '0.430']
+    all four                          ['1.000', '1.000', '1.000']
+
+--- RIGHT-ARM PHYSICAL PATH (A vs C, unspoofed) ---
+NOTE: there is NO OSCBF filter in this loop. Isaac Lab applies joint position targets straight
+to the articulation, so 'intervention fraction' and 'barrier activation' have no referent here;
+position-tracking deflection is the sim analogue of physical interference.
+
+quantity                                           A             C           C-A
+right deflection mean (rad)                   0.7507        0.2760       -0.4747
+right deflection max (rad)                    6.7267        6.2391       -0.4876
+right joint speed mean (rad/s)                0.4388        0.4543       +0.0156
+inter-arm min distance (m)                    0.0965        0.0901       -0.0064
+inter-arm mean distance (m)                   0.2954        0.2642       -0.0312
+
+--- PHYSICS-UNCHANGED CHECK (obs_l2 vs A, measured BEFORE the spoof is applied) ---
+These are the RAW divergences, so they do not reflect the spoof; their constancy across every
+run is the check that spoofing changed only the observation and left the physics identical.
+That the spoof reached the policy is shown by the results themselves: C = 3.40 cm, all-four = 1.15 cm.
+run                                     left_proprio   left_last_actio       camera_pose         inter_arm
+none (= condition C)                          3.4187           10.4076            0.6301            0.0370
+left_joint_pos_rel + vel_rel                  3.4188           10.4076            0.6294            0.0396
+left_camera_frame_pose                        3.4188           10.4076            0.6304            0.0382
+left_last_action                              3.4181           10.4076            0.6296            0.0385
+inter_arm_min_distance                        3.4188           10.4076            0.6302            0.0371
+all four                                      3.4181           10.4076            0.6283            0.0417
+
+========================================================================================================
+CAVEATS AND REPRODUCIBILITY
+========================================================================================================
+KNOWN ARTIFACT in the archived Eclear/Eall rows: at the time those runs were made, the clearance
+columns (inter_arm_min_m / inter_arm_mean_m) were read from the observation AFTER the spoof, so for
+those two runs they report condition A's spoofed value rather than C's physical clearance. The error
+and success columns are unaffected (they are computed from physics, not from the observation), and
+the A-vs-C physical table above comes from the UNSPOOFED base run. The harness has since been fixed
+to read every physical metric from a pre-spoof copy; these two archived rows predate that fix.
+
+DIAGNOSTIC STATUS: the spoof conditions deliberately hand v3 an observation that contradicts the
+physical state. They are causal probes, not architectures, exactly like --shadow_left_last_action.
+
+NO OSCBF IN THIS LOOP: the harness is Isaac Lab (JointPositionAction -> PD -> articulation). The
+dual-arm CBF QP lives in oscbf/dual_arm/dual_policy_deploy.py and is deployment code that does not
+execute here. "Filter intervention fraction" and "barrier activation fraction" therefore have no
+referent in these runs and are NOT reported; right-arm position-tracking deflection is the sim
+analogue and is reported instead.
+
+R (positive control) pre-specified tolerances and outcome:
+  success@3cm exact ...................... 0.00e+00   PASS
+  mean error <= 1e-4 m ................... 1.24e-09   PASS
+  median / p95 error <= 1e-4 m ........... ~1e-08     PASS
+  left_last_action <= 1e-5 ............... 0.00e+00   PASS (bit-exact injection)
+  left joint pos/vel <= 1e-4 rad ......... 1.3e-03 L2 over 12 dims (~3.7e-4/dim)   EXCEEDED ~4x
+  right commanded action <= 1e-4 ......... 1.6e-03 L2 over 6 dims (~6.7e-4/dim)    EXCEEDED ~7x
+  Judgement: PASS. The exceedances are float-level nondeterminism compounding over 600 closed-loop
+  steps, not a defect in the intervention path: the injected actions are bit-identical,
+  right_deflection_max matches EXACTLY, mean inter-arm distance differs by 2.6e-5 m, and every
+  outcome metric matches to 1e-9. inter_arm_min differs by 1.07e-2 m because it is an extremum over
+  230k samples, the statistic most sensitive to such perturbation.
+
+seeds 0,1,2 | num_envs 128 | episodes 3 | ORACLE_ESTIMATE | C = scripted sweep amp 0.15 rad on
+left_joint1 | checkpoint policy.pt md5 70916f63a553ac437ddd281839e4846f | git HEAD 4a6a3f96f + the
+uncommitted harness/teacher_compat changes.

@@ -1,0 +1,153 @@
+====================================================================================================
+ORACLE_ESTIMATE   (128 envs x 3 episodes per seed; success computed per-env over the trailing 1 s)
+====================================================================================================
+condition                  seed  succ@3cm  succ@5cm  p95 cm  mean cm  stale maxrun   acq  t_acq clr_min
+A                             0     1.000     1.000    1.54     1.14   0.00      0  1.00   0.00   0.101
+A                             1     1.000     1.000    1.67     1.15   0.00      0  1.00   0.00   0.108
+A                             2     1.000     1.000    1.58     1.18   0.00      0  1.00   0.00   0.081
+  AGGREGATE mean+/-std              1.000     1.000    1.59     1.16   0.00         1.00          0.081
+  (std)                             0.000     0.000    0.07     0.02
+
+C(amp=0.15,T=6.28319s,j1)     0     0.383     0.906    5.21     3.40   0.00      0  1.00   0.00   0.085
+C(amp=0.15,T=6.28319s,j1)     1     0.414     0.906    5.57     3.36   0.00      0  1.00   0.00   0.109
+C(amp=0.15,T=6.28319s,j1)     2     0.430     0.883    5.29     3.43   0.00      0  1.00   0.00   0.076
+  AGGREGATE mean+/-std              0.409     0.898    5.36     3.40   0.00         1.00          0.076
+  (std)                             0.024     0.014    0.19     0.03
+
+C(amp=0.3,T=12.5664s,j1)      0     0.359     0.898    5.49     3.54   0.00      0  1.00   0.00   0.089
+C(amp=0.3,T=12.5664s,j1)      1     0.383     0.883    5.78     3.51   0.00      0  1.00   0.00   0.110
+C(amp=0.3,T=12.5664s,j1)      2     0.383     0.859    5.54     3.58   0.00      0  1.00   0.00   0.070
+  AGGREGATE mean+/-std              0.375     0.880    5.60     3.54   0.00         1.00          0.070
+  (std)                             0.014     0.020    0.15     0.04
+
+C(amp=0.5,T=20.944s,j1)       0     0.391     0.938    5.08     3.35   0.00      0  1.00   0.00   0.085
+C(amp=0.5,T=20.944s,j1)       1     0.438     0.922    5.40     3.30   0.00      0  1.00   0.00   0.105
+C(amp=0.5,T=20.944s,j1)       2     0.445     0.922    5.07     3.36   0.00      0  1.00   0.00   0.076
+  AGGREGATE mean+/-std              0.424     0.927    5.18     3.34   0.00         1.00          0.076
+  (std)                             0.030     0.009    0.19     0.03
+
+--- exit criterion  C >= 0.80 * A  (success@3cm)  [ORACLE_ESTIMATE] ---
+  C(amp=0.15,T=6.28319s,j1)
+    seed 0: A=1.000  C=0.383  bar=0.800  ratio=0.383  FAIL
+    seed 1: A=1.000  C=0.414  bar=0.800  ratio=0.414  FAIL
+    seed 2: A=1.000  C=0.430  bar=0.800  ratio=0.430  FAIL
+    AGGREGATE: A=1.000 [0.990,1.000]  C=0.409 [0.361,0.459]  ratio=0.409  FAIL   Cohen's h=1.75 (large)
+  C(amp=0.3,T=12.5664s,j1)
+    seed 0: A=1.000  C=0.359  bar=0.800  ratio=0.359  FAIL
+    seed 1: A=1.000  C=0.383  bar=0.800  ratio=0.383  FAIL
+    seed 2: A=1.000  C=0.383  bar=0.800  ratio=0.383  FAIL
+    AGGREGATE: A=1.000 [0.990,1.000]  C=0.375 [0.328,0.424]  ratio=0.375  FAIL   Cohen's h=1.82 (large)
+  C(amp=0.5,T=20.944s,j1)
+    seed 0: A=1.000  C=0.391  bar=0.800  ratio=0.391  FAIL
+    seed 1: A=1.000  C=0.438  bar=0.800  ratio=0.438  FAIL
+    seed 2: A=1.000  C=0.445  bar=0.800  ratio=0.445  FAIL
+    AGGREGATE: A=1.000 [0.990,1.000]  C=0.424 [0.376,0.474]  ratio=0.424  FAIL   Cohen's h=1.72 (large)
+
+--- observation-group deviation from A (mean L2 per step, seed-averaged) [ORACLE_ESTIMATE] ---
+condition                    left_proprio  left_last_act  right_proprio  right_last_ac       estimate      staleness      inter_arm    camera_pose
+C(amp=0.15,T=6.28319s,j1)           3.419         10.408          0.667          4.448          0.033          0.000          0.037          0.630
+C(amp=0.3,T=12.5664s,j1)            3.402         10.388          0.664          4.440          0.033          0.000          0.035          0.635
+C(amp=0.5,T=20.944s,j1)             3.438         10.437          0.673          4.472          0.033          0.000          0.035          0.651
+
+====================================================================================================
+REAL_ESTIMATE   (128 envs x 3 episodes per seed; success computed per-env over the trailing 1 s)
+====================================================================================================
+condition                  seed  succ@3cm  succ@5cm  p95 cm  mean cm  stale maxrun   acq  t_acq clr_min
+A                             0     1.000     1.000    1.54     1.14   0.03     30  1.00   0.52   0.101
+A                             1     1.000     1.000    1.67     1.15   0.03     31  1.00   0.48   0.105
+A                             2     1.000     1.000    1.58     1.18   0.03     31  1.00   0.50   0.081
+  AGGREGATE mean+/-std              1.000     1.000    1.59     1.16   0.03         1.00          0.081
+  (std)                             0.000     0.000    0.07     0.02
+
+C(amp=0.15,T=6.28319s,j1)     0     0.000     0.008   14.80    10.88   0.98    599  0.13   0.33   0.102
+C(amp=0.15,T=6.28319s,j1)     1     0.000     0.016   15.21    10.97   0.99    599  0.13   0.27   0.112
+C(amp=0.15,T=6.28319s,j1)     2     0.000     0.008   15.26    11.30   0.99    599  0.11   0.44   0.088
+  AGGREGATE mean+/-std              0.000     0.010   15.09    11.05   0.99         0.12          0.088
+  (std)                             0.000     0.005    0.25     0.22
+
+C(amp=0.3,T=12.5664s,j1)      0     0.000     0.008   14.70    10.83   0.99    599  0.13   0.32   0.074
+C(amp=0.3,T=12.5664s,j1)      1     0.000     0.016   14.96    10.90   0.99    599  0.12   0.17   0.103
+C(amp=0.3,T=12.5664s,j1)      2     0.000     0.008   15.08    11.16   0.99    599  0.11   0.36   0.070
+  AGGREGATE mean+/-std              0.000     0.010   14.91    10.96   0.99         0.12          0.070
+  (std)                             0.000     0.005    0.19     0.18
+
+C(amp=0.5,T=20.944s,j1)       0     0.000     0.008   14.88    11.00   0.99    599  0.13   0.29   0.089
+C(amp=0.5,T=20.944s,j1)       1     0.000     0.008   15.44    11.07   0.99    599  0.13   0.33   0.103
+C(amp=0.5,T=20.944s,j1)       2     0.000     0.008   15.37    11.41   0.99    599  0.11   0.34   0.062
+  AGGREGATE mean+/-std              0.000     0.008   15.23    11.16   0.99         0.12          0.062
+  (std)                             0.000     0.000    0.31     0.22
+
+--- exit criterion  C >= 0.80 * A  (success@3cm)  [REAL_ESTIMATE] ---
+  C(amp=0.15,T=6.28319s,j1)
+    seed 0: A=1.000  C=0.000  bar=0.800  ratio=0.000  FAIL
+    seed 1: A=1.000  C=0.000  bar=0.800  ratio=0.000  FAIL
+    seed 2: A=1.000  C=0.000  bar=0.800  ratio=0.000  FAIL
+    AGGREGATE: A=1.000 [0.990,1.000]  C=0.000 [0.000,0.010]  ratio=0.000  FAIL   Cohen's h=3.14 (large)
+  C(amp=0.3,T=12.5664s,j1)
+    seed 0: A=1.000  C=0.000  bar=0.800  ratio=0.000  FAIL
+    seed 1: A=1.000  C=0.000  bar=0.800  ratio=0.000  FAIL
+    seed 2: A=1.000  C=0.000  bar=0.800  ratio=0.000  FAIL
+    AGGREGATE: A=1.000 [0.990,1.000]  C=0.000 [0.000,0.010]  ratio=0.000  FAIL   Cohen's h=3.14 (large)
+  C(amp=0.5,T=20.944s,j1)
+    seed 0: A=1.000  C=0.000  bar=0.800  ratio=0.000  FAIL
+    seed 1: A=1.000  C=0.000  bar=0.800  ratio=0.000  FAIL
+    seed 2: A=1.000  C=0.000  bar=0.800  ratio=0.000  FAIL
+    AGGREGATE: A=1.000 [0.990,1.000]  C=0.000 [0.000,0.010]  ratio=0.000  FAIL   Cohen's h=3.14 (large)
+
+--- observation-group deviation from A (mean L2 per step, seed-averaged) [REAL_ESTIMATE] ---
+condition                    left_proprio  left_last_act  right_proprio  right_last_ac       estimate      staleness      inter_arm    camera_pose
+C(amp=0.15,T=6.28319s,j1)           3.420         10.421          0.806          4.324          0.110          0.956          0.035          0.632
+C(amp=0.3,T=12.5664s,j1)            3.403         10.402          0.801          4.312          0.110          0.959          0.033          0.637
+C(amp=0.5,T=20.944s,j1)             3.438         10.450          0.809          4.343          0.110          0.960          0.035          0.651
+
+====================================================================================================
+REAL_ESTIMATE + bursty dropout   (128 envs x 3 episodes per seed; success computed per-env over the trailing 1 s)
+====================================================================================================
+condition                  seed  succ@3cm  succ@5cm  p95 cm  mean cm  stale maxrun   acq  t_acq clr_min
+A                             0     0.672     0.859    7.13     2.90   0.41    387  1.00   0.83   0.101
+A                             1     0.688     0.852    7.67     2.94   0.40    387  1.00   0.77   0.110
+A                             2     0.664     0.836    8.08     3.14   0.41    387  1.00   0.87   0.081
+  AGGREGATE mean+/-std              0.674     0.849    7.63     2.99   0.41         1.00          0.081
+  (std)                             0.012     0.012    0.47     0.12
+
+C(amp=0.15,T=6.28319s,j1)     0     0.000     0.008   15.07    10.88   0.99    599  0.12   0.30   0.086
+C(amp=0.15,T=6.28319s,j1)     1     0.000     0.016   15.46    11.02   0.99    599  0.12   0.31   0.106
+C(amp=0.15,T=6.28319s,j1)     2     0.000     0.008   15.49    11.30   0.99    599  0.11   0.50   0.089
+  AGGREGATE mean+/-std              0.000     0.010   15.34    11.07   0.99         0.12          0.086
+  (std)                             0.000     0.005    0.23     0.21
+
+C(amp=0.3,T=12.5664s,j1)      0     0.000     0.008   14.54    10.83   0.99    599  0.13   0.43   0.083
+C(amp=0.3,T=12.5664s,j1)      1     0.000     0.016   14.97    10.85   0.99    599  0.12   0.19   0.104
+C(amp=0.3,T=12.5664s,j1)      2     0.000     0.008   15.08    11.19   0.99    599  0.11   0.36   0.063
+  AGGREGATE mean+/-std              0.000     0.010   14.86    10.96   0.99         0.12          0.063
+  (std)                             0.000     0.005    0.28     0.20
+
+C(amp=0.5,T=20.944s,j1)       0     0.000     0.008   14.88    11.00   0.99    599  0.12   0.32   0.085
+C(amp=0.5,T=20.944s,j1)       1     0.000     0.008   15.01    11.04   0.99    599  0.12   0.19   0.100
+C(amp=0.5,T=20.944s,j1)       2     0.000     0.008   15.72    11.35   0.99    599  0.10   0.39   0.069
+  AGGREGATE mean+/-std              0.000     0.008   15.20    11.13   0.99         0.12          0.069
+  (std)                             0.000     0.000    0.45     0.19
+
+--- exit criterion  C >= 0.80 * A  (success@3cm)  [REAL_ESTIMATE + bursty dropout] ---
+  C(amp=0.15,T=6.28319s,j1)
+    seed 0: A=0.672  C=0.000  bar=0.537  ratio=0.000  FAIL
+    seed 1: A=0.688  C=0.000  bar=0.550  ratio=0.000  FAIL
+    seed 2: A=0.664  C=0.000  bar=0.531  ratio=0.000  FAIL
+    AGGREGATE: A=0.674 [0.626,0.719]  C=0.000 [0.000,0.010]  ratio=0.000  FAIL   Cohen's h=1.93 (large)
+  C(amp=0.3,T=12.5664s,j1)
+    seed 0: A=0.672  C=0.000  bar=0.537  ratio=0.000  FAIL
+    seed 1: A=0.688  C=0.000  bar=0.550  ratio=0.000  FAIL
+    seed 2: A=0.664  C=0.000  bar=0.531  ratio=0.000  FAIL
+    AGGREGATE: A=0.674 [0.626,0.719]  C=0.000 [0.000,0.010]  ratio=0.000  FAIL   Cohen's h=1.93 (large)
+  C(amp=0.5,T=20.944s,j1)
+    seed 0: A=0.672  C=0.000  bar=0.537  ratio=0.000  FAIL
+    seed 1: A=0.688  C=0.000  bar=0.550  ratio=0.000  FAIL
+    seed 2: A=0.664  C=0.000  bar=0.531  ratio=0.000  FAIL
+    AGGREGATE: A=0.674 [0.626,0.719]  C=0.000 [0.000,0.010]  ratio=0.000  FAIL   Cohen's h=1.93 (large)
+
+--- observation-group deviation from A (mean L2 per step, seed-averaged) [REAL_ESTIMATE + bursty dropout] ---
+condition                    left_proprio  left_last_act  right_proprio  right_last_ac       estimate      staleness      inter_arm    camera_pose
+C(amp=0.15,T=6.28319s,j1)           3.426         10.576          0.770          4.372          0.106          0.667          0.036          0.636
+C(amp=0.3,T=12.5664s,j1)            3.409         10.557          0.766          4.359          0.106          0.668          0.035          0.640
+C(amp=0.5,T=20.944s,j1)             3.444         10.605          0.773          4.390          0.106          0.669          0.037          0.655
+

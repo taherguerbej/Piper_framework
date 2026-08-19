@@ -1,0 +1,86 @@
+================================================================================================================
+LEFT-ARM STATE DISTRIBUTION — ORACLE_ESTIMATE, A (native v3) vs C (scripted sweep amp 0.15)
+128 envs x 3 episodes x 3 seeds; measured joint_pos, valid steps only; instrumentation is read-only
+================================================================================================================
+
+soft envelope = Isaac Lab soft_joint_pos_limits = mean +/- 0.5*range*0.9 (the 0.9 factor is
+already applied). dist-to-limit is normalised by the HARD range: 0 = on a hard stop, 0.5 = mid.
+
+joint          cond  mean_dist  min_dist  max_dist  mean_pos   in_0.9  out_0.9  max_exc_rad    q_min    q_max
+-------------------------------------------------------------------------------------------------------------
+left_joint1       A     0.4096    0.1945    0.5000    0.5828   1.0000   0.0000      0.00000   -1.599    0.856
+                  C     0.3084    0.1941    0.4392    0.3084   1.0000   0.0000      0.00000   -1.602   -0.318
+
+left_joint2       A     0.0038   -0.0002    0.3796    0.0038   0.0219   0.9781      0.15768   -0.001    1.192
+                  C     0.2579    0.1242    0.4994    0.2579   1.0000   0.0000      0.00000    0.390    1.630
+
+left_joint3       A     0.0084   -0.0008    0.5000    0.9915   0.0340   0.9660      0.15058   -1.749    0.002
+                  C     0.3826    0.1227    0.5000    0.6160   1.0000   0.0000      0.00000   -1.799   -0.364
+
+left_joint4       A     0.0450   -0.0002    0.4997    0.9550   0.3641   0.6359      0.17528   -0.534    1.746
+                  C     0.4972    0.0857    0.5000    0.5022   1.0000   0.0000      0.00000   -0.733    1.446
+
+left_joint5       A     0.0169   -0.0000    0.3894    0.0169   0.0948   0.9052      0.12209   -1.220   -0.270
+                  C     0.2606    0.1171    0.4213    0.2606   1.0000   0.0000      0.00000   -0.934   -0.192
+
+left_joint6       A     0.0171    0.0000    0.4887    0.0171   0.0618   0.9382      0.20944   -2.094   -0.047
+                  C     0.4994    0.4759    0.5000    0.5005   1.0000   0.0000      0.00000   -0.087    0.101
+
+--- per-seed spread of the two headline quantities (mean_dist / frac_outside_0.9) ---
+left_joint1    A dist ['0.4093', '0.4095', '0.4100']  out ['0.0000', '0.0000', '0.0000']
+               C dist ['0.3077', '0.3089', '0.3087']  out ['0.0000', '0.0000', '0.0000']
+left_joint2    A dist ['0.0037', '0.0037', '0.0039']  out ['0.9784', '0.9784', '0.9775']
+               C dist ['0.2577', '0.2578', '0.2583']  out ['0.0000', '0.0000', '0.0000']
+left_joint3    A dist ['0.0088', '0.0080', '0.0084']  out ['0.9649', '0.9671', '0.9660']
+               C dist ['0.3833', '0.3813', '0.3831']  out ['0.0000', '0.0000', '0.0000']
+left_joint4    A dist ['0.0452', '0.0448', '0.0450']  out ['0.6324', '0.6405', '0.6347']
+               C dist ['0.4973', '0.4971', '0.4973']  out ['0.0000', '0.0000', '0.0000']
+left_joint5    A dist ['0.0170', '0.0170', '0.0167']  out ['0.9065', '0.9051', '0.9041']
+               C dist ['0.2606', '0.2609', '0.2602']  out ['0.0000', '0.0000', '0.0000']
+left_joint6    A dist ['0.0171', '0.0171', '0.0171']  out ['0.9382', '0.9382', '0.9382']
+               C dist ['0.4994', '0.4994', '0.4994']  out ['0.0000', '0.0000', '0.0000']
+
+--- DISTRIBUTION SEPARATION: overlap of the A and C normalised-position histograms ---
+(1.00 = identical occupancy of the joint's range, 0.00 = completely disjoint; descriptive only)
+joint             seed 0    seed 1    seed 2      mean
+left_joint1        0.021     0.021     0.021     0.021
+left_joint2        0.014     0.014     0.013     0.014
+left_joint3        0.026     0.024     0.025     0.025
+left_joint4        0.011     0.012     0.010     0.011
+left_joint5        0.038     0.036     0.037     0.037
+left_joint6        0.007     0.007     0.007     0.007
+
+--- occupancy of left_joint1 (the swept joint), 20 bins over the hard range, seed 0 ---
+  A: |    ......+##.      |  peak bin 11/20, peak mass 0.532
+  C: |    .##+.           |  peak bin 6/20, peak mass 0.551
+
+--- reach metrics from the same runs (context, not new) ---
+  A: success@3cm 1.000 | mean err 1.16 cm | p95 1.59 cm | obs_l2 left_proprio 0.000
+  C: success@3cm 0.409 | mean err 3.40 cm | p95 5.36 cm | obs_l2 left_proprio 3.419
+
+========================================================================================================
+REPRODUCIBILITY / SCOPE
+========================================================================================================
+task/checkpoint  Isaac-Dual-Piper-Teacher-Reach-Play-v0; policy.pt md5 70916f63a553ac437ddd281839e4846f
+seeds 0,1,2      num_envs 128   episodes 3   ORACLE_ESTIMATE   condition C amp 0.15 rad on left_joint1
+instrumentation  --log_left_state, read-only: samples asset.data.joint_pos[:, left_joint_ids] after each
+                 step on valid (non-reset) envs. Feeds no observation, action or reward.
+integrity        All six rows (A and C, three seeds) reproduce the completed P0.2 oracle CSVs
+                 BIT-IDENTICALLY -- the instrumentation provably did not perturb the runs.
+limits           hard  = asset.data.joint_pos_limits          (USD/URDF)
+                 soft  = asset.data.soft_joint_pos_limits     = mean +/- 0.5*range*0.9, i.e. the 0.9
+                         envelope itself, not a further scaling of it
+                 dual_piper.py:97 sets soft_joint_pos_limit_factor = 0.9
+
+TAUTOLOGY WARNING, stated so the table is not over-read: condition C's q_cmd is clamped to
+soft_joint_pos_limits inside _ClampLegalSource, so "C never leaves the 0.9 envelope" is largely a
+property of how C was built, not a discovery. (Measured q could still have overshot the clamp under
+PD dynamics; it did not -- max excursion exactly 0.0.) The NON-tautological content of this
+experiment is entirely on the A side: nothing constrains where v3 puts the left arm, and it puts it
+against the hard stops.
+
+CAUSALITY: not established. A and C differ hugely in left-arm state distribution AND in right-arm
+success, but every external left-arm owner changes the state and the observation together, so this
+run cannot separate them. The discriminating experiment would drive the left arm along a trajectory
+that stays INSIDE A's own occupied state region (e.g. joints 2-6 held at their pinned values, only
+joint1 moved within A's band) and test whether right-arm success recovers. Not run.

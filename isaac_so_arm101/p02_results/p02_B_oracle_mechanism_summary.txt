@@ -1,0 +1,85 @@
+========================================================================================================
+P0.2 MECHANISM ISOLATION — ORACLE_ESTIMATE, condition C amp=0.15 rad, 128 envs x 3 episodes x 3 seeds
+========================================================================================================
+
+A-oracle reference (identical in all variants; substitution never applied to the control):
+  success@3cm 1.000 +/- 0.000 | mean err 1.16 cm | p95 1.59 cm
+
+variant seed  succ@3cm  succ@5cm  mean cm  med cm  p95 cm   acq  stale  maxrun  clr_min
+B1        0     0.383     0.906     3.40    3.37    5.21  1.00   0.00       0    0.085
+B1        1     0.414     0.906     3.36    3.23    5.57  1.00   0.00       0    0.109
+B1        2     0.430     0.883     3.43    3.31    5.29  1.00   0.00       0    0.076
+  mean          0.409     0.898     3.40    3.30    5.36  1.00   0.00            0.076
+  std           0.024     0.014     0.03    0.07    0.19
+
+B2        0     0.539     1.000     2.94    2.86    4.35  1.00   0.00       0    0.078
+B2        1     0.523     0.984     2.94    2.98    4.03  1.00   0.00       0    0.106
+B2        2     0.555     0.992     2.92    2.89    4.29  1.00   0.00       0    0.071
+  mean          0.539     0.992     2.94    2.91    4.22  1.00   0.00            0.071
+  std           0.016     0.008     0.01    0.06    0.17
+
+B3        0     0.570     0.977     2.91    2.77    4.61  1.00   0.00       0    0.084
+B3        1     0.594     0.961     2.90    2.78    4.82  1.00   0.00       0    0.105
+B3        2     0.586     0.969     2.89    2.79    4.74  1.00   0.00       0    0.068
+  mean          0.583     0.969     2.90    2.78    4.72  1.00   0.00            0.068
+  std           0.012     0.008     0.01    0.01    0.11
+
+--- RECOVERY (paired by seed) ---
+  B1->B2 success@3cm: per-seed ['+0.156', '+0.109', '+0.125']  mean +0.130 +/- 0.024
+  B1->B3 success@3cm: per-seed ['+0.188', '+0.180', '+0.156']  mean +0.174 +/- 0.016
+  B1->B2 mean error: per-seed ['-0.45', '-0.42', '-0.51'] cm  mean -0.46 +/- 0.05 cm
+  B1->B3 mean error: per-seed ['-0.48', '-0.46', '-0.54'] cm  mean -0.49 +/- 0.04 cm
+  B1->B2 p95 error : per-seed ['-0.86', '-1.55', '-1.00'] cm  mean -1.14 +/- 0.36 cm
+  B1->B3 p95 error : per-seed ['-0.60', '-0.75', '-0.55'] cm  mean -0.63 +/- 0.10 cm
+
+--- FRACTION OF THE A-B1 GAP CLOSED  (gap = 0.591 success@3cm) ---
+  B2:  22.0%   (reaches 0.539 of A's 1.000; Cohen's h vs A = 1.49, vs B1 = 0.26)
+  B3:  29.5%   (reaches 0.583 of A's 1.000; Cohen's h vs A = 1.40, vs B1 = 0.35)
+  exit-criterion bar 0.80*A = 0.800 -> B1 FAIL, B2 FAIL, B3 FAIL
+
+--- observation deviation from A-oracle (mean L2 per step, seed-averaged) ---
+variant      left_proprio  left_last_actio      camera_pose    right_proprio  right_last_acti         estimate        inter_arm
+B1                  3.419           10.408            0.630            0.667            4.448            0.033            0.037
+B2                  3.418            0.785            0.630            0.216            1.217            0.029            0.039
+B3                  3.418            1.560            0.630            0.219            1.220            0.029            0.038
+
+NOTE: left_proprio and camera_pose are PHYSICAL — identical left-arm trajectory in all
+three variants, so they are invariant by construction. Only the slot content differs.
+
+========================================================================================================
+REPRODUCIBILITY
+========================================================================================================
+task            Isaac-Dual-Piper-Teacher-Reach-Play-v0  (DualPiperTeacherJointPosEnvCfg_PLAY,
+                enable_corruption=False)
+checkpoint      logs/rsl_rl/dual_piper_reach_est_v3/2026-07-03_12-42-50/exported/policy.pt
+                md5 70916f63a553ac437ddd281839e4846f  (frozen, deterministic act_inference,
+                empirical_normalization=False so the actor consumes obs["policy"] unscaled)
+seeds           0, 1, 2  -- the same three seeds as the completed P0.2 runs; env re-seeded before
+                every condition, so A and C are matched within and across variants
+num_envs        128        episodes 3        episode length 600 steps (20 s at 30 Hz)
+left-arm traj   ScriptedSweepLeftArm, amplitude 0.15 rad on left_joint1 (joint index 0),
+                auto-selected period 6.2832 s (shortest rate-feasible), rate limit
+                0.005 rad/step = 0.15 rad/s deployment clamp, clamped to soft_joint_pos_limits
+oracle          force_visible=True: FOV cone bypassed only. bias_mag 0.01 m, noise_std 0.01 m and
+                the 1-step delay all still applied. extra_dropout_prob 0.0, no correlated dropout.
+discard_s       0.0 (staleness stats only; error metrics use the trailing 1 s window either way)
+variants        B1 --shadow_left_last_action none            (identical to P0.2 condition C)
+                B2 --shadow_left_last_action native
+                B3 --shadow_left_last_action native_shuffled
+code revision   repo git HEAD 4a6a3f96f, with uncommitted changes to
+                scripts/rsl_rl/eval_frozen_teacher_compat.py (the --shadow_left_last_action flag)
+                and src/isaac_so_arm101/training/mdp/dual_piper_teacher_obs.py (force_visible +
+                burst dropout, both default-OFF). Nothing else in the repo was touched.
+integrity       B1 reproduces the completed P0.2 oracle rows BIT-IDENTICALLY (seed 0:
+                A succ@3cm 1.0 / mean 1.138 cm; C 0.3828125 / 3.396 cm), confirming the harness
+                patch is behaviour-preserving.
+                Substitution accounting: 1800/1800 steps substituted for condition C in B2 and B3,
+                0 for condition A in every run (the control is never modified).
+                P0.1 provenance enforced on all 1797 valid steps of every condition -- it runs on
+                the RAW observation, so it still proves the external action physically drove the
+                arm in every variant.
+                B2 timestep alignment asserted every step on condition A (where native == external
+                by identity); any misalignment would have raised ProvenanceError.
+
+B2 AND B3 ARE DIAGNOSTICS, NOT ARCHITECTURES. Both deliberately hand v3 an observation that
+contradicts what drove the arm, and both violate the P0.1 contract by construction.

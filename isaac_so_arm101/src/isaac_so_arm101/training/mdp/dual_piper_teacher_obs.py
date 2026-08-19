@@ -19,6 +19,8 @@ from isaaclab.assets import Articulation
 from isaaclab.managers import ManagerTermBase, SceneEntityCfg
 from isaaclab.utils.math import combine_frame_transforms, quat_apply
 
+from isaac_so_arm101.teacher_compat.dropout import BurstDropout
+
 if TYPE_CHECKING:
     from isaaclab.envs import ManagerBasedRLEnv
     from isaaclab.managers import ObservationTermCfg
@@ -142,6 +144,15 @@ class estimated_target_position(ManagerTermBase):
       estimate as above.
     - 1-step delay: the term outputs the estimate computed on the previous
       env step (staleness is delayed alongside it so both stay consistent).
+    - OPTIONAL ``force_visible``: evaluation-only override that bypasses the
+      cone test so the estimate never goes stale. Default False.
+    - OPTIONAL correlated dropout: ``extra_dropout_prob`` above is an i.i.d.
+      per-step coin flip, so its occlusions last one step and staleness never
+      climbs. Setting ``burst_mean_visible_steps`` / ``burst_mean_occluded_steps``
+      additionally runs a two-state Markov chain per env, which produces the
+      sustained-staleness regime real search generates (STRATEGY_V2 §7.2).
+      Both default to None = OFF, and when off this term draws no extra random
+      numbers and behaves exactly as it did for v3 training.
 
     The instance registers itself as ``env.dp_target_estimator`` so that the
     ``estimated_ee_to_target`` / ``estimate_staleness`` terms (declared AFTER
@@ -181,9 +192,33 @@ class estimated_target_position(ManagerTermBase):
         self.output_staleness = torch.full((N,), self.STALENESS_CAP, device=dev)
         env.dp_target_estimator = self
 
+    def _burst_chain(
+        self,
+        mean_visible_steps: float | None,
+        mean_occluded_steps: float | None,
+        seed: int,
+    ) -> BurstDropout | None:
+        """Lazily build the correlated-dropout chain; ``None`` when it is not configured."""
+        if mean_visible_steps is None or mean_occluded_steps is None:
+            return None
+        chain = getattr(self, "_burst", None)
+        if chain is None:
+            chain = BurstDropout(
+                self.num_envs,
+                self.device,
+                mean_visible_steps=mean_visible_steps,
+                mean_occluded_steps=mean_occluded_steps,
+                seed=seed,
+            )
+            self._burst = chain
+        return chain
+
     def reset(self, env_ids: Sequence[int] | None = None) -> dict[str, float]:
         if env_ids is None:
             env_ids = slice(None)
+        burst = getattr(self, "_burst", None)
+        if burst is not None:
+            burst.reset(env_ids)
         n = self._bias[env_ids].shape[0]
         bias_mag = self.cfg.params.get("bias_mag", 0.01)
         self._bias[env_ids] = (torch.rand(n, 3, device=self.device) * 2.0 - 1.0) * bias_mag
@@ -206,6 +241,10 @@ class estimated_target_position(ManagerTermBase):
         bias_mag: float = 0.01,
         extra_dropout_prob: float = 0.0,
         ee_body_name: str = "right_link6",
+        burst_mean_visible_steps: float | None = None,
+        burst_mean_occluded_steps: float | None = None,
+        burst_seed: int = 0,
+        force_visible: bool = False,
     ) -> torch.Tensor:
         asset: Articulation = env.scene["robot"]
 
@@ -229,9 +268,23 @@ class estimated_target_position(ManagerTermBase):
         to_target = to_target / to_target.norm(dim=-1, keepdim=True).clamp(min=1e-6)
         cos_angle = (forward_w * to_target).sum(dim=-1)
         visible = cos_angle > math.cos(math.radians(half_fov_deg))
+        # force_visible: EVALUATION-ONLY control (default OFF, never used in training).
+        # Bypasses the geometric cone so the estimate stays fresh no matter where the
+        # camera points, which is what lets an experiment vary the left arm while
+        # holding estimate quality fixed. Noise, bias and the 1-step delay all still
+        # apply — this makes the estimate always-available, not perfect.
+        if force_visible:
+            visible = torch.ones_like(visible)
         if extra_dropout_prob > 0.0:
             detected = torch.rand(self.num_envs, device=self.device) >= extra_dropout_prob
             visible = visible & detected
+        # Correlated dropout, OFF unless both dwell times are set. Composes with (never
+        # replaces) the geometric cone test and the i.i.d. roll: a detection survives
+        # only if all of them pass. Draws from its own generator, so enabling it does
+        # not shift the sim's RNG stream for anything else.
+        burst = self._burst_chain(burst_mean_visible_steps, burst_mean_occluded_steps, burst_seed)
+        if burst is not None:
+            visible = visible & ~burst.step()
 
         # 3./4. Output the delayed estimate, then compute this step's estimate
         # into the delay buffer for the next step. Three regimes:

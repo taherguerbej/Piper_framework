@@ -1,0 +1,101 @@
+========================================================================================================
+P0.2 CAUSAL DISCRIMINATOR — ORACLE_ESTIMATE, 128 envs x 3 episodes x 3 seeds (0,1,2)
+========================================================================================================
+
+cell left-arm STATE    left_last_action slot           succ@3cm   mean cm   p95 cm  obs_l2 lproprio  obs_l2 slot
+A    in-distribution   native (its own)           1.000 +/-0.000      1.16     1.59            0.000        0.000
+B1   OOD (sweep)       external                   0.409 +/-0.024      3.40     5.36            3.419       10.408
+B2   OOD (sweep)       native (shadowed)          0.539 +/-0.016      2.94     4.22            3.418        0.785
+E    in-distribution   external                   0.997 +/-0.005      1.67     2.51            0.324        4.454
+
+per-seed success@3cm:
+  A   ['1.000', '1.000', '1.000']
+  B1  ['0.383', '0.414', '0.430']
+  B2  ['0.539', '0.523', '0.555']
+  E   ['1.000', '0.992', '1.000']
+
+--- MAIN EFFECTS (success@3cm), gap to close = A - B1 = 0.591 ---
+  hold slot EXTERNAL, fix the STATE   B1 -> E : 0.409 -> 0.997  = +0.589  ( 99.6% of the gap)
+  hold state OOD,     fix the SLOT    B1 -> B2: 0.409 -> 0.539  = +0.130  ( 22.0% of the gap)
+
+  DECISIVE ORDERING: B2 has the BEST slot match (obs_l2 0.79) and scores 0.539;
+                     E  has a WORSE slot match (obs_l2 4.45) and scores 0.997.
+                     A slot-driven mechanism cannot produce that ordering.
+
+  exit criterion 0.80*A = 0.800  ->  B1 FAIL, B2 FAIL, E PASS
+
+--- VALIDITY CHECK: did E actually reach A's state distribution? ---
+normalised-position histogram overlap vs A (1.00 = identical occupancy, 0.00 = disjoint)
+joint             C vs A    E vs A
+left_joint1        0.021     0.790
+left_joint2        0.014     0.992
+left_joint3        0.025     0.978
+left_joint4        0.011     0.709
+left_joint5        0.037     0.943
+left_joint6        0.007     0.977
+
+joint          cond  mean_dist   in_0.9  out_0.9  max_exc_rad
+left_joint1       A     0.4096   1.0000   0.0000      0.00000
+                  C     0.3084   1.0000   0.0000      0.00000
+                  E     0.4186   1.0000   0.0000      0.00000
+left_joint2       A     0.0038   0.0219   0.9781      0.15768
+                  C     0.2579   1.0000   0.0000      0.00000
+                  E     0.0050   0.0297   0.9703      0.15697
+left_joint3       A     0.0084   0.0340   0.9660      0.15058
+                  C     0.3826   1.0000   0.0000      0.00000
+                  E     0.0115   0.0562   0.9438      0.14841
+left_joint4       A     0.0450   0.3641   0.6359      0.17528
+                  C     0.4972   1.0000   0.0000      0.00000
+                  E     0.0529   0.0742   0.9258      0.16590
+left_joint5       A     0.0169   0.0948   0.9052      0.12209
+                  C     0.2606   1.0000   0.0000      0.00000
+                  E     0.0194   0.0376   0.9624      0.08762
+left_joint6       A     0.0171   0.0618   0.9382      0.20944
+                  C     0.4994   1.0000   0.0000      0.00000
+                  E     0.0357   0.0851   0.9149      0.13585
+
+========================================================================================================
+INTERPRETATION, CAVEATS, REPRODUCIBILITY
+========================================================================================================
+CONCLUSION SUPPORTED BY THE 2x2: the A->C collapse is driven by the left-arm STATE leaving the
+region v3 occupies, NOT by external ownership of the arm and NOT by the left_last_action slot.
+Fixing the state while leaving the slot external recovers 99.6% of the gap (0.409 -> 0.997);
+fixing the slot while leaving the state OOD recovers 22.0% (0.409 -> 0.539).
+
+CAVEAT 1 -- E is not a PURE state manipulation. Commanding A's posture also moves the slot
+partway toward v3's magnitude (obs_l2 10.41 -> 4.45), so E changes both factors. The ordering
+settles it anyway: B2 has the BEST possible slot match (0.79, the native action itself) and
+reaches only 0.539, while E has a WORSE slot match (4.45) and reaches 0.997. No slot-driven
+mechanism produces that ordering.
+
+CAVEAT 2 -- E is a DIAGNOSTIC, not a deployable search behaviour, and deliberately so:
+  * no rate limit (the 0.15 rad/s deployment clamp cannot reach A's posture inside a 20 s
+    episode -- left_joint6 alone would need ~14 s);
+  * clamped to HARD limits, not the 0.9 soft envelope, because A's own posture is 0.09-0.17 rad
+    OUTSIDE that envelope (E reproduces this: out_0.9 = 0.91-0.97 on joints 2-6);
+  * the recovered state region is degenerate -- five of six left joints pinned against stops,
+    only left_joint1 free.
+So "the teacher tolerates an external left-arm owner" holds only inside a thin, deployment-
+illegal region of joint space. That is a fact about v3's trained posture, not a licence.
+
+CAVEAT 3 -- validity of the discriminator: E's occupancy overlap with A is 0.709-0.992 per joint
+(C's is 0.007-0.038), so E did reach A's distribution, though j1 (0.790) and j4 (0.709) only
+partially. A residual mean-error gap remains (E 1.67 cm vs A 1.16 cm) that succ@3cm cannot
+resolve because both are at ceiling.
+
+NOT TESTED: the fourth cell (state in-distribution + native slot via --shadow ... native) was not
+run -- E already saturates succ@3cm at 0.997, so that cell cannot be distinguished from A and
+would buy no information.
+
+REPRODUCIBILITY
+task/checkpoint  Isaac-Dual-Piper-Teacher-Reach-Play-v0; policy.pt md5 70916f63a553ac437ddd281839e4846f
+seeds 0,1,2      num_envs 128   episodes 3   ORACLE_ESTIMATE   sweep amp 0.15 rad on left_joint1
+condition E      InDistributionSweepLeftArm; hold targets = condition A's per-joint MEAN measured
+                 left-arm position, captured in the same process and the same seed (seed 0 example:
+                 j1 +0.433, j2 +0.012, j3 -0.026, j4 +1.587, j5 -1.179, j6 -2.023 rad); j1 swept
+                 +/-0.15 rad at T = 6.2832 s, identical amplitude and period to condition C.
+integrity        A and C rows in these runs reproduce the completed P0.2 oracle CSVs bit-identically;
+                 P0.1 provenance enforced on all 1797 valid steps of every condition.
+code revision    repo git HEAD 4a6a3f96f + uncommitted: eval_frozen_teacher_compat.py,
+                 teacher_compat/{left_arm_sources,left_state_stats,dropout,contract}.py,
+                 training/mdp/dual_piper_teacher_obs.py (force_visible + burst, both default-OFF).
