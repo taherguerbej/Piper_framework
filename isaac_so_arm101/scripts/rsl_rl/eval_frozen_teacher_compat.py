@@ -127,7 +127,10 @@ parser.add_argument(
         "step-aligned values while the physics keeps following this condition's own trajectory. "
         "Decomposes the A-vs-C gap into observation-mediated and physical components: if spoofing "
         "every left-arm group restores A's performance, the degradation is entirely observational. "
-        "Groups: left_proprio left_last_action camera_pose inter_arm. NOT a deployable "
+        "Accepts term GROUPS (left_proprio left_last_action camera_pose inter_arm) or single "
+        "TERMS (left_joint_pos_rel left_joint_vel_rel ...). NOTE that spoofing position or "
+        "velocity ALONE hands the policy a kinematically inconsistent pair the network never "
+        "saw in training, which is a confound on top of the one being measured. NOT a deployable "
         "architecture -- it hands v3 an observation that contradicts reality, like --shadow_*."
     ),
 )
@@ -310,8 +313,19 @@ def main(env_cfg: ManagerBasedRLEnvCfg, agent_cfg: RslRlBaseRunnerCfg):
         frac = args_cli.burst_occluded_steps / (args_cli.burst_visible_steps + args_cli.burst_occluded_steps)
         print(f"[INFO] correlated dropout ON: stationary occluded fraction {frac:.2f}")
 
+    def _spoof_slice(name: str) -> slice:
+        """Resolve a spoof target to an observation slice.
+
+        Accepts either a term GROUP (``left_proprio``) or a single observation TERM
+        (``left_joint_pos_rel``), so a group-level decomposition and a within-group one
+        use the same flag and the same code path.
+        """
+        if name in C.OBS_GROUPS:
+            return C.group_slice(name)
+        return C.obs_slice(name)
+
     for _g in args_cli.spoof_obs_groups:
-        C.group_slice(_g)  # raises on an unknown group name before any compute is spent
+        _spoof_slice(_g)  # raises on an unknown name before any compute is spent
     shadow_mode = args_cli.shadow_left_last_action
     # Own generator: the shuffle must not consume draws from the sim's RNG stream, or the
     # seed-pairing against the completed P0.2 runs would be destroyed.
@@ -504,7 +518,7 @@ def main(env_cfg: ManagerBasedRLEnvCfg, agent_cfg: RslRlBaseRunnerCfg):
                     new_flat = flat.clone()
                     ref_step = torch.as_tensor(reference[g], device=device, dtype=new_flat.dtype)
                     for gname in args_cli.spoof_obs_groups:
-                        sl = C.group_slice(gname)
+                        sl = _spoof_slice(gname)
                         new_flat[:, sl] = ref_step[:, sl]
                     obs = obs.clone()
                     obs["policy"] = new_flat

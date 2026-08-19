@@ -1,0 +1,86 @@
+========================================================================================================
+P0.2 LEFT-PROPRIOCEPTION DECOMPOSITION — POSITION vs VELOCITY
+ORACLE_ESTIMATE | C physical trajectory (sweep amp 0.15 rad, j1) unchanged in every condition
+128 envs x 3 episodes x seeds {0,1,2} | observation-level spoof to A's step-aligned values
+========================================================================================================
+
+condition                                  mean cm   median cm     p95 cm         succ@3cm   succ@5cm
+--------------------------------------------------------------------------------------------------------
+A  native baseline                     1.16 +/- 0.02        1.14       1.59     1.000 +/-0.000      1.000
+C  no spoof                            3.40 +/- 0.03        3.30       5.36     0.409 +/-0.024      0.898
+P-only   pos_rel <- A                  1.93 +/- 0.01        1.89       2.83     0.969 +/-0.016      1.000
+V-only   vel_rel <- A                  3.63 +/- 0.04        3.54       5.74     0.357 +/-0.025      0.867
+P+V      both <- A                     1.86 +/- 0.01        1.82       2.75     0.974 +/-0.020      1.000
+
+--- per-seed mean error (cm) ---
+  A  native baseline              ['1.14', '1.15', '1.18']
+  C  no spoof                     ['3.40', '3.36', '3.43']
+  P-only   pos_rel <- A           ['1.94', '1.94', '1.92']
+  V-only   vel_rel <- A           ['3.62', '3.59', '3.68']
+  P+V      both <- A              ['1.88', '1.86', '1.85']
+
+--- per-seed success@3cm ---
+  A  native baseline              ['1.000', '1.000', '1.000']
+  C  no spoof                     ['0.383', '0.414', '0.430']
+  P-only   pos_rel <- A           ['0.984', '0.953', '0.969']
+  V-only   vel_rel <- A           ['0.367', '0.375', '0.328']
+  P+V      both <- A              ['0.992', '0.953', '0.977']
+
+--- paired per-seed differences vs C, mean error (cm) ---
+  C -> P-only   pos_rel <- A       ['-1.46', '-1.43', '-1.52']   mean -1.47 +/- 0.04
+  C -> V-only   vel_rel <- A       ['+0.23', '+0.23', '+0.25']   mean +0.23 +/- 0.01
+  C -> P+V      both <- A          ['-1.52', '-1.51', '-1.58']   mean -1.54 +/- 0.04
+
+  gap_C = mean(C) - mean(A) per seed: ['2.26', '2.22', '2.25'] cm  (mean 2.24 cm)
+
+--- CONTRIBUTIONS (paired per seed: gap_X / gap_C) ---
+  P-only   pos_rel <- A          per-seed [' 64.6%', ' 64.4%', ' 67.3%']   mean  65.4% +/- 1.7%
+  V-only   vel_rel <- A          per-seed ['-10.1%', '-10.3%', '-11.0%']   mean -10.5% +/- 0.4%
+  P+V      both <- A             per-seed [' 67.3%', ' 67.9%', ' 70.4%']   mean  68.5% +/- 1.6%
+
+--- INTERACTION (mean-error gap fractions) ---
+  P-only + V-only (if additive) :  55.0%
+  P+V measured jointly          :  68.5%
+  interaction (joint - sum)     : +13.6 percentage points
+
+--- same decomposition in success@3cm (secondary) ---
+  P-only   pos_rel <- A          mean  94.7% of the success gap
+  V-only   vel_rel <- A          mean  -9.0% of the success gap
+  P+V      both <- A             mean  95.5% of the success gap
+
+--- kinematic-consistency check on the spoofed conditions ---
+P-only and V-only each present A's value for one half of the (q, qdot) pair and C's for the
+other, so the policy receives a pair that violates qdot ~ dq/dt and could not occur in any
+rollout. P+V and the unspoofed rows are internally consistent. Read the single-channel rows
+as an upper bound on confounding, not as a clean channel attribution.
+
+========================================================================================================
+REPRODUCIBILITY
+========================================================================================================
+task            Isaac-Dual-Piper-Teacher-Reach-Play-v0 (PLAY cfg, enable_corruption=False)
+checkpoint      logs/rsl_rl/dual_piper_reach_est_v3/2026-07-03_12-42-50/exported/policy.pt
+                md5 70916f63a553ac437ddd281839e4846f  (frozen, deterministic act_inference)
+seeds           0, 1, 2 -- the same three seeds as every prior P0.2 run; env re-seeded before each
+                condition so A and C are matched within and across runs
+num_envs 128 | episodes 3 | 600 steps/episode | ORACLE_ESTIMATE | discard_s 0
+physical traj   IDENTICAL in all five conditions: ScriptedSweepLeftArm, amplitude 0.15 rad on
+                left_joint1, period 6.2832 s, rate limit 0.005 rad/step, clamped to
+                soft_joint_pos_limits. Only the observation handed to the policy differs.
+new runs        p02_posvel_Ponly_seed{0,1,2}  --spoof_obs_groups left_joint_pos_rel   (dims 0:6)
+                p02_posvel_Vonly_seed{0,1,2}  --spoof_obs_groups left_joint_vel_rel   (dims 6:12)
+reused from O   A and C from p02_O_base_seed*.csv;  P+V from p02_O_Eprop_seed*.csv
+                (identical settings, identical seeds -- no re-run needed, nothing overwritten)
+accounting      1800/1800 steps spoofed on condition C in every new run; 0 on condition A (the
+                control is never modified). P0.1 provenance enforced on all 1797 valid steps.
+harness change  --spoof_obs_groups now resolves a single observation TERM as well as a term GROUP.
+                Purely additive; prior artifacts reproduce unchanged.
+code revision   git b63dfde11 + the uncommitted term-level spoof resolver.
+
+INTERPRETATION CAVEAT, restated because it is load-bearing here:
+P-only and V-only each hand the policy A's value for one half of the (q, qdot) pair and C's for the
+other. That pair violates qdot ~ dq/dt and cannot occur in any rollout, so each single-channel row
+carries a manifold-violation penalty ON TOP of the channel effect being measured. The V-only row
+makes that penalty visible and signed: spoofing velocity alone is WORSE than spoofing nothing
+(-10.5% of the gap). P+V and the unspoofed rows are internally consistent and carry no such penalty,
+which is also the natural reading of the +13.6 pp super-additive interaction -- the joint spoof pays
+the penalty once rather than twice.
