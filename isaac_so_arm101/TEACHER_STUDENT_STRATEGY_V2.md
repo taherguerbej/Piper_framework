@@ -69,6 +69,14 @@ compatibility experiment (§7.2) — specifically on its **ORACLE_ESTIMATE** row
 in which a failure is attributable to arm ownership rather than to acquisition. §20.4 states
 exactly what result would make us abandon it.
 
+> **OUTCOME, 2026-08-19 — naive Architecture B FAILED its gate** (0.409 vs a 0.80·1.000 bar, every
+> seed, every amplitude; §7.2 OUTCOME). The mechanism is now resolved and it is **not** what the
+> paragraph above assumed: the binding constraint is left-arm **posture**, not arm ownership and
+> not the `left_last_action` slot. An external owner driving the arm inside v3's own occupied
+> region scores 0.997. v3's occupied region is five joints pinned on their hard stops, outside
+> the 0.9 deployment envelope. Full account in §7.2b; there is no recommended architecture at
+> present (§6).
+
 **P1 does not start until every P0 gate in §7 has passed.**
 
 ---
@@ -470,6 +478,19 @@ Rationale, in order of weight:
 result that would overturn it. If P0.2 rejects B, the ranked fallbacks are D → C → A-only
 (ship perception without learned search) → E.
 
+> **SUPERSEDED, 2026-08-19.** P0.2 rejected naive Architecture B (§7.2 OUTCOME). The rationale
+> above is preserved unedited as the record of what was believed before the data existed;
+> point 2 in particular was correct — the risk was measurable before committing, and it
+> materialised. **There is currently no recommended architecture.** §7.2b establishes that the
+> obstacle is left-arm *posture* compatibility rather than arm ownership, which makes the ranked
+> fallbacks above stale: D and C inherit the same posture problem, since any clamp-legal owner
+> of the left arm produces the same out-of-distribution state. The live options are a
+> posture-constrained variant (viable in sim, but the tolerated region is outside the 0.9
+> deployment envelope), a single retrain (Architecture E, whose cost is unquantified until the
+> v4a post-mortem in §4.4 is done), and Architecture A, which is unblocked and is the mandatory
+> A′ baseline regardless. **Any successor is a new hypothesis and needs its own gate,
+> pre-registered before its evaluation runs.**
+
 ---
 
 ## 7. P0 feasibility gates
@@ -609,6 +630,83 @@ to be nearly mode-insensitive (it perturbs v3's own pointing rather than replaci
 acquisition mostly survives — the smoke run shows `acq_frac = 1.00` at `δ = 0.2` in both modes);
 that expectation is itself worth confirming, since a mode-sensitive B would mean even small
 perturbations break acquisition, which would be a finding about how brittle v3's pointing is.
+
+#### P0.2 OUTCOME — **FAILED, 2026-08-19**
+
+The criterion above is reproduced verbatim and was **not** modified after seeing data. It was
+evaluated on ORACLE_ESTIMATE, 128 envs × 3 episodes, seeds {0,1,2}, frozen checkpoint
+`policy.pt` md5 `70916f63a553ac437ddd281839e4846f`.
+
+| ORACLE_ESTIMATE | success_at_3cm | bar = 0.80·A | verdict |
+|---|---|---|---|
+| A — native v3 | 1.000 ± 0.000 | — | control |
+| C — sweep amp 0.15 | 0.409 ± 0.024 | 0.800 | **FAIL** |
+| C — sweep amp 0.30 | 0.375 ± 0.014 | 0.800 | **FAIL** |
+| C — sweep amp 0.50 | 0.424 ± 0.030 | 0.800 | **FAIL** |
+
+Failed on every seed and every amplitude, Cohen's h ≈ 1.7–1.8. Minimum inter-arm clearance
+never fell below 0.062 m against the 0.05 m floor, so the safety half of the criterion passed.
+
+**Scope of the rejection — state precisely, because a rejection stated too broadly will be
+quietly ignored later.** What is rejected is *naive Architecture B: an unconstrained,
+clamp-legal external left-arm owner driving the frozen v3 checkpoint.* External left-arm
+ownership as such is **not** rejected — §7.2b refutes that reading directly.
+
+Under REAL_ESTIMATE, C collapses to 0.000 with `acq_frac` 0.12; per §7.2's own decision rule
+that row gates nothing. The bursty-dropout diagnostic gave the first sustained-staleness
+measurement in the project: condition A holds 0.674 ± 0.012 through stale runs of 387 steps
+(12.9 s).
+
+#### P0.2b — mechanism — **EXPLANATORY, NOT EXCULPATORY**
+
+Five follow-up experiments (45 further runs, same seeds and settings) establish *why* the gate
+failed. **None of them changes the verdict above, and none may be used to reinterpret it.**
+They exist to inform what hypothesis comes next.
+
+1. **The action slot is a minor channel.** Substituting v3's own native left action into dims
+   12–17 while the sweep still drives the arm recovers 22.0% of the gap; a *distribution-matched
+   but causally wrong* slot (native actions permuted across envs) recovers 29.5%, i.e. more.
+   What little the slot contributes is distributional, not informational.
+2. **The intervention path is validated.** Replaying A's own recorded left-action trace through
+   the external override reproduces A to 1.24e-9 on mean error, with a bit-exact action
+   injection. Every external-left result rests on a sound seam.
+3. **The failure is not physical.** Rewriting four left-arm observation groups to A's
+   step-aligned values while the arm physically executes the sweep restores A exactly
+   (1.15 cm vs A's 1.16 cm, success 1.000). Right-arm tracking deflection is *lower* under the
+   sweep (0.276 vs 0.751 rad) and clearance never approached the floor. The degradation is
+   entirely observation-mediated.
+4. **The dominant channel is left-arm POSITION.** Within the 68.5% carried by left
+   proprioception: `left_joint_pos_rel` alone recovers **65.4% ± 1.7%** of the mean-error gap
+   and 94.7% of the success gap; `left_joint_vel_rel` alone recovers **−10.5%**, i.e. worse
+   than no substitution at all. Interaction +13.6 pp, super-additive. The negative row is the
+   kinematic-inconsistency penalty of a single-channel substitution — A's half of the (q, q̇)
+   pair with C's other half violates q̇ ≈ dq/dt and cannot occur in any rollout — which bounds
+   the confound rather than invalidating the result: position wins while paying that penalty.
+5. **An external owner inside v3's own occupied region is fully tolerated.** Holding left
+   joints 2–6 at A's measured mean posture and sweeping j1 inside A's band scores **0.997 ±
+   0.005**, recovering 99.6% of the gap with the *external* action still in the slot. Its state
+   overlap with A is 0.709–0.992 per joint, against 0.007–0.038 for the failing sweep.
+
+**The posture finding — PROPOSAL for how to read all of the above.** v3 parks left joints 2–6
+against their hard stops: 0.004–0.045 of range from a stop, outside the 0.9 soft envelope for
+64–98% of steps, excursions of 0.12–0.21 rad. Only `left_joint1`, the camera-yaw joint the
+pointing reward uses, stays free. Any clamp-legal search trajectory therefore lives in a region
+of joint space v3 never occupied, and that — not arm ownership, not the action slot, not
+physical coupling — is what breaks the reach.
+
+**The consequence that closes a planned escape route.** The hope was that a slow, rate-limited,
+deployment-safe search could stay sufficiently in-distribution. **It cannot, and this is now
+measured twice independently.** Condition C already *is* that search — rate-limited to exactly
+the 0.15 rad/s deployment clamp — and it scores 0.409. Velocity carries none of the damage
+(finding 4), and the in-distribution condition has C's *identical* motion profile (same joint,
+amplitude 0.15 rad, period 6.2832 s, joints 2–6 static in both) yet scores 0.997 (finding 5).
+Motion profile is not the binding variable; posture is.
+
+**OPEN — the measurement that is still missing.** Every result above tests two postures: v3's
+centroid and the `Q_DEFAULT`-centred sweep. There is no tolerance curve between them, so the
+*size* of the tolerated region is unknown, and with it whether any deployment-legal posture is
+tolerated at all. §7.2's own objective — "how much left-arm freedom does the frozen teacher
+tolerate" — is therefore still unanswered in the quantitative sense it asks for.
 
 **OPEN.** This experiment measures the frozen teacher against *externally generated* left-arm
 motion. It cannot measure the interaction with a *learned* search policy that co-adapts. That
@@ -1387,11 +1485,19 @@ requires §4.4.
 `left_last_action` repopulated from the search policy's actual action (§16.4), and D's
 right-arm HOLD available as a flag.**
 
-**Status: PROVISIONAL.** Not approved. Conditional on P0.2.
+**Status: REJECTED, 2026-08-19.** P0.2 failed (§7.2 OUTCOME). The architecture named above is
+recorded as what was proposed, not as what is recommended — see §6 for why the ranked fallbacks
+are stale too, and §7.2b for the mechanism. **No architecture is currently recommended.** The
+next decision needs the posture-tolerance measurement named in §20.3.
 
 ### 20.2 Current blockers
 
-1. **P0.2 unanswered** — the whole architecture rests on it.
+1. **P0.2 answered; the architecture question is now open.** Naive B failed and the cause is
+   left-arm posture (§7.2b). What is missing is the *size* of the tolerated posture region, and
+   whether any part of it is inside the 0.9 deployment envelope.
+1b. **§4.4 has moved onto the critical path.** v3's saturated actions are the reason its posture
+   is envelope-illegal, so the deployment defect now blocks the research architecture too. The
+   v4a post-mortem gates any retrain estimate.
 2. **Resolution unresolved** — 98×70 gives `fx = 34.3 px`, making the 2 cm spec one pixel.
    Collecting a dataset now would bake in a ceiling above the acceptance spec.
 3. **Visibility labels ill-defined** — three FOVs disagreeing by up to 19° vertically.
@@ -1402,11 +1508,14 @@ right-arm HOLD available as a flag.**
 
 ### 20.3 Next three experiments
 
-1. **P0.2, condition A + C first, in BOTH modes.** Reproduce the CSV baseline with
-   `--discard_s 0` to confirm the harness (done at smoke scale 2026-08-19: A = 1.00 at 32 envs),
-   then run the scripted sweep at three amplitudes under ORACLE_ESTIMATE *and* REAL_ESTIMATE.
-   **The ORACLE rows decide the architecture; the REAL rows size the acquisition problem P2 has
-   to solve.** Conditions B and D follow only if C survives the oracle bar.
+1. ~~**P0.2, condition A + C first, in BOTH modes.**~~ **DONE 2026-08-19 — FAILED** (§7.2
+   OUTCOME), plus five mechanism follow-ups (§7.2b). Conditions B and D at full scale were never
+   run, because the criterion said they follow only if C survives the oracle bar, and it did not.
+   **The measurement that replaces this item is the posture-tolerance curve** named in §7.2b's
+   OPEN: interpolate the left-arm hold posture from v3's measured centroid to a legal one with
+   the motion profile held fixed, and find where performance breaks relative to the 0.9 envelope
+   boundary. That answers §7.2's original objective — *how much* freedom the teacher tolerates —
+   which the binary A-vs-C test never did. **Not yet authorised; no gate pre-registered for it.**
 2. **P0.5 resolution study.** Six patch-divisible resolutions at fixed FOV; the decisive metric
    is the geometric localisation floor through the existing `backproject` → FK chain, which
    bounds any learned student from below.
@@ -1414,6 +1523,12 @@ right-arm HOLD available as a flag.**
    for every label P1 will ever generate, and both are pure offline work.
 
 ### 20.4 What would cause us to abandon the recommended architecture
+
+> **TRIGGERED, 2026-08-19.** The condition below was met exactly as written: C degraded to 0.409
+> under ORACLE_ESTIMATE while A held 1.000. Naive Architecture B is abandoned. The mechanism
+> (§7.2b) shows the shared-trunk coupling runs through left-arm *position*, which the fallback
+> ladder below does not escape — D and C are also clamp-legal external owners and inherit the
+> same posture problem.
 
 **Abandon B if:** right-arm `success_at_3cm` degrades materially under P0.2 condition C
 (scripted sweep) **in ORACLE_ESTIMATE mode** *while* condition A holds its baseline. Estimate
@@ -1448,7 +1563,9 @@ Named here so none of them hide inside a phase description.
 
 | # | issue | where |
 |---|---|---|
-| 1 | P0.2 unanswered; architecture undecided (harness built, sweep not run) | §7.2, §20.4 |
+| 1 | P0.2 FAILED 2026-08-19; naive B abandoned; no architecture currently recommended | §7.2, §6, §20.4 |
+| 1b | Posture-tolerance region unmeasured — no curve between v3's centroid and a legal posture | §7.2b |
+| 1c | §4.4 now blocks the research architecture, not only deployment | §7.2b, §4.4 |
 | 1b | ORACLE_ESTIMATE is itself mildly off-distribution in the staleness channel | §7.2 |
 | 2 | Prior-frame discrepancy: 0.15 m, locked in by two passing tests | §7.7 |
 | 3 | Three disagreeing FOV definitions | §7.6 |
