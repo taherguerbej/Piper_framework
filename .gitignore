@@ -108,3 +108,11 @@ agx_arm_urdf/
 
 # generated: introspection cache, keyed on source mtimes (machine-local)
 .argspec_cache.json
+
+# ── Generated datasets (2026-09-01) ─────────────────────────────────────
+# /mnt/data/datasets/ holds generated perception data: bulk, regenerable, and it
+# must never enter git. NOTE the repo root IS /mnt/data, so this directory is
+# inside the repo root even though it is outside isaac_so_arm101/ — it is kept out
+# of git by THIS RULE, not by being outside the tree. The pattern is anchored with
+# a leading slash so it matches only the top-level directory.
+/datasets/
