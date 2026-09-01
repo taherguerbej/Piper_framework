@@ -1,0 +1,71 @@
+========================================================================================
+TEST 2.1  PROVENANCE -- are 37.3 and 36.4 two constants, or two conventions?
+========================================================================================
+  the single source: camera_info fx=fy=183.23, cx=240.9, cy=139.4 @ 480x270
+
+  atan(cx/fx)      -- optical axis to the RIGHT edge    52.743 deg   52.7  (v5s_obs:93)
+  atan((W-cx)/fx)  -- optical axis to the LEFT edge     52.536 deg   
+  atan((W/2)/fx)   -- HALF of the full horizontal FOV   52.640 deg   52.6  (STRATEGY_V2 P0.6)
+  atan(cy/fy)      -- optical axis to the BOTTOM edge   37.264 deg   37.3  (v5s_obs:94)
+  atan((H-cy)/fy)  -- optical axis to the TOP edge      35.480 deg   
+  atan((H/2)/fy)   -- HALF of the full vertical FOV     36.382 deg   36.4  (STRATEGY_V2 P0.6)
+
+  cy = 139.4 is +4.4 px off the image centre, so the vertical field is
+  ASYMMETRIC: 37.26 deg down / 35.48 deg up.
+  => NEITHER number drifted. Both are exact, from the SAME K, under two conventions:
+     37.3 = the larger asymmetric half (principal point).
+     36.4 = half the total vertical FOV (image centre).
+
+  WHICH CONVENTION DOES THE SIM USE?  labels.vertical_half_fov_deg is
+     atan((0.5*height)/K[1,1])  -- the IMAGE-CENTRE convention (sim cx,cy are exact centres).
+     sim @154x112: fx=fy=53.9160  horizontal 55.00 deg  vertical 46.09 deg
+
+  LIKE FOR LIKE, the gap the handoff should have quoted is against 36.41, not 37.26:
+     vertical gap  46.09 - 36.41 = +9.68 deg   (handoff says +8.79, using 37.3)
+     horizontal    55.00 - 52.64 = +2.36 deg
+
+  AND THE MEASUREMENT ITSELF IS THE OPEN 5.8% fx DEFECT:
+     fx=183.23 (published 183.23      ) -> vertical half 36.38 deg   gap +9.70 deg
+     fx=193.80 (physics-implied 193.8 ) -> vertical half 34.86 deg   gap +11.23 deg
+
+========================================================================================
+TEST 2.3  THE ERROR IS AT DEPLOYMENT, NOT IN THE DATASET
+========================================================================================
+  In-dataset ground-truth error is ZERO BY CONSTRUCTION: make_label projects through
+  the sim's own K, so labels and images share one camera. The error appears only when a
+  REAL image is resized to 154x112 and read by a network whose pixel->ray map is K_sim.
+
+  target range Z = 0.5 m; 'offset' is pixels from the principal point in the 154x112 image
+
+  STRETCH 480x270 -> 154x112 (aspect broken, 16:9 -> 11:8)
+    real-resized  fx= 58.79  fy= 76.01   sim  fx=fy= 53.92   fy ratio 1.410
+     offset px  true ang   read as   d ang  HORIZ err mm  VERT err mm
+             5     3.76d     5.30d   1.53d           3.8         13.5
+            10     7.50d    10.51d   3.01d           7.7         27.0
+            20    14.74d    20.35d   5.61d          15.4         53.9
+            30    21.54d    29.09d   7.55d          23.0         80.9
+            45    30.63d    39.85d   9.22d          34.6        121.3
+
+  ASPECT-PRESERVING: crop to 11:8 then scale (sy = sx)
+    real-resized  fx= 58.79  fy= 58.79   sim  fx=fy= 53.92   fy ratio 1.090
+     offset px  true ang   read as   d ang  HORIZ err mm  VERT err mm
+             5     4.86d     5.30d   0.44d           3.8          3.8
+            10     9.65d    10.51d   0.85d           7.7          7.7
+            20    18.79d    20.35d   1.56d          15.4         15.4
+            30    27.04d    29.09d   2.06d          23.0         23.0
+            45    37.43d    39.85d   2.42d          34.6         34.6
+
+  FOR SCALE: the measured 5 cm total error floor at 0.5 m (TEST 4) is 2.04 mm.
+
+========================================================================================
+TEST 2.4  WHAT DOES THE 0.9 deg O4 AMBIGUITY ACTUALLY COST?
+========================================================================================
+  ZED_HALF_FOV_{H,V}_DEG feed ONE consumer: the `in_rect` indicator at
+  dual_piper_v5s_obs.py:210-211, which v5s_obs itself documents as 'for logging beside
+  the circular cone -- never for reward and never for the gate'. So the cost of leaving
+  O4 unreconciled is entirely a shift in a LOGGED fraction. Monte Carlo, 400k directions
+  uniform inside the 55 deg cone (the same construction the docstring's 75% came from):
+    ZED_HALF_FOV_V = 37.30 deg  ->  74.89% of the cone is in-rectangle
+    ZED_HALF_FOV_V = 36.40 deg  ->  73.28% of the cone is in-rectangle
+    ZED_HALF_FOV_V = 35.72 deg  ->  72.02% of the cone is in-rectangle
+    (the third row is what the physics-implied fx=193.8 would give)

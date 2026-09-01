@@ -24,30 +24,41 @@ import numpy as np
 # Authoritative source: isaac_so_arm101.training.dual_piper_teacher_env_cfg
 # .ZED_OPTICAL_OFFSET_POS / .ZED_OPTICAL_OFFSET_QUAT (applied to body_name=
 # "left_link6" by `_optical_frame_world_pose`). That is what the trained
-# dual_piper_reach_est_v3 policy's simulated-perception term actually uses,
-# so it is authoritative here too, NOT the dual_piper.urdf camera-mount chain
-# (which composes to a visibly different pose - see NOTE below).
+# dual_piper_reach_est_v3 policy's simulated-perception term actually uses.
+#
+# As of 2026-08-14 the dual_piper.urdf camera-mount chain agrees with it, so
+# there is no longer a second candidate: composing left_link6 through
+# left_zed_mount_joint -> left_zed_camera_center_joint ->
+# left_zed_left_camera_joint -> left_zed_left_camera_joint_optical reproduces
+# the two constants below to 0.0026 mm and 0.00035 deg. (That residue is
+# rounding: the URDF writes 0.7854 for pi/4, and the constants are stored to
+# 5 dp - the stored quaternion's norm is 0.999999118, not 1.)
 #
 # test_geometry.py parses ZED_OPTICAL_OFFSET_POS/QUAT out of that training
 # file with `ast` (no isaaclab import) and asserts equality with the two
 # constants below, so drift between the two files fails CI instead of
-# silently diverging.
+# silently diverging. Nothing yet guards either against the URDF - which is
+# precisely how the mismatch described below survived for months.
 #
 # NOTE (discrepancy found while wiring this up): the CC_Prompt spec's nominal
 # value for the position was (+0.08374, 0.00111, 0.035) - positive X. The
 # repo's actual training constant has NEGATIVE X: (-0.08374, 0.00111, 0.035).
 # Repo wins (per the prompt's own tie-break rule); used below.
 #
-# Separately: composing the dual_piper.urdf fixed-joint chain from left_link6
-# through left_zed_mount_joint -> left_zed_camera_center_joint ->
-# left_zed_left_camera_joint -> left_zed_left_camera_joint_optical gives
-# pos=(-0.0795, 0.0054, 0.061), i.e. ~4-5 mm off in X/Y and ~26 mm off in Z
-# from the training constant below, with a different rotation entirely (the
-# URDF chain includes the optical-axis-swap rotation; the training constant
-# does not - it looks like a single analytic yaw-only approximation, not the
-# full physical mount chain). The two were never meant to be bit-identical,
-# but the ~2.6 cm Z gap is worth a hardware sanity check once the real ZED
-# mount is measured.
+# HISTORY: until 2026-08-14 the URDF chain composed to pos (-0.0795, 0.0054,
+# 0.061) with a rotation 90.00 deg away from the constant below, and this
+# comment recorded the gap as "worth a hardware sanity check". The cause was a
+# missing -90 deg pitch on `left_zed_mount_joint`, which aimed the lens
+# sideways past the gripper instead of along the approach axis. The pitch was
+# identified and documented in HANDOFF_phase2_zed_renderer.md but never written
+# to any URDF; it was applied 2026-08-14 after the sideways aim was confirmed
+# live in the Isaac Sim GUI. The constants below did not change and never were
+# the problem.
+#
+# The hardware sanity check is still owed: scripts/hw/collect_handeye.py solves
+# AX=XB for T_link6_cam on the real rig and has never been run. Until it has,
+# both files agree with each other but neither is confirmed against the ZED as
+# physically bolted on.
 # ---------------------------------------------------------------------------
 
 LEFT_LINK6_TO_OPTICAL_POS: tuple[float, float, float] = (-0.08374, 0.00111, 0.035)
@@ -195,3 +206,49 @@ def backproject(uv: tuple[float, float], depth_m: float, K: np.ndarray) -> np.nd
     x = (u - cx) / fx * depth_m
     y = (v - cy) / fy * depth_m
     return np.array([x, y, depth_m], dtype=np.float64)
+
+
+def project(point_cam: np.ndarray, K: np.ndarray) -> np.ndarray:
+    """Pinhole projection: (3,) or (N, 3) optical-frame point -> (2,) or (N, 2) pixel (u, v).
+
+    The exact inverse of `backproject` for `z > 0`: `backproject(project(p, K), p[2], K) == p`.
+    Added 2026-08-30 for P3 so the dataset labeller and every consumer share ONE projection,
+    rather than each re-writing `u = fx*x/z + cx` (the pattern that produced the half-pixel
+    centroid defect P2 had to fix in four places).
+
+    PIXEL-CENTRE CONVENTION: with `cx = W/2`, pixel `i` spans `[i, i+1)` and its CENTRE is at
+    `i + 0.5`. The `(u, v)` returned here is therefore in centre-convention units, and any
+    centroid built from `np.nonzero`/`cv2` integer indices must have `+0.5` added before it is
+    compared with this output. See HANDOFF_P2_closeout_2026-08-30.md §1.
+
+    Points at or behind the pupil (`z <= 0`) have no projection; they return NaN rather than
+    the mirrored point a bare division produces, which would otherwise land inside the image
+    and read as visible.
+    """
+    p = np.asarray(point_cam, dtype=np.float64)
+    single = p.ndim == 1
+    p = np.atleast_2d(p)
+    fx, fy = K[0, 0], K[1, 1]
+    cx, cy = K[0, 2], K[1, 2]
+    z = p[:, 2]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        u = np.where(z > 0.0, p[:, 0] / z * fx + cx, np.nan)
+        v = np.where(z > 0.0, p[:, 1] / z * fy + cy, np.nan)
+    uv = np.stack([u, v], axis=1)
+    return uv[0] if single else uv
+
+
+def intrinsics_from_half_fov(width: int, height: int, half_fov_deg: float) -> np.ndarray:
+    """3x3 pinhole `K` for a square-pixel camera with a given HORIZONTAL half-FOV.
+
+    `fx = fy = (W/2) / tan(half_fov)`, `cx, cy = W/2, H/2` -- the same construction the sim
+    camera arrives at by solving `focal_length` from `half_fov_deg` and the horizontal
+    aperture (`training/dual_piper_vision_env_cfg.py`), expressed directly in pixels so it
+    needs no aperture and no `isaaclab` import. The vertical half-FOV is then DERIVED,
+    `atan((H/2)/fx)`, and is NOT equal to the horizontal one for a non-square image.
+    """
+    fx = (0.5 * float(width)) / np.tan(np.radians(float(half_fov_deg)))
+    return np.array(
+        [[fx, 0.0, 0.5 * float(width)], [0.0, fx, 0.5 * float(height)], [0.0, 0.0, 1.0]],
+        dtype=np.float64,
+    )

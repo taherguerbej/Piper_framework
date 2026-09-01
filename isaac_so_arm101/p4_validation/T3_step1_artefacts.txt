@@ -1,0 +1,22 @@
+========================================================================================
+p3_results/isaac_housing_hidden/report.json
+  frames=500  episodes=50  seed=20260830  skipped=0
+  round_trip_clear = {'n': 301, 'med_3d_mm': 1.855336155756911, 'p95_3d_mm': 4.400409479537419, 'max_3d_mm': 32.690267987870875, 'med_bearing_deg': 0.1293099350823634, 'p95_bearing_deg': 0.278204297020748, 'med_range_mm': 1.340545374520996, 'p95_range_mm': 3.857236343439485, 'mean_du_px': -0.028412199537869703, 'mean_dv_px': -0.009213063186395474, 'median_n_core_px': 3.0}   <- ONE label-side check, not per-method
+  regime_counts    = {'CLEAR': 301, 'PARTIAL': 67, 'HIDDEN': 132}      <- ONE census, not per-method
+  methods (all four, same run, same frames):
+    core_median          n=301  keys=['max_3d_mm', 'mean_du_px', 'mean_dv_px', 'med_3d_mm', 'med_bearing_deg', 'med_range_mm', 'median_n_core_px', 'n', 'p95_3d_mm', 'p95_bearing_deg', 'p95_range_mm']
+    centre_pixel         n=301  keys=['max_3d_mm', 'mean_du_px', 'mean_dv_px', 'med_3d_mm', 'med_bearing_deg', 'med_range_mm', 'median_n_core_px', 'n', 'p95_3d_mm', 'p95_bearing_deg', 'p95_range_mm']
+    core_percentile      n=301  keys=['max_3d_mm', 'mean_du_px', 'mean_dv_px', 'med_3d_mm', 'med_bearing_deg', 'med_range_mm', 'median_n_core_px', 'n', 'p95_3d_mm', 'p95_bearing_deg', 'p95_range_mm']
+    full_mask_median     n=301  keys=['max_3d_mm', 'mean_du_px', 'mean_dv_px', 'med_3d_mm', 'med_bearing_deg', 'med_range_mm', 'median_n_core_px', 'n', 'p95_3d_mm', 'p95_bearing_deg', 'p95_range_mm']
+  -> identical n across the four methods: True  {'core_median': 301, 'centre_pixel': 301, 'core_percentile': 301, 'full_mask_median': 301}
+========================================================================================
+p3_results/isaac_housing_visible/report.json
+  frames=500  episodes=50  seed=20260830  skipped=0
+  round_trip_clear = {'n': 86, 'med_3d_mm': 1.8081302843456033, 'p95_3d_mm': 4.011469519974309, 'max_3d_mm': 32.690267987870875, 'med_bearing_deg': 0.11321462063191787, 'p95_bearing_deg': 0.22546906487870097, 'med_range_mm': 1.1932132006784446, 'p95_range_mm': 3.7180295553324028, 'mean_du_px': -0.07462684568095775, 'mean_dv_px': -0.03982866101547489, 'median_n_core_px': 3.0}   <- ONE label-side check, not per-method
+  regime_counts    = {'CLEAR': 86, 'PARTIAL': 22, 'HIDDEN': 392}      <- ONE census, not per-method
+  methods (all four, same run, same frames):
+    core_median          n=86  keys=['max_3d_mm', 'mean_du_px', 'mean_dv_px', 'med_3d_mm', 'med_bearing_deg', 'med_range_mm', 'median_n_core_px', 'n', 'p95_3d_mm', 'p95_bearing_deg', 'p95_range_mm']
+    centre_pixel         n=86  keys=['max_3d_mm', 'mean_du_px', 'mean_dv_px', 'med_3d_mm', 'med_bearing_deg', 'med_range_mm', 'median_n_core_px', 'n', 'p95_3d_mm', 'p95_bearing_deg', 'p95_range_mm']
+    core_percentile      n=86  keys=['max_3d_mm', 'mean_du_px', 'mean_dv_px', 'med_3d_mm', 'med_bearing_deg', 'med_range_mm', 'median_n_core_px', 'n', 'p95_3d_mm', 'p95_bearing_deg', 'p95_range_mm']
+    full_mask_median     n=86  keys=['max_3d_mm', 'mean_du_px', 'mean_dv_px', 'med_3d_mm', 'med_bearing_deg', 'med_range_mm', 'median_n_core_px', 'n', 'p95_3d_mm', 'p95_bearing_deg', 'p95_range_mm']
+  -> identical n across the four methods: True  {'core_median': 86, 'centre_pixel': 86, 'core_percentile': 86, 'full_mask_median': 86}

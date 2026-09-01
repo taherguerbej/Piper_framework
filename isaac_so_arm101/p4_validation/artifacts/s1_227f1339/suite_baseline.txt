@@ -1,0 +1,18 @@
+
+==================================== ERRORS ====================================
+_____ ERROR collecting src/isaac_so_arm101/perception/live_detect_test.py ______
+ImportError while importing test module '/mnt/data/isaac_so_arm101/src/isaac_so_arm101/perception/live_detect_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/guerbej/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/isaac_so_arm101/perception/live_detect_test.py:19: in <module>
+    import rclpy
+E   ModuleNotFoundError: No module named 'rclpy'
+=========================== short test summary info ============================
+ERROR src/isaac_so_arm101/perception/live_detect_test.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 2.65s
+
+[exited with code 0]

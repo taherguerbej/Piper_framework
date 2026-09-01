@@ -1,0 +1,278 @@
+{
+  "left_PARKED": {
+    "sc_on": {
+      "windows": {
+        "1-3s": {
+          "drift_median_rad": 0.008982867002487183,
+          "drift_p95_rad": 0.013949155807495117,
+          "drift_max_rad": 0.10239028930664062,
+          "frac_envs_over_10mrad": 0.37890625,
+          "max_qdot_finite_diff": 0.16042916476726532,
+          "max_qdot_data_joint_vel": 0.7590047121047974,
+          "frac_at_effort_limit": 0.00356987863779068
+        },
+        "3-5s": {
+          "drift_median_rad": 0.0002962350845336914,
+          "drift_p95_rad": 0.0014414191246032715,
+          "drift_max_rad": 0.11953449249267578,
+          "frac_envs_over_10mrad": 0.01171875,
+          "max_qdot_finite_diff": 0.09599446505308151,
+          "max_qdot_data_joint_vel": 0.5641588568687439,
+          "frac_at_effort_limit": 0.0026150173507630825
+        },
+        "5-7s": {
+          "drift_median_rad": 8.106231689453125e-06,
+          "drift_p95_rad": 0.00014519691467285156,
+          "drift_max_rad": 0.04941558837890625,
+          "frac_envs_over_10mrad": 0.01171875,
+          "max_qdot_finite_diff": 0.09063004702329636,
+          "max_qdot_data_joint_vel": 0.4278087913990021,
+          "frac_at_effort_limit": 0.0026041667442768812
+        },
+        "7-9s": {
+          "drift_median_rad": 0.0,
+          "drift_p95_rad": 6.720423698425293e-05,
+          "drift_max_rad": 0.013317108154296875,
+          "frac_envs_over_10mrad": 0.0078125,
+          "max_qdot_finite_diff": 0.08750259131193161,
+          "max_qdot_data_joint_vel": 0.4280425012111664,
+          "frac_at_effort_limit": 0.0026041667442768812
+        }
+      },
+      "settled_sag_median_rad": [
+        0.0007936954498291016,
+        0.03073054552078247,
+        0.05315852165222168,
+        0.0049755871295928955,
+        0.009044229984283447,
+        2.3543834686279297e-05
+      ],
+      "stage1g_predicted_qdot_at_that_sag": [
+        0.0015873908996582031,
+        0.08706987649202347,
+        0.0911288931965828,
+        0.01658529043197632,
+        0.022610574960708618,
+        4.7087669372558594e-05
+      ],
+      "min_inter_arm_dist_m": 0.031379230320453644,
+      "median_inter_arm_dist_m": 0.24399890005588531,
+      "frac_at_effort_limit_all": 0.0031575520988553762,
+      "max_applied_torque_nm": 25.0,
+      "late_tail": {
+        "min_right_link_z_m": 0.03938145563006401,
+        "frac_envs_link_below_0p02m": 0.0,
+        "late_drift_median_low_envs": null,
+        "late_drift_median_clear_envs": 0.0,
+        "frac_late_movers_that_are_low": 0.0,
+        "n_late_movers": 2
+      }
+    },
+    "sc_off": {
+      "windows": {
+        "1-3s": {
+          "drift_median_rad": 0.008981108665466309,
+          "drift_p95_rad": 0.012868642807006836,
+          "drift_max_rad": 0.1026308536529541,
+          "frac_envs_over_10mrad": 0.36328125,
+          "max_qdot_finite_diff": 0.10283230990171432,
+          "max_qdot_data_joint_vel": 0.7663136720657349,
+          "frac_at_effort_limit": 0.0
+        },
+        "3-5s": {
+          "drift_median_rad": 0.00028824806213378906,
+          "drift_p95_rad": 0.0004444122314453125,
+          "drift_max_rad": 0.11984741687774658,
+          "frac_envs_over_10mrad": 0.00390625,
+          "max_qdot_finite_diff": 0.09365557879209518,
+          "max_qdot_data_joint_vel": 0.5317497849464417,
+          "frac_at_effort_limit": 0.0
+        },
+        "5-7s": {
+          "drift_median_rad": 7.62939453125e-06,
+          "drift_p95_rad": 2.872943878173828e-05,
+          "drift_max_rad": 0.049483537673950195,
+          "frac_envs_over_10mrad": 0.00390625,
+          "max_qdot_finite_diff": 0.08869170397520065,
+          "max_qdot_data_joint_vel": 0.4184368848800659,
+          "frac_at_effort_limit": 0.0
+        },
+        "7-9s": {
+          "drift_median_rad": 0.0,
+          "drift_p95_rad": 1.2874603271484375e-05,
+          "drift_max_rad": 0.011030077934265137,
+          "frac_envs_over_10mrad": 0.00390625,
+          "max_qdot_finite_diff": 0.08007644861936569,
+          "max_qdot_data_joint_vel": 0.5222676396369934,
+          "frac_at_effort_limit": 0.0
+        }
+      },
+      "settled_sag_median_rad": [
+        0.000638127326965332,
+        0.02972698211669922,
+        0.053115397691726685,
+        0.005026295781135559,
+        0.00892728567123413,
+        2.1457672119140625e-05
+      ],
+      "stage1g_predicted_qdot_at_that_sag": [
+        0.001276254653930664,
+        0.08422645181417465,
+        0.09105496853590012,
+        0.01675431989133358,
+        0.022318214178085327,
+        4.291534423828125e-05
+      ],
+      "min_inter_arm_dist_m": 0.007167490664869547,
+      "median_inter_arm_dist_m": 0.24399986863136292,
+      "frac_at_effort_limit_all": 0.0,
+      "max_applied_torque_nm": 19.35918426513672,
+      "late_tail": {
+        "min_right_link_z_m": 0.039382245391607285,
+        "frac_envs_link_below_0p02m": 0.0,
+        "late_drift_median_low_envs": null,
+        "late_drift_median_clear_envs": 0.0,
+        "frac_late_movers_that_are_low": 0.0,
+        "n_late_movers": 1
+      }
+    }
+  },
+  "left_ANCHORED": {
+    "sc_on": {
+      "windows": {
+        "1-3s": {
+          "drift_median_rad": 0.009595036506652832,
+          "drift_p95_rad": 0.044376909732818604,
+          "drift_max_rad": 0.299043208360672,
+          "frac_envs_over_10mrad": 0.44921875,
+          "max_qdot_finite_diff": 0.5692675113677979,
+          "max_qdot_data_joint_vel": 0.736718475818634,
+          "frac_at_effort_limit": 0.006542969029396772
+        },
+        "3-5s": {
+          "drift_median_rad": 0.00032591819763183594,
+          "drift_p95_rad": 0.0054857730865478516,
+          "drift_max_rad": 0.11899435520172119,
+          "frac_envs_over_10mrad": 0.02734375,
+          "max_qdot_finite_diff": 0.12748359143733978,
+          "max_qdot_data_joint_vel": 0.5558674335479736,
+          "frac_at_effort_limit": 0.006510416977107525
+        },
+        "5-7s": {
+          "drift_median_rad": 1.043081283569336e-05,
+          "drift_p95_rad": 0.002396881580352783,
+          "drift_max_rad": 0.04976940155029297,
+          "frac_envs_over_10mrad": 0.01171875,
+          "max_qdot_finite_diff": 0.07000564783811569,
+          "max_qdot_data_joint_vel": 0.5316521525382996,
+          "frac_at_effort_limit": 0.006510416977107525
+        },
+        "7-9s": {
+          "drift_median_rad": 3.725290298461914e-09,
+          "drift_p95_rad": 0.0013475418090820312,
+          "drift_max_rad": 0.01176607608795166,
+          "frac_envs_over_10mrad": 0.00390625,
+          "max_qdot_finite_diff": 0.050284262746572495,
+          "max_qdot_data_joint_vel": 0.532120943069458,
+          "frac_at_effort_limit": 0.006510416977107525
+        }
+      },
+      "settled_sag_median_rad": [
+        0.000950545072555542,
+        0.03312206268310547,
+        0.05432164669036865,
+        0.005222707986831665,
+        0.00929027795791626,
+        2.300739288330078e-05
+      ],
+      "stage1g_predicted_qdot_at_that_sag": [
+        0.001901090145111084,
+        0.09384584426879883,
+        0.09312282502651215,
+        0.017409026622772217,
+        0.02322569489479065,
+        4.601478576660156e-05
+      ],
+      "min_inter_arm_dist_m": 0.04187590256333351,
+      "median_inter_arm_dist_m": 0.2764851748943329,
+      "frac_at_effort_limit_all": 0.006968316156417131,
+      "max_applied_torque_nm": 25.0,
+      "late_tail": {
+        "min_right_link_z_m": 0.03941424563527107,
+        "frac_envs_link_below_0p02m": 0.0,
+        "late_drift_median_low_envs": null,
+        "late_drift_median_clear_envs": 3.725290298461914e-09,
+        "frac_late_movers_that_are_low": 0.0,
+        "n_late_movers": 1
+      }
+    },
+    "sc_off": {
+      "windows": {
+        "1-3s": {
+          "drift_median_rad": 0.009125292301177979,
+          "drift_p95_rad": 0.013949155807495117,
+          "drift_max_rad": 0.1026308536529541,
+          "frac_envs_over_10mrad": 0.390625,
+          "max_qdot_finite_diff": 0.1727682203054428,
+          "max_qdot_data_joint_vel": 0.8434709310531616,
+          "frac_at_effort_limit": 0.0
+        },
+        "3-5s": {
+          "drift_median_rad": 0.0003018379211425781,
+          "drift_p95_rad": 0.001953125,
+          "drift_max_rad": 0.11984741687774658,
+          "frac_envs_over_10mrad": 0.0078125,
+          "max_qdot_finite_diff": 0.09365557879209518,
+          "max_qdot_data_joint_vel": 0.8772540092468262,
+          "frac_at_effort_limit": 0.0
+        },
+        "5-7s": {
+          "drift_median_rad": 8.58306884765625e-06,
+          "drift_p95_rad": 0.0017105340957641602,
+          "drift_max_rad": 0.049483537673950195,
+          "frac_envs_over_10mrad": 0.0078125,
+          "max_qdot_finite_diff": 0.05832910165190697,
+          "max_qdot_data_joint_vel": 0.8472083806991577,
+          "frac_at_effort_limit": 0.0
+        },
+        "7-9s": {
+          "drift_median_rad": 0.0,
+          "drift_p95_rad": 0.00038814544677734375,
+          "drift_max_rad": 0.011030077934265137,
+          "frac_envs_over_10mrad": 0.00390625,
+          "max_qdot_finite_diff": 0.014762877486646175,
+          "max_qdot_data_joint_vel": 0.8342008590698242,
+          "frac_at_effort_limit": 0.0
+        }
+      },
+      "settled_sag_median_rad": [
+        0.000668644905090332,
+        0.02972698211669922,
+        0.053280800580978394,
+        0.005055546760559082,
+        0.00892728567123413,
+        2.2172927856445312e-05
+      ],
+      "stage1g_predicted_qdot_at_that_sag": [
+        0.001337289810180664,
+        0.08422645181417465,
+        0.09133851528167725,
+        0.016851821914315224,
+        0.022318214178085327,
+        4.4345855712890625e-05
+      ],
+      "min_inter_arm_dist_m": 0.00898884329944849,
+      "median_inter_arm_dist_m": 0.2764837145805359,
+      "frac_at_effort_limit_all": 0.0,
+      "max_applied_torque_nm": 19.35918426513672,
+      "late_tail": {
+        "min_right_link_z_m": 0.039382245391607285,
+        "frac_envs_link_below_0p02m": 0.0,
+        "late_drift_median_low_envs": null,
+        "late_drift_median_clear_envs": 0.0,
+        "frac_late_movers_that_are_low": 0.0,
+        "n_late_movers": 1
+      }
+    }
+  }
+}

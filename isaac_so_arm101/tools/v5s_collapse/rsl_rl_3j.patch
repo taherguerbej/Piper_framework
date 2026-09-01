@@ -1,0 +1,53 @@
+--- .venv/lib/python3.11/site-packages/rsl_rl/runners/on_policy_runner.py.pre3j	2026-08-29 16:00:21.866599425 +0200
++++ .venv/lib/python3.11/site-packages/rsl_rl/runners/on_policy_runner.py	2026-08-29 16:00:38.739081260 +0200
+@@ -215,6 +215,12 @@
+ 
+         # -- Policy
+         self.writer.add_scalar("Policy/mean_noise_std", mean_std.item(), locs["it"])
++        # STAGE 3j: per-DIMENSION noise std, logged every iteration. The aggregate above
++        # hides a single-dimension runaway -- see HANDOFF_stage3i_v5s_collapse_2026-08-29.md.
++        _p = self.alg.policy
++        _std = _p.std.detach().abs().flatten() if hasattr(_p, "std") else torch.exp(_p.log_std.detach()).flatten()
++        for _i in range(_std.numel()):
++            self.writer.add_scalar(f"Policy/noise_std_dim{_i}", _std[_i].item(), locs["it"])
+ 
+         # -- Performance
+         self.writer.add_scalar("Perf/total_fps", fps, locs["it"])
+--- .venv/lib/python3.11/site-packages/rsl_rl/modules/actor_critic.py.pre3j	2026-08-29 16:00:21.868599482 +0200
++++ .venv/lib/python3.11/site-packages/rsl_rl/modules/actor_critic.py	2026-08-29 16:00:38.739081260 +0200
+@@ -5,12 +5,21 @@
+ 
+ from __future__ import annotations
+ 
++import math
++import os
++
+ import torch
+ import torch.nn as nn
+ from torch.distributions import Normal
+ 
+ from rsl_rl.networks import MLP, EmpiricalNormalization
+ 
++# STAGE 3j (opt-in, unset => exact upstream behaviour): hard ceiling on the exploration
++# noise std. Constrains the PARAMETER in place, not merely the sampled value, so the
++# entropy-driven runaway documented in Stage 3i cannot accumulate. Applied to every
++# dimension, but chosen so it binds only on the runaway one.
++_STD_CEILING = float(os.environ["RSL_RL_STD_CEILING"]) if os.environ.get("RSL_RL_STD_CEILING") else None
++
+ 
+ class ActorCritic(nn.Module):
+     is_recurrent = False
+@@ -102,6 +111,13 @@
+     def update_distribution(self, obs):
+         # compute mean
+         mean = self.actor(obs)
++        # STAGE 3j: project the std parameter back under the ceiling (no-op when unset)
++        if _STD_CEILING is not None:
++            with torch.no_grad():
++                if self.noise_std_type == "scalar":
++                    self.std.data.clamp_(max=_STD_CEILING)
++                else:
++                    self.log_std.data.clamp_(max=math.log(_STD_CEILING))
+         # compute standard deviation
+         if self.noise_std_type == "scalar":
+             std = self.std.expand_as(mean)

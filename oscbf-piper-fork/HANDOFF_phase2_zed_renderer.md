@@ -1,3 +1,22 @@
+> **FOLLOW-UP, 2026-08-14.** Section 1 below was right, but the edit it describes never
+> reached any URDF — `git log --all -S'-1.5708 0.7854'` finds that string only in this
+> document, in every commit. All three URDFs still said `rpy="0 0 0.7854"` until today.
+>
+> The missing pitch was rediscovered the long way (a sideways wrist-camera view in the
+> Isaac Sim GUI) and has now been applied to all three:
+> `oscbf/assets/piper/piper.urdf`, `isaac_so_arm101/.../piper_description/piper.urdf`,
+> and `isaac_so_arm101/.../dual_piper/dual_piper.urdf`. The chain now composes to
+> `pos (-0.08374, 0.001113, 0.035)` / `quat (0.92388, 0, 0, -0.382683)`, which equals
+> `ZED_OPTICAL_OFFSET_POS/QUAT` to 0.0026 mm and 0.00035 deg.
+>
+> - The "re-run this after the URDF flip" note in section 3 is now due: `zed_smoke.py`'s
+>   recorded ground-truth poses predate the flip and are stale.
+> - The section-1 worry about the 5 "ZED Hyp-B" collision spheres on link6 is
+>   **unfounded** — they run along the ZED's baseline axis, and this pitch is about that
+>   same axis, so their occupancy is unchanged. No re-derivation needed.
+> - Still unverified against hardware: `isaac_so_arm101/scripts/hw/collect_handeye.py`
+>   measures `T_link6_cam` by eye-in-hand calibration and has never been run.
+
 # Phase 2 handoff — ZED renderer on Piper wrist
 
 ## Status: smoke test + live demo working

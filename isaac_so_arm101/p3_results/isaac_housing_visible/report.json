@@ -1,0 +1,157 @@
+{
+  "frames": 500,
+  "episodes": 50,
+  "seed": 20260830,
+  "skipped": 0,
+  "housing_modes": [
+    "visible",
+    "hidden"
+  ],
+  "regime_counts": {
+    "CLEAR": 86,
+    "PARTIAL": 22,
+    "HIDDEN": 392
+  },
+  "round_trip_clear": {
+    "n": 86,
+    "med_3d_mm": 1.8081302843456033,
+    "p95_3d_mm": 4.011469519974309,
+    "max_3d_mm": 32.690267987870875,
+    "med_bearing_deg": 0.11321462063191787,
+    "p95_bearing_deg": 0.22546906487870097,
+    "med_range_mm": 1.1932132006784446,
+    "p95_range_mm": 3.7180295553324028,
+    "mean_du_px": -0.07462684568095775,
+    "mean_dv_px": -0.03982866101547489,
+    "median_n_core_px": 3.0
+  },
+  "methods": {
+    "core_median": {
+      "n": 86,
+      "med_3d_mm": 1.8081302843456033,
+      "p95_3d_mm": 4.011469519974309,
+      "max_3d_mm": 32.690267987870875,
+      "med_bearing_deg": NaN,
+      "p95_bearing_deg": NaN,
+      "med_range_mm": 1.1932132006784446,
+      "p95_range_mm": 3.7180295553324028,
+      "mean_du_px": NaN,
+      "mean_dv_px": NaN,
+      "median_n_core_px": 3.0
+    },
+    "centre_pixel": {
+      "n": 86,
+      "med_3d_mm": 1.9673887065080777,
+      "p95_3d_mm": 4.660704852234417,
+      "max_3d_mm": 32.690267987870875,
+      "med_bearing_deg": NaN,
+      "p95_bearing_deg": NaN,
+      "med_range_mm": 1.3273802228240816,
+      "p95_range_mm": 4.224828887061271,
+      "mean_du_px": NaN,
+      "mean_dv_px": NaN,
+      "median_n_core_px": 1.0
+    },
+    "core_percentile": {
+      "n": 86,
+      "med_3d_mm": 1.4802551839227645,
+      "p95_3d_mm": 3.049483150158613,
+      "max_3d_mm": 32.690267987870875,
+      "med_bearing_deg": NaN,
+      "p95_bearing_deg": NaN,
+      "med_range_mm": 0.5980873919497753,
+      "p95_range_mm": 2.7320305904778297,
+      "mean_du_px": NaN,
+      "mean_dv_px": NaN,
+      "median_n_core_px": 3.0
+    },
+    "full_mask_median": {
+      "n": 86,
+      "med_3d_mm": 3.3519980762812835,
+      "p95_3d_mm": 4.717283914461933,
+      "max_3d_mm": 32.690267987870875,
+      "med_bearing_deg": NaN,
+      "p95_bearing_deg": NaN,
+      "med_range_mm": 3.0338953578755157,
+      "p95_range_mm": 4.391450281588188,
+      "mean_du_px": NaN,
+      "mean_dv_px": NaN,
+      "median_n_core_px": 15.0
+    }
+  },
+  "census": {
+    "visible": {
+      "frac_finite_depth": 0.7488253710575141,
+      "frac_target_px": 0.0004650974025974026,
+      "frac_occluder_px": 0.0018467068645640075,
+      "frac_structure_px": 0.7465135667903525,
+      "frac_near_field_px": 0.6291440166975883,
+      "min_structure_depth_m": 0.010784876650199294
+    },
+    "hidden": {
+      "frac_finite_depth": 0.41508209647495364,
+      "frac_target_px": 0.0015855751391465676,
+      "frac_occluder_px": 0.006186224489795919,
+      "frac_structure_px": 0.4073102968460111,
+      "frac_near_field_px": 0.09742810760667905,
+      "min_structure_depth_m": 0.02998541057109833
+    }
+  },
+  "gates": {
+    "G1_p95_3d_mm": {
+      "value": 4.011469519974309,
+      "bar": 6.6899999999999995,
+      "pass": true
+    },
+    "G2_med_3d_mm": {
+      "value": 1.8081302843456033,
+      "bar": 4.7385,
+      "pass": true
+    },
+    "G3_p95_bearing_deg": {
+      "value": 0.22546906487870097,
+      "bar": 0.37215,
+      "pass": true
+    },
+    "G4_p95_range_mm": {
+      "value": 3.7180295553324028,
+      "bar": 6.444000000000001,
+      "pass": true
+    },
+    "G5_mean_du_px": {
+      "value": 0.07462684568095775,
+      "bar": 0.15,
+      "pass": true
+    },
+    "G5_mean_dv_px": {
+      "value": 0.03982866101547489,
+      "bar": 0.15,
+      "pass": true
+    },
+    "G6_cam_pose_residual_mm": {
+      "value": 0.7442150813245298,
+      "bar": 1.0,
+      "pass": true
+    }
+  },
+  "worst_cam_pose_residual_mm": 0.7442150813245298,
+  "footprint_ratio": {
+    "median": 0.0,
+    "p5": 0.0,
+    "p95": 1.0
+  },
+  "overall_pass": true,
+  "p2_reference": {
+    "med_3d_mm": 3.159,
+    "p95_3d_mm": 4.46,
+    "med_bearing_deg": 0.1214,
+    "p95_bearing_deg": 0.2481,
+    "med_range_mm": 2.76,
+    "p95_range_mm": 4.296
+  },
+  "posture_screen": {
+    "tries_per_episode_median": 2.0,
+    "tries_per_episode_max": 11,
+    "placement_yield_median": 0.75
+  }
+}

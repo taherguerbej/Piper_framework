@@ -1,0 +1,51 @@
+{
+  "gate": {
+    "ratio": 1.0325518643561056,
+    "bar": 0.95,
+    "passed": true,
+    "paired_anchor_max_gap_rad": 0.0,
+    "settle_steps": 90
+  },
+  "moving": {
+    "label": "moving",
+    "motion": true,
+    "in_view_frac": 0.8168193101882935,
+    "in_rect_frac": 0.758618175983429,
+    "bearing_deg_mean": 31.908180236816406,
+    "bearing_deg_p50": 20.04234504699707,
+    "bearing_deg_p95": 100.41944885253906,
+    "rms_abs_action": 0.7169657349586487,
+    "rms_abs_action_per_joint": [
+      0.6100280284881592,
+      0.997330904006958,
+      0.6361656188964844,
+      0.7721672654151917,
+      0.7977957725524902,
+      0.2828589081764221
+    ],
+    "abs_a_j6_mean": 0.21989546716213226,
+    "min_inter_arm_after_settle_m": 0.06195976585149765,
+    "median_inter_arm_m": 0.3086768090724945
+  },
+  "static": {
+    "label": "static",
+    "motion": false,
+    "in_view_frac": 0.7910685539245605,
+    "in_rect_frac": 0.736615002155304,
+    "bearing_deg_mean": 33.35111618041992,
+    "bearing_deg_p50": 19.54416847229004,
+    "bearing_deg_p95": 113.40705871582031,
+    "rms_abs_action": 0.7121027708053589,
+    "rms_abs_action_per_joint": [
+      0.5812271237373352,
+      0.997349739074707,
+      0.6542583107948303,
+      0.753933846950531,
+      0.8012313842773438,
+      0.2675233483314514
+    ],
+    "abs_a_j6_mean": 0.21184085309505463,
+    "min_inter_arm_after_settle_m": 0.059389568865299225,
+    "median_inter_arm_m": 0.31685715913772583
+  }
+}

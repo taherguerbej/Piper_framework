@@ -1,0 +1,23 @@
+============================================================================================
+TEST 3 step 2 — import-graph closure from perception.labels (AST, not grep)
+============================================================================================
+  closure(labels) = ['geometry', 'labels']
+    geometry               imports intra-package: []
+    labels                 imports intra-package: ['geometry']
+
+  forbidden modules ['baseline_estimate', 'depth_reduce'] in closure: NONE
+
+  --- control: the same scan from the OTHER side ---
+  closure(baseline_estimate) = ['baseline_estimate', 'depth_reduce', 'geometry']
+  -> depth_reduce reachable from baseline_estimate: True
+  -> labels reachable from baseline_estimate:       False
+
+  --- name scan of the label-composition functions (docstrings stripped) ---
+    make_label             depth/reduction names used: NONE
+    point_cam_from_world   depth/reduction names used: NONE
+    classify_regime        depth/reduction names used: NONE
+    position_weight        depth/reduction names used: NONE
+    in_frustum             depth/reduction names used: NONE
+    regression_target      depth/reduction names used: NONE
+
+  VERDICT: DECOUPLED — no path from make_label to the depth-reduction code

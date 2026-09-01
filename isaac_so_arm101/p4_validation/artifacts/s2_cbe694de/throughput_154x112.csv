@@ -1,0 +1,2 @@
+resolution,width,height,patch_grid,n_patch_tokens,num_envs,antialiasing,iters,render_ms_median,render_ms_p90,step_render_ms_median,images_per_s_render,images_per_s_loop,kframes_per_hour_loop,hours_per_100k_frames,gb_per_100k_frames,rgb_shape,depth_shape
+154x112,154,112,11x8,88,16,Off,60,6.2042,8.2227,16.2884,2578.888,982.291,3536.249,0.0283,8.0317,"(16, 112, 154, 3)","(16, 112, 154, 1)"

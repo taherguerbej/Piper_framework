@@ -1,0 +1,68 @@
+====================================================================================================
+STAGE 1 / v5-R — PRE-REGISTERED ACCEPTANCE TABLE
+seeds: 3  (seed0, seed1, seed2)
+====================================================================================================
+
+METRIC 3 — THE INVERTED-P0.2 GATE (the metric that carries the research claim)
+----------------------------------------------------------------------------------------------------
+  static_left success_at_3cm (denominator): 0.9632
+    sweep_0.15       success 0.9640   ratio 1.0009   PASS  [seeds 0.9991..1.0044]
+    sweep_0.30       success 0.9597   ratio 0.9964   PASS  [seeds 0.9898..1.0022]
+    sweep_0.50       success 0.9618   ratio 0.9986   PASS  [seeds 0.9975..0.9998]
+    random_search    success 0.9652   ratio 1.0021   PASS  [seeds 1.0010..1.0040]
+
+FULL TABLE (metric 3 first, then in brief order)
+----------------------------------------------------------------------------------------------------
+|   # | metric                                                   |           value | bar      | verdict |
+|-------------------------------------------------------------------------------------------------------|
+|   3 | success_at_3cm ratio vs static-left (WORST condition)    |          0.9956 | >= 0.95  | PASS    |  [seeds 0.9898..0.9998]
+|   1 | settled mean EE error (static_left)                      |        1.884 cm | <= 2.0   | PASS    |  [seeds 1.8158..1.9258]
+|   2 | success_at_3cm (static_left)                             |          0.9632 | >= 0.85  | PASS    |  [seeds 0.9597..0.9660]
+|   4 | RMS |a| per joint (worst joint, worst condition)         |          0.9748 | <= 0.7   | FAIL    |  [seeds 0.9381..0.9981]
+|   5 | mean |a_j6| (worst condition)                            |          0.2589 | <= 0.1   | FAIL    |  [seeds 0.2414..0.2819]
+|   6 | max_abs_action (worst condition)                         |          1.0000 | == 1.0   | PASS    |  [seeds 1.0000..1.0000]
+|   7 | frac_steps_outside_soft_envelope (worst condition)       |          0.4119 | <= 0.01  | FAIL    |  [seeds 0.3105..0.4629]
+|   8 | settled-phase p95 commanded joint rate (worst)           |    4.9010 rad/s | <= 0.15  | FAIL    |  [seeds 4.1923..5.5301]
+|   9 | action_sign_reversal_rate (worst condition)              |          0.5314 | <= 0.05  | FAIL    |  [seeds 0.5287..0.5360]
+|  10 | min inter_arm_min_distance (all steps, all sources)      |        0.0225 m | >= 0.05  | FAIL    |  [seeds 0.0225..0.0225]
+| 10b |   ^ same, EXCLUDING the 1 s spawn transient (diagnostic) |        0.0499 m | reported | —       |  [seeds 0.0372..0.0565]
+|  12 | EE travel while staleness == 1.0 (worst condition)       | 0.000467 m/step | reported | —       |  [seeds 0.0005..0.0005]
+
+METRIC 11 — noise-envelope sweep (REPORTED, NOT GATED)
+----------------------------------------------------------------------------------------------------
+  noise_bias2cm_sigma3cm     settled_err 3.108 cm   success 0.6385   min_inter_arm 0.0505 m
+  noise_burst_occl120        settled_err 2.684 cm   success 0.8717   min_inter_arm 0.0530 m
+
+SPEC §5.8 METRICS NOT IN THE BRIEF'S PRE-REGISTERED LIST (reported, not gated)
+----------------------------------------------------------------------------------------------------
+  spec-11  settled-phase p95 |q_des - q|   0.3086 rad   (spec bar <= 0.10)   would FAIL  [seeds 0.2518..0.3376]
+  spec-13  |Pearson r| err vs target dist  0.0488        (spec bar <= 0.20)   would PASS  [seeds 0.0429..0.0537]
+
+METRIC 10 DIAGNOSTIC — is the minimum the POLICY, or the SPAWN?
+----------------------------------------------------------------------------------------------------
+  Step 0 is read one policy step after the arms are placed, so it is still
+  spawn geometry. `sample_ground_clear_anchors` screens left-arm anchors for
+  ground clearance and left-arm self-collision, but NEVER for clearance
+  against the right arm, whose reset pose is itself randomised.
+  static_left      incl spawn 0.0225 m (argmin step 0)   after 1 s 0.0562 m
+  sweep_0.15       incl spawn 0.0239 m (argmin step 0)   after 1 s 0.0589 m
+  sweep_0.30       incl spawn 0.0429 m (argmin step 0)   after 1 s 0.0565 m
+  sweep_0.50       incl spawn 0.0344 m (argmin step 0)   after 1 s 0.0472 m
+  random_search    incl spawn 0.0308 m (argmin step 0)   after 1 s 0.0372 m
+  train_mix        incl spawn 0.0300 m (argmin step 0)   after 1 s 0.0612 m
+  -> 2/18 condition x seed cells below 0.05 m after the spawn transient: sweep_0.50/seed1 0.0472, random_search/seed1 0.0372
+
+METRIC 7 DIAGNOSTIC — which joint, and by how much
+----------------------------------------------------------------------------------------------------
+  static_left      per-joint frac [0.000, 0.000, 0.000, 0.000, 0.408, 0.000]  max_excess 0.051087 rad  frac>1mrad 0.0656
+  sweep_0.15       per-joint frac [0.000, 0.000, 0.000, 0.000, 0.407, 0.000]  max_excess 0.134400 rad  frac>1mrad 0.0683
+  sweep_0.30       per-joint frac [0.000, 0.000, 0.000, 0.001, 0.407, 0.000]  max_excess 0.576179 rad  frac>1mrad 0.0695
+  sweep_0.50       per-joint frac [0.000, 0.000, 0.000, 0.000, 0.410, 0.000]  max_excess 0.415908 rad  frac>1mrad 0.0677
+  random_search    per-joint frac [0.000, 0.000, 0.000, 0.000, 0.409, 0.000]  max_excess 0.143540 rad  frac>1mrad 0.0717
+  train_mix        per-joint frac [0.000, 0.000, 0.000, 0.000, 0.408, 0.000]  max_excess 0.134007 rad  frac>1mrad 0.0662
+
+====================================================================================================
+METRIC 3 (headline): PASS   value 0.9956   bar >= 0.95
+gated metrics: 10  PASS 4  FAIL 6
+FAILING: #4 RMS |a| per joint (worst joint, worst condition), #5 mean |a_j6| (worst condition), #7 frac_steps_outside_soft_envelope (worst condition), #8 settled-phase p95 commanded joint rate (worst), #9 action_sign_reversal_rate (worst condition), #10 min inter_arm_min_distance (all steps, all sources)
+====================================================================================================

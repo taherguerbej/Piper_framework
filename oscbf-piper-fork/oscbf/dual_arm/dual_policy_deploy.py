@@ -35,8 +35,11 @@ CAMERA / PERCEPTION CAVEAT (flagged, not silently assumed):
     detection (staleness=0). This is NOT the trained perception distribution
     (real TargetEstimator staleness/noise/hold semantics) - it exists only to
     exercise the obs/policy/bridge/CBF pipeline shape and sanity-check policy
-    output before camera integration is built. Swap in a real TargetSource
-    (same .update() -> (point_world(3,), staleness(int)) interface) when ready.
+    output before camera integration is built. EstimatorTargetSource below is
+    the real one, wired to perception.TargetEstimator through the same
+    .update() -> (point_world(3,), staleness(int)) interface -- built and unit-
+    tested offline, NEVER YET RUN AGAINST A CAMERA. ManualTargetSource remains
+    the default; nothing selects the live source automatically.
 
 JOINT-VELOCITY CAVEAT: real Piper velocity readout is unreliable (flagged
 independently in piper_deploy_reach.py). left/right_joint_vel_rel below uses
@@ -74,6 +77,7 @@ from oscbf.dual_arm.can_ports import (
     CAN_HELP_LEFT, CAN_HELP_RIGHT, apply_to_args,
 )
 from oscbf.robot_ops import config as ops_config
+from oscbf.robot_ops.homing import HOME_POSE_OPEN
 from oscbf.dual_arm.filter_diag import FilterDiagnostics, GROUP_CODE, GROUP_NAMES
 from oscbf.dual_arm.abort_gate import StallAbortGate, add_abort_gate_args
 from oscbf.dual_arm.run_log import RunLogger
@@ -141,6 +145,92 @@ class ManualTargetSource:
 
     def update(self) -> tuple[np.ndarray, int]:
         return self.point_world, 0
+
+
+class EstimatorTargetSource:
+    """Live target source: perception.TargetEstimator -> this deploy script's rig frame.
+
+    STATUS: unit-tested offline against synthetic frames; NEVER RUN AGAINST A REAL CAMERA.
+    Not selected by any CLI path yet - construct it deliberately.
+
+    The two callables are shaped to match what already exists on the Jetson, so no new
+    bridge is invented here:
+
+        frame_source() -> (rgb_bgr, depth_m, K) or None   == camera_source.CameraSource.latest()
+        joint_source() -> q (6,) radians                  == piper_reader.read_joints_rad(piper)
+
+    FRAME CONVERSION - the reason this class exists rather than a lambda. The estimator
+    reports in the LEFT ARM'S OWN BASE frame; this script works in the rig frame (see the
+    module docstring's WORLD / RIG FRAME note), so `point_world = point_base + offset_left`.
+
+    `offset_left` is REQUIRED and deliberately has no default, for two reasons. The runtime
+    value is derived from --base-sep (`offset_left = (0, +base_sep/2, 0)`), so it equals the
+    module-level OFFSET_LEFT only at the default 0.30 m separation; a default here would
+    desync from DualPolicyObsBuilder the moment anyone changes the rig spacing. And the name
+    OFFSET_LEFT means two OPPOSITE things in this import graph - (0, +0.15, 0) as redefined
+    in this module (training frame), (0, -0.15, 0) as exported by dual_env (legacy) - so any
+    default is one careless import away from mirroring every target 30 cm across the rig.
+    Pass exactly what you pass DualPolicyObsBuilder.
+
+    CALIBRATION: pass a `RuntimeCalibration` (perception.runtime_calibration) to make the
+    estimator use a measured mount and/or focal correction. This is the ONLY place a
+    measured transform may enter this script - DualPolicyObsBuilder._left_camera_pose_world
+    must keep using the nominal constant, because that one feeds the policy's observation.
+
+    DISTORTION: `dist` defaults to zeros because the ZED wrapper's rgb topic is
+    image_rect_color, i.e. already rectified - passing camera_info's D on top of a rectified
+    image would double-correct. If that topic ever publishes non-zero D, that is a finding
+    to chase, not a value to forward.
+    """
+
+    def __init__(self, frame_source, joint_source, offset_left, marker_size_m: float,
+                 calibration=None, dist=None):
+        self.frame_source = frame_source
+        self.joint_source = joint_source
+        self.offset_left = np.asarray(offset_left, dtype=np.float64)
+        self.marker_size_m = float(marker_size_m)
+        self.calibration = calibration
+        self.dist = np.zeros(5) if dist is None else np.asarray(dist, dtype=np.float64)
+        self._estimator = None  # built on the first frame that carries K, as camera_info is
+        self._n_updates = 0     # not available until the wrapper publishes it
+
+    @property
+    def prior_point_world(self) -> np.ndarray:
+        """Where this source reports before the first detection, in the rig frame.
+
+        Mirrors TargetEstimator's own pre-acquisition prior rather than inventing a second
+        one, so the "never acquired" regime matches what the policy trained against.
+        """
+        from isaac_so_arm101.perception.estimator import DEFAULT_PRIOR_POINT_BASE
+
+        return np.asarray(DEFAULT_PRIOR_POINT_BASE, dtype=np.float64) + self.offset_left
+
+    def update(self) -> tuple[np.ndarray, int]:
+        from isaac_so_arm101.perception.estimator import TargetEstimator
+
+        frame = self.frame_source()
+        if frame is None:
+            # No camera_info/rgb yet. Report the pre-acquisition prior at the staleness cap
+            # - the same thing the estimator itself would report - rather than a stale or
+            # fabricated point.
+            return self.prior_point_world, int(TargetEstimator.STALENESS_CAP)
+
+        rgb, depth, K = frame
+        if self._estimator is None:
+            self._estimator = TargetEstimator(
+                K=K, dist=self.dist, marker_size_m=self.marker_size_m,
+                calibration=self.calibration,
+            )
+            if self.calibration is not None:
+                print(f"[target_source] {self.calibration.describe()}")
+        if depth is None:
+            # rgb arrived before depth; the PnP route alone would work, but update()
+            # indexes depth, so wait rather than special-case the estimator.
+            return self.prior_point_world, int(TargetEstimator.STALENESS_CAP)
+
+        est = self._estimator.update(rgb, depth, np.asarray(self.joint_source(), dtype=np.float64))
+        self._n_updates += 1
+        return est.point_base + self.offset_left, int(est.staleness)
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -301,17 +391,49 @@ def main():
     ap.add_argument("--log", default=None, metavar="FILE.npz",
                     help="per-step trace (EE dist, sat, barrier_defl, limiting "
                          "group, loop ms) for oscillation analysis")
+    ap.add_argument("--policy-kind", choices=["v3", "v5r"], default="v3",
+                    help="v3 = the 51-D two-arm policy this script was written for. "
+                         "v5r = the STANDARD right-arm-only reacher (Stage 1g): 26-D "
+                         "obs, D1 normalised action space, |a_j5| <= 0.7, and the left "
+                         "arm driven by the LeftArmDriver seam rather than by the "
+                         "policy. Everything downstream -- CBF/QP, backend, loop, "
+                         "logging, abort gates -- is shared.")
+    ap.add_argument("--left-driver", default="sweep_0.30",
+                    help="--policy-kind v5r only. sweep_0.15|sweep_0.30|sweep_0.50|"
+                         "random_search|static. STAND-IN for v5-S; the reacher was "
+                         "trained and accepted against a MOVING left arm, so a static "
+                         "one rehearses a condition it was never evaluated in.")
+    ap.add_argument("--estimator-seed", type=int, default=0,
+                    help="--policy-kind v5r only: seed for the parametric target "
+                         "estimate (bias/sigma/dropout), the same contract training used.")
+    ap.add_argument("--qp-bypass", action="store_true",
+                    help="DIAGNOSTIC, --backend sim ONLY: pass qdot_des straight "
+                         "through as qdot_safe, skipping the CBF/QP entirely. Exists "
+                         "to separate 'the QP is deflecting the policy' from 'the "
+                         "double's physics are rough' as causes of a tracking gap. "
+                         "Refused with --backend real: that is an unfiltered dual-arm "
+                         "run against live hardware. Same rule as run_dual_filtered's "
+                         "--no_filter.")
     ap.add_argument("--backend", choices=["real", "sim"], default="real",
                     help="'sim' runs the SAME closed loop against PyBullet "
                          "instead of CAN — for comparing closed-loop against "
                          "the open-loop replay without touching hardware. "
                          "Default 'real' (unchanged behaviour).")
-    ap.add_argument("--q-init", choices=["default", "home", "sim", "real"],
+    ap.add_argument("--q-init",
+                    choices=["default", "home", "home_snapshot", "sim", "real"],
                     default="default",
                     help="--backend sim only: start pose. 'default' = the "
                          "policy's Q_DEFAULT anchor (what it was trained from), "
                          "'home' = the operator home pose, 'sim' = PyBullet's "
                          "default. This choice dominates the result.")
+    ap.add_argument("--inject-q-des", type=float, nargs=2 * N_DOF, default=None,
+                    metavar="Q",
+                    help="--backend sim ONLY: hold this fixed 12-DOF q_des [rad] "
+                         "instead of the policy's output, so the bridge+CBF+plant "
+                         "chain can be given a commanded step. Plant validation "
+                         "entry point (STAGE0 spec 2.2 gate, leg b). Refused on "
+                         "--backend real; off by default and changes nothing when "
+                         "unused.")
     ap.add_argument("--no-gui", action="store_true",
                     help="--backend sim, or the --shadow-sim twin window")
     ap.add_argument("--shadow-sim", action="store_true",
@@ -323,6 +445,13 @@ def main():
                          "difference — drops straight into compare_runs.py.")
     add_abort_gate_args(ap)
     args = ap.parse_args()
+    if args.inject_q_des is not None and args.backend != "sim":
+        ap.error("--inject-q-des is --backend sim only: it bypasses the policy, so it "
+                 "must never reach CAN.")
+    if args.qp_bypass and args.backend != "sim":
+        ap.error("--qp-bypass is --backend sim ONLY: it removes the collision and "
+                 "joint-limit filter, so on hardware it is an unfiltered dual-arm "
+                 "collision test. Use --backend sim.")
     if args.backend == "real":
         apply_to_args(args)   # --backend sim never touches CAN
 
@@ -333,7 +462,7 @@ def main():
           "not a validated hardware measurement.")
 
     target_source = ManualTargetSource(np.asarray(args.target_pos))
-    policy = DualReachPolicy(args.policy)
+    policy = DualReachPolicy(args.policy) if args.policy_kind == "v3" else None
 
     offset_left = (0.0, +args.base_sep / 2.0, 0.0)
     offset_right = (0.0, -args.base_sep / 2.0, 0.0)
@@ -347,6 +476,22 @@ def main():
     obs_builder = DualPolicyObsBuilder(left_robot, right_robot,
                                        offset_left=offset_left,
                                        offset_right=offset_right)
+    if args.policy_kind == "v5r":
+        # ONE swap, then the loop below is untouched. The adapter satisfies both the
+        # obs-builder and the policy interfaces; see v5r_deploy.V5RDeployAdapter.
+        from oscbf.dual_arm.v5r_deploy import V5RDeployAdapter, build_left_arm_driver
+        left_driver = build_left_arm_driver(args.left_driver, args.estimator_seed,
+                                            POLICY_DT)
+        policy = obs_builder = V5RDeployAdapter(
+            right_robot, offset_right, args.policy,
+            np.asarray(args.target_pos), left_driver,
+            estimator_seed=args.estimator_seed)
+        print(f"[dual_deploy] POLICY KIND v5r (right arm only, 26-D obs, D1 action "
+              f"space, |a_j5| <= {0.7})")
+        print(f"[dual_deploy] left arm: {left_driver.describe()}")
+        print(f"[dual_deploy] target estimate: PARAMETRIC contract "
+              f"(bias U(+-0.01) m, sigma 0.01 m, 1-step delay, burst dropout) -- "
+              f"NOT the clean --target-pos value")
 
     _cfg = DualPiperFullConfig(
         left_robot, right_robot,
@@ -391,8 +536,25 @@ def main():
         else:
             q_init = {
                 "default": (Q_DEFAULT_LEFT, Q_DEFAULT_RIGHT),  # training anchor
-                "home": (np.array([0.0, 0.4999, -0.503, 0.0, 0.0982, -0.7277]),
-                         np.array([-0.0003, 0.5006, -0.5005, 0.0, 0.0998, -0.6984])),
+                # THE AUTHORITATIVE HOME POSE, imported -- not a copy.
+                # `dual_home` commands `concat(HOME_POSE_OPEN, HOME_POSE_OPEN)`
+                # (dual_home.py:231), so this is now literally the pose the arms are
+                # left in by `python -m oscbf.dual_arm.dual_home`.
+                #
+                # It previously hardcoded a MEASURED SETTLED SNAPSHOT of the real arms
+                # after a homing run, and that copy had drifted from the constant:
+                #   left  [0.0,    0.4999, -0.503,  0.0, 0.0982, -0.7277]
+                #   right [-0.0003, 0.5006, -0.5005, 0.0, 0.0998, -0.6984]
+                # The right arm's j6 differs from the canonical -0.7282 by 0.0298 rad
+                # (1.7 deg), which is the signature of a snapshot taken BEFORE the
+                # 2026-07-23 right-j6 firmware re-zero -- exactly the condition
+                # homing.py:24-27 warns "would have put the two grippers at different
+                # physical orientations". Kept available as "home_snapshot" for
+                # reproducing runs that used it.
+                "home": (HOME_POSE_OPEN, HOME_POSE_OPEN),
+                "home_snapshot": (
+                    np.array([0.0, 0.4999, -0.503, 0.0, 0.0982, -0.7277]),
+                    np.array([-0.0003, 0.5006, -0.5005, 0.0, 0.0998, -0.6984])),
                 "sim": (None, None),                           # PyBullet default
             }[args.q_init]
         kw = {} if q_init[0] is None else dict(q_init_left=tuple(q_init[0]),
@@ -496,6 +658,13 @@ def main():
             print(f"[dual_deploy] shadow twin up, seeded at the real start pose "
                   f"(same commands, sim plant)")
 
+        # Fixed-q_des injection: policy bypassed, everything downstream unchanged.
+        q_des_inject = (None if args.inject_q_des is None
+                        else np.asarray(args.inject_q_des, np.float64))
+        if q_des_inject is not None:
+            print(f"[dual_deploy] INJECTED q_des (policy bypassed): "
+                  f"{np.round(q_des_inject, 4)}")
+
         aborted = False
         interrupted = False
         # try/except around the WHOLE loop: Ctrl-C is the expected way an
@@ -525,12 +694,38 @@ def main():
                 )
                 a = policy(obs)
                 obs_builder.last_action = a.copy()
-                q_des = policy.to_q_des(a)
+                q_des = policy.to_q_des(a) if q_des_inject is None else q_des_inject
 
-            qdot_des = K_BRIDGE * (q_des - q)
-            qdot_safe = np.asarray(
-                safety_filter(jnp.asarray(q), jnp.asarray(qdot_des))
-            )
+            if args.policy_kind == "v5r":
+                # THE SHARED D2 BRIDGE. `bridge_position_target` is the identical
+                # function object `BridgeEmulatedJointPositionAction.apply_actions`
+                # calls in training, and it CLAMPS to +-qdot_max.
+                #
+                # The v3 line below does not clamp: it hands the QP a raw
+                # `K*(q_des-q)` and lets the control-limit box absorb it. Measured on
+                # the first v5-R rehearsal, that put |qdot_des| at 1.5-3.1 rad/s
+                # against a 0.15 clamp and made `control_limit` the tightest
+                # constraint on 100% of steps -- which hides the barrier work that is
+                # the QP's actual safety job. Training's plant never saw an unclamped
+                # command, so neither should deploy.
+                #
+                # v3's path is left byte-identical: it was validated with this
+                # behaviour and is not what this task is changing.
+                import torch as _torch
+                from oscbf.dual_arm.v5r_deploy import bridge_position_target as _bpt
+                _, _qd = _bpt(_torch.as_tensor(q_des).unsqueeze(0),
+                              _torch.as_tensor(q).unsqueeze(0),
+                              K_BRIDGE, args.qdot_max, CONTROL_DT)
+                qdot_des = _qd.squeeze(0).numpy()
+            else:
+                qdot_des = K_BRIDGE * (q_des - q)
+            if args.qp_bypass:
+                # DIAGNOSTIC ONLY. Guarded to --backend sim at parse time.
+                qdot_safe = np.asarray(qdot_des, dtype=float)
+            else:
+                qdot_safe = np.asarray(
+                    safety_filter(jnp.asarray(q), jnp.asarray(qdot_des))
+                )
 
             # (B3) stall check BEFORE commanding — only meaningful when the
             # arms are actually being driven.

@@ -158,6 +158,33 @@ parser.add_argument("--only-res", type=str, default=None, metavar="WxH",
                          "sim.render() drives every render product in the stage at once, so with "
                          "all six mounted a per-camera timing measures all six. Accuracy runs use "
                          "all six deliberately (shared frame); throughput runs use one.")
+parser.add_argument("--half-fov-deg", type=float, default=None, metavar="DEG",
+                    help="SCREENING OVERRIDE. Horizontal HALF-field the sweep cameras are "
+                         "built at. Default None = the pinned HALF_FOV_DEG (55.0), which is "
+                         "the training constant and what P2 measured. Pass e.g. 52.640 -- the "
+                         "real ZED's derived effective field, atan((480/2)/183.23) -- to "
+                         "measure the floor at a CANDIDATE field. Changes fx at every width "
+                         "(fx = W / (2 tan(half_fov))), so every number moves; it does NOT "
+                         "touch dual_piper_vision_env_cfg, labels.py, or any live camera.")
+parser.add_argument("--resolutions", type=str, default=None, metavar="WxH,WxH,...",
+                    help="SCREENING OVERRIDE. Replace the six-resolution candidate set with "
+                         "an explicit list, all still rendered from ONE physics state so the "
+                         "comparison stays paired. Default None = the pinned RESOLUTIONS. The "
+                         "14-px DINOv2 divisibility of the default set is NOT enforced here -- "
+                         "a screening resolution may legitimately violate it, and if one is "
+                         "later adopted the patch grid becomes a separate decision.")
+parser.add_argument("--depth-reduce", type=str, default="full_mask_median",
+                    help="Which depth reduction feeds `depth_meas_m`, hence `err_mm` and the "
+                         "range term. Default 'full_mask_median' is P2's own estimator "
+                         "(erode once, median over the rest) and reproduces every published "
+                         "P0.5 number bit for bit. 'core_percentile' is the ADOPTED default of "
+                         "`perception/depth_reduce.py` -- the shrunk neighbourhood, "
+                         "`r_core = max(0.20*r_mask, 1.0 px)`, which P2 cleanup 3.1 measured "
+                         "as the shape-independent cure for the range bias (39x on the sphere "
+                         "at 518x294). ALL FOUR methods are written to the CSV on every row "
+                         "regardless, so a ranking can be re-read under any of them without "
+                         "another GPU run; this flag only picks which one the headline "
+                         "columns use.")
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
 args_cli.enable_cameras = True
@@ -178,7 +205,7 @@ from isaaclab.utils import configclass  # noqa: E402
 from pxr import UsdGeom  # noqa: E402
 
 sys.path.insert(0, "src")
-from isaac_so_arm101.perception import geometry  # noqa: E402
+from isaac_so_arm101.perception import depth_reduce, geometry  # noqa: E402
 from isaac_so_arm101.robots.dual_piper import DUAL_PIPER_CFG  # noqa: E402
 from isaac_so_arm101.training.dual_piper_vision_env_cfg import (  # noqa: E402
     CAMERA_HORIZONTAL_APERTURE,
@@ -207,9 +234,23 @@ HOUSING_LINK = "left_zed_camera_center"
 # bug would be misread as a finding. Named here once, asserted in the tests.
 DEPTH_ANNOTATOR = "distance_to_image_plane"
 
-HALF_FOV_DEG = 55.0                     # == rewards.left_camera_pointing.half_fov_deg
-FOCAL_LENGTH = _focal_length_for_half_fov(HALF_FOV_DEG, CAMERA_HORIZONTAL_APERTURE)
-TAN_H = math.tan(math.radians(HALF_FOV_DEG))
+if args_cli.depth_reduce not in depth_reduce.METHODS:
+    raise SystemExit(f"--depth-reduce {args_cli.depth_reduce!r} is not one of "
+                     f"{depth_reduce.METHODS}")
+
+HALF_FOV_DEG = 52.640                   # == labels.HALF_FOV_DEG, the CAMERA's optical field.
+# NOT the reward cone. Until 2026-09-01 this read 55.0 and the comment here claimed it equalled
+# `rewards.left_camera_pointing.half_fov_deg`; those are now two constants (the cone stays 55.0
+# as `dual_piper_teacher_obs.POINTING_CONE_HALF_FOV_DEG`). 52.640 = atan((480/2)/183.23), the real
+# ZED's derived field -- see HANDOFF_STEP10.
+# The line above is the PINNED training constant and must stay literally `55.0`:
+# `test_labels.py::test_half_fov_agrees_with_the_policy_and_the_sweep` and
+# `test_p05_resolution_geometry.py::test_matches_sweep_script` both read it out of this
+# source file. `--half-fov-deg` re-points ONLY the cameras this sweep spawns, so a
+# candidate field can be MEASURED without any constant being changed anywhere.
+SWEEP_HALF_FOV_DEG = HALF_FOV_DEG if args_cli.half_fov_deg is None else args_cli.half_fov_deg
+FOCAL_LENGTH = _focal_length_for_half_fov(SWEEP_HALF_FOV_DEG, CAMERA_HORIZONTAL_APERTURE)
+TAN_H = math.tan(math.radians(SWEEP_HALF_FOV_DEG))
 RADIUS = TARGET_MARKER_RADIUS           # 0.025 m -- P1's own target, not a bespoke sphere
 
 # --- SETTLING (2026-08-30 fix for BLOCKER_arm_settling_2026-08-20.md) -------
@@ -221,6 +262,12 @@ SETTLE_TOL_MM = 0.02                    # max per-step optical-origin motion at 
 
 # Candidate resolutions from STRATEGY §7.5, all DINOv2-patch-divisible (14 px).
 RESOLUTIONS = [(98, 70), (154, 112), (224, 168), (308, 224), (448, 322), (518, 294)]
+# Same pinning as HALF_FOV_DEG: the literal above is read from source by
+# `test_labels.py::test_resolution_is_the_p2_optimum` (RESOLUTIONS[1] == the P2 optimum)
+# and by `test_matches_sweep_script`, so it is overridden here rather than edited.
+if args_cli.resolutions:
+    RESOLUTIONS = [tuple(int(v) for v in tok.strip().lower().split("x"))
+                   for tok in args_cli.resolutions.split(",") if tok.strip()]
 
 # omni.replicator.core.scripts.settings: REALTIME_ANTIALIASING = "/rtx/post/aa/op"
 AA_SETTING = "/rtx/post/aa/op"
@@ -523,6 +570,7 @@ def detect(rgb: np.ndarray, depth: np.ndarray, strict: bool) -> dict | None:
     # |mean| ~ 0.5*sqrt(2) = 0.707 px, flat across resolution -- which P2 run 2 initially
     # mistook for a hard-edge quantisation floor. See HANDOFF_P2_closeout_2026-08-30.md.
     return {
+        "mask": m_valid,                                 # for depth_reduce, below
         "uv": (float(us.mean()) + 0.5, float(vs.mean()) + 0.5),
         "depth": float(np.median(depth[sample_mask])),   # nearest-neighbour taps only
         "area_px": n_mask,
@@ -556,7 +604,8 @@ def main() -> None:
     stage = sim.stage
 
     print("=" * 100)
-    print("P0.5 — RESOLUTION FEASIBILITY SWEEP (fixed 55.0 deg horizontal half-FOV)")
+    print(f"P0.5 — RESOLUTION FEASIBILITY SWEEP (fixed {SWEEP_HALF_FOV_DEG:.3f} deg "
+          f"horizontal half-FOV)")
     print("=" * 100)
     hide_zed_housing(stage)
     rm_p, rm_q = _render_mount()
@@ -658,7 +707,9 @@ def main() -> None:
     print(f"  antialiasing '{args_cli.antialiasing}' verified ({AA_SETTING} = {aa_op}) "
           f"-- no DLSS upscaling, no cross-frame accumulation")
     print(f"  focal {FOCAL_LENGTH:.4f} cm  h_aperture {CAMERA_HORIZONTAL_APERTURE} "
-          f"-> horizontal half-FOV {HALF_FOV_DEG:.1f} deg")
+          f"-> horizontal half-FOV {SWEEP_HALF_FOV_DEG:.3f} deg"
+          + ("" if args_cli.half_fov_deg is None
+             else f"   <- OVERRIDE, pinned constant is {HALF_FOV_DEG:.1f}"))
     print(f"  target sphere radius {RADIUS} m (= TARGET_MARKER_RADIUS), colour {TARGET_MARKER_COLOR}")
     print(f"  optical frame (world) pos {np.round(CAM_P, 6)}")
     print(f"  robot base    (world) pos {np.round(base_p, 6)}")
@@ -770,6 +821,7 @@ def main() -> None:
     # --- the sweep --------------------------------------------------------- #
     rows = []
     drift_mm = 0.0                       # max |CAM_P_pose - CAM_P_plan| over the sweep
+    reduce_check_mm = 0.0                # max |depth_reduce full_mask_median - the sweep's own|
     t_sweep = time.perf_counter()
     for n_done, (pid, dname, Z, pname, fx_frac, fy_frac, p_opt, p_w, p_opt_recov) in enumerate(plan):
         is_frame_pose = (pname == FRAME_POSE_REGION
@@ -867,11 +919,34 @@ def main() -> None:
                         "control": int(CONTROL), "injected_mm": round(injected_mm, 4),
                         "nudge_deg": args_cli.nudge_deg, "nudge_mm": args_cli.nudge_mm,
                         "antialiasing": args_cli.antialiasing,
+                        "half_fov_deg": round(SWEEP_HALF_FOV_DEG, 6),
                         "d_px_pred": round(d_px_pred, 4),
                         "floor_pred_mm": round(floor_pred_mm, 4),
                     }
                     if det is not None:
-                        p_rec_opt, p_raw_opt = recover_optical(det["uv"], det["depth"], K)
+                        # --- STEP 2. The depth reduction is an EXPLICIT, swappable choice
+                        # (P3 contract 6.1), no longer the sweep's hard-coded eroded
+                        # full-mask median. All four methods are computed against the same
+                        # mask and centroid and written to the row, so the resolution
+                        # ranking can be re-read under any of them with no further GPU
+                        # time; `--depth-reduce` only picks which one the headline
+                        # columns (`depth_meas_m`, `depth_err_mm`, `err_*`) use.
+                        reds = {}
+                        for _m in depth_reduce.METHODS:
+                            reds[_m] = depth_reduce.reduce_depth(
+                                depth, det["mask"], det["uv"], K, method=_m)
+                        _fmm = reds[depth_reduce.METHOD_FULL_MASK_MEDIAN]
+                        if _fmm is not None:
+                            # Cross-check: depth_reduce's negative control must reproduce
+                            # the sweep's own hard-coded estimator exactly, or the two
+                            # implementations have drifted and every P2 comparison below
+                            # is against a moving baseline.
+                            reduce_check_mm = max(
+                                reduce_check_mm,
+                                abs(_fmm.z_m - det["depth"]) * 1000.0)
+                        sel = reds[args_cli.depth_reduce]
+                        z_use = det["depth"] if sel is None else sel.z_m
+                        p_rec_opt, p_raw_opt = recover_optical(det["uv"], z_use, K)
                         p_rec_base = geometry.transform_point(T_base_optical, p_rec_opt)
                         p_raw_base = geometry.transform_point(T_base_optical, p_raw_opt)
                         p_true_base = geometry.transform_point(T_base_optical, p_opt_recov)
@@ -891,8 +966,18 @@ def main() -> None:
                             "u_det": round(det["uv"][0], 4), "v_det": round(det["uv"][1], 4),
                             "pix_err_px": round(float(math.hypot(det["uv"][0] - u_true,
                                                                  det["uv"][1] - v_true)), 4),
-                            "depth_meas_m": round(det["depth"], 6),
-                            "depth_err_mm": round((det["depth"] - depth_true) * 1000.0, 4),
+                            "depth_meas_m": round(z_use, 6),
+                            "depth_err_mm": round((z_use - depth_true) * 1000.0, 4),
+                            "depth_reduce": args_cli.depth_reduce,
+                            "core_radius_px": (round(sel.core_radius_px, 4)
+                                               if sel is not None else ""),
+                            "n_core_used_px": (sel.n_px_used if sel is not None else ""),
+                            **{f"z_{_m}_m": ("" if reds[_m] is None
+                                             else round(reds[_m].z_m, 6))
+                               for _m in depth_reduce.METHODS},
+                            **{f"n_{_m}_px": ("" if reds[_m] is None
+                                              else reds[_m].n_px_used)
+                               for _m in depth_reduce.METHODS},
                             "err_mm": round(float(np.linalg.norm(err_vec)) * 1000.0, 4),
                             "err_x_mm": round(float(err_vec[0]) * 1000.0, 4),
                             "err_y_mm": round(float(err_vec[1]) * 1000.0, 4),
@@ -928,6 +1013,10 @@ def main() -> None:
         wri.writerows(rows)
     print(f"\n  max |CAM_P_pose - CAM_P_plan| over the sweep: {drift_mm:.4f} mm"
           f"   <- the pinning, evidenced rather than assumed")
+    print(f"  depth reduction in the headline columns: {args_cli.depth_reduce}"
+          f"   (all {len(depth_reduce.METHODS)} recorded per row)")
+    print(f"  max |depth_reduce.full_mask_median - the sweep's own estimator|: "
+          f"{reduce_check_mm:.6f} mm   <- must be 0; the two implementations agree")
     print(f"  wrote {len(rows)} rows -> {args_cli.out}")
     n_cells = len({(r["resolution"], r["distance"], r["position"]) for r in rows})
     per_cell = len([r for r in rows if r["detector"] == "permissive"]) / max(n_cells, 1)

@@ -1,0 +1,3 @@
+resolution,width,height,patch_grid,n_patch_tokens,num_envs,antialiasing,iters,render_ms_median,render_ms_p90,step_render_ms_median,images_per_s_render,images_per_s_loop,kframes_per_hour_loop,hours_per_100k_frames,gb_per_100k_frames,rgb_shape,depth_shape
+154x112,154,112,11x8,88,16,Off,60,6.084,7.6264,15.442,2629.831,1036.133,3730.078,0.0268,8.0317,"(16, 112, 154, 3)","(16, 112, 154, 1)"
+154x112,154,112,11x8,88,1,Off,60,8.34,11.1836,28.6301,119.905,34.928,125.742,0.7953,8.0317,"(1, 112, 154, 3)","(1, 112, 154, 1)"

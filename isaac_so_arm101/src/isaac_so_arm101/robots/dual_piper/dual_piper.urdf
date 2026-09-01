@@ -371,10 +371,20 @@
     <parent link="left_zed_right_camera_frame"/>
     <child link="left_zed_right_camera_frame_optical"/>
   </joint>
+  <!-- Pitch -90 deg about the ZED's long (baseline) axis. Without it, the trailing
+       ROS body->optical joint maps the ZED body's +X to the view direction, which
+       forces the lens axis into link6's XY plane - aimed 90 deg off the gripper
+       approach axis, sideways past the gripper. With it, the chain composes to
+       pos (-0.08374, 0.001113, 0.035) / quat (0.92388, 0, 0, -0.382683), which is
+       ZED_OPTICAL_OFFSET_POS/QUAT exactly. Decided and documented in
+       HANDOFF_phase2_zed_renderer.md but never applied to any URDF; applied
+       2026-08-14 after the sideways aim was confirmed live in the Isaac Sim GUI.
+       Still unverified against the physical rig - scripts/hw/collect_handeye.py
+       measures T_link6_cam and has not been run. -->
   <joint name="left_zed_mount_joint" type="fixed">
     <parent link="left_link6"/>
     <child link="left_zed_camera_link"/>
-    <origin rpy="0 0 0.7854" xyz="-0.03 -0.03 0.045"/>
+    <origin rpy="0 -1.5708 0.7854" xyz="-0.03 -0.03 0.045"/>
   </joint>
   <!-- ${prefix}base_link attached to shared base -->
   <joint name="right_base_joint" type="fixed">

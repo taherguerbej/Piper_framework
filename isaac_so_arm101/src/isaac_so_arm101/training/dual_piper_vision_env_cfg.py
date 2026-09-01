@@ -82,11 +82,33 @@ from isaac_so_arm101.training.dual_piper_teacher_joint_pos_env_cfg import (
 # Camera geometry constants.
 #
 # Resolution must be divisible by 14 in both dimensions (DINOv2 patch size).
-# 98 = 14*7, 70 = 14*5. Bump to (112, 84) = (14*8, 14*6) by editing these two.
+# 154 = 14*11, 112 = 14*8.
+#
+# P4 TEST 1 (`P4_VALIDATION_RESULTS_2026-08-31.md`) raised this from 98x70 to the value
+# `labels.IMAGE_WIDTH/IMAGE_HEIGHT` has been FROZEN at all along, closing a live split.
+# At 98x70 the camera this cfg spawns produced a K that disagreed with
+# `labels.default_intrinsics()` by 28.0 -- 560x over `p3_isaac_replication.py:485`'s own
+# `dK > 0.05 -> ABORT` gate, i.e. the training env would have aborted the contract test
+# the P3.5 replication passes. After the change the disagreement is 8.51e-07: 0.223 of
+# one float32 ULP at 53.916, exact equality once both are cast to float32.
+#
+# Blast radius MEASURED, not argued. The fully instantiated config trees for
+# `DualPiperV5SEnvCfg` (764 leaves) and `DualPiperV5REnvCfg` (852 leaves) diff to ZERO
+# differing paths across the change, so `model_399` and its bit-determinism cannot be
+# affected; this cfg diffs at exactly `scene.wrist_cam.{width,height}` and nothing else.
+# `focal_length` stays SOLVED from the half-FOV (`_focal_length_for_half_fov(52.640, ...)`
+# = 7.336424481592235) -- it must never be hand-set to compensate for a resolution.
 ##
 
-CAMERA_WIDTH: int = 98
-CAMERA_HEIGHT: int = 70
+CAMERA_WIDTH: int = 224
+CAMERA_HEIGHT: int = 126
+
+#: The CAMERA's horizontal half-field, and the ONLY thing `focal_length` is solved from.
+#: Must equal `perception.labels.HALF_FOV_DEG`; `test_labels.py` reads both from source.
+#: Until 2026-09-01 the focal length was solved from the pointing-cone REWARD parameter
+#: (see `__post_init__`), which tied the rendered field to a policy threshold. Those are now
+#: separate quantities and the link is deliberately cut -- see the note at the solve site.
+CAMERA_HALF_FOV_DEG: float = 52.640
 
 # Horizontal aperture of a 35 mm spherical projector — Isaac Sim's default, and
 # what the existing repo camera cfgs use. Kept fixed; focal length is the free
@@ -236,11 +258,25 @@ class DualPiperVisionEnvCfg(DualPiperTeacherJointPosEnvCfg):
         # Visible target.
         self.scene.target_marker = TARGET_MARKER_CFG
 
-        # Wrist camera. The half-FOV is read from the pointing-cone reward so
-        # the rendered field and the estimator's geometric `visible` flag
-        # describe the same cone by construction.
-        half_fov_deg = self.rewards.left_camera_pointing.params["half_fov_deg"]
-        focal_length = _focal_length_for_half_fov(half_fov_deg, CAMERA_HORIZONTAL_APERTURE)
+        # Wrist camera. The half-FOV is the CAMERA constant, not the reward's.
+        #
+        # CHANGED 2026-09-01. This used to read
+        #     half_fov_deg = self.rewards.left_camera_pointing.params["half_fov_deg"]
+        # so that "the rendered field and the estimator's geometric `visible` flag describe
+        # the same cone by construction". That construction is now DELIBERATELY BROKEN,
+        # because the two quantities were shown to be different things: the camera's optical
+        # field is a measurement (52.640 deg, derived from the real ZED's fx=183.23), while
+        # the pointing cone is a pre-registered policy threshold (55.0 deg) that `model_399`
+        # was trained against and that must not move (HANDOFF_STEP10 §4).
+        #
+        # CONSEQUENCE, stated rather than hidden: the estimator's geometric `visible` flag
+        # now describes a cone 2.36 deg WIDER than the rendered image's horizontal half-field,
+        # so a target between 52.640 and 55.0 deg off-axis reads "visible" while being off the
+        # frame. That gap already existed and was larger in the vertical axis -- the cone is
+        # circular and the sensor is 16:9, so only ~75% of the cone's solid angle is inside
+        # the image (`dual_piper_v5s_obs`). Tying the two constants together never fixed that;
+        # it only hid the horizontal component of it.
+        focal_length = _focal_length_for_half_fov(CAMERA_HALF_FOV_DEG, CAMERA_HORIZONTAL_APERTURE)
 
         self.scene.wrist_cam = TiledCameraCfg(
             prim_path="{ENV_REGEX_NS}/Robot/left_link6/wrist_cam",

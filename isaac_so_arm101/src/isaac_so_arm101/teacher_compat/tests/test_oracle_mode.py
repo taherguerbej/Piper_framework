@@ -79,9 +79,35 @@ def test_oracle_mode_defaults_to_false_specifically():
 # --- the controls cannot reach training -------------------------------------
 
 
+#: The ONE training config allowed to set these, and why.
+#:
+#: STAGE0_MODULAR_SPEC_2026-08-24.md §5.7 (D4) REQUIRES `force_visible=True` together with
+#: the burst chain for the v5-R reacher: "availability must not be a function of where the
+#: scripted left arm points, or the reward becomes non-stationary in left-arm behaviour and
+#: the coupling is rebuilt inside the objective."
+#:
+#: Every clause of this module's original rationale was written about v3 and none of it
+#: holds for v5-R:
+#:   * "the estimate would stop going stale" — it does not. The burst chain supplies
+#:     dropout from an independent process and REACHES the 30-step staleness cap, which
+#:     `extra_dropout_prob`'s i.i.d. coin flip provably never can (`dropout.py:8-15`).
+#:   * "the pointing reward would lose its purpose" — v5-R has no pointing reward. Its
+#:     left arm is exogenous and owns nothing.
+#:   * "trained on a perception model that cannot exist on hardware" — the opposite.
+#:     Availability driven by an independent process rather than by left-arm geometry is
+#:     exactly what a separate perception module provides.
+#:
+#: The guard itself is NOT relaxed. The dangerous configuration is `force_visible=True`
+#: with NO dropout — "always available" silently becoming "perfect" — and
+#: `test_force_visible_is_never_enabled_without_dropout` below now asserts against that
+#: directly, for every training config including the exempt one. That is a stronger
+#: statement than the blanket ban it replaces.
+_V5R_EXEMPT = _TRAINING / "dual_piper_v5r_env_cfg.py"
+
+
 @pytest.mark.parametrize("param", sorted(EVAL_ONLY_PARAMS))
 def test_no_training_config_sets_the_eval_only_parameters(param):
-    """The architectural guarantee: no env cfg — training or PLAY — may enable these.
+    """No env cfg — training or PLAY — may enable these, except v5-R (see `_V5R_EXEMPT`).
 
     The estimator's own module is excluded because it is where the parameter is
     *declared*; everything else under training/ would be enabling it.
@@ -89,7 +115,7 @@ def test_no_training_config_sets_the_eval_only_parameters(param):
     offenders = [
         py
         for py in _TRAINING.rglob("*.py")
-        if py != _ESTIMATOR and param in py.read_text()
+        if py not in (_ESTIMATOR, _V5R_EXEMPT) and param in py.read_text()
     ]
     assert not offenders, (
         f"'{param}' is an evaluation-only control and must never appear in a training config; "
@@ -99,7 +125,42 @@ def test_no_training_config_sets_the_eval_only_parameters(param):
 
 def test_the_estimator_is_the_only_place_in_training_that_mentions_oracle_mode():
     hits = [py for py in _TRAINING.rglob("*.py") if "force_visible" in py.read_text()]
-    assert hits == [_ESTIMATOR], f"force_visible should be declared once, in the estimator; found {hits}"
+    assert hits == [_ESTIMATOR, _V5R_EXEMPT] or hits == [_V5R_EXEMPT, _ESTIMATOR], (
+        f"force_visible may appear only in the estimator and the v5-R cfg; found {hits}"
+    )
+
+
+def test_force_visible_is_never_enabled_without_dropout():
+    """The invariant that actually matters, asserted for EVERY training config.
+
+    `force_visible=True` makes the estimate always AVAILABLE. Combined with a dropout
+    process it is a contract-level availability model (§5.7 D4). Without one it is
+    PERFECT perception, which no hardware can supply and which would quietly delete the
+    staleness regime a policy is supposed to learn to tolerate. This is the failure the
+    blanket ban was really protecting against, and unlike the ban it stays true as more
+    modules are added.
+    """
+    for py in _TRAINING.rglob("*.py"):
+        if py == _ESTIMATOR:
+            continue
+        text = py.read_text()
+        if "force_visible" not in text:
+            continue
+        tree = ast.parse(text, filename=str(py))
+        enabled = any(
+            isinstance(n, ast.Constant) and n.value is True
+            for d in ast.walk(tree)
+            if isinstance(d, ast.Dict)
+            for k, v in zip(d.keys, d.values)
+            if isinstance(k, ast.Constant) and k.value == "force_visible"
+            for n in [v]
+        )
+        if not enabled:
+            continue
+        assert "burst_mean_visible_steps" in text and "burst_mean_occluded_steps" in text, (
+            f"{py} enables force_visible without a burst-dropout process: that is not an "
+            f"availability contract, it is perfect perception"
+        )
 
 
 # --- oracle mode changes the visibility flag and nothing else ---------------

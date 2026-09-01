@@ -97,3 +97,51 @@ def test_cv2_connected_component_centroids_are_index_based_like_nonzero():
     vs, us = np.nonzero(m)
     assert np.allclose([cent[i][0], cent[i][1]], [us.mean(), vs.mean()], atol=1e-9)
     assert np.allclose([cent[i][0] + 0.5, cent[i][1] + 0.5], [cu, cv_], atol=1e-9)
+
+
+# --------------------------------------------------------------------------------------
+# P3 (2026-08-30): the dataset labeller is the fifth site and gets the same treatment.
+# Contract test 10 -- "reverting to index-mean puts a constant 0.707 px = ~6.6 mm bias at
+# 0.5 m into every label".
+# --------------------------------------------------------------------------------------
+
+BASELINE_EST = Path(__file__).resolve().parents[1] / "baseline_estimate.py"
+
+
+def test_baseline_estimate_detector_applies_the_plus_half():
+    """Site D -- the label generator's recovery path."""
+    src = _fn_source(BASELINE_EST, "detect_red_blob")
+    assert "us.mean()) + 0.5" in src and "vs.mean()) + 0.5" in src, (
+        "baseline_estimate.detect_red_blob() must convert index-mean to pixel-centre "
+        "coordinates by adding 0.5 to both axes")
+
+
+def test_label_projection_round_trips_a_disk_centroid_to_its_own_centre():
+    """The behavioural half of site D: a synthetic sphere rendered dead-centre must have its
+    detected centroid land on `(cx, cy)` exactly, and `project()` must agree.
+
+    This is the test that would have caught the defect without anyone knowing to look for it:
+    it compares the DETECTED centroid against the PROJECTED truth, in one place.
+    """
+    from isaac_so_arm101.perception import baseline_estimate, geometry, labels, synthetic
+
+    K = labels.default_intrinsics()
+    centre = np.array([0.0, 0.0, 0.5])
+    render = synthetic.render_sphere_view(synthetic.Sphere(centre, 0.025), K)
+    det = baseline_estimate.detect_red_blob(render.rgb, render.depth)
+    uv_true = geometry.project(centre, K)
+    assert np.allclose(uv_true, [K[0, 2], K[1, 2]], atol=1e-12)
+    assert np.allclose(det.uv, uv_true, atol=1e-9), (det.uv, uv_true)
+    # And the defect, injected: dropping the +0.5 moves it exactly half a pixel on both axes.
+    vs, us = np.nonzero(det.mask)
+    assert np.allclose((us.mean(), vs.mean()), (uv_true[0] - 0.5, uv_true[1] - 0.5), atol=1e-9)
+
+
+def test_depth_reduce_core_disk_is_measured_in_pixel_centre_coordinates():
+    """The reduction neighbourhood is a disk around `uv`; if it were built from raw indices
+    it would sit half a pixel up-left of the centroid and bias the tap on both axes."""
+    from isaac_so_arm101.perception import depth_reduce
+
+    src = _fn_source(depth_reduce.__file__ and Path(depth_reduce.__file__), "reduce_depth")
+    assert "xx + 0.5 - u" in src and "yy + 0.5 - v" in src, (
+        "depth_reduce.reduce_depth() must measure the core neighbourhood from pixel CENTRES")

@@ -209,3 +209,185 @@ def sample_camera_marker_pose(
         f"sample_camera_marker_pose: failed to find an in-frame pose in {max_attempts} attempts "
         f"(marker_size_m={marker_size_m}, image_size={image_size}, dist=[{min_dist_m}, {max_dist_m}])"
     )
+
+
+# ===========================================================================
+# Sphere scene rendering -- added 2026-08-30 for P3.
+#
+# The module above renders a PLANAR ArUco marker by homography, which is the right tool for
+# the deployed estimator's own target but is the wrong shape for the P3 dataset: the sim
+# target is the 25 mm red sphere (`dual_piper_vision_env_cfg.TARGET_MARKER_RADIUS`), and
+# P2 cleanup §3 showed the two shapes sit at OPPOSITE ends of the depth-reduction error
+# family (implied KAPPA 0.92 for the sphere, 0.00 for any planar front face). Testing a
+# sphere label chain on a plane would exercise the easy case only.
+#
+# Analytic ray/sphere intersection, so `depth` is exact: no rasterisation, no z-buffer
+# quantisation, no anti-aliasing. That is deliberate -- it makes the round-trip test measure
+# the LABEL CHAIN (frames, conventions, reduction) rather than renderer noise. It is also the
+# limitation: this path does NOT exercise Isaac's renderer, PhysX, shading, or the
+# `distance_to_image_plane` annotator, so it cannot catch a defect that lives there.
+# ===========================================================================
+
+BACKGROUND_RGB: tuple[int, int, int] = (200, 200, 200)
+
+
+@dataclass(frozen=True)
+class Sphere:
+    """A sphere in the OPTICAL frame: centre (3,) metres, radius metres, linear RGB colour."""
+
+    centre_cam: np.ndarray
+    radius_m: float
+    color: tuple[float, float, float] = (1.0, 0.05, 0.05)  # == TARGET_MARKER_COLOR
+
+
+@dataclass(frozen=True)
+class SphereRender:
+    """One rendered frame plus the two masks `visible_fraction` is the ratio of."""
+
+    rgb: np.ndarray            # (H, W, 3) uint8
+    depth: np.ndarray          # (H, W) float32 metres, distance_to_image_plane; NaN = no return
+    target_mask: np.ndarray    # (H, W) bool -- target is the NEAREST surface at this pixel
+    visible_fraction: float    # in-image unoccluded target pixels / full unoccluded footprint
+    n_visible_px: int
+    n_footprint_px: int        # the denominator, counted over an EXTENDED grid (see below)
+
+
+def _sphere_depth_on_grid(
+    sphere: Sphere, uu: np.ndarray, vv: np.ndarray, K: np.ndarray
+) -> tuple[np.ndarray, np.ndarray]:
+    """Near-surface `distance_to_image_plane` and hit mask for one sphere over a pixel grid.
+
+    `uu`/`vv` are pixel-CENTRE coordinates (`index + 0.5`), matching `geometry.project`'s
+    convention. Ray direction is `((u-cx)/fx, (v-cy)/fy, 1)` -- unnormalised, so the ray
+    parameter `t` IS the z coordinate, i.e. distance to the image PLANE and not ray length.
+    Feeding ray length to `geometry.backproject` would inflate error with off-axis angle;
+    the sweep names this as the single most likely silent bug in the whole study.
+    """
+    fx, fy = K[0, 0], K[1, 1]
+    cx, cy = K[0, 2], K[1, 2]
+    dx = (uu - cx) / fx
+    dy = (vv - cy) / fy
+    dz = np.ones_like(dx)
+    c = np.asarray(sphere.centre_cam, dtype=np.float64)
+    r = float(sphere.radius_m)
+
+    dd = dx * dx + dy * dy + dz * dz
+    dc = dx * c[0] + dy * c[1] + dz * c[2]
+    cc = float(c @ c) - r * r
+    disc = dc * dc - dd * cc
+    hit = disc > 0.0
+    t = np.full(uu.shape, np.nan, dtype=np.float64)
+    sq = np.sqrt(np.where(hit, disc, 0.0))
+    t_near = (dc - sq) / dd
+    hit &= t_near > 0.0
+    t[hit] = t_near[hit]
+    return t, hit
+
+
+def _shade(sphere: Sphere, t: np.ndarray, hit: np.ndarray, uu, vv, K) -> np.ndarray:
+    """Lambert shading with the light at the lens -- enough structure that the deployed red
+    threshold (`r > max(g,b) + 10 and r > 60`) behaves as it does on the sim render."""
+    fx, fy = K[0, 0], K[1, 1]
+    cx, cy = K[0, 2], K[1, 2]
+    d = np.stack([(uu - cx) / fx, (vv - cy) / fy, np.ones_like(uu)], axis=-1)
+    p = d * t[..., None]
+    n = p - np.asarray(sphere.centre_cam, dtype=np.float64)
+    n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-12)
+    view = -d / np.maximum(np.linalg.norm(d, axis=-1, keepdims=True), 1e-12)
+    lam = np.clip(np.sum(n * view, axis=-1), 0.0, 1.0)
+    shade = 0.35 + 0.65 * lam
+    rgb = np.zeros(t.shape + (3,), dtype=np.float64)
+    for i, ch in enumerate(sphere.color):
+        rgb[..., i] = np.where(hit, np.clip(ch * shade, 0.0, 1.0) * 255.0, 0.0)
+    return rgb
+
+
+def render_sphere_view(
+    target: Sphere,
+    K: np.ndarray,
+    image_size: tuple[int, int] = (112, 154),
+    occluders: tuple[Sphere, ...] = (),
+    background_rgb: tuple[int, int, int] = BACKGROUND_RGB,
+    max_footprint_pad_px: int = 512,
+) -> SphereRender:
+    """Render `target` (and any `occluders`) analytically. `image_size` is (H, W).
+
+    `visible_fraction` is contract §5.2 method (a), MASK COVERAGE: in-image pixels where the
+    target is the nearest surface, divided by the pixel count the same pose would give with
+    every occluder removed AND with no image boundary. The denominator is counted over a grid
+    EXTENDED to the target's projected bounding box, which is what makes edge-of-frame
+    clipping fall out of the same quantity as occlusion -- a target half outside the frame
+    scores ~0.5 with no special case, and HIDDEN then covers "outside the frustum", "fully
+    occluded" and "clipped away" through one mechanism.
+
+    `depth` is NaN where no surface is hit, never 0.0: 0.0 is a legal depth reading in a
+    clipped range and must not double as "no return".
+    """
+    H, W = int(image_size[0]), int(image_size[1])
+
+    # --- in-image pass -----------------------------------------------------------------
+    vv, uu = np.mgrid[0:H, 0:W]
+    uu = uu + 0.5
+    vv = vv + 0.5
+    t_t, hit_t = _sphere_depth_on_grid(target, uu, vv, K)
+
+    depth = np.where(hit_t, t_t, np.nan)
+    rgb = np.zeros((H, W, 3), dtype=np.float64)
+    rgb[:] = np.asarray(background_rgb, dtype=np.float64)
+    shaded = _shade(target, t_t, hit_t, uu, vv, K)
+    rgb[hit_t] = shaded[hit_t]
+    nearest_is_target = hit_t.copy()
+
+    for occ in occluders:
+        t_o, hit_o = _sphere_depth_on_grid(occ, uu, vv, K)
+        in_front = hit_o & (~hit_t | (t_o < t_t))
+        if in_front.any():
+            occ_rgb = _shade(occ, t_o, hit_o, uu, vv, K)
+            rgb[in_front] = occ_rgb[in_front]
+            depth = np.where(in_front, t_o, depth)
+            nearest_is_target &= ~in_front
+
+    # --- denominator: the target's FULL unoccluded footprint, image bounds ignored -------
+    n_footprint = _footprint_px(target, K, H, W, max_footprint_pad_px)
+    n_visible = int(nearest_is_target.sum())
+    vf = float(n_visible / n_footprint) if n_footprint else 0.0
+
+    return SphereRender(
+        rgb=np.clip(rgb, 0, 255).astype(np.uint8),
+        depth=depth.astype(np.float32),
+        target_mask=nearest_is_target,
+        visible_fraction=min(vf, 1.0),
+        n_visible_px=n_visible,
+        n_footprint_px=int(n_footprint),
+    )
+
+
+def _footprint_px(target: Sphere, K: np.ndarray, H: int, W: int, max_pad: int) -> int:
+    """Unoccluded projected pixel count of `target`, counted past the image boundary.
+
+    The grid is extended to the sphere's projected bounding box (its silhouette is a conic,
+    so a box built from the centre projection plus the angular radius bounds it), capped at
+    `max_pad` px so a near-degenerate pose cannot allocate an unbounded array.
+    """
+    c = np.asarray(target.centre_cam, dtype=np.float64)
+    z = float(c[2])
+    r = float(target.radius_m)
+    if z <= r:  # centre at or behind the pupil, or the pupil inside the sphere
+        return 0
+    fx, fy = K[0, 0], K[1, 1]
+    cx, cy = K[0, 2], K[1, 2]
+    u0, v0 = c[0] / z * fx + cx, c[1] / z * fy + cy
+    # Angular radius -> a conservative pixel half-extent at the centre's depth.
+    ru = fx * r / max(z - r, 1e-6)
+    rv = fy * r / max(z - r, 1e-6)
+    u_lo = int(np.floor(min(0.0, u0 - ru - 2)))
+    u_hi = int(np.ceil(max(float(W), u0 + ru + 2)))
+    v_lo = int(np.floor(min(0.0, v0 - rv - 2)))
+    v_hi = int(np.ceil(max(float(H), v0 + rv + 2)))
+    u_lo, v_lo = max(u_lo, -max_pad), max(v_lo, -max_pad)
+    u_hi, v_hi = min(u_hi, W + max_pad), min(v_hi, H + max_pad)
+    if u_hi <= u_lo or v_hi <= v_lo:
+        return 0
+    vv, uu = np.mgrid[v_lo:v_hi, u_lo:u_hi]
+    _, hit = _sphere_depth_on_grid(target, uu + 0.5, vv + 0.5, K)
+    return int(hit.sum())

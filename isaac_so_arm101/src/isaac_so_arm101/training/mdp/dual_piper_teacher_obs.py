@@ -26,6 +26,29 @@ if TYPE_CHECKING:
     from isaaclab.managers import ObservationTermCfg
 
 
+#: THE POLICY VISIBILITY CONE -- a circular threshold on the angle between the optical +Z
+#: axis and the ray to the target. **This is NOT the camera's optical field.**
+#:
+#: SPLIT FROM `HALF_FOV_DEG` ON 2026-09-01, VALUE DELIBERATELY UNCHANGED. Until then, one
+#: name carried two different quantities: this cone, and the camera's actual horizontal
+#: half-field. They were equal at 55.0 by coincidence of history, and a test pinned them to
+#: each other. When the camera field was corrected to 52.640 deg (derived from the real
+#: ZED's `fx = 183.23` -- see `HANDOFF_STEP10`), moving both together would have silently
+#: redefined the reward `v5-S` was trained with. So they were split and only the camera moved.
+#:
+#: DO NOT CHANGE THIS VALUE without re-deriving `v5-S`'s gate. `model_399` was trained with
+#: this cone in `left_camera_pointing_cone`, and its adopted standard -- static in-view
+#: 0.7786, overall 1.0379 (`HANDOFF_stage3h_v5s_standard_2026-08-29.md`) -- is DEFINED
+#: against 55.0. Changing it does not merely re-measure the checkpoint, it makes the
+#: published gate numbers incomparable.
+#:
+#: It also would not fix the thing it looks like it should fix: the cone is CIRCULAR and the
+#: sensor is 16:9, so only ~75% of the cone's solid angle is inside the real image and the
+#: shortfall is almost entirely VERTICAL (`dual_piper_v5s_obs`). Matching this angle to the
+#: horizontal half-field narrows the circle slightly and leaves the vertical gap untouched.
+POINTING_CONE_HALF_FOV_DEG: float = 55.0
+
+
 # ---------------------------------------------------------------------------
 # Shared helper — compute optical-frame world pose from a wrist link + offset.
 # ---------------------------------------------------------------------------
@@ -236,7 +259,7 @@ class estimated_target_position(ManagerTermBase):
         body_name: str = "left_link6",
         offset_pos: tuple[float, float, float] = (0.0, 0.0, 0.0),
         offset_quat: tuple[float, float, float, float] = (1.0, 0.0, 0.0, 0.0),
-        half_fov_deg: float = 55.0,
+        half_fov_deg: float = POINTING_CONE_HALF_FOV_DEG,
         noise_std: float = 0.01,
         bias_mag: float = 0.01,
         extra_dropout_prob: float = 0.0,
@@ -268,11 +291,17 @@ class estimated_target_position(ManagerTermBase):
         to_target = to_target / to_target.norm(dim=-1, keepdim=True).clamp(min=1e-6)
         cos_angle = (forward_w * to_target).sum(dim=-1)
         visible = cos_angle > math.cos(math.radians(half_fov_deg))
-        # force_visible: EVALUATION-ONLY control (default OFF, never used in training).
-        # Bypasses the geometric cone so the estimate stays fresh no matter where the
-        # camera points, which is what lets an experiment vary the left arm while
-        # holding estimate quality fixed. Noise, bias and the 1-step delay all still
-        # apply — this makes the estimate always-available, not perfect.
+        # force_visible: bypasses the geometric cone so the estimate stays fresh no
+        # matter where the camera points, which is what lets an experiment vary the left
+        # arm while holding estimate quality fixed. Noise, bias and the 1-step delay all
+        # still apply — this makes the estimate always-available, not perfect.
+        #
+        # Default OFF. It was introduced as an evaluation-only control for P0.2, but
+        # STAGE 1 / v5-R sets it in TRAINING on purpose (§5.7 / D4): paired with the
+        # burst chain below it makes estimate availability a function of an independent
+        # process instead of where the scripted left arm happens to point. Without that,
+        # the reaching reward is non-stationary in left-arm behaviour and the coupling
+        # the modular split exists to remove is rebuilt inside the objective.
         if force_visible:
             visible = torch.ones_like(visible)
         if extra_dropout_prob > 0.0:
@@ -363,7 +392,7 @@ def left_camera_pointing_cone(
     offset_pos: tuple[float, float, float],
     offset_quat: tuple[float, float, float, float],
     command_name: str = "right_ee_pose",
-    half_fov_deg: float = 55.0,
+    half_fov_deg: float = POINTING_CONE_HALF_FOV_DEG,
     asset_cfg: SceneEntityCfg = SceneEntityCfg("robot"),
 ) -> torch.Tensor:
     """Soft-cone reward for camera-arm pointing at the target.

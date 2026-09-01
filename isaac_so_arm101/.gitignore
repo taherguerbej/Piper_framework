@@ -51,3 +51,12 @@ logs/
 
 # Pre-Trained Checkpoints
 /.pretrained_checkpoints/
+# ── Generated dataset payloads (2026-09-01) ──────────────────────────────
+# The P3/P3.5 image+depth arrays. Regenerable in ~5 min per run from the
+# scripts and the seed, both of which ARE committed, and ~40 MB per handful
+# of runs. Their report.json / manifest.csv / overlays / run.log ARE tracked,
+# because those are the evidence the handoffs cite; only the pixel payload is
+# excluded. `p05_results/prereg_predicted_floor.csv` is deliberately NOT
+# ignored -- test_p05_resolution_geometry.py reads it as a frozen
+# pre-registration and skips without it.
+*.npz

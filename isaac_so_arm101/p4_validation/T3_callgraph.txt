@@ -1,0 +1,25 @@
+REACHABLE CALL GRAPH from labels.make_label (in-package functions only):
+  module geometry:  invert_transform, project, transform_point
+  module labels:  classify_regime, in_frustum, make_label, point_cam_from_world, position_weight
+
+  8 functions across 2 modules
+  edges:
+    labels.in_frustum  ->  geometry.project
+    labels.make_label  ->  geometry.project
+    labels.make_label  ->  labels.classify_regime
+    labels.make_label  ->  labels.in_frustum
+    labels.make_label  ->  labels.point_cam_from_world
+    labels.make_label  ->  labels.position_weight
+    labels.point_cam_from_world  ->  geometry.invert_transform
+    labels.point_cam_from_world  ->  geometry.transform_point
+
+  modules under test: ['baseline_estimate', 'depth_reduce', 'detector', 'estimator']
+  reachable from make_label: NONE
+
+  TRANSITIVE IMPORT CLOSURE of labels.py: ['geometry', 'labels']
+  forbidden modules in the closure: NONE
+  -> labels.py cannot reach the reduction path even at IMPORT time, so no
+     reduction choice can be observed by any code that composes a label.
+
+  WHICH modules DO import the reduction path (the reverse direction):
+    baseline_estimate -> ['depth_reduce']

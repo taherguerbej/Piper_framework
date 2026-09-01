@@ -378,9 +378,11 @@
     <parent link="zed_right_camera_frame"/>
     <child link="zed_right_camera_frame_optical"/>
   </joint>
+  <!-- Pitch -90 deg about the ZED's long (baseline) axis; see the same joint in
+       robots/dual_piper/dual_piper.urdf for the full rationale. Applied 2026-08-14. -->
   <joint name="zed_mount_joint" type="fixed">
     <parent link="link6"/>
     <child link="zed_camera_link"/>
-    <origin rpy="0 0 0.7854" xyz="-0.03 -0.03 0.045"/>
+    <origin rpy="0 -1.5708 0.7854" xyz="-0.03 -0.03 0.045"/>
   </joint>
 </robot>

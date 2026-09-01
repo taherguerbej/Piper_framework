@@ -1,0 +1,8 @@
+802c802
+< scene.wrist_cam.height	70
+---
+> scene.wrist_cam.height	112
+836c836
+< scene.wrist_cam.width	98
+---
+> scene.wrist_cam.width	154

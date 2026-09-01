@@ -1,0 +1,14 @@
+max|dK| exact            = 8.505770e-07
+formatted as P3.5 does   = 0.00000   (p3_isaac_replication.py:484 uses {dK:.5f})
+P3.5 contract gate       = dK > 0.05 -> ABORT   (line 485). 8.51e-07 passes by 58784x
+
+float32 ULP at fx=53.916 = 3.814697e-06
+residual / 1 ULP         = 0.223  -> BELOW one float32 ULP
+K_live cast to float32   == K_expect cast to float32 : True
+
+-> The residual is the float32 GPU readback of a float64 analytic value.
+   It is NOT a resolution mismatch. Under the repo's own convention this is 0.00000.
+
+CONTROL, unchanged tree @98x70: max|dK| = 28.00000  (fx 34.3102 vs 53.9160)
+   -> 560x OVER the P3.5 abort threshold. The instrument is sensitive;
+      the 98x70 vs 154x112 split is REAL and would have aborted p3_isaac_replication.

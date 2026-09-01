@@ -1,0 +1,14 @@
+=== cfg=v5s : 764 leaves, 0 differing lines ===
+
+=== cfg=v5r : 852 leaves, 0 differing lines ===
+
+=== cfg=vision : 922 leaves, 4 differing lines ===
+802c802
+< scene.wrist_cam.height	70
+---
+> scene.wrist_cam.height	112
+836c836
+< scene.wrist_cam.width	98
+---
+> scene.wrist_cam.width	154
+

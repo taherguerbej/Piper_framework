@@ -1,0 +1,182 @@
+[
+  {
+    "file": "00_PARTIAL_r0.87m.png",
+    "regime": "PARTIAL",
+    "point_cam": [
+      -0.46704,
+      0.01027,
+      0.73698
+    ],
+    "uv_star": [
+      62.302,
+      64.093
+    ],
+    "visible_fraction": 0.4231,
+    "position_weight": 0.4231
+  },
+  {
+    "file": "01_CLEAR_r0.35m.png",
+    "regime": "CLEAR",
+    "point_cam": [
+      0.18797,
+      0.00613,
+      0.28975
+    ],
+    "uv_star": [
+      162.876,
+      64.659
+    ],
+    "visible_fraction": 1.0,
+    "position_weight": 1.0
+  },
+  {
+    "file": "02_CLEAR_r0.69m.png",
+    "regime": "CLEAR",
+    "point_cam": [
+      0.44338,
+      -0.20255,
+      0.49098
+    ],
+    "uv_star": [
+      182.821,
+      30.648
+    ],
+    "visible_fraction": 1.0,
+    "position_weight": 1.0
+  },
+  {
+    "file": "03_CLEAR_r0.30m.png",
+    "regime": "CLEAR",
+    "point_cam": [
+      0.02618,
+      0.00753,
+      0.30176
+    ],
+    "uv_star": [
+      118.803,
+      64.957
+    ],
+    "visible_fraction": 1.0,
+    "position_weight": 1.0
+  },
+  {
+    "file": "04_CLEAR_r0.52m.png",
+    "regime": "CLEAR",
+    "point_cam": [
+      0.05563,
+      -0.00687,
+      0.51998
+    ],
+    "uv_star": [
+      120.39,
+      61.963
+    ],
+    "visible_fraction": 1.0,
+    "position_weight": 1.0
+  },
+  {
+    "file": "05_PARTIAL_r0.52m.png",
+    "regime": "PARTIAL",
+    "point_cam": [
+      -0.03155,
+      0.03314,
+      0.51349
+    ],
+    "uv_star": [
+      107.181,
+      68.061
+    ],
+    "visible_fraction": 0.6939,
+    "position_weight": 0.6939
+  },
+  {
+    "file": "06_CLEAR_r0.51m.png",
+    "regime": "CLEAR",
+    "point_cam": [
+      0.05934,
+      -0.16544,
+      0.48325
+    ],
+    "uv_star": [
+      121.631,
+      36.152
+    ],
+    "visible_fraction": 1.0,
+    "position_weight": 1.0
+  },
+  {
+    "file": "07_CLEAR_r0.78m.png",
+    "regime": "CLEAR",
+    "point_cam": [
+      0.05884,
+      -0.26445,
+      0.73194
+    ],
+    "uv_star": [
+      118.304,
+      34.666
+    ],
+    "visible_fraction": 1.0,
+    "position_weight": 1.0
+  },
+  {
+    "file": "08_CLEAR_r1.14m.png",
+    "regime": "CLEAR",
+    "point_cam": [
+      -0.80872,
+      -0.27862,
+      0.75288
+    ],
+    "uv_star": [
+      27.759,
+      33.977
+    ],
+    "visible_fraction": 1.0,
+    "position_weight": 1.0
+  },
+  {
+    "file": "09_CLEAR_r0.32m.png",
+    "regime": "CLEAR",
+    "point_cam": [
+      0.03423,
+      -0.10912,
+      0.30149
+    ],
+    "uv_star": [
+      120.903,
+      34.616
+    ],
+    "visible_fraction": 1.0,
+    "position_weight": 1.0
+  },
+  {
+    "file": "10_CLEAR_r1.07m.png",
+    "regime": "CLEAR",
+    "point_cam": [
+      0.70326,
+      0.28533,
+      0.76059
+    ],
+    "uv_star": [
+      184.512,
+      92.42
+    ],
+    "visible_fraction": 1.0,
+    "position_weight": 1.0
+  },
+  {
+    "file": "11_PARTIAL_r0.43m.png",
+    "regime": "PARTIAL",
+    "point_cam": [
+      0.30374,
+      0.10182,
+      0.28922
+    ],
+    "uv_star": [
+      194.361,
+      90.61
+    ],
+    "visible_fraction": 0.6728,
+    "position_weight": 0.6728
+  }
+]

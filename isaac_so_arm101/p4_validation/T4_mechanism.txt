@@ -1,0 +1,45 @@
+============================================================================================
+TEST 4 MECHANISM — is the bearing error set by FOOTPRINT, or by the ANGULAR SIZE OF A PIXEL?
+============================================================================================
+  n = 240 detected frames, spanning n_mask 2-82 and two f_px.
+
+  HANDOFF 4.1 (footprint model) REQUIRES: bearing_px grows as n_mask shrinks
+                                          => rho(n_mask, bearing_px) < 0, significant
+    MEASURED rho(n_mask, bearing_px) = -0.129   p = 0.045
+    -> CONSISTENT with 4.1
+
+  The centroid error in PIXELS, per cell (4.1 needs this to vary; it barely does):
+    cell                      n_mask  bearing_px
+    154x112 5cm @0.3m           68.0       0.161
+    154x112 3cm @0.3m           24.5       0.109
+    154x112 5cm @0.5m           25.5       0.116
+    154x112 3cm @0.5m            9.0       0.149
+    92x67 5cm @0.3m             24.5       0.166
+    92x67 3cm @0.3m              9.0       0.137
+    92x67 5cm @0.5m              8.5       0.113
+    92x67 3cm @0.5m              3.0       0.174
+
+    across 8 cells: bearing_px ranges 0.109-0.174 px (1.60x)
+    the SAME frames in mm:          0.66-3.05 mm (4.62x)
+
+  READ: n_mask varies 41x across these cells and the pixel-domain centroid error
+  varies only 1.60x, with no significant footprint trend. Nearly all of the
+  4.62x spread in mm is the Z/f_px conversion, not the footprint.
+
+  CONSEQUENCE for 4.1: sphere size and resolution BOTH move footprint, but only
+  resolution moves f_px. That is the term the equivalence omits, and it is why the two
+  matched-footprint cells did not match. They are not the same knob.
+
+  ------------------------------------------------------------------------------------
+  CORRECTION TO THE AUTO-PRINTED VERDICT LINE ABOVE, so it is not read as more than it is
+  ------------------------------------------------------------------------------------
+  rho = -0.129, p = 0.045 is directionally what 4.1 predicts and it is (marginally)
+  significant, so the honest statement is NOT "4.1's footprint term does not exist".
+  It is: **the footprint term exists but is an order of magnitude too small to carry
+  4.1's prediction.** A 41x change in n_mask moves the pixel-domain centroid error by
+  1.60x. 4.1 needs that term to explain the whole 2.00 -> 2.89 mm degradation; it cannot.
+
+  So both readings are partly right, and the decision-relevant split is:
+    * 4.1 is RIGHT that footprint matters and that smaller is (slightly) worse.
+    * 4.1 is WRONG that footprint is SUFFICIENT -- i.e. wrong in the specific claim the
+      plan leans on, the size<->resolution EQUIVALENCE, which requires f_px to be absent.

@@ -378,9 +378,16 @@
     <parent link="zed_right_camera_frame"/>
     <child link="zed_right_camera_frame_optical"/>
   </joint>
+  <!-- Pitch -90 deg about the ZED's long (baseline) axis. This is the value
+       HANDOFF_phase2_zed_renderer.md section 1 says was "the correct flip"; it was
+       documented there but never actually written to this file. Applied 2026-08-14.
+       NOTE: zed_smoke.py's recorded ground-truth poses in that handoff predate the
+       flip and are now stale - re-run it to recapture them. The 5 ZED-bar collision
+       spheres on link6 are NOT affected: they run along the baseline axis, and this
+       pitch is about that same axis. -->
   <joint name="zed_mount_joint" type="fixed">
     <parent link="link6"/>
     <child link="zed_camera_link"/>
-    <origin rpy="0 0 0.7854" xyz="-0.03 -0.03 0.045"/>
+    <origin rpy="0 -1.5708 0.7854" xyz="-0.03 -0.03 0.045"/>
   </joint>
 </robot>

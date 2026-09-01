@@ -167,7 +167,7 @@ class ObservationsCfg:
                 "body_name": "left_link6",
                 "offset_pos": ZED_OPTICAL_OFFSET_POS,
                 "offset_quat": ZED_OPTICAL_OFFSET_QUAT,
-                "half_fov_deg": 55.0,
+                "half_fov_deg": teacher_mdp.POINTING_CONE_HALF_FOV_DEG,  # 55.0, unchanged; renamed 2026-09-01 so the camera field could move alone
                 "noise_std": 0.01,
                 "bias_mag": 0.01,
                 "ee_body_name": "right_link6",
@@ -257,7 +257,7 @@ class RewardsCfg:
             "offset_pos": ZED_OPTICAL_OFFSET_POS,
             "offset_quat": ZED_OPTICAL_OFFSET_QUAT,
             "command_name": "right_ee_pose",
-            "half_fov_deg": 55.0,
+            "half_fov_deg": teacher_mdp.POINTING_CONE_HALF_FOV_DEG,  # 55.0, unchanged; renamed 2026-09-01 so the camera field could move alone
         },
     )
     inter_arm_collision_penalty = RewTerm(
