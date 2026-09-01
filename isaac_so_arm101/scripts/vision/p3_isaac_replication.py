@@ -794,12 +794,29 @@ def report(out, rows, frames, K, census_by_mode, housing_modes,
         print("no frames produced")
         return 1
     eps = sorted({r["episode_id"] for r in rows})
-    perm = np.random.default_rng(args_cli.seed + 1).permutation(len(eps))
-    n_tr, n_va = int(0.8 * len(eps)), int(0.1 * len(eps))
-    split_of = {eps[j]: ("train" if i < n_tr else "val" if i < n_tr + n_va else "test")
+    # --- OOD carve-out (STEP15 §3), before the 80/10/10 ------------------------------
+    # One settled posture per episode means horizon roll is constant within an episode,
+    # so a roll band is a clean episode-level VIEWPOINT holdout -- the axis STAGE0 §4.6's
+    # ">2x OOD error = memorised viewpoints" trigger wants. Band [+120, +156) deg, ~10 %
+    # of the circle under the (measured) near-uniform roll. Runs whose episodes never
+    # land in the band (small n) degrade gracefully to the old 80/10/10 over everything.
+    roll_of = {}
+    for r in rows:
+        roll_of.setdefault(r["episode_id"], float(r["horizon_roll_deg"]))
+    ood_eps = {e for e in eps if 120.0 <= roll_of[e] < 156.0}
+    rest = [e for e in eps if e not in ood_eps]
+    perm = np.random.default_rng(args_cli.seed + 1).permutation(len(rest))
+    n_tr, n_va = int(0.8 * len(rest)), int(0.1 * len(rest))
+    split_of = {rest[j]: ("train" if i < n_tr else "val" if i < n_tr + n_va else "test")
                 for i, j in enumerate(perm)}
+    split_of.update({e: "ood" for e in ood_eps})
+    assert set(split_of) == set(eps), "split must cover every episode exactly once"
     for r in rows:
         r["split"] = split_of[r["episode_id"]]
+    from collections import Counter as _Counter
+    _sc = _Counter(r["split"] for r in rows)
+    print(f"  SPLITS (by episode; ood = settled roll in [+120,+156) deg): "
+          + "  ".join(f"{k} {_sc.get(k, 0)}" for k in ("train", "val", "test", "ood")))
 
     np.savez_compressed(
         out / "isaac_smoke.npz",
@@ -814,6 +831,7 @@ def report(out, rows, frames, K, census_by_mode, housing_modes,
         T_world_optical=np.stack([f["T"] for f in frames]).astype(np.float32),
         left_q=np.stack([f["q"] for f in frames]).astype(np.float32),
         episode_id=np.array([f["episode_id"] for f in frames], dtype=np.int32),
+        split=np.array([split_of[f["episode_id"]] for f in frames]),
         K=K.astype(np.float32),
     )
     keys = sorted({k for r in rows for k in r})

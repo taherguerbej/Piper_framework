@@ -75,6 +75,7 @@ from isaaclab_rl.rsl_rl import RslRlVecEnvWrapper  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 import isaac_so_arm101.training  # noqa: E402,F401
 import isaac_so_arm101.training.mdp as mdp  # noqa: E402
+from isaaclab.utils.math import quat_apply, quat_conjugate  # noqa: E402
 from isaac_so_arm101.training.agents.rsl_rl_ppo_cfg import (  # noqa: E402
     DualPiperV5SPPORunnerCfg,
 )
@@ -84,6 +85,7 @@ from isaac_so_arm101.training.dual_piper_teacher_env_cfg import (  # noqa: E402
 )
 from isaac_so_arm101.training.mdp.dual_piper_v5s_obs import (  # noqa: E402
     POINTING_CONE_HALF_FOV_DEG as HALF_FOV_DEG,
+    _optical_frame_world_pose,
     ZED_HALF_FOV_H_DEG,
     ZED_HALF_FOV_V_DEG,
 )
@@ -129,6 +131,17 @@ def run_condition(env, policy, right, label: str, motion: bool, steps: int) -> d
     ri = [robot.body_names.index(b) for b in RIGHT_LINKS]
     anchor0 = right._q_cmd.clone()          # for the paired-ness assertion
 
+    # --- WRIST-ROLL DIAGNOSTIC (added 2026-09-01, READ-ONLY) --------------------------
+    # HANDOFF_STEP9 §4 left open what roll distribution the trained searcher actually
+    # commands. The P3 generator samples the full +-180 deg envelope; if `v5-S` only ever
+    # uses a narrow band, the dataset is being generated off-distribution. Recorded here
+    # rather than in a separate rollout so the answer comes from EXACTLY the rollout the
+    # gate scores. Consumes no RNG and mutates no state -- it only reads buffers that
+    # already exist, so the gate is unaffected.
+    down_w = torch.tensor([0.0, 0.0, -1.0], device=env.device).expand(env.num_envs, 3)
+    rolls, q_left = [], []
+    left_dof = [robot.joint_names.index(f"left_joint{i}") for i in range(1, 7)]
+
     in_view, in_rect, theta_l, acts, dists = [], [], [], [], []
     for t in range(steps):
         a = policy(obs)
@@ -144,6 +157,15 @@ def run_condition(env, policy, right, label: str, motion: bool, steps: int) -> d
             & (p_cam[:, 2] > 0.0)
         )
         theta_l.append(theta.clone())
+        # apparent horizon roll: world-DOWN expressed in the optical frame, measured from
+        # image-down (+Y) toward image-right (+X). Same definition as
+        # p3_isaac_replication._horizon_roll_deg, so the two are directly comparable.
+        _, q_opt = _optical_frame_world_pose(
+            env, body_name=CAM["body_name"], offset_pos=CAM["offset_pos"],
+            offset_quat=CAM["offset_quat"])
+        d_opt = quat_apply(quat_conjugate(q_opt), down_w)
+        rolls.append(torch.rad2deg(torch.atan2(d_opt[:, 0], d_opt[:, 1])))
+        q_left.append(robot.data.joint_pos[:, left_dof].clone())
         acts.append(left.raw_actions.clone())        # APPLIED, post D1's clip
         lp, rp = robot.data.body_pos_w[:, li], robot.data.body_pos_w[:, ri]
         dists.append((lp.unsqueeze(2) - rp.unsqueeze(1)).norm(dim=-1).flatten(1).min(dim=1).values)
@@ -153,7 +175,16 @@ def run_condition(env, policy, right, label: str, motion: bool, steps: int) -> d
     TH = torch.rad2deg(torch.stack(theta_l))
     A = torch.stack(acts)
     D = torch.stack(dists)
+    ROLL = torch.stack(rolls)                       # (T, N) degrees
+    QL = torch.stack(q_left)                        # (T, N, 6) rad
     return {
+        "roll_deg": ROLL.flatten().cpu(),
+        "left_q6_rad": QL[..., 5].flatten().cpu(),
+        # aligned with roll_deg sample-for-sample: (T, N) flattened the same way. These are
+        # what let roll be CONDITIONED on tracking state -- Step 12 reported the aggregate
+        # only, and the P4 roll decision needs the in-view slice (HANDOFF_STEP14 §4).
+        "in_view_bool": V.flatten().cpu() > 0.5,
+        "theta_deg_flat": TH.flatten().cpu(),
         "label": label, "motion": motion,
         "in_view_frac": float(V.mean()),
         "in_rect_frac": float(R.mean()),
@@ -236,7 +267,71 @@ def main() -> None:
     print(f"  RMS |a| per joint  MOVING: "
           + " ".join(f"{v:.3f}" for v in moving["rms_abs_action_per_joint"]))
 
-    result = {"gate": {"ratio": ratio, "bar": 0.95, "passed": bool(passed),
+    # --- WRIST-ROLL DISTRIBUTION (HANDOFF_STEP9 §4), measured on this very rollout -----
+    ROLL_REF_DEG = 45.6          # the settled HOME posture's roll, as measured by
+                                 # p3_isaac_replication at the same mount
+    print("\n" + "=" * 78)
+    print("WRIST-ROLL DISTRIBUTION COMMANDED BY THE POLICY")
+    print("=" * 78)
+    print(f"  reference: settled HOME posture roll = {ROLL_REF_DEG:+.1f} deg; the P3 generator "
+          f"currently samples the FULL +-180 deg envelope")
+    roll_summary = {}
+    for label, res in (("moving", moving), ("static", static)):
+        r = res.pop("roll_deg")
+        q6 = res.pop("left_q6_rad")
+        iv = res.pop("in_view_bool")
+        th = res.pop("theta_deg_flat")
+        dev = ((r - ROLL_REF_DEG + 180.0) % 360.0 - 180.0).abs()
+        qs = torch.tensor([0.05, 0.25, 0.50, 0.75, 0.95])
+        rq = torch.quantile(r.double(), qs.double())
+        dq = torch.quantile(dev.double(), qs.double())
+        roll_summary[label] = {
+            "n": int(r.numel()),
+            "roll_deg_p05": float(rq[0]), "roll_deg_p25": float(rq[1]),
+            "roll_deg_med": float(rq[2]), "roll_deg_p75": float(rq[3]),
+            "roll_deg_p95": float(rq[4]),
+            "roll_deg_min": float(r.min()), "roll_deg_max": float(r.max()),
+            "dev_from_home_med": float(dq[2]), "dev_from_home_p95": float(dq[4]),
+            "dev_from_home_max": float(dev.max()),
+            "frac_beyond_45deg": float((dev > 45.0).float().mean()),
+            "frac_beyond_30deg": float((dev > 30.0).float().mean()),
+            "left_q6_rad_med": float(q6.median()),
+            "left_q6_rad_min": float(q6.min()), "left_q6_rad_max": float(q6.max()),
+        }
+        # --- conditioned on tracking state ------------------------------------------
+        for cname, mask in (("in_view", iv), ("out_of_view", ~iv),
+                            ("tracking_tight_theta_lt_15", th < 15.0)):
+            rm = r[mask]
+            if rm.numel() == 0:
+                roll_summary[label][cname] = None
+                continue
+            dm = ((rm - ROLL_REF_DEG + 180.0) % 360.0 - 180.0).abs()
+            rq = torch.quantile(rm.double(), torch.tensor([0.05, 0.50, 0.95]).double())
+            roll_summary[label][cname] = {
+                "n": int(rm.numel()), "frac_of_samples": float(mask.float().mean()),
+                "roll_p05": float(rq[0]), "roll_med": float(rq[1]), "roll_p95": float(rq[2]),
+                "dev_med": float(dm.median()),
+                "frac_beyond_45": float((dm > 45.0).float().mean()),
+                "frac_beyond_30": float((dm > 30.0).float().mean()),
+            }
+            c = roll_summary[label][cname]
+            print(f"     | {cname:<28} n={c['n']:>7} ({100*c['frac_of_samples']:4.1f}%)  "
+                  f"roll p05/med/p95 {c['roll_p05']:+7.1f}/{c['roll_med']:+7.1f}/"
+                  f"{c['roll_p95']:+7.1f}  dev med {c['dev_med']:5.1f}  "
+                  f">45deg {100*c['frac_beyond_45']:.1f}%")
+        d = roll_summary[label]
+        print(f"  {label.upper():<7} n={d['n']:>8}  roll deg: p05 {d['roll_deg_p05']:+7.1f}  "
+              f"med {d['roll_deg_med']:+7.1f}  p95 {d['roll_deg_p95']:+7.1f}   "
+              f"[min {d['roll_deg_min']:+7.1f}, max {d['roll_deg_max']:+7.1f}]")
+        print(f"  {'':<7} deviation from home: med {d['dev_from_home_med']:5.1f}  "
+              f"p95 {d['dev_from_home_p95']:5.1f}  max {d['dev_from_home_max']:5.1f} deg   "
+              f"|dev|>45deg in {100 * d['frac_beyond_45deg']:.1f}% of samples "
+              f"(>30deg in {100 * d['frac_beyond_30deg']:.1f}%)")
+        print(f"  {'':<7} left_joint6 (rad): min {d['left_q6_rad_min']:+.3f}  "
+              f"med {d['left_q6_rad_med']:+.3f}  max {d['left_q6_rad_max']:+.3f}")
+
+    result = {"roll_distribution": roll_summary,
+              "gate": {"ratio": ratio, "bar": 0.95, "passed": bool(passed),
                        "paired_anchor_max_gap_rad": anchor_gap,
                        "settle_steps": SETTLE_STEPS},
               "moving": moving, "static": static}

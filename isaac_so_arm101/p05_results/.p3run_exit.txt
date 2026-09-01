@@ -1,1 +1,1 @@
-exit_code=0 wall_s=383
+exit_code=0 wall_s=320

@@ -60,3 +60,13 @@ logs/
 # ignored -- test_p05_resolution_geometry.py reads it as a frozen
 # pre-registration and skips without it.
 *.npz
+
+# ── Generated datasets live OUTSIDE the repo (2026-09-01) ────────────────
+# /mnt/data/datasets/ — see its README. Bulk, regenerable, must never enter git.
+# Kept out of the tree by construction rather than by a rule someone can forget;
+# this ignores the convenience symlinks that point back into it.
+# the dataset symlink only -- an earlier `p3_results/p4_*` was far too broad and
+# silently swallowed the analyser scripts and the smoke results as well.
+p3_results/p4_pilot_5k
+# model checkpoints: regenerable in ~3.5 min from the committed script + seed
+p3_results/p4_smoke*/*.pt
