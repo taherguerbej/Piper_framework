@@ -16,6 +16,8 @@ Conventions (fixed for this whole package, referenced everywhere else):
 
 from __future__ import annotations
 
+import math
+
 import numpy as np
 
 # ---------------------------------------------------------------------------
@@ -206,6 +208,39 @@ def backproject(uv: tuple[float, float], depth_m: float, K: np.ndarray) -> np.nd
     x = (u - cx) / fx * depth_m
     y = (v - cy) / fy * depth_m
     return np.array([x, y, depth_m], dtype=np.float64)
+
+
+def centre_from_surface_depth(
+    uv: tuple[float, float],
+    z_surface_m: float,
+    K: np.ndarray,
+    radius_m: float,
+    *,
+    offset: str = "ray",
+) -> np.ndarray:
+    """Near-surface depth at the target's centroid pixel -> the target CENTRE (STAGE0 section 4.3).
+
+    `z_surface_m` is `distance_to_image_plane` at (u, v) -- what any depth reduction over the
+    centroid neighbourhood returns. For a sphere the ray through the centre meets the surface
+    at `centre - r * dir`, so the centre is `surface + r * dir` ALONG THE RAY (section 4.3
+    prose, line 368; `baseline_estimate.recover_point_cam`), i.e.
+    `z_centre = z_surface + r * cos(theta)`. This is the ONE canonical implementation; the
+    training head's torch copy is asserted equal to it.
+
+    `offset="z"` is section 4.3's FORMULA (`+ r` on z), kept ONLY as a negative control for
+    `tests/test_geometric_route.py`: it is wrong by `r (1/cos(theta) - 1)` -- 3.0 mm median
+    at the pilot's bearings (HANDOFF_STEP20 section 2) -- and fails line 368's own < 1 mm
+    synthetic-sphere test above ~16 deg. Never use it for an estimate.
+    """
+    u, v = float(uv[0]), float(uv[1])
+    if offset == "z":
+        return backproject((u, v), float(z_surface_m) + float(radius_m), K)
+    if offset != "ray":
+        raise ValueError(f"offset must be 'ray' or 'z', got {offset!r}")
+    xn = (u - K[0, 2]) / K[0, 0]
+    yn = (v - K[1, 2]) / K[1, 1]
+    cos_theta = 1.0 / math.sqrt(1.0 + xn * xn + yn * yn)
+    return backproject((u, v), float(z_surface_m) + float(radius_m) * cos_theta, K)
 
 
 def project(point_cam: np.ndarray, K: np.ndarray) -> np.ndarray:

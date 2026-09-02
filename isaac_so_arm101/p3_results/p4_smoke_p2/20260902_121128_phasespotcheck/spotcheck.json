@@ -1,0 +1,72 @@
+{
+  "best_runs": {
+    "a": "p3_results/p4_smoke_p2/20260902_113743_phaseb_heada_seed20260901",
+    "b": "p3_results/p4_smoke_p2/20260902_115529_phaseb_headb_seed20260902"
+  },
+  "frames": [
+    {
+      "frame": 200,
+      "regime": "CLEAR",
+      "visible_fraction": 1.0,
+      "head_a_mm": 17.760565504431725,
+      "head_b_mm": 0.8316581230838567,
+      "png": "CLEAR_frame0200.png"
+    },
+    {
+      "frame": 201,
+      "regime": "CLEAR",
+      "visible_fraction": 1.0,
+      "head_a_mm": 29.78857234120369,
+      "head_b_mm": 1.8055018213192682,
+      "png": "CLEAR_frame0201.png"
+    },
+    {
+      "frame": 202,
+      "regime": "CLEAR",
+      "visible_fraction": 1.0,
+      "head_a_mm": 11.116944253444672,
+      "head_b_mm": 1.8220627415590207,
+      "png": "CLEAR_frame0202.png"
+    },
+    {
+      "frame": 203,
+      "regime": "CLEAR",
+      "visible_fraction": 1.0,
+      "head_a_mm": 22.08954282104969,
+      "head_b_mm": 3.7970135514464944,
+      "png": "CLEAR_frame0203.png"
+    },
+    {
+      "frame": 212,
+      "regime": "PARTIAL",
+      "visible_fraction": 0.11666666716337204,
+      "head_a_mm": 56.00988119840622,
+      "head_b_mm": 222.98954475664365,
+      "png": "PARTIAL_frame0212.png"
+    },
+    {
+      "frame": 217,
+      "regime": "PARTIAL",
+      "visible_fraction": 0.6000000238418579,
+      "head_a_mm": 58.497097343206406,
+      "head_b_mm": 175.94794919559132,
+      "png": "PARTIAL_frame0217.png"
+    },
+    {
+      "frame": 565,
+      "regime": "PARTIAL",
+      "visible_fraction": 0.6602563858032227,
+      "head_a_mm": 19.749561324715614,
+      "head_b_mm": 5.507577260011052,
+      "png": "PARTIAL_frame0565.png"
+    },
+    {
+      "frame": 568,
+      "regime": "PARTIAL",
+      "visible_fraction": 0.20000000298023224,
+      "head_a_mm": 193.1396871805191,
+      "head_b_mm": 218.49244316321153,
+      "png": "PARTIAL_frame0568.png"
+    }
+  ]
+}
