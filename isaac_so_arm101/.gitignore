@@ -78,3 +78,12 @@ p3_results/p4_smoke*/**/*.pt
 # was silently hiding every p3_results overlay -- 0 PNGs were ever tracked, contrary to
 # HANDOFF_STEP18 section 1's claim. Negated here for results directories only.
 !p3_results/**/*.png
+
+# v5-S noise-envelope launch dirs (STEP27/28): each eval's Isaac stdout is ~1.8 MB and the
+# matrix has 44 of them -- 90 MB, regenerable from the committed script + seed, exactly the
+# rule already applied to checkpoints above. The `v5s_gate.json` results (400 KB total) ARE
+# the measurement and stay tracked, as do the few-KB driver `phase*.log` summaries.
+p3_results/v5s_noise/**/log.txt
+# ... but the driver's own phase summaries are a few KB and are the run manifest, so they
+# are negated back in from whichever `*.log` rule would otherwise swallow them.
+!p3_results/v5s_noise/phase*.log
