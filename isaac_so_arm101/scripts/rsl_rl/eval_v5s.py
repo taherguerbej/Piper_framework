@@ -59,6 +59,14 @@ parser.add_argument("--steps", type=int, default=1050,
                     help="< the 1080-step episode, so no reset occurs inside the rollout")
 parser.add_argument("--outdir", default=None)
 parser.add_argument("--task", default="Isaac-Dual-Piper-Search-v5S")
+# EVAL-SIDE STUDENT-PERCEPTION INJECTION (STEP27). Default "none" is a STRICT no-op: no
+# import, no cfg touch, no RNG draw -- the baseline rollout is bit-identical to before this
+# argument existed. See scripts/rsl_rl/v5s_student_noise.py.
+parser.add_argument("--variant", default="none", help="student-noise variant, or 'none'")
+parser.add_argument("--hold", default=None, choices=[None, "camera", "world", "none"],
+                    help="override the variant's HOLD (used to carry V4's winner into V7)")
+parser.add_argument("--noise-seed", type=int, default=None,
+                    help="seed for the injection's OWN generators; defaults to --seed")
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
 args_cli.headless = True
@@ -213,6 +221,21 @@ def main() -> None:
     cfg.seed = args_cli.seed
     cfg.actions.right_arm_action.seed = args_cli.seed
 
+    injector_spec = None
+    if args_cli.variant != "none":
+        import v5s_student_noise as sn
+        injector_spec = sn.VARIANTS[args_cli.variant]
+        injector_spec.seed = (args_cli.noise_seed if args_cli.noise_seed is not None
+                              else args_cli.seed)
+        if args_cli.hold is not None:
+            injector_spec.hold = args_cli.hold
+        sn.install(cfg, injector_spec, CAM)
+        print(f"[inject] variant={injector_spec.name} bearing={injector_spec.bearing_level} "
+              f"bursts={injector_spec.bursts} hold={injector_spec.hold} "
+              f"range={injector_spec.range_mode} prior_steps={injector_spec.prior_steps} "
+              f"oof_dropout={injector_spec.dropout_out_of_frustum} "
+              f"noise_seed={injector_spec.seed}")
+
     wrapped_env = gym.make(args_cli.task, cfg=cfg)
     agent_cfg = DualPiperV5SPPORunnerCfg()
     wrapped = RslRlVecEnvWrapper(wrapped_env, clip_actions=agent_cfg.clip_actions)
@@ -330,7 +353,11 @@ def main() -> None:
         print(f"  {'':<7} left_joint6 (rad): min {d['left_q6_rad_min']:+.3f}  "
               f"med {d['left_q6_rad_med']:+.3f}  max {d['left_q6_rad_max']:+.3f}")
 
-    result = {"roll_distribution": roll_summary,
+    inj = getattr(env, "v5s_student_perception", None)
+    result = {"variant": args_cli.variant,
+              "injection": (dict(vars(injector_spec), cam=None) if injector_spec else None),
+              "injection_diagnostics_last_condition": (inj.diagnostics() if inj else None),
+              "roll_distribution": roll_summary,
               "gate": {"ratio": ratio, "bar": 0.95, "passed": bool(passed),
                        "paired_anchor_max_gap_rad": anchor_gap,
                        "settle_steps": SETTLE_STEPS},

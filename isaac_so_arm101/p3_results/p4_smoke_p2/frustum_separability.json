@@ -1,0 +1,124 @@
+{
+ "per_seed": {
+  "20260901": {
+   "c_hat": {
+    "auroc_hidden_infrustum": 0.9278335641064427,
+    "auroc_oriented": 0.9278335641064427,
+    "direction": "higher=in-frustum",
+    "auroc_control_clearpartial_vs_oof": 0.9999376717414515,
+    "mean_in": 0.0012265794211998582,
+    "mean_out": 8.147356129484251e-05,
+    "mean_clear_partial": 0.908886730670929
+   },
+   "heat_peak": {
+    "auroc_hidden_infrustum": 0.897643787161258,
+    "auroc_oriented": 0.897643787161258,
+    "direction": "higher=in-frustum",
+    "auroc_control_clearpartial_vs_oof": 0.9942536055542608,
+    "mean_in": 0.10842893272638321,
+    "mean_out": 0.026844222098588943,
+    "mean_clear_partial": 0.40810978412628174
+   },
+   "heat_entropy": {
+    "auroc_hidden_infrustum": 0.09188881002524929,
+    "auroc_oriented": 0.9081111899747507,
+    "direction": "higher=OUT-of-frustum",
+    "auroc_control_clearpartial_vs_oof": 0.00024118326133967818,
+    "mean_in": 5.818547248840332,
+    "mean_out": 6.816199779510498,
+    "mean_clear_partial": 1.790065884590149
+   },
+   "kp_edge_dist_px": {
+    "auroc_hidden_infrustum": 0.36875138172975114,
+    "auroc_oriented": 0.6312486182702488,
+    "direction": "higher=OUT-of-frustum",
+    "auroc_control_clearpartial_vs_oof": 0.22561610128613008,
+    "mean_in": 55.23889923095703,
+    "mean_out": 58.20948028564453,
+    "mean_clear_partial": 45.81601333618164
+   }
+  },
+  "20260902": {
+   "c_hat": {
+    "auroc_hidden_infrustum": 0.962582176558882,
+    "auroc_oriented": 0.962582176558882,
+    "direction": "higher=in-frustum",
+    "auroc_control_clearpartial_vs_oof": 0.9999828371461968,
+    "mean_in": 0.000976833631284535,
+    "mean_out": 4.561990863294341e-05,
+    "mean_clear_partial": 0.8956587314605713
+   },
+   "heat_peak": {
+    "auroc_hidden_infrustum": 0.626210395261976,
+    "auroc_oriented": 0.626210395261976,
+    "direction": "higher=in-frustum",
+    "auroc_control_clearpartial_vs_oof": 0.990270920163824,
+    "mean_in": 0.018207743763923645,
+    "mean_out": 0.014535964466631413,
+    "mean_clear_partial": 0.05628008767962456
+   },
+   "heat_entropy": {
+    "auroc_hidden_infrustum": 0.48622226359331183,
+    "auroc_oriented": 0.5137777364066882,
+    "direction": "higher=OUT-of-frustum",
+    "auroc_control_clearpartial_vs_oof": 0.00013775448447303715,
+    "mean_in": 6.4576416015625,
+    "mean_out": 6.531561851501465,
+    "mean_clear_partial": 3.971425771713257
+   },
+   "kp_edge_dist_px": {
+    "auroc_hidden_infrustum": 0.708837252597652,
+    "auroc_oriented": 0.708837252597652,
+    "direction": "higher=in-frustum",
+    "auroc_control_clearpartial_vs_oof": 0.5115704733876402,
+    "mean_in": 53.016902923583984,
+    "mean_out": 45.23265075683594,
+    "mean_clear_partial": 45.731781005859375
+   }
+  },
+  "20260903": {
+   "c_hat": {
+    "auroc_hidden_infrustum": 0.6869366905972564,
+    "auroc_oriented": 0.6869366905972564,
+    "direction": "higher=in-frustum",
+    "auroc_control_clearpartial_vs_oof": 0.9998925063367062,
+    "mean_in": 0.011310361325740814,
+    "mean_out": 0.0025176680646836758,
+    "mean_clear_partial": 0.9015007615089417
+   },
+   "heat_peak": {
+    "auroc_hidden_infrustum": 0.5231281198003328,
+    "auroc_oriented": 0.5231281198003328,
+    "direction": "higher=in-frustum",
+    "auroc_control_clearpartial_vs_oof": 0.796063970472665,
+    "mean_in": 0.03510241210460663,
+    "mean_out": 0.02843913994729519,
+    "mean_clear_partial": 0.04781718924641609
+   },
+   "heat_entropy": {
+    "auroc_hidden_infrustum": 0.5635874940367452,
+    "auroc_oriented": 0.5635874940367452,
+    "direction": "higher=in-frustum",
+    "auroc_control_clearpartial_vs_oof": 0.0032166801259572806,
+    "mean_in": 5.78878927230835,
+    "mean_out": 5.618076324462891,
+    "mean_clear_partial": 3.855553150177002
+   },
+   "kp_edge_dist_px": {
+    "auroc_hidden_infrustum": 0.7529525383102754,
+    "auroc_oriented": 0.7529525383102754,
+    "direction": "higher=in-frustum",
+    "auroc_control_clearpartial_vs_oof": 0.6824759132896494,
+    "mean_in": 50.86412811279297,
+    "mean_out": 37.28093338012695,
+    "mean_clear_partial": 45.722923278808594
+   }
+  }
+ },
+ "bar": 0.95,
+ "best": {
+  "signal": "c_hat",
+  "auroc": 0.6869366905972564
+ },
+ "wall_s": 9.12931078300062
+}

@@ -1,0 +1,13 @@
+=== V6r seed 12345  start 22:07:59 ===
+    ratio 1.0371  mov 0.8075  sta 0.7786  PASS
+=== V6r seed 12346  start 22:08:49 ===
+    ratio 1.0302  mov 0.8042  sta 0.7806  PASS
+=== V6r seed 12347  start 22:09:32 ===
+    ratio 1.0272  mov 0.8176  sta 0.7959  PASS
+=== V8 seed 12345  start 22:10:13 ===
+    ratio 1.0403  mov 0.8061  sta 0.7749  PASS
+=== V8 seed 12346  start 22:10:56 ===
+    ratio 1.0389  mov 0.8071  sta 0.7769  PASS
+=== V8 seed 12347  start 22:11:37 ===
+    ratio 1.0313  mov 0.8189  sta 0.7940  PASS
+PHASE DONE 22:12:19

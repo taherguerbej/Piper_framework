@@ -1,0 +1,63 @@
+=== none seed 12345  start 20:59:15 ===
+    ratio 1.0379  mov 0.8081  sta 0.7786  PASS
+=== none seed 12346  start 20:59:56 ===
+    ratio 1.0376  mov 0.8126  sta 0.7831  PASS
+=== none seed 12347  start 21:00:37 ===
+    ratio 1.0453  mov 0.8334  sta 0.7973  PASS
+=== V1 seed 12345  start 21:01:18 ===
+    ratio 1.0357  mov 0.8057  sta 0.7779  PASS
+=== V1 seed 12346  start 21:01:58 ===
+    ratio 1.0356  mov 0.8120  sta 0.7840  PASS
+=== V1 seed 12347  start 21:02:39 ===
+    ratio 1.0486  mov 0.8364  sta 0.7977  PASS
+=== V2 seed 12345  start 21:03:20 ===
+    ratio 1.0365  mov 0.8058  sta 0.7774  PASS
+=== V2 seed 12346  start 21:04:03 ===
+    ratio 1.0305  mov 0.8094  sta 0.7855  PASS
+=== V2 seed 12347  start 21:04:48 ===
+    ratio 1.0470  mov 0.8349  sta 0.7974  PASS
+=== V3 seed 12345  start 21:05:29 ===
+    ratio 1.0418  mov 0.8048  sta 0.7725  PASS
+=== V3 seed 12346  start 21:06:11 ===
+    ratio 1.0419  mov 0.8092  sta 0.7767  PASS
+=== V3 seed 12347  start 21:06:51 ===
+    ratio 1.0441  mov 0.8301  sta 0.7950  PASS
+=== V4a seed 12345  start 21:07:32 ===
+    ratio 1.0377  mov 0.8008  sta 0.7717  PASS
+=== V4a seed 12346  start 21:08:13 ===
+    ratio 1.0381  mov 0.8103  sta 0.7806  PASS
+=== V4a seed 12347  start 21:08:54 ===
+    ratio 1.0450  mov 0.8281  sta 0.7925  PASS
+=== V4b seed 12345  start 21:09:36 ===
+    ratio 1.0398  mov 0.8090  sta 0.7780  PASS
+=== V4b seed 12346  start 21:10:17 ===
+    ratio 1.0351  mov 0.8115  sta 0.7840  PASS
+=== V4b seed 12347  start 21:10:58 ===
+    ratio 1.0478  mov 0.8352  sta 0.7971  PASS
+=== V4c seed 12345  start 21:11:40 ===
+    ratio 1.0408  mov 0.8078  sta 0.7761  PASS
+=== V4c seed 12346  start 21:12:22 ===
+    ratio 1.0334  mov 0.8098  sta 0.7837  PASS
+=== V4c seed 12347  start 21:13:02 ===
+    ratio 1.0461  mov 0.8330  sta 0.7963  PASS
+=== V5b seed 12345  start 21:13:44 ===
+    ratio 1.0384  mov 0.8073  sta 0.7774  PASS
+=== V5b seed 12346  start 21:14:25 ===
+    ratio 1.0356  mov 0.8114  sta 0.7835  PASS
+=== V5b seed 12347  start 21:15:07 ===
+    ratio 1.0447  mov 0.8326  sta 0.7970  PASS
+=== V5c seed 12345  start 21:15:49 ===
+    ratio 1.0388  mov 0.8072  sta 0.7770  PASS
+=== V5c seed 12346  start 21:16:31 ===
+    ratio 1.0383  mov 0.8113  sta 0.7813  PASS
+=== V5c seed 12347  start 21:17:12 ===
+    ratio 1.0472  mov 0.8339  sta 0.7963  PASS
+=== V6 seed 12345  start 21:17:53 ===
+    ratio 1.0352  mov 0.8074  sta 0.7799  PASS
+=== V6 seed 12346  start 21:18:34 ===
+    ratio 1.0361  mov 0.8175  sta 0.7891  PASS
+=== V6 seed 12347  start 21:19:15 ===
+    ratio 1.0385  mov 0.8323  sta 0.8015  PASS
+=== V5a seed 12345  start 21:19:56 ===
+    ratio 1.0398  mov 0.8090  sta 0.7780  PASS
+PHASE DONE 21:20:37

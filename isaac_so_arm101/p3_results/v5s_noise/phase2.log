@@ -1,0 +1,13 @@
+=== V7 seed 12345  start 21:21:27 ===
+    ratio 1.0437  mov 0.8101  sta 0.7761  PASS
+=== V7 seed 12346  start 21:22:09 ===
+    ratio 1.0415  mov 0.8124  sta 0.7800  PASS
+=== V7 seed 12347  start 21:22:50 ===
+    ratio 1.0316  mov 0.8241  sta 0.7989  PASS
+=== V7c seed 12345  start 21:23:32 ===
+    ratio 1.0466  mov 0.8140  sta 0.7777  PASS
+=== V7c seed 12346  start 21:24:15 ===
+    ratio 1.0324  mov 0.8077  sta 0.7823  PASS
+=== V7c seed 12347  start 21:24:56 ===
+    ratio 1.0323  mov 0.8247  sta 0.7989  PASS
+PHASE DONE 21:25:38
