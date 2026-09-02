@@ -1,0 +1,44 @@
+{
+  "launch_id": "20260902_204046_phasecalib",
+  "args": {
+    "data": "p3_results/p4_pilot_5k/isaac_smoke.npz",
+    "out_root": "p3_results/p4_smoke_p2",
+    "launch_id": ""
+  },
+  "git_head": "cd6724b5c",
+  "device": "cuda",
+  "host": "guerbej-Crosshair",
+  "torch": "2.7.0+cu128",
+  "err_bar_mm": 10.0,
+  "near_m": 1.0,
+  "vf_clean": 0.9,
+  "n_bins": 10,
+  "ld1_frames": [
+    393,
+    602,
+    608,
+    977,
+    1589,
+    1641,
+    2014,
+    2292,
+    2294,
+    2763,
+    2768,
+    3252,
+    3665,
+    4277,
+    4955
+  ],
+  "ld1_extra_step24": [
+    883,
+    1647,
+    1781,
+    2362,
+    3891,
+    4279,
+    4378
+  ],
+  "note": "REPORT ONLY -- no threshold, no checkpoint and no label is modified here.",
+  "started": "2026-09-02T20:40:47"
+}
