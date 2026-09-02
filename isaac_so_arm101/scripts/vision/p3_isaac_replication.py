@@ -698,11 +698,22 @@ def main() -> int:
             tgt_mask = _red_mask(rgb, depth)
             occ_mask = _green_mask(rgb)
 
-            # --- pass 2: the visible-fraction denominator ----------------------------
-            # Contract §5.2 method (a) as written: "a second render with occluders removed".
-            # LIMITATION, stated: the robot is present in BOTH passes, so this measures
-            # OCCLUDER-only occlusion. Robot occlusion and edge clipping are carried
-            # separately by `footprint_ratio` below.
+            # --- the visible fraction --------------------------------------------------
+            # LD-1 FIX (STEP24). This WAS a ratio of two renders -- the frame as rendered over
+            # a second render with the scene occluder parked. The robot was present in BOTH,
+            # so self-occlusion cancelled exactly and a target behind the arm with a visible
+            # rim scored vf = 1.0: 15 of the 5,000 pilot frames, and a confidence head trained
+            # on that label learns to claim range through the arm (STEP22 s2.4, STEP23 s5).
+            # `visible_fraction_from_depth` runs the SAME nearest-surface test the analytic
+            # path runs, against the rendered DEPTH BUFFER -- so links and scene objects
+            # occlude through one implementation. Nothing else in the label contract moves.
+            sphere_cam = synthetic.Sphere(
+                geometry.transform_point(geometry.invert_transform(T_render), p_w), RADIUS)
+            vf, n_vis_depth, n_analytic = synthetic.visible_fraction_from_depth(
+                sphere_cam, depth, K)
+
+            # Retained as DIAGNOSTICS only, no longer the label: the old two-render ratio
+            # (`vf_two_render`) and the rendered-vs-analytic footprint it was blind to.
             if occ_w is not None:
                 _park(occluder)
                 rgb_b, depth_b, _ = _grab(Q_PIN)
@@ -710,10 +721,7 @@ def main() -> int:
             else:
                 n_unocc = int(tgt_mask.sum())
             n_vis = int(tgt_mask.sum())
-            vf = float(n_vis / n_unocc) if n_unocc > 0 else 0.0
-            n_analytic = synthetic._footprint_px(
-                synthetic.Sphere(geometry.transform_point(
-                    geometry.invert_transform(T_render), p_w), RADIUS), K, H, W, 512)
+            vf_two_render = float(n_vis / n_unocc) if n_unocc > 0 else 0.0
             footprint_ratio = float(n_unocc / n_analytic) if n_analytic else float("nan")
 
             lab = labels.make_label(p_w, T_render, K, min(vf, 1.0),
@@ -727,6 +735,7 @@ def main() -> int:
                 "horizon_roll_deg": _horizon_roll_deg(T_render),
                 "n_target_px": n_vis, "n_unoccluded_px": n_unocc,
                 "n_analytic_px": int(n_analytic), "footprint_ratio": footprint_ratio,
+                "n_visible_px_depth": int(n_vis_depth), "vf_two_render": vf_two_render,
                 "has_occluder": occ_w is not None,
                 "target_x_w": float(p_w[0]), "target_y_w": float(p_w[1]), "target_z_w": float(p_w[2]),
                 "detected": est is not None,

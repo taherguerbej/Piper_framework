@@ -391,3 +391,51 @@ def _footprint_px(target: Sphere, K: np.ndarray, H: int, W: int, max_pad: int) -
     vv, uu = np.mgrid[v_lo:v_hi, u_lo:u_hi]
     _, hit = _sphere_depth_on_grid(target, uu + 0.5, vv + 0.5, K)
     return int(hit.sum())
+
+#: Depth tolerance for "this surface is nearer than the target", `visible_fraction_from_depth`.
+#: A rendered depth buffer carries quantisation (the pilot stores float16: ~1 mm at 1 m) and
+#: sub-pixel disagreement between the analytic silhouette and the rasterised one at the rim,
+#: so a strict `<` would score rim pixels as self-occluded. 10 mm is two orders below the
+#: LD-1 occluder proximity (36-283 mm, STEP22 section 2.4); the pilot's regime assignment is
+#: identical for every tolerance in 5-20 mm (STEP24 section 3).
+DEPTH_OCCLUSION_TOL_M: float = 0.010
+
+
+def visible_fraction_from_depth(
+    target: Sphere,
+    depth: np.ndarray,
+    K: np.ndarray,
+    tol_m: float = DEPTH_OCCLUSION_TOL_M,
+    max_footprint_pad_px: int = 512,
+) -> tuple[float, int, int]:
+    """Contract section 5.2 method (a) against a RENDERED depth buffer. -> (vf, n_vis, n_footprint).
+
+    Same rule as `render_sphere_view`: a pixel counts as target only where the target is hit
+    AND no other surface is nearer, over the same `_sphere_depth_on_grid` silhouette and the
+    same `_footprint_px` denominator. The one difference is where the occluders come from --
+    here the whole `depth` buffer is the occluder source, so EVERY surface in the scene
+    occludes, the robot's own links included.
+
+    That is the LD-1 fix. `p3_isaac_replication` measured `vf` as a ratio of two renders with
+    the robot present in BOTH, which cancels self-occlusion exactly: a target behind the arm
+    with a visible rim scored `vf = 1.0` on 15 of the 5,000 pilot frames (STEP22 section 2.4),
+    and a confidence head trained on that label learns to claim range through the arm
+    (STEP23 section 5). One occlusion test, two occluder sources, is the fix.
+
+    `depth` is `distance_to_image_plane` in metres, NaN or non-positive where there is no
+    return; a pixel with no return cannot occlude. Nothing else about the label contract
+    changes -- frame, units, target size and the CLEAR/PARTIAL/HIDDEN thresholds on `vf` are
+    all untouched.
+    """
+    H, W = int(depth.shape[0]), int(depth.shape[1])
+    vv, uu = np.mgrid[0:H, 0:W]
+    t_t, hit_t = _sphere_depth_on_grid(target, uu + 0.5, vv + 0.5, K)
+
+    other = np.asarray(depth, dtype=np.float64)
+    returned = np.isfinite(other) & (other > 0.0)
+    nearer = returned & ((t_t - other) > tol_m)
+    n_visible = int((hit_t & ~nearer).sum())
+
+    n_footprint = _footprint_px(target, K, H, W, max_footprint_pad_px)
+    vf = float(n_visible / n_footprint) if n_footprint else 0.0
+    return min(vf, 1.0), n_visible, int(n_footprint)
