@@ -68,5 +68,13 @@ logs/
 # the dataset symlink only -- an earlier `p3_results/p4_*` was far too broad and
 # silently swallowed the analyser scripts and the smoke results as well.
 p3_results/p4_pilot_5k
-# model checkpoints: regenerable in ~3.5 min from the committed script + seed
+# model checkpoints: regenerable in ~3.5 min from the committed script + seed.
+# `**` because per-launch directories (p4_smoke_p2/<launch_id>/) nest one level
+# deeper and a single `*` does not cross `/` (STEP18 §4 pattern, ninth instance).
 p3_results/p4_smoke*/*.pt
+p3_results/p4_smoke*/**/*.pt
+
+# spot-check overlays are RESULTS, not media: the repo-root `*.png` rule (../.gitignore:59)
+# was silently hiding every p3_results overlay -- 0 PNGs were ever tracked, contrary to
+# HANDOFF_STEP18 section 1's claim. Negated here for results directories only.
+!p3_results/**/*.png
