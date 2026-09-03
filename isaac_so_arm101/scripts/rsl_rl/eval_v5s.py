@@ -65,6 +65,9 @@ parser.add_argument("--task", default="Isaac-Dual-Piper-Search-v5S")
 parser.add_argument("--variant", default="none", help="student-noise variant, or 'none'")
 parser.add_argument("--hold", default=None, choices=[None, "camera", "world", "none"],
                     help="override the variant's HOLD (used to carry V4's winner into V7)")
+parser.add_argument("--handeye-err-deg", type=float, default=None,
+                    help="STEP30: constant hand-eye ROTATION error injected into the "
+                         "WORLD hold only. 0 (the default) is a strict no-op.")
 parser.add_argument("--noise-seed", type=int, default=None,
                     help="seed for the injection's OWN generators; defaults to --seed")
 AppLauncher.add_app_launcher_args(parser)
@@ -195,6 +198,12 @@ def run_condition(env, policy, right, label: str, motion: bool, steps: int) -> d
         "theta_deg_flat": TH.flatten().cpu(),
         "label": label, "motion": motion,
         "in_view_frac": float(V.mean()),
+        # PER-ENV in-view fraction: is 0.78 "every env 78 % of the time" or "78 % of envs
+        # all of the time"? Read off the same V the gate uses; no extra state.
+        "in_view_per_env_q05_25_50_75_95": torch.quantile(
+            V.mean(0).double().cpu(), torch.tensor([0.05, 0.25, 0.5, 0.75, 0.95]).double()).tolist(),
+        "frac_env_in_view_lt_0p1": float((V.mean(0) < 0.1).float().mean()),
+        "frac_env_in_view_gt_0p9": float((V.mean(0) > 0.9).float().mean()),
         "in_rect_frac": float(R.mean()),
         "bearing_deg_mean": float(TH.mean()),
         "bearing_deg_p50": float(TH.median()),
@@ -229,11 +238,14 @@ def main() -> None:
                               else args_cli.seed)
         if args_cli.hold is not None:
             injector_spec.hold = args_cli.hold
+        if args_cli.handeye_err_deg is not None:
+            injector_spec.handeye_err_deg = args_cli.handeye_err_deg
         sn.install(cfg, injector_spec, CAM)
         print(f"[inject] variant={injector_spec.name} bearing={injector_spec.bearing_level} "
               f"bursts={injector_spec.bursts} hold={injector_spec.hold} "
               f"range={injector_spec.range_mode} prior_steps={injector_spec.prior_steps} "
               f"oof_dropout={injector_spec.dropout_out_of_frustum} "
+              f"handeye_err={injector_spec.handeye_err_deg} deg "
               f"noise_seed={injector_spec.seed}")
 
     wrapped_env = gym.make(args_cli.task, cfg=cfg)
@@ -255,9 +267,17 @@ def main() -> None:
     # inference context is written from outside it by the NEXT condition's reset, which
     # raises. eval_v5r.py records the same trap -- condition 1 always passes and
     # condition 2 dies at its first reset.
+    # The injector's diagnostic accumulators are ZEROED by the full reset that opens each
+    # condition, so the single snapshot taken at the end only ever described `moving`.
+    # STEP29 needs availability PER CONDITION, so `static`'s is snapshotted between the two
+    # rollouts. This is a pure read of counters that already exist -- no RNG draw, no state
+    # mutation -- so the rollouts are unchanged.
+    inj = getattr(env, "v5s_student_perception", None)
     with torch.inference_mode():
         static = run_condition(env, policy, right, "static", False, args_cli.steps)
+        diag_static = inj.diagnostics() if inj else None
         moving = run_condition(env, policy, right, "moving", True, args_cli.steps)
+        diag_moving = inj.diagnostics() if inj else None
 
     # PAIRED-NESS, asserted rather than assumed: both conditions must have started from
     # the same right-arm posture anchors, or the ratio compares two different problems.
@@ -353,10 +373,11 @@ def main() -> None:
         print(f"  {'':<7} left_joint6 (rad): min {d['left_q6_rad_min']:+.3f}  "
               f"med {d['left_q6_rad_med']:+.3f}  max {d['left_q6_rad_max']:+.3f}")
 
-    inj = getattr(env, "v5s_student_perception", None)
     result = {"variant": args_cli.variant,
               "injection": (dict(vars(injector_spec), cam=None) if injector_spec else None),
-              "injection_diagnostics_last_condition": (inj.diagnostics() if inj else None),
+              "injection_diagnostics_last_condition": diag_moving,
+              "injection_diagnostics_by_condition": (
+                  {"static": diag_static, "moving": diag_moving} if inj else None),
               "roll_distribution": roll_summary,
               "gate": {"ratio": ratio, "bar": 0.95, "passed": bool(passed),
                        "paired_anchor_max_gap_rad": anchor_gap,

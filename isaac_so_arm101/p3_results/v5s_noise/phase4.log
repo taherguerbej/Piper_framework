@@ -1,0 +1,9 @@
+=== V9 seed 12345  start 20:37:11 ===
+    ratio 1.0372  mov 0.7955  sta 0.7669  PASS
+=== V9 seed 12346  start 20:37:59 ===
+    ratio 1.0463  mov 0.8057  sta 0.7700  PASS
+=== V9 seed 12347  start 20:38:44 ===
+    ratio 1.0321  mov 0.8091  sta 0.7839  PASS
+PHASE DONE 20:39:29
+=== verify V7ccam repro under STEP29 eval edit ===
+ALL DONE 20:40:15

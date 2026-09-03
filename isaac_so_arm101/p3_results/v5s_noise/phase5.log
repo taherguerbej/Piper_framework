@@ -1,0 +1,56 @@
+=== p3_results/v5s_noise/_verify_V7c_repro3  start 22:33:53 ===
+    ratio 1.0466  tightM 0.3774  avail 0.7407  err 6.354  errHELD 7.148
+SKIP p3_results/v5s_noise/V9w0_seed12345 (done)
+=== p3_results/v5s_noise/V9w0_seed12346  start 22:34:44 ===
+    ratio 1.0415  tightM 0.3745  avail 0.4951  err 6.621  errHELD 6.897
+=== p3_results/v5s_noise/V9w0_seed12347  start 22:35:40 ===
+    ratio 1.0316  tightM 0.3714  avail 0.5068  err 6.986  errHELD 8.118
+=== p3_results/v5s_noise/V9w5_seed12345  start 22:36:32 ===
+    ratio 1.0440  tightM 0.3630  avail 0.4948  err 6.824  errHELD 7.575
+=== p3_results/v5s_noise/V9w5_seed12346  start 22:37:28 ===
+    ratio 1.0377  tightM 0.3726  avail 0.4943  err 6.635  errHELD 6.970
+=== p3_results/v5s_noise/V9w5_seed12347  start 22:38:21 ===
+    ratio 1.0338  tightM 0.3729  avail 0.5050  err 7.060  errHELD 8.319
+=== p3_results/v5s_noise/V9w10_seed12345  start 22:39:26 ===
+    ratio 1.0442  tightM 0.3614  avail 0.4948  err 6.934  errHELD 7.973
+=== p3_results/v5s_noise/V9w10_seed12346  start 22:40:24 ===
+    ratio 1.0398  tightM 0.3713  avail 0.4956  err 6.734  errHELD 7.357
+=== p3_results/v5s_noise/V9w10_seed12347  start 22:41:13 ===
+    ratio 1.0354  tightM 0.3720  avail 0.5052  err 7.148  errHELD 8.636
+=== p3_results/v5s_noise/V9w20_seed12345  start 22:42:05 ===
+    ratio 1.0460  tightM 0.3615  avail 0.4951  err 7.131  errHELD 8.664
+=== p3_results/v5s_noise/V9w20_seed12346  start 22:42:54 ===
+    ratio 1.0385  tightM 0.3724  avail 0.4954  err 7.059  errHELD 8.508
+=== p3_results/v5s_noise/V9w20_seed12347  start 22:43:44 ===
+    ratio 1.0334  tightM 0.3712  avail 0.5040  err 7.406  errHELD 9.550
+=== p3_results/v5s_noise/V9w45_seed12345  start 22:44:43 ===
+    ratio 1.0432  tightM 0.3513  avail 0.4942  err 8.186  errHELD 12.394
+=== p3_results/v5s_noise/V9w45_seed12346  start 22:45:35 ===
+    ratio 1.0357  tightM 0.3630  avail 0.4934  err 8.059  errHELD 11.988
+=== p3_results/v5s_noise/V9w45_seed12347  start 22:46:24 ===
+    ratio 1.0324  tightM 0.3643  avail 0.5033  err 8.333  errHELD 12.770
+=== p3_results/v5s_noise/V7cw5_seed12345  start 22:47:14 ===
+    ratio 1.0447  tightM 0.3759  avail 0.7408  err 6.452  errHELD 8.922
+=== p3_results/v5s_noise/V7cw5_seed12346  start 22:48:04 ===
+    ratio 1.0440  tightM 0.3844  avail 0.7385  err 6.410  errHELD 8.637
+=== p3_results/v5s_noise/V7cw5_seed12347  start 22:48:47 ===
+    ratio 1.0312  tightM 0.3843  avail 0.7504  err 6.469  errHELD 9.119
+=== p3_results/v5s_noise/V7cw10_seed12345  start 22:49:29 ===
+    ratio 1.0461  tightM 0.3774  avail 0.7406  err 6.480  errHELD 9.538
+=== p3_results/v5s_noise/V7cw10_seed12346  start 22:50:10 ===
+    ratio 1.0418  tightM 0.3837  avail 0.7374  err 6.425  errHELD 8.897
+=== p3_results/v5s_noise/V7cw10_seed12347  start 22:50:51 ===
+    ratio 1.0318  tightM 0.3842  avail 0.7509  err 6.487  errHELD 9.488
+=== p3_results/v5s_noise/V7cw20_seed12345  start 22:51:32 ===
+    ratio 1.0432  tightM 0.3755  avail 0.7391  err 6.604  errHELD 11.444
+=== p3_results/v5s_noise/V7cw20_seed12346  start 22:52:14 ===
+    ratio 1.0423  tightM 0.3845  avail 0.7372  err 6.536  errHELD 10.948
+=== p3_results/v5s_noise/V7cw20_seed12347  start 22:52:55 ===
+    ratio 1.0327  tightM 0.3841  avail 0.7517  err 6.594  errHELD 11.597
+=== p3_results/v5s_noise/V7cw45_seed12345  start 22:53:36 ===
+    ratio 1.0425  tightM 0.3750  avail 0.7379  err 7.043  errHELD 19.417
+=== p3_results/v5s_noise/V7cw45_seed12346  start 22:54:19 ===
+    ratio 1.0409  tightM 0.3839  avail 0.7361  err 6.905  errHELD 17.536
+=== p3_results/v5s_noise/V7cw45_seed12347  start 22:55:00 ===
+    ratio 1.0356  tightM 0.3854  avail 0.7525  err 6.830  errHELD 16.439
+SWEEP DONE 22:55:42

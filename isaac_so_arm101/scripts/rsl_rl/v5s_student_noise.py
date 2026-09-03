@@ -51,7 +51,7 @@ import torch
 
 from isaaclab.assets import Articulation
 from isaaclab.managers import ManagerTermBase
-from isaaclab.utils.math import combine_frame_transforms, subtract_frame_transforms
+from isaaclab.utils.math import combine_frame_transforms, quat_mul, subtract_frame_transforms
 
 from isaac_so_arm101.teacher_compat.dropout import BurstDropout
 from isaac_so_arm101.training.mdp.dual_piper_teacher_obs import _optical_frame_world_pose
@@ -106,6 +106,14 @@ class StudentNoiseCfg:
     #: discarded before measurement, so V6 could not see its own cost. Offset 120
     #: (= SETTLE_STEPS + 30) puts it inside the measured window.
     prior_offset: int = 0
+    #: STEP30. Hand-eye ROTATION miscalibration, degrees, for the WORLD hold ONLY.
+    #: The world hold is the only path that needs a camera pose in a fixed frame, and in
+    #: deployment that pose is FK composed with a calibrated `T_link6_cam`. A hand-eye
+    #: error is a CONSTANT rotation of the believed optical axes, not per-step noise, so
+    #: it is drawn ONCE per env per episode at exactly this magnitude about a uniformly
+    #: random axis. It does NOT touch the live bearing: a camera-frame measurement is
+    #: unaffected by what the robot believes the camera's pose to be.
+    handeye_err_deg: float = 0.0
     #: AR(1) temporally correlated perturbation instead of i.i.d. See `_perturb`.
     correlated: bool = False
     #: Correlation time in policy steps; phi = exp(-1/tau). 5 steps == 167 ms at 30 Hz.
@@ -144,13 +152,22 @@ class StudentPerception(ManagerTermBase):
         # Both are standard normal at stationarity, which is what preserves the marginals.
         self._ar_x = torch.zeros(N, device=dev)
         self._ar_r = torch.zeros(N, 3, device=dev)
+        # Hand-eye miscalibration, as a unit quaternion (wxyz). Identity = perfect.
+        self._he_quat = torch.zeros(N, 4, device=dev)
+        self._he_quat[:, 0] = 1.0
         self._step = torch.zeros(N, dtype=torch.long, device=dev)
+        # Step index of each env's FIRST available estimate, -1 = never. Diagnostic only.
+        self._first_avail = torch.full((N,), -1, dtype=torch.long, device=dev)
         self.output_range_norm = torch.zeros(N, 1, device=dev)
         # Diagnostics, read by the eval script after each condition.
         self.n_steps = 0
         self.sum_available = 0.0
         self.sum_applied_err_deg = 0.0
         self.sum_out_of_frustum = 0.0
+        # Error accumulated over HELD steps only -- the direct mechanism readout for the
+        # hold, which the all-step mean dilutes with the (available) live-estimate steps.
+        self.sum_err_held = 0.0
+        self.n_held = 0.0
         env.v5s_student_perception = self
 
     # -- the workspace-centre PRIOR point, in world, from the command sampling box -------
@@ -180,9 +197,11 @@ class StudentPerception(ManagerTermBase):
                 self._burst._gen.manual_seed(int(self.spec.seed) + 7717)
             self.n_steps = 0
             self.sum_available = self.sum_applied_err_deg = self.sum_out_of_frustum = 0.0
+            self.sum_err_held = self.n_held = 0.0
         if self._burst is not None:
             self._burst.reset(env_ids)
         self._ever_available[idx] = False
+        self._first_avail[idx] = -1
         self._step[idx] = 0
         self._held_bearing_cam[idx] = torch.tensor([0.0, 0.0, 1.0], device=self.device)
         self._held_range[idx] = 0.5
@@ -195,6 +214,17 @@ class StudentPerception(ManagerTermBase):
             n = self._ar_x[idx].shape[0]
             self._ar_x[idx] = torch.randn(n, generator=self._gen, device=self.device)
             self._ar_r[idx] = torch.randn(n, 3, generator=self._gen, device=self.device)
+        # Same gating discipline: drawn ONLY when the axis is active, so every variant run
+        # before STEP30 keeps a bit-identical noise stream. Verified by re-running V7c.
+        if self.spec.handeye_err_deg > 0.0:
+            n = self._he_quat[idx].shape[0]
+            u = torch.randn(n, 3, generator=self._gen, device=self.device)
+            u = u / u.norm(dim=-1, keepdim=True).clamp(min=1e-6)
+            half = math.radians(self.spec.handeye_err_deg) * 0.5
+            q = torch.empty(n, 4, device=self.device)
+            q[:, 0] = math.cos(half)
+            q[:, 1:] = math.sin(half) * u
+            self._he_quat[idx] = q
         return {}
 
     def _advance_ar1(self) -> None:
@@ -281,12 +311,29 @@ class StudentPerception(ManagerTermBase):
         rng_prior = b_prior.norm(dim=-1).clamp(min=1e-6)
         b_prior = b_prior / rng_prior[:, None]
 
+        # The orientation the ADAPTER BELIEVES the optical frame has: true, composed with
+        # a constant hand-eye rotation error. Only the world hold reads this.
+        #
+        # THE ZERO-ERROR PATH MUST BYPASS `quat_mul` ENTIRELY, and this was measured, not
+        # assumed. IsaacLab's `quat_mul` is the 9-multiply Karatsuba form, in which
+        # `q * identity` computes w as `0.5 * ((w1 - y1) + (w1 + y1))` -- a cancellation
+        # that is NOT bit-exact in float32. Composing an identity quaternion therefore
+        # perturbs the believed pose by ~1 ulp, and over a 1050-step rollout that grows
+        # into the third decimal of the gate (measured: ratio 1.046566 -> 1.045699,
+        # tight 0.377380 -> 0.377690 on V7c seed 12345), which would have silently
+        # unmoored every STEP27 world-hold comparator. Gated, V7c reproduces exactly.
+        q_est = (quat_mul(optical_quat_w, self._he_quat) if spec.handeye_err_deg > 0.0
+                 else optical_quat_w)
+
         if spec.hold == "world":
-            # The IDEAL of relative-FK compensation: the last available estimate is stored
-            # as a WORLD point and re-projected through the CURRENT true optical pose, so
-            # the camera's own motion is compensated exactly and hand-eye error is zero.
+            # Relative-FK compensation: the last available estimate is stored as a WORLD
+            # point and re-projected through the CURRENT optical pose, so the camera's own
+            # motion is compensated. At zero hand-eye error this is exact; a constant
+            # rotation error does NOT cancel, because the store and the readout happen at
+            # different true orientations and the error does not commute with the rotation
+            # between them.
             b_held = subtract_frame_transforms(
-                optical_pos_w, optical_quat_w, self._held_point_w)[0]
+                optical_pos_w, q_est, self._held_point_w)[0]
             b_held = b_held / b_held.norm(dim=-1, keepdim=True).clamp(min=1e-6)
         elif spec.hold == "camera":
             # Frozen in the frame it was last valid in: the stored vector is re-emitted
@@ -318,9 +365,11 @@ class StudentPerception(ManagerTermBase):
         av3 = available[:, None]
         self._held_bearing_cam = torch.where(av3, b_out, self._held_bearing_cam)
         est_point_w = combine_frame_transforms(
-            optical_pos_w, optical_quat_w, b_out * rng_out[:, None])[0]
+            optical_pos_w, q_est, b_out * rng_out[:, None])[0]
         self._held_point_w = torch.where(av3, est_point_w, self._held_point_w)
         self._held_range = torch.where(available, rng_true, self._held_range)
+        self._first_avail = torch.where(available & (self._first_avail < 0),
+                                        self._step, self._first_avail)
         self._ever_available = self._ever_available | available
         self._step = self._step + 1
         if spec.correlated:
@@ -329,9 +378,11 @@ class StudentPerception(ManagerTermBase):
         self.n_steps += 1
         self.sum_available += float(available.float().mean())
         self.sum_out_of_frustum += float(out_of_frustum.float().mean())
-        self.sum_applied_err_deg += float(
-            torch.rad2deg(torch.acos((b_out * b_true).sum(-1).clamp(-1.0, 1.0))).mean()
-        )
+        err_deg = torch.rad2deg(torch.acos((b_out * b_true).sum(-1).clamp(-1.0, 1.0)))
+        self.sum_applied_err_deg += float(err_deg.mean())
+        held = ~available & acquired
+        self.sum_err_held += float((err_deg * held.float()).sum())
+        self.n_held += float(held.float().sum())
         return b_out
 
     def diagnostics(self) -> dict:
@@ -340,6 +391,16 @@ class StudentPerception(ManagerTermBase):
             "available_frac": self.sum_available / n,
             "out_of_frustum_frac": self.sum_out_of_frustum / n,
             "applied_bearing_err_deg_mean": self.sum_applied_err_deg / n,
+            "held_bearing_err_deg_mean": (self.sum_err_held / self.n_held
+                                          if self.n_held > 0 else None),
+            "held_frac": self.n_held / (n * self.num_envs),
+            # Acquisition: which envs ever got an estimate, and when. Separates "held"
+            # from "never acquired" -- both are unavailable, only one is a hold.
+            "never_acquired_frac": float((self._first_avail < 0).float().mean()),
+            "first_acq_step_median": (float(self._first_avail[self._first_avail >= 0].float().median())
+                                      if (self._first_avail >= 0).any() else None),
+            "first_acq_step_p90": (float(self._first_avail[self._first_avail >= 0].float().quantile(0.9))
+                                   if (self._first_avail >= 0).any() else None),
             "n_steps": self.n_steps,
         }
 
@@ -419,6 +480,20 @@ VARIANTS: dict[str, StudentNoiseCfg] = {
              bursts=True, burst_causes_dropout=False, hold="camera",
              dropout_out_of_frustum=True, range_mode="held", prior_steps=30,
              correlated=True, corr_tau_steps=5.0),
+    # --- STEP29 -------------------------------------------------------------------------
+    # V9 -- the ADAPTER'S ACTUAL OPERATING POINT. One axis vs V7ccam: burst occlusion now
+    # causes UNAVAILABILITY (and therefore a camera-frame hold) instead of a degraded but
+    # live bearing. This is what an adapter keyed on `c_hat < T_none` necessarily does,
+    # because STEP28 C found NO existing signal that separates in-frustum occlusion from
+    # out-of-frustum (best oriented AUROC 0.687 against a 0.95 bar), and `c_hat` reads
+    # ~0.001 on HIDDEN in-frustum -- indistinguishable from the 0.0001 of an absent target.
+    # Note the axis is not noise-paired with V7ccam by construction: with
+    # `burst_causes_dropout=True` the `bearing_level_occluded` second `_perturb` draw is
+    # never taken, so the two variants consume their generator differently. Unavoidable --
+    # it IS the axis -- and the same situation as every other pair in the STEP27 matrix.
+    "V9": _v("V9", bearing_level="hidden", bearing_level_occluded="hidden", bursts=True,
+             burst_causes_dropout=True, hold="camera", dropout_out_of_frustum=True,
+             range_mode="held", prior_steps=30),
     # Attribution for V7, only run if V7 fails: V7 minus the out-of-frustum dropout axis.
     "V7n": _v("V7n", bearing_level="hidden", bursts=True, hold="world",
               dropout_out_of_frustum=False, range_mode="held", prior_steps=30),
