@@ -1,0 +1,187 @@
+# PERCEPTION-CONTROL STRATEGY V3 — two left-arm bearing sources, one controller, one release gate
+
+Status: PROPOSAL, 2026-09-03. Supersedes §6–16 of the 2026-09-03 hand-off (three-regime
+TRACK/RECOVER/SEARCH). Does not touch `TEACHER_STUDENT_STRATEGY_V2.md` (P0–P4 perception
+pipeline), which stays authoritative for the student. Every design number below is cited to
+the step that measured it; anything unmeasured is marked **[unmeasured]** and appears in a
+phase as a sweep.
+
+---
+
+## 0. THE THREE FACTS THIS STRATEGY IS BUILT ON
+
+1. **v5-S tracks any bearing that exists.** PARTIAL-quality (V2) and HIDDEN-in-frustum-quality
+   (V3, 5.95° applied) bearings cost nothing; only an ABSENT bearing costs (STEP27). The
+   left-arm question is therefore "what fills the bearing slot when perception has nothing",
+   not "which controller runs".
+2. **A world-frame hold fills it well enough, and tolerates 20° of hand-eye error** (STEP30):
+   at the hold-on-everything rate it recovers 90 % of the camera-hold loss, costs 0.015 on
+   tight<15 against emitting through occlusion, and is flat 0–20°. Hand-eye calibration does
+   not gate deployment.
+3. **The searcher's real deficit is FINDING, not losing** (STEP30 §2): with the TRUE bearing,
+   ~10 % of static targets are never brought into the frustum in 35 s, median first
+   acquisition is 5.6 s, and once acquired the target leaves the frustum on ~5 % of steps.
+   Occlusion in the sim is not viewpoint-dependent (1.4 % of pilot frames), so no
+   viewpoint-recovery policy has a gradient to learn from yet (STEP30 §3).
+
+## 1. PRINCIPLES (yours, amended)
+
+- Perception estimates what is currently observable. **Bearing is emitted whenever anything
+  is detected; range is emitted only when trustworthy.** (OC-1, unchanged.)
+- **The left arm has ONE controller — v5-S.** What varies is the SOURCE of its bearing
+  observation. No second policy, no scripted trajectory takes the arm.
+- The right arm acts only on trustworthy 3D geometry: `c_hat ≥ T_range`, stable, for N frames.
+- Every fallback has a bounded role AND a bounded lifetime (a TTL), so no stale value can
+  pin either arm.
+- CLEAR / PARTIAL / HIDDEN stay as the dataset taxonomy and the release-gate axis. They are
+  not controller modes.
+
+## 2. ARCHITECTURE
+
+```
+ ZED RGB-D ──► student net ──► bearing_hat (always) · range_hat · c_hat
+                                    │
+                    ┌───────────────┴────────────────┐
+                    ▼                                ▼
+        LEFT-ARM BEARING SOURCE                RIGHT-ARM RELEASE GATE
+        (fills v5-S obs term 4/5)              (fills v5-R estimator input)
+                    │                                │
+   c_hat ≥ T_none ──► LIVE      bearing_hat          c_hat ≥ T_range for N frames
+                                 range: last trusted  AND |Δrange| < ε  ──► RELEASED
+   c_hat <  T_none ──► BRIDGE   world point re-       else                ──► WITHHELD
+     & TTL alive             projected via FK         (reacher gets NO target;
+                                                       withheld ≠ frozen, v5-R was
+   TTL expired ────► PRIOR      workspace-centre       trained with bursts)
+                                 or look-point list
+                    │
+                    ▼
+                  v5-S (model_399, frozen)  ──► left arm
+```
+
+### 2.1 Left-arm bearing source — a three-state SOURCE, not a three-mode controller
+
+| state | condition | bearing fed to v5-S | range fed | measured basis |
+|---|---|---|---|---|
+| **LIVE** | `c_hat ≥ T_none` | `bearing_hat` as emitted, ANY quality | last range with `c_hat ≥ T_range`, else prior range | V2/V3/V7c clean (STEP27); OC-1 bearing 2.9° on HIDDEN-in-frustum (STEP23) |
+| **BRIDGE** | `c_hat < T_none`, since < TTL | last LIVE point stored in base frame via FK, re-projected through the current FK camera pose | stored range | STEP30 rate A: 0.370 vs camera-hold 0.325, baseline 0.385; flat to 20° hand-eye |
+| **PRIOR** | `c_hat < T_none`, TTL expired; or never acquired | workspace-centre prior (or the next look-point, §2.3) | prior range | V5c prior range clean; V7c prior-before-acquisition clean (STEP27) |
+
+Transitions: LIVE→BRIDGE on one frame below `T_none` (no debounce needed — BRIDGE and LIVE
+differ by ≤0.015 on tight, STEP30, so flicker between them is cheap). BRIDGE→LIVE on one
+frame above. BRIDGE→PRIOR at TTL. PRIOR→LIVE on one frame above.
+
+**TTL** **[unmeasured]** — start 2 s (60 steps). Phase 2 sweeps it. Rationale: the hold's
+error grows with the camera rotation accumulated during the hold (STEP30 mechanism), not
+with time per se, so the TTL is a proxy for "how far has the searcher turned".
+
+**Range in the stored point:** V5c (prior range in a world hold) is clean, so the stored
+range does not need to be trusted — bearing under pure camera rotation is range-invariant.
+Translation during a hold is where range error would bite **[unmeasured]**; Phase 2.
+
+### 2.2 Right-arm release gate
+
+| rule | value | basis |
+|---|---|---|
+| release when | `c_hat ≥ T_range = 0.90` for **N = 10** consecutive frames AND range stable (|Δrange| < 10 mm over the window) | 0.90: ≥0.98 precision at ≤10 mm, zero P/H leaks on pilot (STEP23) — **to be re-validated on LD-1-fixed labels, Phase 0**. N, ε **[unmeasured]** |
+| withhold (abort) when | `c_hat < T_bearing = 0.15` for **3** consecutive frames, or range jump > 30 mm | debounce so one dropped frame does not yank the reacher **[unmeasured]** |
+| PARTIAL | bearing goes to v5-S (LIVE); reacher WITHHELD | "RECOVER" = v5-S centring the target; nothing else is needed for the dominant PARTIAL cause |
+
+"Withheld" means v5-R receives an unavailable estimate, which it was trained on
+(`BurstDropout(90, 45)`, v5-R cfg). It is not a frozen command.
+
+### 2.3 FIND — the workstream the old architecture did not have
+
+Fact 3 says ~10 % of static targets are never acquired under a perfect bearing. Before any
+search machinery, decide WHY, with a pure-kinematics instrument (no sim rollout): for each
+never-acquired env, does ANY left-arm configuration inside the 0.9 envelope place the target
+inside the 52.6° frustum? Two outcomes, two different fixes:
+
+- **Unreachable from the envelope** → it is a workspace-spec problem: shrink/shift the
+  `right_ee_pose` command box or the anchor set so the task is posable. No policy change.
+- **Reachable but not found** → the policy's own failure; the cheapest fix is a short
+  **look-point list** (3–5 prior bearings tiling the pointable cone, inside the envelope)
+  fed as PRIOR in sequence, each held until `c_hat ≥ T_none` or a dwell expires. Zero
+  training, one controller, in-distribution by construction. Only if THAT fails is
+  retraining (anchor/start-pose curriculum) on the table — §5.
+
+## 3. DELIBERATELY NOT IN V3, with the number that removes each
+
+| item | why not | number |
+|---|---|---|
+| `in_frustum` head | no separable signal; and BRIDGE makes the distinction cost ≤0.015 | AUROC 0.687 vs 0.95 bar (STEP28); 0.370 vs 0.385 (STEP30) |
+| camera-frame hold | degrades both conditions | tight −0.045 moving / −0.025 static (STEP29) |
+| teacher-trajectory replay for HIDDEN | drives the arm outside the envelope and OOD for v5-S | joints 2–6 on stops, 0.09–0.17 rad outside 0.9; overlap 0.007–0.038 (P0.2) |
+| RECOVER policy on Δvisible_fraction | no gradient in the sim | 680/680 PARTIAL manufactured on-ray, 0 edge-clipped; 1.4 % viewpoint-dependent (STEP30 §3) |
+| retraining v5-S for occlusion | occlusion is tolerated; the deficit is acquisition | V3 clean; 10 % never-acquired (STEP27, STEP30) |
+| hand-eye calibration as a deployment gate | hold flat to 20° | STEP30 |
+
+## 4. PHASES AND GATES (bounded sprints; each ends with a HANDOFF)
+
+**Phase 0 — labels before trust.** Regenerate the 5k pilot with the LD-1-fixed generator;
+re-train/re-evaluate OC-1 on it. *Gate:* `c_hat ≥ 0.90` precision ≥ 0.98 at ≤10 mm, and
+PARTIAL/HIDDEN leaks reported as `k / N` (not "zero"). The current claim rests on labels
+with a 0.44 % error of exactly the kind this gate exists to catch. ~1 day.
+
+**Phase 1 — closed loop with the REAL student.** Every result so far is the injector. Put
+the trained checkpoint in the render loop (the P3.5 pipeline renders the ZED view in Isaac)
+and drive v5-S from `bearing_hat / range_hat / c_hat` through §2.1 with BRIDGE enabled.
+*Gate:* ratio and tight<15, per condition, 3 seeds, overlap V7c's spans
+([1.0323, 1.0466]; static [0.3797, 0.4160]; moving [0.3774, 0.3895]); source-state
+occupancy reported (LIVE/BRIDGE/PRIOR fractions). Then add v5-R behind §2.2. *Gate:*
+false releases `k / N` with N stated and k = 0 required; reach success given release. ~2–3 days.
+Sub-sweeps here: N ∈ {5, 10, 20}, abort debounce ∈ {1, 3, 5}.
+
+**Phase 2 — FIND and the bridge, under the deployment regime.** Switch to regime R (target
+resampled once per episode, then fixed). Instruments: first-acquisition med/p90,
+never-acquired fraction split reachable/unreachable (§2.3 kinematics script),
+reacquisition time after an induced gap. Sweeps: TTL ∈ {1, 2, 4, ∞} s; hold range
+∈ {stored, prior}; a 5 mm hand-eye translation error. *Decision:* the §2.3 fork. ~2 days.
+
+**Phase 3 — conditional: viewpoint-dependent occlusion.** First measure, on hardware or a
+faithful scene, how often the target is occluded by something the CAMERA can move around
+(vs the right arm/gripper itself). If ≥ a few % of frames: build that occluder in sim, then
+and only then design a recovery reward (privileged vf at fixed range band; c_hat-shaped
+observations; explicit |Δrange| penalty; watch the clipped-dim noise runaway). If the
+occluder is the right arm: the fix is right-arm posture, not the camera.
+
+**Phase 4 — hardware.** FK-composed `T_base_cam` for BRIDGE (20° tolerance measured);
+hand-eye calibration is an accuracy improvement, not a blocker. Bring-up follows the
+existing robot_ops/record-replay path.
+
+## 5. RETRAIN TRIGGERS — falsifiable, so it is a decision and not a drift
+
+Retrain v5-S only if ONE of these is measured:
+- Phase 2 shows never-acquired targets that ARE reachable inside the envelope and the
+  look-point PRIOR does not bring first-acquisition p90 under **[bar to set, e.g. 6 s]**.
+- Phase 1 with the real student fails its gate and the failure is attributed (by the
+  injector's one-axis variants) to a bearing property the injector did not model.
+- Phase 3 measures frequent viewpoint-clearable occlusion (then it is a NEW policy or
+  head, not a retrain of v5-S).
+
+## 6. METRICS
+
+Primary (standing rule, unchanged): gate ratio AND tight<15 deg, per condition, 3 seeds,
+degradation only on non-overlapping spans. Added primaries: false-release rate `k / N`;
+first-acquisition med/p90; never-acquired fraction (split). Secondary: reacquisition time,
+LIVE/BRIDGE/PRIOR occupancy, held-step bearing error, reach success given release,
+min inter-arm distance. Diagnostics only: trajectory length, "time to CLEAR" (undefined
+until Phase 3), roll distribution.
+
+## 7. OPEN RISKS
+
+- All STEP30 acquisition numbers are one seed; replicate at 3 before leaning on "10 %".
+- The injector has never been compared against the real net's error structure (Phase 1 is
+  that comparison). If the real net's bearing error is pose-correlated in a way the
+  marginal model is not, V2/V3's "clean" may not transfer.
+- BRIDGE under camera TRANSLATION is unmeasured; the sweep was rotation-only.
+- `c_hat` per-seed instability on the in-frustum question (0.93/0.96/0.69) does not matter
+  for V3 because V3 never asks that question — but it is a reminder that thresholds on
+  `c_hat` should be re-swept on every retrained student.
+
+## 8. FIRST THREE TASKS (in order)
+
+1. Phase 0: LD-1 regeneration + OC-1 re-validation (the cheapest thing that could
+   invalidate the release gate).
+2. §2.3 reachability script over the never-acquired envs, 3 seeds — decides whether FIND is
+   a spec problem or a policy problem before anything else is built.
+3. Phase 1a: real student in the loop, LIVE+BRIDGE, no reacher — the first end-to-end number.
