@@ -259,3 +259,21 @@ vectors `joint1..6` in rad; positions are in the robot root frame.
   gate release; in_view does.
 - The gate RATIO is removed from every report from here: with in_view(static) = 1.000 its
   denominator is 1 and it reports nothing the moving row does not.
+
+**(i) Deployment sequence: operator home → task pair → v5-S (STEP38, 2026-09-04).** The operator
+"go home" command (`robot_ops home`, `dual_home`) sends `HOME_POSE_OPEN =
+[0, 0.5, −0.5, 0, 0.1, −0.7282]` (`oscbf/robot_ops/homing.py:28`) to BOTH arms. Through the
+task-pair criteria it is PARKING ONLY on both arms: as the RIGHT rest it blocks 13.5 % of the
+home-camera sightlines (bar 5 %; the gripper sits in the near-low corner of the box) at 0.274 m
+clearance; as the LEFT start it puts 4.9 % of the box inside the frustum (optical axis
+(1.00, 0.00, −0.01), the box 46–79° off-axis). Therefore the deployment sequence is a SCRIPT
+STEP, not a policy:
+1. operator home (both arms, as today);
+2. joint-space transition to the task pair — left → HOME, right → REST — on straight joint
+   lines at the 0.15 rad/s deployment clamp, both arms simultaneously (13.3 s), with the FK
+   inter-arm clearance (links 3–6) monitored on the joint readings every step and the move
+   HELD if it drops under 0.12 m; the planned path's minimum is 0.278 m
+   (`scripts/rsl_rl/v5s_transition.py`, order chosen automatically: simultaneous, else
+   right-then-left, else left-then-right);
+3. v5-S enabled from the task pair.
+`REST_POSE_COMPACT` (`homing.py:33`) stays the `off` parking target and plays no role here.
