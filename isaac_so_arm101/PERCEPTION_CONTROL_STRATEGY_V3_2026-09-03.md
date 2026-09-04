@@ -326,3 +326,15 @@ retrained student, not on the pilot.
   678. With the episode length fixed the same configuration latches 128/128 per seed in ~9
   steps, 0 false latches at 10 and 20 mm, reaches 128/128, ends 2.4–2.9 mm from the target
   (STEP41 §3).
+
+**(m) Main-set camera intrinsics = the real ZED's, scaled, principal point included (STEP43,
+2026-09-04).** The real ZED publishes fx = fy = 183.23, cx = 240.9, cy = 139.4 at 480 × 270. At the
+student's 224 × 126 the frame is the same 16:9, so scale-to-width is exact (no pad, no crop) and the
+effective K is fx = fy = 85.507, cx = 112.4, cy = 65.05 — against the pilot's synthesised K (85.5066,
+112.0, 63.0). The 2.05-px vertical offset is a systematic bearing bias of ~1.3°, ten times the
+student's 0.13° error, on the axis the border mask guards. Two fixes, both measured in HW-0:
+(a) the pilot student is fed frames shifted by the integer row offset so cy lands on 63 (exact,
+zero cost, `hw0_perception.py --shift-rows auto`); (b) the main set is GENERATED at the real
+intrinsics scaled — principal point included — so the main-set student never has the problem. The
+same "value follows its source" rule as `default_intrinsics`: the sim camera's K is derived from
+`camera_info`, not typed.
