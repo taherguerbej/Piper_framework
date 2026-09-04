@@ -277,3 +277,33 @@ STEP, not a policy:
    right-then-left, else left-then-right);
 3. v5-S enabled from the task pair.
 `REST_POSE_COMPACT` (`homing.py:33`) stays the `off` parking target and plays no role here.
+
+**(j′) Release-gate withhold on live frames (STEP39, 2026-09-04; replaces the FK-only (j) that
+STEP39 falsified).** On live MOVING frames the student's confident wrong claims are IMAGE-BORDER
+frames, not occlusion: 85 % of them have the true target within 20 px of the 224×126 image border
+or outside the image while still inside the 52.64° circular cone (6.2 % of "in-frustum" moving
+frames have no target in the image); a link of either arm is within 4 cm of the sightline on 15 %.
+Therefore:
+- **Primary withhold: the student's keypoint within 20 px of the image border** (the outer ~13°
+  of the field). Measured on moving live frames, 3 seeds: precision @ 10 mm 0.9994 / 0.9926 /
+  0.9902 / 0.9881 in the 0–0.3 / 0.3–0.4 / 0.4–0.5 / 0.5–0.7 m bins (bar 0.98), withholding 5.1 %
+  of good claims; static unchanged at 1.000.
+- **Secondary withhold: the FK self-occlusion mask** — any link segment of either arm (links 3–6
+  + gripper, from joint readings) within 0.04 m of the ray optical-origin → estimated point. Alone
+  it lifts precision only to 0.972 / 0.911 / 0.720; with the border rule it takes the post-latch
+  false aborts from 7 / 384 to 1 / 384.
+- **`in_frustum` := the IMAGE RECTANGLE**, with the same 20-px margin, everywhere availability
+  is decided (LIVE vs BRIDGE/PRIOR in the searcher's source, the release gate's claim). The
+  52.64° circle is the pointing-cone gate's business, not perception's.
+- **`T_range` is not the lever:** on live moving frames every value in {0.7, 0.8, 0.9, 0.95,
+  0.99} gives the same precision within 0.005 (c_hat is 1.000 on the bad frames). It stays 0.90.
+- Post-latch abort = confident ∧ both masks clear ∧ 10 sustained frames disagreeing with the
+  latched point by > 20 mm; never on view loss. Measured false aborts on fixed targets: 1 / 384.
+
+**(k) Training requirement for the main set (STEP39).** The pilot has 0 / 680 edge-clipped
+PARTIAL frames and no inside-cone-outside-image frames, which is why the head hallucinates inward
+at full confidence on them. The main-set generator must place a stated fraction of targets so
+that the sphere is cut by the image border (PARTIAL, `visible_fraction` from the buffer) and a
+stated fraction outside the image but inside the 55° cone (HIDDEN / no-target), and the
+release-gate re-validation (`T_range`, precision by bin) is run on live MOVING frames of the
+retrained student, not on the pilot.
