@@ -307,3 +307,22 @@ that the sphere is cut by the image border (PARTIAL, `visible_fraction` from the
 stated fraction outside the image but inside the 55° cone (HIDDEN / no-target), and the
 release-gate re-validation (`T_range`, precision by bin) is run on live MOVING frames of the
 retrained student, not on the pilot.
+
+**(l) Latch and post-success hold (STEP41/42, 2026-09-04) — adopted as a CHOICE, not a fix.**
+- **Latch stability is tested on the FK-lifted point in the BASE frame:** the diameter of the 10
+  lifted points over the 10-claim window must be < 10 mm (`latch_mode = "base"`), not the
+  camera-frame range — the camera moves. Measured on the clean Phase 1b rollouts (STEP41 §1):
+  the range test would fail 3.98 % of the 23,112 ten-claim windows with both arms moving, the
+  base-frame test 0.03 %; on the first window of every env both tests pass (range |ΔR| max
+  9.50 mm against the 10 mm bar), so this is a margin. The false-latch threshold of 10 mm is
+  DIAGNOSTIC; the gate is reach success at 3 cm.
+- **Post-success: after 30 consecutive steps within 3 cm the reacher is frozen** (q_des := its
+  current joints — grasp entry); v5-R is not stepped further on that target.
+- **Border mask applies to source and claim alike** (B0: LIVE requires the keypoint ≥ 20 px from
+  the image border; static unchanged, moving in_view 0.953–0.961, overlapping P1a-student).
+- **RETRACTED:** STEP40 §B3's never-latched envs (9–17 per seed), false latches (9/347), (j′)
+  would-be aborts (4/347) and end-of-rollout drift (5–9 cm) were one artefact — the 400-step
+  transition plus the 1050-step rollout overran the 36 s episode and every env reset at step
+  678. With the episode length fixed the same configuration latches 128/128 per seed in ~9
+  steps, 0 false latches at 10 and 20 mm, reaches 128/128, ends 2.4–2.9 mm from the target
+  (STEP41 §3).
