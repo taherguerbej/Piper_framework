@@ -338,3 +338,22 @@ zero cost, `hw0_perception.py --shift-rows auto`); (b) the main set is GENERATED
 intrinsics scaled — principal point included — so the main-set student never has the problem. The
 same "value follows its source" rule as `default_intrinsics`: the sim camera's K is derived from
 `camera_info`, not typed.
+
+**(l′) Freeze the reacher on CONVERGENCE, by dwell — the "settled" rule was measured and fails
+(STEP43, 2026-09-04).** Amendment (l)'s hold fired on the 3 cm success detector, 30 steps after the
+crossing, while v5-R was still converging (live: 10–14 mm at the hold). The rule as briefed for
+(l′) — freeze when within 3 cm AND the EE moved < 1 mm over 10 steps, 150-step timeout — was run
+on 3 seeds × 128 and FAILS its pre-registration: it fires 88–95 steps after the crossing at
+**3.8–4.2 mm median / 18.6–19.4 mm p90**, with 7/384 timeouts (pre-registered: inside the no-hold
+spans 2.4–2.9 / 4.6–5.1 mm, 0 timeouts). v5-R's approach is slow and non-monotonic, so a velocity
+test triggers in the slow phase, before the error has decayed: measured on the clean no-hold runs
+(3 seeds), EE error after the 3 cm crossing is 11.7 [15] mm at 30 steps, 12 [24] at 60 (overshoot),
+4.4 [22] at 90, 2.65 [5.5–7.3] at 150, **2.2 [3.6–4.0] at 300**, 2.7–2.9 [5.1–5.6] at 450, and rises
+to 3.8–4.1 [6.2] by 600. Adopted: **freeze = 3 cm crossing + a fixed dwell of 300 steps (10 s);
+no settle test, no timeout** (`v5s_phase1b.py --freeze-dwell 300`). Measured, 3 seeds × 128: frozen
+128/128, error at freeze **2.28 / 2.21 / 2.18 mm median, 3.58 / 3.83 / 3.96 mm p90**, 0 timeouts,
+0 false latches, reach 128/128 — at or below the no-hold end error. The error at freeze is the
+deployment number; the sim hold then drifts under the implicit PD (ratchet hold +1 mm; holding the
+last command instead is worse, +2 mm, because the command is not the equilibrium), a sim artefact a
+position-controlled arm does not have. The 3 cm radius is a detector, not a tolerance: the grasp
+tolerance decision (STEP42 §3) stands open, and 10 s from the crossing is the dwell that buys 2 mm.
