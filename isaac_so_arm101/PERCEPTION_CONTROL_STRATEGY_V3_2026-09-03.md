@@ -185,3 +185,33 @@ until Phase 3), roll distribution.
 2. §2.3 reachability script over the never-acquired envs, 3 seeds — decides whether FIND is
    a spec problem or a policy problem before anything else is built.
 3. Phase 1a: real student in the loop, LIVE+BRIDGE, no reacher — the first end-to-end number.
+
+---
+
+## V3.1 amendments, 2026-09-03
+
+**(a) Release is LATCHED.** After N frames at `c_hat ≥ T_range` with a stable range, the
+reacher continues on the trusted point; v5-R's own estimator holds it through bursts
+(it was trained on `BurstDropout(90, 45)`). Abort ONLY on **positive inconsistency** — a
+new confident estimate that disagrees with the latched point by more than ε — never on
+loss of view. The reacher's own approach is the likely occluder (the LD-1 mechanism), so
+a view-loss abort would oscillate: approach → occlude → abort → retreat → see → approach.
+§2.2's "withhold on `c_hat < T_bearing` for 3 frames" is withdrawn for the latched state;
+it applies only before the latch.
+
+**(b) BRIDGE → PRIOR on ACCUMULATED CAMERA ROTATION since hold start, from FK — not on
+a time TTL.** The camera's rotation during the hold is the measured mechanism of hold
+error (STEP30: held-step error tracks hand-eye error × rotation); a time TTL is only its
+proxy. The threshold is a rotation angle **[unmeasured]**, swept in Phase 2 in place of
+the TTL sweep.
+
+**(c) Two tracks in parallel.** The V3 phases run on the PILOT student (Phase 0's
+LD-1-fixed retrain). The main-set track — range envelope, batching, the two generators,
+the 150k set — runs alongside and does not block them. Phase 1a is re-run on the
+main-set student when it exists; its comparator spans are re-established at that point,
+not carried over.
+
+**(d) Phase 1a is preceded by a cost probe of the render-in-the-loop harness.** If the
+env count must drop below 512, every comparator span (baseline, V7c, V7c-cam) is re-run
+at the new count BEFORE any non-overlap claim is made at that count. Spans measured at
+512 envs are not comparators for a run at fewer.
