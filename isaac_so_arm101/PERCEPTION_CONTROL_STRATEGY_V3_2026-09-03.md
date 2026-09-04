@@ -237,3 +237,25 @@ subtends < 46° against the 52.64° half-field. Consequences:
 - **Anchor screening against the other arm (open item 2 of the standard checkpoint) is a
   retrain-time realism fix, not a trigger.** It changes the training disturbance and is
   applied only when v5-S is retrained for another reason.
+
+**(g) The deployment pose pair is FROZEN (STEP36, 2026-09-04).** Both poses are joint
+vectors `joint1..6` in rad; positions are in the robot root frame.
+- **HOME (left, camera arm)** = the STEP33 k = 1 look-point pose:
+  `[−1.4639, 0.2013, −0.2473, −1.2020, −0.7802, −0.3420]`; optical origin
+  (0.1451, 0.1581, 0.3016), optical axis (0.724, −0.597, 0.346); every point of the
+  `right_ee_pose` box inside the 52.64° frustum (box subtends < 46°).
+- **REST (right, reacher)** = the STEP36 max-clearance pick:
+  `[−0.7249, 2.4940, −2.3962, 1.0888, 0.7642, −0.2077]`; link6 (0.460, −0.483, 0.252),
+  0.350 m from the box centre, right link6 y = −0.483 (a legal R-deploy anchor); clearance
+  to HOME 0.4525 m commanded / 0.441–0.457 m realised in sim (links 3–6); 0.000 of 4,096
+  home-camera→box sightlines within 0.04 m of any right-arm segment, all eight octants;
+  envelope margin 0.304 of the half-range on the tightest joint; ground-clear.
+- Measured at the pair, regime R-deploy, static, 3 seeds × 512 envs: never-acquired 0,
+  in_view **1.000** on every env, tight<15 **0.903 / 0.909 / 0.905**, drift residual 0.
+  The STEP35 candidate (right link6 at the box centre) is rejected: 30.9 % of sightlines
+  blocked. The STEP35 alternative (0.293 m clearance, above the box) is the fallback if the
+  hardware cannot hold REST: in_view 1.000, tight 0.46 — v5-S's tightness is a function of
+  the inter-arm-distance input (0.51 at 0.27 m, 0.90 at ≥ 0.40 m), and tightness does not
+  gate release; in_view does.
+- The gate RATIO is removed from every report from here: with in_view(static) = 1.000 its
+  denominator is 1 and it reports nothing the moving row does not.
