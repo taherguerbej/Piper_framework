@@ -1,0 +1,80 @@
+=== p3_results/v5s_noise/P1a_unfed_sp2p5_seed12345  start 18:23:41 ===
+    end 18:25:59  0 tracebacks
+[render] wrist camera 224x126 focal 7.999069, marker synced, housing hidden in 128 envs, spacing 2.5
+[xcheck a] {'n': 200, 'float64_max_abs': 2.220446049250313e-16, 'float32_term_max_abs': 9.449594451371723e-08, 'v_sign_flip_control_max_abs': 1.0876117436443287, 'pass_1e-6_float64': True}
+[xcheck c] {'n_pairs': 50, 'max_pos_residual_m': 9.680308039605734e-07, 'median_pos_residual_m': 1.1631914986764968e-07, 'max_bearing_residual_rad': 0.0005980199784971774, 'float32_ulp_at_max_world_coord_m': 9.5367431640625e-07, 'max_pos_residual_in_ulps': 1.0150538682937622}
+[dump] static: wrote per_env_static.npz  T=1050 N=128  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+  in_view_frac  MOVING right arm : 0.9520
+  in_view_frac  STATIC right arm : 1.0000
+=== p3_results/v5s_noise/P1a_student_seed12345  start 18:25:59 ===
+    end 18:28:35  0 tracebacks
+[render] wrist camera 224x126 focal 7.999069, marker synced, housing hidden in 128 envs, spacing 12.0
+[xcheck a] {'n': 200, 'float64_max_abs': 2.220446049250313e-16, 'float32_term_max_abs': 1.068600968823219e-07, 'v_sign_flip_control_max_abs': 1.0876128324895262, 'pass_1e-6_float64': True}
+[xcheck c] {'n_pairs': 50, 'max_pos_residual_m': 1.955688730959082e-07, 'median_pos_residual_m': 9.182509330685207e-08, 'max_bearing_residual_rad': 0.00048828125, 'float32_ulp_at_max_world_coord_m': 7.62939453125e-06, 'max_pos_residual_in_ulps': 0.02563360333442688}
+[dump] static: wrote per_env_static.npz  T=1050 N=128  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+  in_view_frac  MOVING right arm : 0.9600
+  in_view_frac  STATIC right arm : 1.0000
+=== p3_results/v5s_noise/P1a_student_seed12346  start 18:28:35 ===
+    end 18:31:14  0 tracebacks
+[render] wrist camera 224x126 focal 7.999069, marker synced, housing hidden in 128 envs, spacing 12.0
+[xcheck a] {'n': 200, 'float64_max_abs': 2.220446049250313e-16, 'float32_term_max_abs': 1.0967160235519913e-07, 'v_sign_flip_control_max_abs': 1.2224253223668589, 'pass_1e-6_float64': True}
+[xcheck c] {'n_pairs': 50, 'max_pos_residual_m': 5.02434488680592e-07, 'median_pos_residual_m': 9.379936471987094e-08, 'max_bearing_residual_rad': 0.00048828125, 'float32_ulp_at_max_world_coord_m': 7.62939453125e-06, 'max_pos_residual_in_ulps': 0.06585509330034256}
+[dump] static: wrote per_env_static.npz  T=1050 N=128  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+  in_view_frac  MOVING right arm : 0.9592
+  in_view_frac  STATIC right arm : 1.0000
+=== p3_results/v5s_noise/P1a_student_seed12347  start 18:31:14 ===
+    end 18:33:53  0 tracebacks
+[render] wrist camera 224x126 focal 7.999069, marker synced, housing hidden in 128 envs, spacing 12.0
+[xcheck a] {'n': 200, 'float64_max_abs': 2.220446049250313e-16, 'float32_term_max_abs': 9.676026369032087e-08, 'v_sign_flip_control_max_abs': 0.9286015000500182, 'pass_1e-6_float64': True}
+[xcheck c] {'n_pairs': 50, 'max_pos_residual_m': 5.109524749968841e-07, 'median_pos_residual_m': 1.2067325627640457e-07, 'max_bearing_residual_rad': 0.00048828125, 'float32_ulp_at_max_world_coord_m': 7.62939453125e-06, 'max_pos_residual_in_ulps': 0.0669715628027916}
+[dump] static: wrote per_env_static.npz  T=1050 N=128  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+  in_view_frac  MOVING right arm : 0.9626
+  in_view_frac  STATIC right arm : 1.0000
+=== p3_results/v5s_noise/P1a_gap_bridge_seed12345  start 18:33:53 ===
+    end 18:35:19  0 tracebacks
+[render] wrist camera 224x126 focal 7.999069, marker synced, housing hidden in 128 envs, spacing 12.0
+[xcheck a] {'n': 200, 'float64_max_abs': 3.3306690738754696e-16, 'float32_term_max_abs': 9.421462943137726e-08, 'v_sign_flip_control_max_abs': 1.0876128324895262, 'pass_1e-6_float64': True}
+[xcheck c] {'n_pairs': 50, 'max_pos_residual_m': 1.8671101997824735e-07, 'median_pos_residual_m': 8.56006536764653e-08, 'max_bearing_residual_rad': 0.00048828125, 'float32_ulp_at_max_world_coord_m': 7.62939453125e-06, 'max_pos_residual_in_ulps': 0.024472586810588837}
+[dump] static: wrote per_env_static.npz  T=1050 N=128  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+=== p3_results/v5s_noise/P1a_gap_prior_seed12345  start 18:35:19 ===
+    end 18:36:44  0 tracebacks
+[render] wrist camera 224x126 focal 7.999069, marker synced, housing hidden in 128 envs, spacing 12.0
+[xcheck a] {'n': 200, 'float64_max_abs': 2.220446049250313e-16, 'float32_term_max_abs': 1.040909547445068e-07, 'v_sign_flip_control_max_abs': 1.0876128324895262, 'pass_1e-6_float64': True}
+[xcheck c] {'n_pairs': 50, 'max_pos_residual_m': 2.231445819234068e-07, 'median_pos_residual_m': 8.356657943409118e-08, 'max_bearing_residual_rad': 0.00048828125, 'float32_ulp_at_max_world_coord_m': 7.62939453125e-06, 'max_pos_residual_in_ulps': 0.029248006641864777}
+[dump] static: wrote per_env_static.npz  T=1050 N=128  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+=== p3_results/v5s_noise/P1a_gap_bridge_seed12346  start 18:36:44 ===
+    end 18:38:10  0 tracebacks
+[render] wrist camera 224x126 focal 7.999069, marker synced, housing hidden in 128 envs, spacing 12.0
+[xcheck a] {'n': 200, 'float64_max_abs': 2.220446049250313e-16, 'float32_term_max_abs': 1.0110494408355208e-07, 'v_sign_flip_control_max_abs': 1.2224253223668589, 'pass_1e-6_float64': True}
+[xcheck c] {'n_pairs': 50, 'max_pos_residual_m': 5.335884907253785e-07, 'median_pos_residual_m': 1.0737417710515729e-07, 'max_bearing_residual_rad': 0.00048828125, 'float32_ulp_at_max_world_coord_m': 7.62939453125e-06, 'max_pos_residual_in_ulps': 0.06993851065635681}
+[dump] static: wrote per_env_static.npz  T=1050 N=128  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+=== p3_results/v5s_noise/P1a_gap_prior_seed12346  start 18:38:10 ===
+    end 18:39:36  0 tracebacks
+[render] wrist camera 224x126 focal 7.999069, marker synced, housing hidden in 128 envs, spacing 12.0
+[xcheck a] {'n': 200, 'float64_max_abs': 2.220446049250313e-16, 'float32_term_max_abs': 9.876163054034492e-08, 'v_sign_flip_control_max_abs': 1.2224253223668589, 'pass_1e-6_float64': True}
+[xcheck c] {'n_pairs': 50, 'max_pos_residual_m': 5.184790552448248e-07, 'median_pos_residual_m': 9.42432194506182e-08, 'max_bearing_residual_rad': 0.00048828125, 'float32_ulp_at_max_world_coord_m': 7.62939453125e-06, 'max_pos_residual_in_ulps': 0.06795808672904968}
+[dump] static: wrote per_env_static.npz  T=1050 N=128  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+=== p3_results/v5s_noise/P1a_gap_bridge_seed12347  start 18:39:36 ===
+    end 18:41:02  0 tracebacks
+[render] wrist camera 224x126 focal 7.999069, marker synced, housing hidden in 128 envs, spacing 12.0
+[xcheck a] {'n': 200, 'float64_max_abs': 2.220446049250313e-16, 'float32_term_max_abs': 9.63411920240631e-08, 'v_sign_flip_control_max_abs': 0.9286015000500182, 'pass_1e-6_float64': True}
+[xcheck c] {'n_pairs': 50, 'max_pos_residual_m': 5.805666773994744e-07, 'median_pos_residual_m': 1.0491047319760582e-07, 'max_bearing_residual_rad': 0.00048828125, 'float32_ulp_at_max_world_coord_m': 7.62939453125e-06, 'max_pos_residual_in_ulps': 0.07609603554010391}
+[dump] static: wrote per_env_static.npz  T=1050 N=128  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+=== p3_results/v5s_noise/P1a_gap_prior_seed12347  start 18:41:02 ===
+    end 18:42:28  0 tracebacks
+[render] wrist camera 224x126 focal 7.999069, marker synced, housing hidden in 128 envs, spacing 12.0
+[xcheck a] {'n': 200, 'float64_max_abs': 2.220446049250313e-16, 'float32_term_max_abs': 1.0115384685427387e-07, 'v_sign_flip_control_max_abs': 0.9286015000500182, 'pass_1e-6_float64': True}
+[xcheck c] {'n_pairs': 50, 'max_pos_residual_m': 5.35638776000269e-07, 'median_pos_residual_m': 1.0157562613244409e-07, 'max_bearing_residual_rad': 0.0005980199784971774, 'float32_ulp_at_max_world_coord_m': 7.62939453125e-06, 'max_pos_residual_in_ulps': 0.07020724564790726}
+[dump] static: wrote per_env_static.npz  T=1050 N=128  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+SKIP p3_results/v5s_noise/P1a_injector_seed12345 (done)
+SKIP p3_results/v5s_noise/P1a_injector_seed12346 (done)
+SKIP p3_results/v5s_noise/P1a_injector_seed12347 (done)
+=== p3_results/v5s_noise/P1a_unfed_seed12345  start 18:42:28 ===
+    end 18:44:34  0 tracebacks
+[render] wrist camera 224x126 focal 7.999069, marker synced, housing hidden in 128 envs, spacing 12.0
+[xcheck a] {'n': 200, 'float64_max_abs': 2.220446049250313e-16, 'float32_term_max_abs': 1.0957622542662193e-07, 'v_sign_flip_control_max_abs': 1.0876128324895262, 'pass_1e-6_float64': True}
+[xcheck c] {'n_pairs': 50, 'max_pos_residual_m': 2.2214727835034864e-07, 'median_pos_residual_m': 8.830688713601376e-08, 'max_bearing_residual_rad': 0.00048828125, 'float32_ulp_at_max_world_coord_m': 7.62939453125e-06, 'max_pos_residual_in_ulps': 0.029117288067936897}
+[dump] static: wrote per_env_static.npz  T=1050 N=128  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+  in_view_frac  MOVING right arm : 0.9520
+  in_view_frac  STATIC right arm : 1.0000
+ALL DONE 18:44:34

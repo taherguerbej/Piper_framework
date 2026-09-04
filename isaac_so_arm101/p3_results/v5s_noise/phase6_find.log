@@ -1,0 +1,25 @@
+=== p3_results/v5s_noise/find_V7c_seed12345  start 15:06:20 ===
+    end 15:07:08
+[dump] static: wrote per_env_static.npz  T=1050 N=512  never-in-frustum 0.0898  first-frustum-step med/p90 167/308
+[dump] moving: wrote per_env_moving.npz  T=1050 N=512  never-in-frustum 0.0039  first-frustum-step med/p90 197/394
+=== p3_results/v5s_noise/find_none_seed12345  start 15:07:08 ===
+    end 15:07:51
+[dump] static: wrote per_env_static.npz  T=1050 N=512  never-in-frustum 0.0898  first-frustum-step med/p90 162/309
+[dump] moving: wrote per_env_moving.npz  T=1050 N=512  never-in-frustum 0.0039  first-frustum-step med/p90 196/432
+=== p3_results/v5s_noise/find_V7c_seed12346  start 15:07:51 ===
+    end 15:08:36
+[dump] static: wrote per_env_static.npz  T=1050 N=512  never-in-frustum 0.1113  first-frustum-step med/p90 157/274
+[dump] moving: wrote per_env_moving.npz  T=1050 N=512  never-in-frustum 0.0137  first-frustum-step med/p90 193/327
+=== p3_results/v5s_noise/find_none_seed12346  start 15:08:36 ===
+    end 15:09:18
+[dump] static: wrote per_env_static.npz  T=1050 N=512  never-in-frustum 0.1094  first-frustum-step med/p90 154/274
+[dump] moving: wrote per_env_moving.npz  T=1050 N=512  never-in-frustum 0.0176  first-frustum-step med/p90 190/326
+=== p3_results/v5s_noise/find_V7c_seed12347  start 15:09:18 ===
+    end 15:10:02
+[dump] static: wrote per_env_static.npz  T=1050 N=512  never-in-frustum 0.0957  first-frustum-step med/p90 157/262
+[dump] moving: wrote per_env_moving.npz  T=1050 N=512  never-in-frustum 0.0156  first-frustum-step med/p90 178/308
+=== p3_results/v5s_noise/find_none_seed12347  start 15:10:02 ===
+    end 15:10:45
+[dump] static: wrote per_env_static.npz  T=1050 N=512  never-in-frustum 0.0996  first-frustum-step med/p90 159/260
+[dump] moving: wrote per_env_moving.npz  T=1050 N=512  never-in-frustum 0.0137  first-frustum-step med/p90 174/301
+ALL DONE 15:10:45

@@ -70,9 +70,34 @@ parser.add_argument("--handeye-err-deg", type=float, default=None,
                          "WORLD hold only. 0 (the default) is a strict no-op.")
 parser.add_argument("--noise-seed", type=int, default=None,
                     help="seed for the injection's OWN generators; defaults to --seed")
+# FIND / STEP33. Per-env dump for the acquisition replication and the kinematic
+# reachability study. PURE READS of buffers that already exist (geometry, joint state,
+# applied action, command, optical pose); consumes no RNG and mutates nothing, so the
+# rollout is unchanged -- asserted by re-running seed 12345 against `_diag_acq_{V7c,none}`
+# and demanding bit-identity on every number in v5s_gate.json. Default off: strict no-op.
+parser.add_argument("--dump-per-env", action="store_true",
+                    help="write per-env arrays to <outdir>/per_env_<condition>.npz")
+# STEP34 / regime R-deploy (V3.1 (e)). Defaults are a STRICT no-op: no import, no cfg touch.
+# See scripts/rsl_rl/v5s_regime.py.
+parser.add_argument("--regime", default="old", choices=["old", "R-deploy"],
+                    help="R-deploy: exogenous anchors filtered to the reacher's side "
+                         "(right link6 y <= the box's upper edge) + target once per episode")
+parser.add_argument("--start-pose", default="trained", choices=["trained", "home"],
+                    help="home: left arm starts EXACTLY at the STEP33 k=1 look-point pose")
+parser.add_argument("--right-anchor-q", type=float, nargs=6, default=None, metavar="RAD",
+                    help="STEP35: ONE fixed right-arm anchor (right_joint1..6, rad) for every "
+                         "episode, regime R-deploy only; the moving targets still come from the pool")
+# STEP38 / Phase 1a. `--render` adds the wrist TiledCamera + the P3 target sphere + housing hide
+# (scripts/rsl_rl/v5s_student_adapter.py); `--variant student*` installs the real student adapter
+# (LIVE / BRIDGE / PRIOR). Defaults are a strict no-op on the untouched path.
+parser.add_argument("--render", action="store_true", help="render-in-the-loop scene additions (needed by --variant student*)")
+parser.add_argument("--conditions", default="both", choices=["both", "static", "moving"])
+parser.add_argument("--env-spacing", type=float, default=None, help="override scene.env_spacing (default: the task cfg's 2.5 m)")
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
 args_cli.headless = True
+if args_cli.render:
+    args_cli.enable_cameras = True
 app_launcher = AppLauncher(args_cli)
 simulation_app = app_launcher.app
 
@@ -87,6 +112,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 import isaac_so_arm101.training  # noqa: E402,F401
 import isaac_so_arm101.training.mdp as mdp  # noqa: E402
 from isaaclab.utils.math import quat_apply, quat_conjugate  # noqa: E402
+from isaaclab.utils.math import combine_frame_transforms as combine_frame_transforms_  # noqa: E402
 from isaac_so_arm101.training.agents.rsl_rl_ppo_cfg import (  # noqa: E402
     DualPiperV5SPPORunnerCfg,
 )
@@ -142,6 +168,27 @@ def run_condition(env, policy, right, label: str, motion: bool, steps: int) -> d
     ri = [robot.body_names.index(b) for b in RIGHT_LINKS]
     anchor0 = right._q_cmd.clone()          # for the paired-ness assertion
 
+    # --- FIND per-env dump (STEP33), opt-in, read-only ----------------------------------
+    dump = None
+    if args_cli.dump_per_env:
+        left_dof_d = [robot.joint_names.index(f"left_joint{i}") for i in range(1, 7)]
+        right_dof_d = [robot.joint_names.index(f"right_joint{i}") for i in range(1, 7)]
+        lo_d, hi_d = left.soft_limits
+        dump = {
+            "q_start": robot.data.joint_pos[:, left_dof_d].clone(),     # after reset
+            "right_anchor_q": anchor0.clone(),
+            "root_pos_w": robot.data.root_pos_w.clone(),
+            "root_quat_w": robot.data.root_quat_w.clone(),
+            "env_origins": env.scene.env_origins.clone(),
+            "soft_lo": lo_d.flatten().clone(), "soft_hi": hi_d.flatten().clone(),
+            "theta_deg": [], "cmd_b": [], "q_left": [], "q_right": [], "a_left": [],
+            "sub_step": [], "q_left_sub": [], "q_right_sub": [],
+            "opt_pos_w_sub": [], "opt_quat_w_sub": [], "link6_pos_w_sub": [], "link6_quat_w_sub": [],
+            "right_link6_pos_w_sub": [], "right_link6_quat_w_sub": [],
+        }
+        l6 = robot.body_names.index(CAM["body_name"])
+        r6 = robot.body_names.index("right_link6")
+
     # --- WRIST-ROLL DIAGNOSTIC (added 2026-09-01, READ-ONLY) --------------------------
     # HANDOFF_STEP9 §4 left open what roll distribution the trained searcher actually
     # commands. The P3 generator samples the full +-180 deg envelope; if `v5-S` only ever
@@ -157,6 +204,26 @@ def run_condition(env, policy, right, label: str, motion: bool, steps: int) -> d
     for t in range(steps):
         a = policy(obs)
         obs, _, _, _, _ = env.step(a.clamp(-1.0, 1.0))
+        if dump is not None:
+            # EVERY step, settle included: first acquisition is counted from reset.
+            _, _, th_d = mdp.camera_target_geometry(env, **CAM)
+            dump["theta_deg"].append(torch.rad2deg(th_d))
+            dump["cmd_b"].append(env.command_manager.get_command(CAM["command_name"])[:, :3].clone())
+            dump["q_left"].append(robot.data.joint_pos[:, left_dof_d].clone())
+            dump["q_right"].append(robot.data.joint_pos[:, right_dof_d].clone())      # STEP39: both arms, every step
+            dump["a_left"].append(left.raw_actions.clone())
+            if t % 10 == 0:
+                op, oq = _optical_frame_world_pose(
+                    env, body_name=CAM["body_name"], offset_pos=CAM["offset_pos"],
+                    offset_quat=CAM["offset_quat"])
+                dump["sub_step"].append(t)
+                dump["q_left_sub"].append(robot.data.joint_pos[:, left_dof_d].clone())
+                dump["q_right_sub"].append(robot.data.joint_pos[:, right_dof_d].clone())
+                dump["opt_pos_w_sub"].append(op.clone()); dump["opt_quat_w_sub"].append(oq.clone())
+                dump["link6_pos_w_sub"].append(robot.data.body_pos_w[:, l6].clone())
+                dump["link6_quat_w_sub"].append(robot.data.body_quat_w[:, l6].clone())
+                dump["right_link6_pos_w_sub"].append(robot.data.body_pos_w[:, r6].clone())
+                dump["right_link6_quat_w_sub"].append(robot.data.body_quat_w[:, r6].clone())
         if t < SETTLE_STEPS:
             continue
         p_cam, cos_angle, theta = mdp.camera_target_geometry(env, **CAM)
@@ -188,6 +255,10 @@ def run_condition(env, policy, right, label: str, motion: bool, steps: int) -> d
     D = torch.stack(dists)
     ROLL = torch.stack(rolls)                       # (T, N) degrees
     QL = torch.stack(q_left)                        # (T, N, 6) rad
+    if dump is not None:
+        # per-env minimum of the SAME link-origin distance the gate's sanity row reads,
+        # over the post-settle window. Computed after the loop; cannot touch the rollout.
+        dump["inter_arm_min_per_env"] = D.min(0).values.clone()
     return {
         "roll_deg": ROLL.flatten().cpu(),
         "left_q6_rad": QL[..., 5].flatten().cpu(),
@@ -214,6 +285,7 @@ def run_condition(env, policy, right, label: str, motion: bool, steps: int) -> d
         "min_inter_arm_after_settle_m": float(D.min()),
         "median_inter_arm_m": float(D.median()),
         "_anchor0": anchor0,
+        "_dump": dump,
     }
 
 
@@ -226,12 +298,29 @@ def main() -> None:
     mod_name, cls_name = spec.kwargs["env_cfg_entry_point"].split(":")
     cfg = getattr(importlib.import_module(mod_name), cls_name)()
     cfg.scene.num_envs = args_cli.num_envs
+    if args_cli.env_spacing is not None:
+        cfg.scene.env_spacing = args_cli.env_spacing
     cfg.sim.device = args_cli.device
     cfg.seed = args_cli.seed
     cfg.actions.right_arm_action.seed = args_cli.seed
 
+    regime_info = None
+    if args_cli.regime != "old" or args_cli.start_pose != "trained" or args_cli.right_anchor_q is not None:
+        import v5s_regime
+        regime_info = v5s_regime.install(cfg, regime=args_cli.regime, start_pose=args_cli.start_pose,
+                                         right_anchor_q=args_cli.right_anchor_q)
+        print(f"[regime] {regime_info}")
+
     injector_spec = None
-    if args_cli.variant != "none":
+    adapter_spec = None
+    if args_cli.variant.startswith("student"):
+        if not args_cli.render:
+            raise SystemExit("--variant student* needs --render")
+        import v5s_student_adapter as sa
+        adapter_spec = sa.SPECS[args_cli.variant]
+        sa.install(cfg, adapter_spec, CAM)
+        print(f"[adapter] {adapter_spec}")
+    elif args_cli.variant != "none":
         import v5s_student_noise as sn
         injector_spec = sn.VARIANTS[args_cli.variant]
         injector_spec.seed = (args_cli.noise_seed if args_cli.noise_seed is not None
@@ -248,7 +337,14 @@ def main() -> None:
               f"handeye_err={injector_spec.handeye_err_deg} deg "
               f"noise_seed={injector_spec.seed}")
 
-    wrapped_env = gym.make(args_cli.task, cfg=cfg)
+    if args_cli.render:
+        import v5s_student_adapter as sa
+        focal = sa.add_render_scene(cfg)
+        wrapped_env = sa.RenderEnv(cfg=cfg)
+        print(f"[render] wrist camera {sa.CAMERA_WIDTH}x{sa.CAMERA_HEIGHT} focal {focal:.6f}, marker synced, housing hidden in "
+              f"{wrapped_env.n_housing_hidden} envs, spacing {cfg.scene.env_spacing}")
+    else:
+        wrapped_env = gym.make(args_cli.task, cfg=cfg)
     agent_cfg = DualPiperV5SPPORunnerCfg()
     wrapped = RslRlVecEnvWrapper(wrapped_env, clip_actions=agent_cfg.clip_actions)
     runner = OnPolicyRunner(wrapped, agent_cfg.to_dict(), log_dir=None, device=args_cli.device)
@@ -273,14 +369,94 @@ def main() -> None:
     # rollouts. This is a pure read of counters that already exist -- no RNG draw, no state
     # mutation -- so the rollouts are unchanged.
     inj = getattr(env, "v5s_student_perception", None)
+    ada = getattr(env, "v5s_student_adapter", None)
+    adapter_arrays = {}
     with torch.inference_mode():
-        static = run_condition(env, policy, right, "static", False, args_cli.steps)
-        diag_static = inj.diagnostics() if inj else None
-        moving = run_condition(env, policy, right, "moving", True, args_cli.steps)
-        diag_moving = inj.diagnostics() if inj else None
+        if args_cli.conditions in ("both", "static"):
+            static = run_condition(env, policy, right, "static", False, args_cli.steps)
+            diag_static = inj.diagnostics() if inj else None
+            diag_static_first = inj._first_avail.detach().cpu().numpy() if inj else None
+            if ada is not None:
+                adapter_arrays["static"] = ada.arrays()
+        else:
+            static = diag_static = diag_static_first = None
+        if args_cli.conditions in ("both", "moving"):
+            moving = run_condition(env, policy, right, "moving", True, args_cli.steps)
+            diag_moving = inj.diagnostics() if inj else None
+            if ada is not None:
+                adapter_arrays["moving"] = ada.arrays()
+        else:
+            moving = diag_moving = None
+
+    # --- FIND per-env dump (STEP33): to disk, then out of the result dict -----------------
+    inj_first = None
+    xchecks = {}
+    for label, res in (("static", static), ("moving", moving)):
+        if res is None:
+            continue
+        d = res.pop("_dump")
+        if d is None:
+            continue
+        if label in adapter_arrays:
+            for k, v in adapter_arrays[label].items():
+                d["adapter_" + k] = torch.as_tensor(v)
+        if args_cli.render and label == "static" and len(d.get("opt_pos_w_sub", [])) > 0:
+            import v5s_student_adapter as sa
+            op = torch.stack(d["opt_pos_w_sub"]); oq = torch.stack(d["opt_quat_w_sub"])
+            robot_ = env.scene["robot"]
+            tgt_w = combine_frame_transforms_(robot_.data.root_pos_w, robot_.data.root_quat_w,
+                                              env.command_manager.get_command(CAM["command_name"])[:, :3])[0]
+            K_live = env.scene["wrist_cam"].data.intrinsic_matrices[0]
+            xchecks["a_adapter_bearing"] = sa.xcheck_adapter_bearing(op.flatten(0, 1), oq.flatten(0, 1), tgt_w.repeat(op.shape[0], 1), K_live)
+            xchecks["c_bridge_reprojection"] = sa.xcheck_bridge_reprojection(op, oq, tgt_w)
+            print(f"[xcheck a] {xchecks['a_adapter_bearing']}")
+            print(f"[xcheck c] {xchecks['c_bridge_reprojection']}")
+        import numpy as np
+        out = {}
+        for k, v in d.items():
+            if isinstance(v, list):
+                if len(v) == 0:
+                    continue
+                v = torch.tensor(v) if not torch.is_tensor(v[0]) else torch.stack(v)
+            out[k] = v.detach().cpu().numpy()
+        out["settle_steps"] = np.array(SETTLE_STEPS)
+        out["seed"] = np.array(args_cli.seed)
+        out["variant"] = np.array(args_cli.variant)
+        out["condition"] = np.array(label)
+        out["left_joint_names"] = np.array([f"left_joint{i}" for i in range(1, 7)])
+        out["frustum_half_fov_deg"] = np.array(52.640)
+        out["cone_half_fov_deg"] = np.array(HALF_FOV_DEG)
+        if inj is not None:
+            # the injector's own first-available step for THIS condition was captured
+            # by the diagnostics snapshot; the per-env vector is re-read here (the moving
+            # condition's is live; static's was cloned right after its rollout)
+            out["inj_first_avail"] = (diag_static_first if label == "static"
+                                      else inj._first_avail.detach().cpu().numpy())
+        np.savez_compressed(outdir / f"per_env_{label}.npz", **out)
+        th = out["theta_deg"]                                  # (T, N)
+        fr = th <= 52.640
+        never = ~fr.any(0)
+        first = np.where(never, -1, fr.argmax(0))
+        got = first[first >= 0]
+        print(f"[dump] {label}: wrote per_env_{label}.npz  T={th.shape[0]} N={th.shape[1]}  "
+              f"never-in-frustum {never.mean():.4f}  first-frustum-step med/p90 "
+              f"{np.median(got) if got.size else float('nan'):.0f}/"
+              f"{np.percentile(got, 90) if got.size else float('nan'):.0f}")
 
     # PAIRED-NESS, asserted rather than assumed: both conditions must have started from
     # the same right-arm posture anchors, or the ratio compares two different problems.
+    if static is None or moving is None:
+        # a single-condition run (STEP38 P1a-gap): write what exists and leave
+        only = static if static is not None else moving
+        only.pop("_anchor0", None)
+        for k in ("roll_deg", "left_q6_rad", "in_view_bool", "theta_deg_flat"):
+            only.pop(k, None)
+        result = {"variant": args_cli.variant, "regime": regime_info, "conditions": args_cli.conditions,
+                  "adapter": (dict(vars(adapter_spec), cam=None) if adapter_spec else None), "xchecks": xchecks,
+                  "static": static, "moving": moving}
+        (outdir / "v5s_gate.json").write_text(json.dumps(result, indent=2, default=float))
+        print(f"\nwrote {outdir / 'v5s_gate.json'} (single condition)")
+        sys.stdout.flush(); sys.stderr.flush(); os._exit(0)
     anchor_gap = float((static.pop("_anchor0") - moving.pop("_anchor0")).abs().max())
     ratio = moving["in_view_frac"] / static["in_view_frac"]
     passed = ratio >= 0.95
@@ -373,7 +549,16 @@ def main() -> None:
         print(f"  {'':<7} left_joint6 (rad): min {d['left_q6_rad_min']:+.3f}  "
               f"med {d['left_q6_rad_med']:+.3f}  max {d['left_q6_rad_max']:+.3f}")
 
-    result = {"variant": args_cli.variant,
+    if regime_info is not None:
+        regime_info = dict(regime_info,
+                           pool_retained_frac=getattr(right, "pool_retained_frac", None),
+                           pool_right_link6_y_max_retained=getattr(right, "pool_right_link6_y_max_retained", None),
+                           n_rejected_draws=getattr(right, "n_rejected_draws", None),
+                           anchor_pool_size=int(right._anchor_pool.shape[0]))
+        print(f"[regime] pool retained {regime_info['pool_retained_frac']}  rejected draws "
+              f"{regime_info['n_rejected_draws']}")
+    result = {"variant": args_cli.variant, "regime": regime_info,
+              "adapter": (dict(vars(adapter_spec), cam=None) if adapter_spec else None), "xchecks": xchecks,
               "injection": (dict(vars(injector_spec), cam=None) if injector_spec else None),
               "injection_diagnostics_last_condition": diag_moving,
               "injection_diagnostics_by_condition": (

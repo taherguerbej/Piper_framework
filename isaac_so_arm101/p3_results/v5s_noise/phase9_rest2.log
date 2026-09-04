@@ -1,0 +1,20 @@
+SKIP p3_results/v5s_noise/_verify_none_rest_edit (done)
+=== p3_results/v5s_noise/D1r2_seed12345  start 16:44:08 ===
+    end 16:44:53
+[regime] {'regime': 'R-deploy', 'start_pose': 'home', 'max_right_link6_y': -0.05, 'resampling_time_range': (37.0, 37.0), 'episode_length_s': 36.0, 'fixed_anchor': [-0.7249, 2.494, -2.3962, 1.0888, 0.7
+[dump] static: wrote per_env_static.npz  T=1050 N=512  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+[dump] moving: wrote per_env_moving.npz  T=1050 N=512  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+[regime] pool retained 0.662353515625  rejected draws 819
+=== p3_results/v5s_noise/D1r2_seed12346  start 16:44:53 ===
+    end 16:45:39
+[regime] {'regime': 'R-deploy', 'start_pose': 'home', 'max_right_link6_y': -0.05, 'resampling_time_range': (37.0, 37.0), 'episode_length_s': 36.0, 'fixed_anchor': [-0.7249, 2.494, -2.3962, 1.0888, 0.7
+[dump] static: wrote per_env_static.npz  T=1050 N=512  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+[dump] moving: wrote per_env_moving.npz  T=1050 N=512  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+[regime] pool retained 0.6724853515625  rejected draws 697
+=== p3_results/v5s_noise/D1r2_seed12347  start 16:45:39 ===
+    end 16:46:24
+[regime] {'regime': 'R-deploy', 'start_pose': 'home', 'max_right_link6_y': -0.05, 'resampling_time_range': (37.0, 37.0), 'episode_length_s': 36.0, 'fixed_anchor': [-0.7249, 2.494, -2.3962, 1.0888, 0.7
+[dump] static: wrote per_env_static.npz  T=1050 N=512  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+[dump] moving: wrote per_env_moving.npz  T=1050 N=512  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+[regime] pool retained 0.6688232421875  rejected draws 765
+ALL DONE 16:46:24

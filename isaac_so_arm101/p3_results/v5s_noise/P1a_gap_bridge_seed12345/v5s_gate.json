@@ -1,0 +1,93 @@
+{
+  "variant": "student-gap-bridge",
+  "regime": {
+    "regime": "R-deploy",
+    "start_pose": "home",
+    "max_right_link6_y": -0.05,
+    "resampling_time_range": [
+      37.0,
+      37.0
+    ],
+    "episode_length_s": 36.0,
+    "fixed_anchor": [
+      -0.7249,
+      2.494,
+      -2.3962,
+      1.0888,
+      0.7642,
+      -0.2077
+    ],
+    "fixed_anchor_right_link6_y": -0.4827003353022392,
+    "home_pose": [
+      -1.4639,
+      0.2013,
+      -0.2473,
+      -1.202,
+      -0.7802,
+      -0.342
+    ],
+    "left_reset_position_range": [
+      1.0,
+      1.0
+    ]
+  },
+  "conditions": "static",
+  "adapter": {
+    "name": "student-gap-bridge",
+    "bridge": true,
+    "bridge_max_rot_deg": 30.0,
+    "bridge_max_steps": 60,
+    "gap_start": 300,
+    "gap_len": 60,
+    "student_ckpt": "/mnt/data/isaac_so_arm101/p3_results/p4_pilot_ld1/phasec_seed20260902/phaseC_seed20260902_selected.pt",
+    "cam": null
+  },
+  "xchecks": {
+    "a_adapter_bearing": {
+      "n": 200,
+      "float64_max_abs": 3.3306690738754696e-16,
+      "float32_term_max_abs": 9.421462943137726e-08,
+      "v_sign_flip_control_max_abs": 1.0876128324895262,
+      "pass_1e-6_float64": true
+    },
+    "c_bridge_reprojection": {
+      "n_pairs": 50,
+      "max_pos_residual_m": 1.8671101997824735e-07,
+      "median_pos_residual_m": 8.56006536764653e-08,
+      "max_bearing_residual_rad": 0.00048828125,
+      "float32_ulp_at_max_world_coord_m": 7.62939453125e-06,
+      "max_pos_residual_in_ulps": 0.024472586810588837
+    }
+  },
+  "static": {
+    "label": "static",
+    "motion": false,
+    "in_view_frac": 1.0,
+    "in_view_per_env_q05_25_50_75_95": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "frac_env_in_view_lt_0p1": 0.0,
+    "frac_env_in_view_gt_0p9": 1.0,
+    "in_rect_frac": 1.0,
+    "bearing_deg_mean": 8.964770317077637,
+    "bearing_deg_p50": 8.624889373779297,
+    "bearing_deg_p95": 16.70219612121582,
+    "rms_abs_action": 0.7880908250808716,
+    "rms_abs_action_per_joint": [
+      0.7145162224769592,
+      1.0,
+      0.8733039498329163,
+      1.0,
+      0.6657331585884094,
+      0.10064461082220078
+    ],
+    "abs_a_j6_mean": 0.09841715544462204,
+    "min_inter_arm_after_settle_m": 0.4417083263397217,
+    "median_inter_arm_m": 0.4619591534137726
+  },
+  "moving": null
+}

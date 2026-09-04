@@ -1,0 +1,10 @@
+=== p3_results/v5s_noise/D1r2n128_seed12345 start 17:17:19
+    end 17:18:02
+[dump] static: wrote per_env_static.npz  T=1050 N=128  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+=== p3_results/v5s_noise/D1r2n128_seed12346 start 17:18:02
+    end 17:18:44
+[dump] static: wrote per_env_static.npz  T=1050 N=128  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+=== p3_results/v5s_noise/D1r2n128_seed12347 start 17:18:44
+    end 17:19:25
+[dump] static: wrote per_env_static.npz  T=1050 N=128  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+ALL DONE

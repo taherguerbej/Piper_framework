@@ -1,0 +1,185 @@
+{
+  "variant": "none",
+  "regime": {
+    "regime": "R-deploy",
+    "start_pose": "trained",
+    "max_right_link6_y": -0.05,
+    "resampling_time_range": [
+      37.0,
+      37.0
+    ],
+    "episode_length_s": 36.0,
+    "pool_retained_frac": 0.662353515625,
+    "pool_right_link6_y_max_retained": -0.050034404176753006,
+    "n_rejected_draws": 1915,
+    "anchor_pool_size": 16384
+  },
+  "injection": null,
+  "injection_diagnostics_last_condition": null,
+  "injection_diagnostics_by_condition": null,
+  "roll_distribution": {
+    "moving": {
+      "n": 491520,
+      "roll_deg_p05": -94.97700315490431,
+      "roll_deg_p25": -60.93799018859863,
+      "roll_deg_med": 66.89744186401367,
+      "roll_deg_p75": 114.26918983459473,
+      "roll_deg_p95": 131.39772303104473,
+      "roll_deg_min": -179.93089294433594,
+      "roll_deg_max": 179.885498046875,
+      "dev_from_home_med": 77.33349609375,
+      "dev_from_home_p95": 140.5144435703778,
+      "dev_from_home_max": 179.99703979492188,
+      "frac_beyond_45deg": 0.838879406452179,
+      "frac_beyond_30deg": 0.8987894654273987,
+      "left_q6_rad_med": 0.24660097062587738,
+      "left_q6_rad_min": -0.8828781247138977,
+      "left_q6_rad_max": 3.102038860321045,
+      "in_view": {
+        "n": 443346,
+        "frac_of_samples": 0.901989758014679,
+        "roll_p05": -89.50289724997262,
+        "roll_med": 86.28954315185547,
+        "roll_p95": 132.16101788771812,
+        "dev_med": 76.71063232421875,
+        "frac_beyond_45": 0.8462194204330444,
+        "frac_beyond_30": 0.9034817218780518
+      },
+      "out_of_view": {
+        "n": 48174,
+        "frac_of_samples": 0.09801025688648224,
+        "roll_p05": -123.57115011498641,
+        "roll_med": -49.447797775268555,
+        "roll_p95": 91.83930083622181,
+        "dev_med": 96.22499084472656,
+        "frac_beyond_45": 0.7713289260864258,
+        "frac_beyond_30": 0.855606734752655
+      },
+      "tracking_tight_theta_lt_15": {
+        "n": 255766,
+        "frac_of_samples": 0.5203572511672974,
+        "roll_p05": -83.47067799653482,
+        "roll_med": 99.58747863769531,
+        "roll_p95": 131.9729056938504,
+        "dev_med": 76.08279418945312,
+        "frac_beyond_45": 0.8980278968811035,
+        "frac_beyond_30": 0.9464393258094788
+      }
+    },
+    "static": {
+      "n": 491520,
+      "roll_deg_p05": -96.00062063168738,
+      "roll_deg_p25": -62.4080171585083,
+      "roll_deg_med": 70.79755401611328,
+      "roll_deg_p75": 115.75642967224121,
+      "roll_deg_p95": 129.95603113771085,
+      "roll_deg_min": -179.9993438720703,
+      "roll_deg_max": 179.999755859375,
+      "dev_from_home_med": 77.52796936035156,
+      "dev_from_home_p95": 141.2170762479318,
+      "dev_from_home_max": 179.99966430664062,
+      "frac_beyond_45deg": 0.8403096795082092,
+      "frac_beyond_30deg": 0.902209460735321,
+      "left_q6_rad_med": 0.19515931606292725,
+      "left_q6_rad_min": -0.9377437233924866,
+      "left_q6_rad_max": 1.2458703517913818,
+      "in_view": {
+        "n": 444901,
+        "frac_of_samples": 0.9051533937454224,
+        "roll_p05": -91.15174100001343,
+        "roll_med": 88.27801513671875,
+        "roll_p95": 130.32127315629623,
+        "dev_med": 76.77774047851562,
+        "frac_beyond_45": 0.845005989074707,
+        "frac_beyond_30": 0.9056666493415833
+      },
+      "out_of_view": {
+        "n": 46619,
+        "frac_of_samples": 0.09484659880399704,
+        "roll_p05": -124.41145649335834,
+        "roll_med": -54.71886444091797,
+        "roll_p95": 86.87927272637444,
+        "dev_med": 103.45716857910156,
+        "frac_beyond_45": 0.795491099357605,
+        "frac_beyond_30": 0.8692164421081543
+      },
+      "tracking_tight_theta_lt_15": {
+        "n": 245337,
+        "frac_of_samples": 0.4991393983364105,
+        "roll_p05": -80.23984206653427,
+        "roll_med": 102.98639678955078,
+        "roll_p95": 128.98014719977073,
+        "dev_med": 76.0316162109375,
+        "frac_beyond_45": 0.9038791656494141,
+        "frac_beyond_30": 0.9561582803726196
+      }
+    }
+  },
+  "gate": {
+    "ratio": 0.9965048625522728,
+    "bar": 0.95,
+    "passed": true,
+    "paired_anchor_max_gap_rad": 0.0,
+    "settle_steps": 90
+  },
+  "moving": {
+    "label": "moving",
+    "motion": true,
+    "in_view_frac": 0.9019898176193237,
+    "in_view_per_env_q05_25_50_75_95": [
+      0.7076041930867223,
+      0.8601562976837158,
+      0.92083340883255,
+      0.99505215883255,
+      1.0
+    ],
+    "frac_env_in_view_lt_0p1": 0.001953125,
+    "frac_env_in_view_gt_0p9": 0.58984375,
+    "in_rect_frac": 0.8620321154594421,
+    "bearing_deg_mean": 22.21242332458496,
+    "bearing_deg_p50": 14.432520866394043,
+    "bearing_deg_p95": 73.40000915527344,
+    "rms_abs_action": 0.7024852633476257,
+    "rms_abs_action_per_joint": [
+      0.5699310898780823,
+      0.9985726475715637,
+      0.6687682867050171,
+      0.7181066274642944,
+      0.7772189378738403,
+      0.26822930574417114
+    ],
+    "abs_a_j6_mean": 0.21930097043514252,
+    "min_inter_arm_after_settle_m": 0.07952876389026642,
+    "median_inter_arm_m": 0.3405788540840149
+  },
+  "static": {
+    "label": "static",
+    "motion": false,
+    "in_view_frac": 0.9051534533500671,
+    "in_view_per_env_q05_25_50_75_95": [
+      0.7052604728541201,
+      0.8729166984558105,
+      0.9463542103767395,
+      1.0,
+      1.0
+    ],
+    "frac_env_in_view_lt_0p1": 0.01171875,
+    "frac_env_in_view_gt_0p9": 0.65234375,
+    "in_rect_frac": 0.8479635119438171,
+    "bearing_deg_mean": 22.663131713867188,
+    "bearing_deg_p50": 15.026384353637695,
+    "bearing_deg_p95": 71.07292175292969,
+    "rms_abs_action": 0.7028312683105469,
+    "rms_abs_action_per_joint": [
+      0.5720082521438599,
+      0.998137354850769,
+      0.6805978417396545,
+      0.7174488306045532,
+      0.7719352841377258,
+      0.2579312324523926
+    ],
+    "abs_a_j6_mean": 0.21052943170070648,
+    "min_inter_arm_after_settle_m": 0.10200201719999313,
+    "median_inter_arm_m": 0.34686943888664246
+  }
+}

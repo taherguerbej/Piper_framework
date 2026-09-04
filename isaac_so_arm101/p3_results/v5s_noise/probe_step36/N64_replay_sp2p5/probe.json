@@ -1,0 +1,211 @@
+{
+  "args": {
+    "checkpoint": "logs/rsl_rl/dual_piper_search_v5s/2026-08-29_13-39-57/model_399.pt",
+    "student_ckpt": "p3_results/p4_pilot_ld1/phasec_seed20260902/phaseC_seed20260902_selected.pt",
+    "num_envs": 64,
+    "steps": 0,
+    "warmup": 0,
+    "seed": 12345,
+    "outdir": "p3_results/v5s_noise/probe_step36/N64_replay_sp2p5",
+    "task": "Isaac-Dual-Piper-Search-v5S",
+    "env_spacing": null,
+    "antialiasing": "Off",
+    "right_anchor_q": [
+      -0.7249,
+      2.494,
+      -2.3962,
+      1.0888,
+      0.7642,
+      -0.2077
+    ],
+    "xcheck_pilot": 50,
+    "pilot": "/mnt/data/datasets/p4/pilot_5k_ld1/isaac_smoke.npz",
+    "pilot_manifest": "/mnt/data/datasets/p4/pilot_5k_ld1/manifest.csv",
+    "settle_renders": 3,
+    "skip_rollout": true,
+    "enable_cameras": true,
+    "xr": false,
+    "cpu": false,
+    "verbose": false,
+    "info": false,
+    "rendering_mode": null,
+    "kit_args": "",
+    "anim_recording_enabled": false,
+    "anim_recording_start_time": 0,
+    "anim_recording_stop_time": 10,
+    "headless": true,
+    "hide_ui": true,
+    "create_new_stage": false,
+    "physics_gpu": 0,
+    "active_gpu": 0
+  },
+  "device": "cuda:0",
+  "regime": {
+    "regime": "R-deploy",
+    "start_pose": "home",
+    "max_right_link6_y": -0.05,
+    "resampling_time_range": [
+      37.0,
+      37.0
+    ],
+    "episode_length_s": 36.0,
+    "fixed_anchor": [
+      -0.7249,
+      2.494,
+      -2.3962,
+      1.0888,
+      0.7642,
+      -0.2077
+    ],
+    "fixed_anchor_right_link6_y": -0.4827003353022392,
+    "home_pose": [
+      -1.4639,
+      0.2013,
+      -0.2473,
+      -1.202,
+      -0.7802,
+      -0.342
+    ],
+    "left_reset_position_range": [
+      1.0,
+      1.0
+    ]
+  },
+  "t_env_build_s": 4.7173850536346436,
+  "antialiasing_op": 0,
+  "xcheck_K": {
+    "K_sim_env0": [
+      [
+        85.50663757324219,
+        0.0,
+        112.0
+      ],
+      [
+        0.0,
+        85.50663757324219,
+        63.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "K_expected": [
+      [
+        85.50663490613002,
+        0.0,
+        112.0
+      ],
+      [
+        0.0,
+        85.50663490613002,
+        63.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "max_abs_diff_all_envs": 2.667112170229302e-06,
+    "max_rel_diff": 3.119187386051717e-08,
+    "float32_ulp_at_fx": 7.62939453125e-06,
+    "pass_1e-6_abs": false,
+    "identical_across_envs": true
+  },
+  "xcheck_pilot": {
+    "n": 50,
+    "frames": [
+      353,
+      412,
+      478,
+      583,
+      669,
+      825,
+      947,
+      1021,
+      1083,
+      1086,
+      1135,
+      1155,
+      1166,
+      1250,
+      1350,
+      1361,
+      1574,
+      1631,
+      1654,
+      1711,
+      1958,
+      1980,
+      2204,
+      2341,
+      2365,
+      2374,
+      2389,
+      2812,
+      2961,
+      3040,
+      3169,
+      3309,
+      3325,
+      3333,
+      3436,
+      3462,
+      3488,
+      3540,
+      3611,
+      3634,
+      3692,
+      3833,
+      3855,
+      3902,
+      4111,
+      4391,
+      4528,
+      4657,
+      4700,
+      4874
+    ],
+    "env_spacing": 2.5,
+    "pose_replay_mm_median_max": [
+      0.008098587297698478,
+      9.368722043835803
+    ],
+    "left_q_replay_rad_maxabs_median_max": [
+      0.0005371943116188049,
+      0.014249145984649658
+    ],
+    "rgb_frac_pixels_differ": 0.3178642290249433,
+    "rgb_frac_pixels_differ_gt8": 0.10947278911564626,
+    "rgb_mean_abs_diff": 4.774390589569161,
+    "rgb_p99_abs_diff": 85.0,
+    "rgb_frac_frames_with_gt1pct_pixels_gt8": 0.76,
+    "depth_valid_mask_agreement": 0.9938598356009071,
+    "depth_abs_diff_median_m": 9.965896606445312e-05,
+    "depth_abs_diff_p99_m": 1.0498945951461593,
+    "pred_inloop_vs_offline_mm_median_p95_max": [
+      0.4508243501186371,
+      13.99175853729245,
+      27.24009895324707
+    ],
+    "c_hat_inloop_vs_offline_median_max": [
+      2.5033950805664062e-06,
+      0.00010460615158081055
+    ],
+    "claims_agree_frac": 1.0,
+    "err_vs_gt_mm_inloop_median_p95": [
+      1.3621118068695068,
+      12.456935358047458
+    ],
+    "err_vs_gt_mm_offline_median_p95": [
+      1.127462387084961,
+      2.6532281994819638
+    ],
+    "c_hat_inloop_mean": 0.9998257756233215,
+    "c_hat_offline_mean": 0.9998326897621155,
+    "K_inloop_minus_pilot_max": 0.0
+  },
+  "wall_s": 9.79671573638916
+}

@@ -1,0 +1,244 @@
+{
+  "args": {
+    "checkpoint": "logs/rsl_rl/dual_piper_search_v5s/2026-08-29_13-39-57/model_399.pt",
+    "student_ckpt": "p3_results/p4_pilot_ld1/phasec_seed20260902/phaseC_seed20260902_selected.pt",
+    "num_envs": 64,
+    "steps": 200,
+    "warmup": 20,
+    "seed": 12345,
+    "outdir": "p3_results/v5s_noise/probe_step36/N64",
+    "task": "Isaac-Dual-Piper-Search-v5S",
+    "env_spacing": null,
+    "antialiasing": "Off",
+    "right_anchor_q": [
+      -0.7249,
+      2.494,
+      -2.3962,
+      1.0888,
+      0.7642,
+      -0.2077
+    ],
+    "xcheck_pilot": 50,
+    "pilot": "/mnt/data/datasets/p4/pilot_5k_ld1/isaac_smoke.npz",
+    "pilot_manifest": "/mnt/data/datasets/p4/pilot_5k_ld1/manifest.csv",
+    "settle_renders": 3,
+    "skip_rollout": false,
+    "enable_cameras": true,
+    "xr": false,
+    "cpu": false,
+    "verbose": false,
+    "info": false,
+    "rendering_mode": null,
+    "kit_args": "",
+    "anim_recording_enabled": false,
+    "anim_recording_start_time": 0,
+    "anim_recording_stop_time": 10,
+    "headless": true,
+    "hide_ui": true,
+    "create_new_stage": false,
+    "physics_gpu": 0,
+    "active_gpu": 0
+  },
+  "device": "cuda:0",
+  "regime": {
+    "regime": "R-deploy",
+    "start_pose": "home",
+    "max_right_link6_y": -0.05,
+    "resampling_time_range": [
+      37.0,
+      37.0
+    ],
+    "episode_length_s": 36.0,
+    "fixed_anchor": [
+      -0.7249,
+      2.494,
+      -2.3962,
+      1.0888,
+      0.7642,
+      -0.2077
+    ],
+    "fixed_anchor_right_link6_y": -0.4827003353022392,
+    "home_pose": [
+      -1.4639,
+      0.2013,
+      -0.2473,
+      -1.202,
+      -0.7802,
+      -0.342
+    ],
+    "left_reset_position_range": [
+      1.0,
+      1.0
+    ]
+  },
+  "t_env_build_s": 4.811618089675903,
+  "antialiasing_op": 0,
+  "xcheck_K": {
+    "K_sim_env0": [
+      [
+        85.50663757324219,
+        0.0,
+        112.0
+      ],
+      [
+        0.0,
+        85.50663757324219,
+        63.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "K_expected": [
+      [
+        85.50663490613002,
+        0.0,
+        112.0
+      ],
+      [
+        0.0,
+        85.50663490613002,
+        63.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "max_abs_diff_all_envs": 2.667112170229302e-06,
+    "max_rel_diff": 3.119187386051717e-08,
+    "float32_ulp_at_fx": 7.62939453125e-06,
+    "pass_1e-6_abs": false,
+    "identical_across_envs": true
+  },
+  "cost": {
+    "num_envs": 64,
+    "steps_timed": 200,
+    "env_step_ms_median": 39.226793000125326,
+    "env_step_ms_p90": 43.401077300040924,
+    "env_step_ms_mean": 39.611806834968775,
+    "student_ms_median": 5.594013499830908,
+    "read_ms_median": 0.8865849999892816,
+    "total_ms_per_step_mean": 46.21897600998636,
+    "env_steps_per_s": 1384.7126337496477,
+    "eval_2x1050_steps_min": 1.6176641603495228,
+    "torch_peak_alloc_mb": 483.18408203125,
+    "torch_peak_reserved_mb": 514.0,
+    "gpu_used_mb_end": 6212.0,
+    "rss_mb_end": 7386.71484375,
+    "rss_hwm_mb": 7640.07421875
+  },
+  "live_student": {
+    "note": "DIAGNOSTIC ONLY: the real Phase C student on live frames, privileged policy; not a Phase 1a result",
+    "in_frustum_frac": 1.0,
+    "bearing_err_deg_in_frustum_q50_95": [
+      0.1251145452260971,
+      0.2594431936740875
+    ],
+    "range_err_m_claimed_q50_95": [
+      0.0009713321924209595,
+      0.0013934716445884732
+    ],
+    "claimed_frac_in_frustum": 1.0,
+    "claimed_frac_out_of_frustum": null,
+    "c_hat_mean_in_frustum": 0.9998961091041565,
+    "c_hat_mean_out": null
+  },
+  "xcheck_pilot": {
+    "n": 50,
+    "frames": [
+      353,
+      412,
+      478,
+      583,
+      669,
+      825,
+      947,
+      1021,
+      1083,
+      1086,
+      1135,
+      1155,
+      1166,
+      1250,
+      1350,
+      1361,
+      1574,
+      1631,
+      1654,
+      1711,
+      1958,
+      1980,
+      2204,
+      2341,
+      2365,
+      2374,
+      2389,
+      2812,
+      2961,
+      3040,
+      3169,
+      3309,
+      3325,
+      3333,
+      3436,
+      3462,
+      3488,
+      3540,
+      3611,
+      3634,
+      3692,
+      3833,
+      3855,
+      3902,
+      4111,
+      4391,
+      4528,
+      4657,
+      4700,
+      4874
+    ],
+    "env_spacing": 2.5,
+    "pose_replay_mm_median_max": [
+      0.5177522009076383,
+      10.370326370621392
+    ],
+    "left_q_replay_rad_maxabs_median_max": [
+      0.0016058683395385742,
+      0.017551422119140625
+    ],
+    "rgb_frac_pixels_differ": 0.3097576530612245,
+    "rgb_frac_pixels_differ_gt8": 0.11079435941043084,
+    "rgb_mean_abs_diff": 4.8158659297052155,
+    "rgb_p99_abs_diff": 86.0,
+    "rgb_frac_frames_with_gt1pct_pixels_gt8": 0.78,
+    "depth_valid_mask_agreement": 0.9933106575963719,
+    "depth_abs_diff_median_m": 0.0019588470458984375,
+    "depth_abs_diff_p99_m": 1.5678429889678953,
+    "pred_inloop_vs_offline_mm_median_p95_max": [
+      1.656309723854065,
+      16.192794322967483,
+      38.71881103515625
+    ],
+    "c_hat_inloop_vs_offline_median_max": [
+      4.351139068603516e-06,
+      0.0011606812477111816
+    ],
+    "claims_agree_frac": 1.0,
+    "err_vs_gt_mm_inloop_median_p95": [
+      1.8157812356948853,
+      13.502272987365686
+    ],
+    "err_vs_gt_mm_offline_median_p95": [
+      1.127462387084961,
+      2.6532281994819638
+    ],
+    "c_hat_inloop_mean": 0.999844491481781,
+    "c_hat_offline_mean": 0.9998326897621155,
+    "K_inloop_minus_pilot_max": 0.0
+  },
+  "wall_s": 19.202317237854004
+}

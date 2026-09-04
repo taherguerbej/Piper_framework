@@ -1,0 +1,151 @@
+{
+  "args": {
+    "checkpoint": "logs/rsl_rl/dual_piper_search_v5s/2026-08-29_13-39-57/model_399.pt",
+    "student_ckpt": "p3_results/p4_pilot_ld1/phasec_seed20260902/phaseC_seed20260902_selected.pt",
+    "num_envs": 128,
+    "steps": 200,
+    "warmup": 20,
+    "seed": 12345,
+    "outdir": "p3_results/v5s_noise/probe_step36/N128",
+    "task": "Isaac-Dual-Piper-Search-v5S",
+    "env_spacing": null,
+    "antialiasing": "Off",
+    "right_anchor_q": [
+      -0.7249,
+      2.494,
+      -2.3962,
+      1.0888,
+      0.7642,
+      -0.2077
+    ],
+    "xcheck_pilot": 0,
+    "pilot": "/mnt/data/datasets/p4/pilot_5k_ld1/isaac_smoke.npz",
+    "pilot_manifest": "/mnt/data/datasets/p4/pilot_5k_ld1/manifest.csv",
+    "settle_renders": 3,
+    "skip_rollout": false,
+    "enable_cameras": true,
+    "xr": false,
+    "cpu": false,
+    "verbose": false,
+    "info": false,
+    "rendering_mode": null,
+    "kit_args": "",
+    "anim_recording_enabled": false,
+    "anim_recording_start_time": 0,
+    "anim_recording_stop_time": 10,
+    "headless": true,
+    "hide_ui": true,
+    "create_new_stage": false,
+    "physics_gpu": 0,
+    "active_gpu": 0
+  },
+  "device": "cuda:0",
+  "regime": {
+    "regime": "R-deploy",
+    "start_pose": "home",
+    "max_right_link6_y": -0.05,
+    "resampling_time_range": [
+      37.0,
+      37.0
+    ],
+    "episode_length_s": 36.0,
+    "fixed_anchor": [
+      -0.7249,
+      2.494,
+      -2.3962,
+      1.0888,
+      0.7642,
+      -0.2077
+    ],
+    "fixed_anchor_right_link6_y": -0.4827003353022392,
+    "home_pose": [
+      -1.4639,
+      0.2013,
+      -0.2473,
+      -1.202,
+      -0.7802,
+      -0.342
+    ],
+    "left_reset_position_range": [
+      1.0,
+      1.0
+    ]
+  },
+  "t_env_build_s": 4.9664318561553955,
+  "antialiasing_op": 0,
+  "xcheck_K": {
+    "K_sim_env0": [
+      [
+        85.50663757324219,
+        0.0,
+        112.0
+      ],
+      [
+        0.0,
+        85.50663757324219,
+        63.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "K_expected": [
+      [
+        85.50663490613002,
+        0.0,
+        112.0
+      ],
+      [
+        0.0,
+        85.50663490613002,
+        63.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "max_abs_diff_all_envs": 2.667112170229302e-06,
+    "max_rel_diff": 3.119187386051717e-08,
+    "float32_ulp_at_fx": 7.62939453125e-06,
+    "pass_1e-6_abs": false,
+    "identical_across_envs": true
+  },
+  "cost": {
+    "num_envs": 128,
+    "steps_timed": 200,
+    "env_step_ms_median": 62.083449499368726,
+    "env_step_ms_p90": 66.4623048993235,
+    "env_step_ms_mean": 62.53554375997737,
+    "student_ms_median": 13.11373799944704,
+    "read_ms_median": 0.9786214986888808,
+    "total_ms_per_step_mean": 77.00730527007181,
+    "env_steps_per_s": 1662.1799652785155,
+    "eval_2x1050_steps_min": 2.6952556844525133,
+    "torch_peak_alloc_mb": 955.4658203125,
+    "torch_peak_reserved_mb": 984.0,
+    "gpu_used_mb_end": 7225.0,
+    "rss_mb_end": 7425.1171875,
+    "rss_hwm_mb": 7678.3828125
+  },
+  "live_student": {
+    "note": "DIAGNOSTIC ONLY: the real Phase C student on live frames, privileged policy; not a Phase 1a result",
+    "in_frustum_frac": 1.0,
+    "bearing_err_deg_in_frustum_q50_95": [
+      0.1251145452260971,
+      0.2646699547767639
+    ],
+    "range_err_m_claimed_q50_95": [
+      0.0009603053331375122,
+      0.0013868555153759843
+    ],
+    "claimed_frac_in_frustum": 1.0,
+    "claimed_frac_out_of_frustum": null,
+    "c_hat_mean_in_frustum": 0.9998956918716431,
+    "c_hat_mean_out": null
+  },
+  "wall_s": 23.498450994491577
+}

@@ -1,0 +1,7 @@
+=== p3_results/v5s_noise/B3fix_range_seed12346 start 21:16:46
+    end 21:18:53 0 tb
+[p1b] latched 128/128 (t med/p90 [9.5, 37.3]), false latches 0, latch err med/p95 [1.0607208013534546, 1.8202275514602657] mm; reach success 128/128 = 1.0000, time-to-reach [290.0, 352.2]; ee_err end med/p90 [0.0028712323401123285, 0.005141519010066986]; inter-arm during reach q10/50/min [0.2787812352180481, 0.2947043776512146, 0.23384283483028412]; contact envs 0; (j') would-be aborts 0/128; xcheck B2 max 1.26e-06 m
+=== p3_results/v5s_noise/B3fix_range_seed12347 start 21:18:53
+    end 21:20:58 0 tb
+[p1b] latched 128/128 (t med/p90 [9.0, 37.599999999999994]), false latches 0, latch err med/p95 [1.0984174013137817, 1.9958905041217803] mm; reach success 128/128 = 1.0000, time-to-reach [284.5, 354.0]; ee_err end med/p90 [0.0027895024977624416, 0.004640692286193371]; inter-arm during reach q10/50/min [0.27835582196712494, 0.29422134160995483, 0.23317651450634003]; contact envs 0; (j') would-be aborts 0/128; xcheck B
+ALL DONE

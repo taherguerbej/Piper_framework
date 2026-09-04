@@ -1,0 +1,13 @@
+=== p3_results/v5s_noise/B0_border_seed12345 start 20:46:37 ===
+    end 20:49:30  0 tracebacks
+  in_view_frac  MOVING right arm : 0.9534
+  in_view_frac  STATIC right arm : 1.0000
+=== p3_results/v5s_noise/B0_border_seed12346 start 20:49:30 ===
+    end 20:52:22  0 tracebacks
+  in_view_frac  MOVING right arm : 0.9614
+  in_view_frac  STATIC right arm : 1.0000
+=== p3_results/v5s_noise/B0_border_seed12347 start 20:52:22 ===
+    end 20:55:10  0 tracebacks
+  in_view_frac  MOVING right arm : 0.9612
+  in_view_frac  STATIC right arm : 1.0000
+ALL DONE 20:55:10

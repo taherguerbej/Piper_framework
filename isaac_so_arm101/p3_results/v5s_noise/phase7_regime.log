@@ -1,0 +1,43 @@
+=== p3_results/v5s_noise/D0_seed12345  start 15:37:40 ===
+    end 15:38:38
+[dump] static: wrote per_env_static.npz  T=1050 N=512  never-in-frustum 0.0117  first-frustum-step med/p90 144/251
+[dump] moving: wrote per_env_moving.npz  T=1050 N=512  never-in-frustum 0.0000  first-frustum-step med/p90 164/256
+[regime] pool retained 0.662353515625  rejected draws 1915
+=== p3_results/v5s_noise/D1_seed12345  start 15:38:38 ===
+    end 15:39:24
+[dump] static: wrote per_env_static.npz  T=1050 N=512  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+[dump] moving: wrote per_env_moving.npz  T=1050 N=512  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+[regime] pool retained 0.662353515625  rejected draws 1915
+=== p3_results/v5s_noise/D2_seed12345  start 15:39:24 ===
+    end 15:40:11
+[dump] static: wrote per_env_static.npz  T=1050 N=512  never-in-frustum 0.0898  first-frustum-step med/p90 162/309
+[dump] moving: wrote per_env_moving.npz  T=1050 N=512  never-in-frustum 0.0039  first-frustum-step med/p90 196/432
+=== p3_results/v5s_noise/D0_seed12346  start 15:40:11 ===
+    end 15:40:57
+[dump] static: wrote per_env_static.npz  T=1050 N=512  never-in-frustum 0.0137  first-frustum-step med/p90 138/246
+[dump] moving: wrote per_env_moving.npz  T=1050 N=512  never-in-frustum 0.0000  first-frustum-step med/p90 158/270
+[regime] pool retained 0.6724853515625  rejected draws 1623
+=== p3_results/v5s_noise/D1_seed12346  start 15:40:57 ===
+    end 15:41:44
+[dump] static: wrote per_env_static.npz  T=1050 N=512  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+[dump] moving: wrote per_env_moving.npz  T=1050 N=512  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+[regime] pool retained 0.6724853515625  rejected draws 1623
+=== p3_results/v5s_noise/D2_seed12346  start 15:41:44 ===
+    end 15:42:30
+[dump] static: wrote per_env_static.npz  T=1050 N=512  never-in-frustum 0.1094  first-frustum-step med/p90 154/274
+[dump] moving: wrote per_env_moving.npz  T=1050 N=512  never-in-frustum 0.0176  first-frustum-step med/p90 190/326
+=== p3_results/v5s_noise/D0_seed12347  start 15:42:30 ===
+    end 15:43:17
+[dump] static: wrote per_env_static.npz  T=1050 N=512  never-in-frustum 0.0098  first-frustum-step med/p90 145/248
+[dump] moving: wrote per_env_moving.npz  T=1050 N=512  never-in-frustum 0.0000  first-frustum-step med/p90 155/261
+[regime] pool retained 0.6688232421875  rejected draws 1785
+=== p3_results/v5s_noise/D1_seed12347  start 15:43:17 ===
+    end 15:44:03
+[dump] static: wrote per_env_static.npz  T=1050 N=512  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+[dump] moving: wrote per_env_moving.npz  T=1050 N=512  never-in-frustum 0.0000  first-frustum-step med/p90 0/0
+[regime] pool retained 0.6688232421875  rejected draws 1785
+=== p3_results/v5s_noise/D2_seed12347  start 15:44:03 ===
+    end 15:44:51
+[dump] static: wrote per_env_static.npz  T=1050 N=512  never-in-frustum 0.0996  first-frustum-step med/p90 159/260
+[dump] moving: wrote per_env_moving.npz  T=1050 N=512  never-in-frustum 0.0137  first-frustum-step med/p90 174/301
+ALL DONE 15:44:51

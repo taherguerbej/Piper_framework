@@ -1,0 +1,13 @@
+=== p3_results/v5s_noise/probe_step36/N16 start 17:04:03 ===
+    exit 0 end 17:04:23
+[K] sim fx=85.5066376 cx=112.0000 cy=63.0000 vs expected fx=85.5066349: max|dK| 2.667e-06 (float32 ulp at fx 7.6e-06), rel 3.12e-08, identical across envs True
+[cost] N=16: env.step 21.4 ms (p90 25.2), read 0.84, student 1.5 ms; total 24.6 ms/step = 651 env-steps/s; a 2x1050-step eval = 0.9 min; torch peak 158 MB, gpu used 5510 MB, rss 7338 MB
+[live student] in-frustum 1.000; bearing err q50/q95 0.13/0.30 deg; claimed in/out 1.000/None; range err claimed q50/q95 [0.0011640936136245728, 0.001431626816864373]
+=== p3_results/v5s_noise/probe_step36/N64 start 17:04:23 ===
+    exit 0 end 17:04:51
+[K] sim fx=85.5066376 cx=112.0000 cy=63.0000 vs expected fx=85.5066349: max|dK| 2.667e-06 (float32 ulp at fx 7.6e-06), rel 3.12e-08, identical across envs True
+[cost] N=64: env.step 39.2 ms (p90 43.4), read 0.89, student 5.6 ms; total 46.2 ms/step = 1385 env-steps/s; a 2x1050-step eval = 1.6 min; torch peak 514 MB, gpu used 6212 MB, rss 7387 MB
+[live student] in-frustum 1.000; bearing err q50/q95 0.13/0.26 deg; claimed in/out 1.000/None; range err claimed q50/q95 [0.0009713321924209595, 0.0013934716445884732]
+[pilot replay n=50, spacing 2.5] pose replay 0.52/10.37 mm (med/max); rgb pixels differ 31.0% (>8: 11.08%), mean|d| 4.82, p99 86; depth mask agree 99.331%, |dd| med 1.96 mm
+    student in-loop vs offline: |dpoint| med/p95/max 1.7/16.2/38.7 mm, |dc_hat| med/max 0.0000/0.0012, claims agree 100%; err vs GT med/p95: in-loop 1.8/13.5 mm, offline 1.1/2.7 mm
+=== p3_results/v5s_noise/probe_step36/N256 start 17:04:51 ===
