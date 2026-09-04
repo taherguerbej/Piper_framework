@@ -215,3 +215,25 @@ not carried over.
 env count must drop below 512, every comparator span (baseline, V7c, V7c-cam) is re-run
 at the new count BEFORE any non-overlap claim is made at that count. Spans measured at
 512 envs are not comparators for a run at fewer.
+
+**(e) FIND is dissolved (STEP33, 2026-09-04).** Every `right_ee_pose` target is pointable
+from inside the 0.9 envelope (4,608 / 4,608 at three seeds, margin ≥ 51.99°; a 16³ grid of
+the command box has 0 unreachable points), and ONE camera pose frames the whole box — it
+subtends < 46° against the 52.64° half-field. Consequences:
+- **PRIOR = a single bearing at the box centre.** §2.3's look-point list (3–5 bearings
+  tiling the pointable cone) is removed; there is no cone to tile.
+- **Deployment home pose = STEP33 §7's k = 1 pose**: `left_joint1..6` =
+  [−1.4639, 0.2013, −0.2473, −1.202, −0.7802, −0.342] rad, optical origin
+  (0.145, 0.158, 0.302) m and axis (0.724, −0.597, 0.346) in the root frame.
+- **Deployment-shaped evals filter the exogenous right-arm anchors to the reacher's side**
+  (right link6 y ≤ −0.05 m at the anchor, the box's upper edge, rejection from the same
+  pool). The 10 % never-acquired was the anchor pool parking the right arm across the
+  midline — a posture the deployed reacher never takes — and the left arm retreating from
+  it through the collision term into the j2–j5 low corner (STEP33 §6).
+- **Teacher-trajectory replay (§3) is removed.** It was already removed by measurement;
+  nothing remains for it to serve.
+- **§5 trigger 1 is removed** (never-acquired-but-reachable under the look-point prior):
+  the condition it tested is dissolved. Triggers 2 and 3 stand.
+- **Anchor screening against the other arm (open item 2 of the standard checkpoint) is a
+  retrain-time realism fix, not a trigger.** It changes the training disturbance and is
+  applied only when v5-S is retrained for another reason.
