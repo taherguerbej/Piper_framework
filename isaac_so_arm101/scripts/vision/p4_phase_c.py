@@ -498,6 +498,43 @@ def phase_control(args, out):
     _run_training(args, out, train_conf=False)
 
 
+# ---------------------------------------------------------------- LD-1 population
+#: The 22 LD-1 frames (STEP24 sections 3.1-3.2a): old-label CLEAR at vf = 1.0 with a robot
+#: link between camera and target. 15 found by STEP22's centre-pixel criterion, 7 more
+#: occluded at the periphery only. (split, group). Frame index = 10 * episode + step.
+LD1_FRAMES = {
+    393: ("train", "step22"), 602: ("train", "step22"), 608: ("train", "step22"),
+    977: ("train", "step22"), 1589: ("ood", "step22"), 1641: ("train", "step22"),
+    2014: ("test", "step22"), 2292: ("train", "step22"), 2294: ("train", "step22"),
+    2763: ("train", "step22"), 2768: ("train", "step22"), 3252: ("train", "step22"),
+    3665: ("val", "step22"), 4277: ("val", "step22"), 4955: ("train", "step22"),
+    883: ("ood", "periphery"), 1647: ("train", "periphery"), 1781: ("train", "periphery"),
+    2362: ("train", "periphery"), 3891: ("train", "periphery"), 4279: ("val", "periphery"),
+    4378: ("train", "periphery"),
+}
+#: STEP23 section 5 named these: the confidence head claimed them at c_hat 0.95-1.00 with
+#: 777-913 mm error (memorised train frames), 1589 claimed at 0.9999 / 15.8 mm, 2014 the
+#: test false claim that set Gc1's floor.
+LD1_NAMED = (2763, 2768, 3252, 1589, 2014)
+
+
+def ld1_rows(run):
+    """Predict the 22 LD-1 frames with a run's val-selected checkpoint. Train frames are
+    not in result.json, so this is the only way to see them."""
+    net = make_net_c(offset=run.get("offset", "ray")).to(DEV)
+    net.load_state_dict(torch.load(next(Path(run["dir"]).glob("phaseC_*_selected.pt")), map_location=DEV))
+    frames = np.array(sorted(LD1_FRAMES))
+    xyz, c, u, v = predict_c(net, frames)
+    err = np.linalg.norm(xyz - D.PC[frames], axis=-1) * 1000.0
+    bg = bearing_deg(u, v, D.PC[frames], D.K)
+    return [{"frame": int(f), "split": LD1_FRAMES[int(f)][0], "group": LD1_FRAMES[int(f)][1],
+             "vf": float(D.VF[f]), "regime": REGIMES[D.REG[f]], "in_frustum": bool(D.INFR[f]),
+             "range_m": float(np.linalg.norm(D.PC[f])), "c_hat": float(c[j]),
+             "claimed": bool(c[j] >= T_RANGE), "err_mm": float(err[j]), "bearing_deg": float(bg[j]),
+             "named": int(f) in LD1_NAMED}
+            for j, f in enumerate(frames)]
+
+
 # ---------------------------------------------------------------- phase: report
 def load_runs(dirs):
     runs = []
@@ -568,7 +605,75 @@ def phase_report(args, out):
         L.append(f"| {nm} | {[round(x, 2) for x in m]} | {[round(x, 2) for x in p]} | "
                  f"**{'YES -> INVESTIGATE' if vm else 'no'}** | **{'YES -> INVESTIGATE' if vp else 'no'}** |")
     fired = any(v[0] or v[1] for v in verdicts.values())
-    L += ["", f"**Gc2 verdict: {'FIRES' if fired else 'PASS -- within noise'}.**", ""]
+    L += ["", f"**Gc2 verdict vs Phase B reference: {'FIRES' if fired else 'PASS -- within noise'}.**", ""]
+
+    # ---- Gc2 against a PHASE C reference run set (STEP32 / Phase 0: the labels moved, so
+    # the Phase B reference above is context only and the comparator is STEP23's Phase C).
+    R = sorted([r for r in load_runs(args.gc2_ref_runs) if r["phase"] == "c"], key=lambda r: r["seed"])
+    gc2_ref_verdict = None
+    if R:
+        rmed = [gsel(r)["Gc2"]["clear"]["med"] for r in R]
+        rp95 = [gsel(r)["Gc2"]["clear"]["p95"] for r in R]
+        vm, vp = non_overlap_worse(med, rmed), non_overlap_worse(p95, rp95)
+        gc2_ref_verdict = {"ref_dirs": [r["dir"] for r in R], "ref_med": rmed, "ref_p95": rp95,
+                           "new_med": med, "new_p95": p95, "med_worse": vm, "p95_worse": vp}
+        L += ["## Gc2 vs the STEP23 Phase C reference (< 1.0 m test CLEAR; worse direction only)", "",
+              "The Phase B reference no longer applies once the labels move; this is the comparator.", "",
+              "| run set | median mm (per seed) | p95 mm (per seed) | n CLEAR (< 1.0 m test) |", "|---|---|---|---|",
+              f"| STEP23 Phase C (reference) | {[round(x, 3) for x in rmed]} | {[round(x, 3) for x in rp95]} | "
+              f"{[gsel(r)['Gc2']['clear']['n'] for r in R]} |",
+              f"| this run set | {[round(x, 3) for x in med]} | {[round(x, 3) for x in p95]} | "
+              f"{[gsel(r)['Gc2']['clear']['n'] for r in C]} |", "",
+              f"median non-overlap worse: **{vm}**   p95 non-overlap worse: **{vp}**", "",
+              f"**Gc2 verdict vs STEP23 Phase C: {'FIRES -> INVESTIGATE' if (vm or vp) else 'PASS -- within noise'}.**", ""]
+
+    # ---- Gc1 leaks as k / N per regime, with attribution (never "zero")
+    L += ["## Gc1 leaks as k / N per regime, < 1.0 m test population, with attribution", "",
+          "claims = frames of that regime with c_hat >= T_range; false = claimed AND 3-D error > 10 mm. "
+          "N_frames is the regime's size in the < 1.0 m test population.", "",
+          "| seed | N test <1m | CLEAR claims/N_frames (false) | PARTIAL claims/N_frames (false) | HIDDEN claims/N_frames (false) |",
+          "|---|---|---|---|---|"]
+    leak_rows = {}
+    for r in C:
+        a = _arr(r["frames"]["test"]); sel = a["range_m"] < NEAR_M
+        e, c_, rg, vf, ix = a["err_mm"][sel], a["c_hat"][sel], a["regime"][sel], a["vf"][sel], a["idx"][sel]
+        claim = c_ >= T_RANGE
+        cells = []
+        for k in range(3):
+            n_fr = int((rg == k).sum()); n_cl = int((claim & (rg == k)).sum())
+            n_fa = int((claim & (rg == k) & (e > ERR_BAR_MM)).sum())
+            cells.append(f"{n_cl} / {n_fr} ({n_fa})")
+        L.append(f"| {r['seed']} | {int(sel.sum())} | " + " | ".join(cells) + " |")
+        bad = np.where(claim & ((rg != 0) | (e > ERR_BAR_MM)))[0]
+        leak_rows[r["seed"]] = [{"frame": int(ix[j]), "regime": REGIMES[int(rg[j])], "vf": float(vf[j]),
+                                 "err_mm": float(e[j]), "c_hat": float(c_[j]),
+                                 "ld1": int(ix[j]) in LD1_FRAMES} for j in bad]
+    L += ["", "Every claim that is either on a non-CLEAR frame or wrong by > 10 mm (attribution):", "",
+          "| seed | frame | regime | vf | err mm | c_hat | LD-1 frame? |", "|---|---|---|---|---|---|---|"]
+    n_attr = 0
+    for sd, rows in leak_rows.items():
+        for q in rows:
+            n_attr += 1
+            L.append(f"| {sd} | {q['frame']} | {q['regime']} | {q['vf']:.3f} | {q['err_mm']:.1f} | {q['c_hat']:.4f} | {'YES' if q['ld1'] else 'no'} |")
+    if n_attr == 0:
+        L.append("| -- | (no such claim in any seed) | | | | | |")
+
+    # ---- the 22 LD-1 frames, per seed
+    L += ["", "## LD-1 table -- all 22 frames, per seed, val-selected checkpoint", "",
+          "Question: with honest labels, does the head stop claiming them? `named` = STEP23 section 5 frames.", ""]
+    ld1_all = {}
+    for r in C:
+        rows = ld1_rows(r); ld1_all[r["seed"]] = rows
+        L += [f"### seed {r['seed']}", "",
+              "| frame | split | group | named | label vf | regime | range m | c_hat | claim | err mm | bearing deg |",
+              "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for q in rows:
+            L.append(f"| {q['frame']} | {q['split']} | {q['group']} | {'**Y**' if q['named'] else ''} | "
+                     f"{q['vf']:.3f} | {q['regime']} | {q['range_m']:.2f} | {q['c_hat']:.4f} | "
+                     f"{'**CLAIMED**' if q['claimed'] else 'withheld'} | {q['err_mm']:.1f} | {q['bearing_deg']:.2f} |")
+        n_claim = sum(q["claimed"] for q in rows); n_named_claim = sum(q["claimed"] for q in rows if q["named"])
+        L += ["", f"seed {r['seed']}: claimed {n_claim} / 22; named frames claimed {n_named_claim} / {len(LD1_NAMED)}", ""]
+
     if K:
         cm, cp = non_overlap_worse(med, kmed), non_overlap_worse(p95, kp95)
         L += [f"One-axis attribution, Phase C vs the control (isolating L_conf): median "
@@ -666,7 +771,10 @@ def phase_report(args, out):
          "control": [{k: r[k] for k in ("dir", "seed", "selected_step", "budget_binding", "gates",
                                         "val_curve", "wall_s")} for r in K],
          "gc2_reference": {"med": PHASE_B_NEAR_MED, "p95": PHASE_B_NEAR_P95},
-         "gc2_verdicts": {k: {"med_worse": v[0], "p95_worse": v[1]} for k, v in verdicts.items()}}, indent=2))
+         "gc2_verdicts": {k: {"med_worse": v[0], "p95_worse": v[1]} for k, v in verdicts.items()},
+         "gc2_vs_phase_c_reference": gc2_ref_verdict,
+         "gc1_leaks_attributed": leak_rows,
+         "ld1_table": ld1_all}, indent=2))
     print("\n".join(L))
 
 
@@ -695,6 +803,11 @@ def phase_spotcheck(args, out):
     assert 2014 in frames and 212 in frames and 217 in frames
     assert (len(cl), len(pa), len(hi)) == (4, 6, 4), (len(cl), len(pa), len(hi))
     assert set(frames) <= set(te.tolist()), "spot-check frames must be in the test split"
+    # STEP32: plus the three TRAIN frames STEP23 section 5 found memorised (c_hat 0.95-1.00,
+    # 777-913 mm). Kept OUTSIDE the test-only assert and labelled as a separate group.
+    memorised = [2763, 2768, 3252]
+    group = {**{f: "test" for f in frames}, **{f: "TRAIN-memorised" for f in memorised}}
+    frames = frames + memorised
     od = out / "spotcheck"; od.mkdir()
     xyz, c, u, v = predict_c(net, np.array(frames))
     bg = bearing_deg(u, v, D.PC[frames], D.K)
@@ -714,7 +827,7 @@ def phase_spotcheck(args, out):
         mark(img, D.UV[i, 0], D.UV[i, 1], np.array([255, 255, 255], np.uint8))       # GT white
         mark(img, u[j], v[j], np.array([255, 215, 0], np.uint8))                     # pred gold
         claimed = bool(c[j] >= T_RANGE)
-        row = {"frame": int(i), "regime": REGIMES[D.REG[i]], "vf": float(D.VF[i]),
+        row = {"frame": int(i), "group": group[int(i)], "regime": REGIMES[D.REG[i]], "vf": float(D.VF[i]),
                "in_frustum": bool(D.INFR[i]), "range_m": float(np.linalg.norm(D.PC[i])),
                "err_mm": float(np.linalg.norm(xyz[j] - D.PC[i]) * 1000), "c_hat": float(c[j]),
                "bearing_deg": float(bg[j]),
@@ -722,7 +835,8 @@ def phase_spotcheck(args, out):
                "no_target": bool(c[j] < T_NONE),
                "uv_pred": [float(u[j]), float(v[j])],
                "uv_gt": [float(D.UV[i, 0]), float(D.UV[i, 1])]}
-        row["png"] = f"{row['regime']}_frame{i:04d}_vf{row['vf']:.2f}_c{row['c_hat']:.2f}_{row['range_claim']}.png"
+        row["png"] = (("TRAIN_" if row["group"] != "test" else "") +
+                      f"{row['regime']}_frame{i:04d}_vf{row['vf']:.2f}_c{row['c_hat']:.2f}_{row['range_claim']}.png")
         iio.imwrite(od / row["png"], img)
         rows.append(row)
     (out / "spotcheck.json").write_text(json.dumps({"best_run": best["dir"], "seed": best["seed"],
@@ -730,10 +844,10 @@ def phase_spotcheck(args, out):
                                                     "frames": rows}, indent=2))
     print(f"best run by VAL: {best['dir']} (seed {best['seed']})")
     print("GT = white +   prediction = gold +   6x upscale\n")
-    print(f"{'frame':>6} {'regime':<8} {'vf':>5} {'range':>6} {'err mm':>9} {'c_hat':>6} "
+    print(f"{'frame':>6} {'group':<15} {'regime':<8} {'vf':>5} {'range':>6} {'err mm':>9} {'c_hat':>6} "
           f"{'bearing':>8}  claim")
     for r in rows:
-        print(f"{r['frame']:>6} {r['regime']:<8} {r['vf']:>5.2f} {r['range_m']:>6.2f} "
+        print(f"{r['frame']:>6} {r['group']:<15} {r['regime']:<8} {r['vf']:>5.2f} {r['range_m']:>6.2f} "
               f"{r['err_mm']:>9.2f} {r['c_hat']:>6.3f} {r['bearing_deg']:>8.2f}  {r['range_claim']}"
               + ("  [NO-TARGET]" if r["no_target"] else ""))
     print(f"\nwrote {len(rows)} overlays -> {od}")
@@ -754,6 +868,8 @@ def main():
     P.add_argument("--eval-every", type=int, default=250)
     P.add_argument("--offset", choices=["z", "ray"], default="ray")
     P.add_argument("--runs", nargs="*", default=[])
+    P.add_argument("--gc2-ref-runs", nargs="*", default=[],
+                   help="report: Phase C launch dirs to use as the Gc2 comparator (STEP23's)")
     args = P.parse_args()
     out, _cfg = open_launch(args)
     D = p4.Data(args.data)

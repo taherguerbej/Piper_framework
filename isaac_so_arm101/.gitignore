@@ -87,3 +87,5 @@ p3_results/v5s_noise/**/log.txt
 # ... but the driver's own phase summaries are a few KB and are the run manifest, so they
 # are negated back in from whichever `*.log` rule would otherwise swallow them.
 !p3_results/v5s_noise/phase*.log
+# STEP32 / Phase 0 Phase C launches on the LD-1-fixed pilot: checkpoints regenerable
+p3_results/p4_pilot_ld1/**/*.pt
