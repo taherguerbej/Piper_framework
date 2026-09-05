@@ -16,7 +16,7 @@ HANDOFF_STEP43 §1.3 and strategy amendment (l′).
 | checkout | this repository at the tag; the command runs from `isaac_so_arm101/` (git root is `/mnt/data`) |
 | venv | `isaac_so_arm101/.venv` — uv-managed, Python 3.11.15, from `isaac_so_arm101/pyproject.toml` + `uv.lock`; gitignored, so it exists only in the working checkout at `/mnt/data/isaac_so_arm101/.venv`. Always run `.venv/bin/python -u` (never conda; without `-u` the terminal summary lines can be lost) |
 | Isaac | Isaac Sim **5.1.0** (`5.1.0-rc.19+release.26219.9c81211b.gl`), IsaacLab **2.3.0**, isaaclab_tasks 0.11.6, rsl-rl-lib 3.0.1, torch 2.7.0+cu128, NVIDIA driver 580.173.02; experience file `isaaclab.python.rendering.kit` |
-| GPU | RTX 5070 Laptop, 8 GB. Peak GPU memory of the N = 1 live run: **see §(e), measured on the smoke run**. The desktop alone holds ~1 GB. One Isaac process only — two do not fit beside each other on this 15 GB / 8 GB machine |
+| GPU | RTX 5070 Laptop, 8 GB. **The N = 1 live run peaks at 4.9 GB for the python process (4,943 MiB, nvidia-smi per-process, 2 s polling over the whole run) and 6.0 GB total on the card with the desktop's ~0.9 GB** — measured on the §(e) smoke run. ~2 GB headroom: one Isaac process only, a second does not fit beside it on this 15 GB / 8 GB machine |
 | v5-S searcher checkpoint | `isaac_so_arm101/logs/rsl_rl/dual_piper_search_v5s/2026-08-29_13-39-57/model_399.pt` — the `--v5s-ckpt` default (`v5s_phase1b.py:32`); sha256 `fce2dd83…4ab5113a`; gitignored (`logs/`), on disk only |
 | v5-R reacher checkpoint | `isaac_so_arm101/logs/rsl_rl/dual_piper_reach_v5r_j5clip/2026-08-25_17-04-21/model_1499.pt` — passed as `--v5r-ckpt` (required); sha256 `cd57bc42…100cb346`; gitignored, on disk only |
 | student checkpoint | `isaac_so_arm101/p3_results/p4_pilot_ld1/phasec_seed20260902/phaseC_seed20260902_selected.pt` — the Phase C head, seed 20260902, val-selected on the LD-1-fixed pilot; sha256 `b729da9e…9b564a08`; **hard-coded, no flag**: `scripts/rsl_rl/v5s_student_adapter.py:50` resolves it relative to the checkout the script runs from; gitignored (`p3_results/p4_pilot_ld1/**/*.pt`) |
@@ -143,6 +143,40 @@ count on a single episode is a reason to look, not yet a failure: the measuremen
 - **The student is the 5k pilot's head**, not the main set (V3.1 (k), (m)); the cone (55°) vs image-rectangle gap stands.
 - **One env, one seed per episode.** The numbers that matter are the 3 × 128 tables in HANDOFF_STEP42 §1 and STEP43 §1.3.
 
-## (e) Smoke record
+## (e) Smoke record — 2026-09-05, from a fresh `git worktree` of the tag
 
-_Filled in by the closing commit on `freeze/sim-v1` after the run from a fresh `git worktree` of the tag._
+Worktree: `git worktree add --detach <scratch>/wt-sim-v1 sim-v1-phase1b-closed-2026-09-05` (HEAD `efef490f0`,
+`git describe --tags --exact-match` = the tag; removed afterwards). A bare checkout of the tag lacks exactly three
+files, all gitignored, and they were supplied like this — nothing else was changed:
+
+- the two policy checkpoints: passed by **absolute path** (`--v5s-ckpt`, `--v5r-ckpt`), since `logs/` is not in git;
+- the student checkpoint: has no flag, so it was **symlinked** into the worktree at its hard-coded relative path
+  `isaac_so_arm101/p3_results/p4_pilot_ld1/phasec_seed20260902/phaseC_seed20260902_selected.pt`;
+- the interpreter: the working checkout's `/mnt/data/isaac_so_arm101/.venv/bin/python` by absolute path (`.venv` is not in git).
+
+The invocation, run from `<worktree>/isaac_so_arm101` on `DISPLAY=:0`, foreground:
+
+```
+DISPLAY=:0 /mnt/data/isaac_so_arm101/.venv/bin/python -u scripts/rsl_rl/v5s_phase1b.py \
+    --v5s-ckpt /mnt/data/isaac_so_arm101/logs/rsl_rl/dual_piper_search_v5s/2026-08-29_13-39-57/model_399.pt \
+    --v5r-ckpt /mnt/data/isaac_so_arm101/logs/rsl_rl/dual_piper_reach_v5r_j5clip/2026-08-25_17-04-21/model_1499.pt \
+    --seed 4343 --outdir <scratch>/smoke_out \
+    --latch-mode base --post-success-hold --freeze-dwell 300 \
+    --live --live-episodes 1
+```
+
+It launched (viewer + wrist window on `:0`), printed the `[p1b]` and `[live]` header lines, ran the transition and
+one 900-step episode at real time, printed ONE summary line and `[live] stopped`, and exited 0 by itself.
+Wall-clock 15:24:58 → 15:26:43 (105 s, of which ~60 s Isaac start-up). 0 tracebacks. `--outdir` stayed empty.
+
+```
+[live] episode 0: latch step 9  latch error 0.9 mm  3cm crossing 282  freeze step 582  error at freeze 2.4 mm  end error 4.0 mm  inter-arm min 0.282 m  would-be aborts 0
+```
+
+Against STEP43 §1.4 episode 0 (same seed 4343): latch step 9, latch error 0.9 mm, crossing 282, freeze 582, error at
+freeze 2.4 mm, inter-arm min 0.282 m, would-be aborts 0 — **identical to printed precision on all seven fields**.
+The one difference, end error 4.0 mm here vs 6.4 mm there, is expected: the §1.4 episodes ran the last-command hold
+that STEP43 §0 retracted, the frozen code holds by ratchet (+1.6 mm over the ~300 post-freeze steps vs +4.0 mm).
+Every field sits inside the expected column of the §(c) table.
+
+Peak GPU memory during the run: 4,943 MiB for the python process, 6,018 MiB total on the card (51 samples, 2 s apart).
