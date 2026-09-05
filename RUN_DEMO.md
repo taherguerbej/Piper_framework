@@ -54,6 +54,9 @@ cd /mnt/data/isaac_so_arm101 && DISPLAY=:0 .venv/bin/python -u scripts/rsl_rl/v5
 | `--seed 4343` | episode k seeds `torch.manual_seed(4343 + k)`; the target draw follows |
 | `--v5r-ckpt` | required; `--v5s-ckpt` defaults to the searcher path above |
 | `--outdir` | required by the parser; **nothing is written in live mode** |
+| `--target-x LO HI`, `--target-y`, `--target-z` | (dev/hw-mainset only, 2026-09-05) override the target command box in the root frame, m. Default = v5-R's trained box x 0.25–0.40, y −0.30 to −0.05, z 0.25–0.45. **`run_demo.sh` defaults to `--target-x 0.35 0.45`** (5 cm farther from the arms and the camera, same reacher precision: 2.7 / 3.6 mm at the freeze, N = 32); x 0.40–0.48 doubles it (4.4 / 7.8 mm). See HANDOFF_STEP44 §8. **The reacher's reachable band ends at x ≈ 0.56**: x 0.48–0.56 still reaches 32/32 at 12 mm, x 0.55–0.62 reaches 19/32, x 0.70 reaches 0/32 and stalls 130 mm short. The searcher latches fine at every distance |
+
+**One command** (dev/hw-mainset): `/mnt/data/run_demo.sh [N_EPISODES]` runs the line above with a preflight; `TARGET_X="0.25 0.40" ./run_demo.sh` reproduces the frozen box exactly.
 
 **Stopping: press ESC with the wrist window focused** (closing that window also stops). The process ends
 by itself after `--live-episodes` episodes, printing `[live] stopped`. Isaac start-up with the viewer takes

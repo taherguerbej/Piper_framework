@@ -101,3 +101,72 @@ the grasp tolerance, viewpoint-dependent occlusion, v5-R post-reach behaviour, o
 
 None today. For the record, STEP43 §4 said "memory notes for STEP43 NOT written"; a memory note covering STEP43–44
 is written with this savepoint.
+
+## 7. Follow-up (dev/hw-mainset only, uncommitted): `run_demo.sh` — one command, sim + camera
+
+`/mnt/data/run_demo.sh [N_EPISODES]` at the git root: preflight (venv, the three ignored checkpoints, the absolute
+`homing.py`, no other demo running, an X display, RAM), then `exec`s the RUN_DEMO.md §(b) command with absolute
+checkpoint paths, `--live`, `--freeze-dwell 300`, `--latch-mode base`, `--post-success-hold`, `--live-episodes N`
+(0 = until ESC in the wrist-camera window); `SEED=… ./run_demo.sh` changes the target draw; extra args after N are
+passed through. Not on `freeze/sim-v1` (never committed to again). Verified `./run_demo.sh 1`: exit 0, 101 s, 0 tracebacks:
+
+```
+[live] episode 0: latch step 9  latch error 0.8 mm  3cm crossing 282  freeze step 582  error at freeze 2.2 mm  end error 3.9 mm  inter-arm min 0.283 m  would-be aborts 0
+```
+
+Note against §4's run at the same seed 4343 (0.9 mm, 2.4 mm, 0.282 m): the live loop is **not bit-reproducible
+run to run** — sub-mm jitter from the renderer in the loop (the A/A render churn of STEP-era depth tests), while the
+integer fields (latch step, crossing, freeze) repeated exactly. §4's "identical to printed precision" was true of that
+run and is not a determinism claim.
+
+## 8. Follow-up (dev/hw-mainset only, uncommitted): the target "a bit more far" — `--target-x/-y/-z`
+
+Asked after the demo (the STEP43 §1.5 remark, now explicit). `v5s_phase1b.py` gains `--target-x LO HI`,
+`--target-y`, `--target-z` (root frame, m): they overwrite `cfg.commands.right_ee_pose.ranges` right after the cfg is
+built — BEFORE `v5s_regime.install` (which reads `pos_y[1]` for the anchor filter) and before the adapter and the
+`LatchedEstimator` take the box centre from those ranges — so the searcher's PRIOR, the reacher's cold-start centre
+and the rendered target sphere (synced to the command every step) all follow. Default = the cfg's trained box; the
+`[p1b]` header prints the box in force and flags an override that leaves v5-R's trained box (reacher OOD).
+
+Measured, headless N = 32, seed 12345, 1050 steps, `--latch-mode base --post-success-hold --freeze-dwell 300`
+(one seed, 32 targets — a check, not the 3 × 128 measurement):
+
+| box (root frame, m) | latched | reach | time to 3 cm med/p90 | **err at freeze med/p90** | end err med/p90 | inter-arm q10/min |
+|---|---|---|---|---|---|---|
+| trained x 0.25–0.40 (STEP43, N = 128 × 3) | 128/128 | 128/128 | 285 / 341–354 | **2.2 / 3.6–4.0 mm** | 3.2 / 4.7–5.1 | 0.279 / 0.233–0.238 |
+| **x 0.35–0.45** (the run_demo.sh default now) | 32/32 | 32/32 | 226 / 274 | **2.67 / 3.62 mm** | 3.3 / 4.8 | 0.276 / 0.258 |
+| x 0.40–0.48 | 32/32 | 32/32 | 207 / 234 | **4.40 / 7.80 mm** | 4.5 / 7.8 | 0.279 / 0.260 |
+| x 0.40–0.48, z 0.25–0.38 | 32/32 | 32/32 | 203 / 242 | **3.40 / 5.91 mm** | 4.4 / 6.1 | 0.277 / 0.259 |
+| x 0.48–0.56, z 0.25–0.35 | 32/32 | 32/32 | 242 / 303 | **12.14 / 23.44 mm** | 12.3 / 23.4 | 0.284 / 0.264 |
+| x 0.55–0.62, z 0.22–0.32 | 32/32 | **19/32** | 414 / 495 | **27.16 / 31.46 mm** | 30.1 / 47.8 | 0.297 / 0.275 |
+| x 0.68–0.72, z 0.22–0.32 ("0.70") | 32/32 | **0/32** | never | **never freezes** | 129.5 / 155.9 | 0.322 / 0.295 |
+
+Reading, and where it ends: a 5 cm shift (x 0.35–0.45, half the box still inside the trained one) costs nothing
+measurable; 8 cm (x 0.40–0.48, fully outside) doubles the error at freeze, and trimming the high corners recovers
+part of it. **x 0.48–0.56 is the last box that still reaches every target** (32/32) — at 12 mm, 5× the frozen box.
+At x 0.55–0.62 the reacher reaches 19/32; at **x 0.70 it reaches 0/32 and stalls 130 mm short** — out of arm, not a
+tuning problem. Farther targets inside the reachable band are reached SOONER (REST's link6 is at x 0.46), so the
+demo's crossing moves from ~285 to ~220 steps after the latch; past the band the crossing never happens.
+
+**The searcher is not the limit at any distance measured.** It latches 32/32 in 9 steps with ~1.5 mm latch error
+and 0 false latches at every box including x 0.70, and post-latch `in_view` stays 1.0. What degrades is v5-R.
+One artefact worth knowing: at x 0.70 the (j′) would-be-abort count jumps to **27/32** (0 everywhere reachable)
+because the reacher parks far from a CORRECTLY latched point and the sustained-disagreement test reads that as an
+inconsistency. Logged, never applied — but if the abort is ever armed, an out-of-reach target trips it.
+
+`run_demo.sh` now defaults to `TARGET_X="0.35 0.45"`; `TARGET_X="0.25 0.40"` is the frozen sim-v1 configuration,
+`TARGET_X="0.40 0.48"` the farther-but-coarser option. Live check of the new default, `./run_demo.sh 1`, exit 0, 101 s:
+
+```
+[live] episode 0: latch step 9  latch error 1.1 mm  3cm crossing 219  freeze step 519  error at freeze 1.5 mm  end error 2.5 mm  inter-arm min 0.293 m  would-be aborts 0
+```
+
+Live, at x 0.70 (one episode before it was stopped), confirming the headless 0/32 on the real renderer:
+
+```
+[live] episode 0: latch step 9  latch error 1.4 mm  3cm crossing never  freeze step never  error at freeze nan mm  end error 129.7 mm  inter-arm min 0.335 m  would-be aborts 6
+```
+
+Nothing on `freeze/sim-v1` changes; RUN_DEMO.md §(c)'s expected values (crossing ~280–360 after the latch) are for the
+frozen box — with the shifted default expect ~200–280, and outside the reachable band the crossing never comes.
+Reaching 0.70 for real needs v5-R retrained on a box that includes it; that is a `dev/hw-mainset` question, not a flag.

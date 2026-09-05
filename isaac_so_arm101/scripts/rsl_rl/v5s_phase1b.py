@@ -53,6 +53,9 @@ parser.add_argument("--freeze-dwell", type=int, default=0,
 parser.add_argument("--live", action="store_true", help="ONE env, Isaac viewer, real-time, wrist window with the gate overlays, episodes loop; ESC in the wrist window stops. Nothing recorded.")
 parser.add_argument("--live-episode-steps", type=int, default=900)
 parser.add_argument("--live-episodes", type=int, default=0, help="stop after this many live episodes (0 = loop until ESC)")
+parser.add_argument("--target-x", type=float, nargs=2, default=None, metavar=("X0", "X1"), help="override the target command box x-range (root frame, m). Default = v5-R's trained box (0.25, 0.40); larger x = farther from both arms and the camera")
+parser.add_argument("--target-y", type=float, nargs=2, default=None, metavar=("Y0", "Y1"), help="override the target box y-range (trained: -0.30, -0.05)")
+parser.add_argument("--target-z", type=float, nargs=2, default=None, metavar=("Z0", "Z1"), help="override the target box z-range (trained: 0.25, 0.45)")
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
 if args_cli.live:
@@ -132,6 +135,15 @@ def build_cfg():
     spec = gym.spec("Isaac-Dual-Piper-Search-v5S")
     mod_name, cls_name = spec.kwargs["env_cfg_entry_point"].split(":")
     cfg = getattr(importlib.import_module(mod_name), cls_name)()
+    # optional target-box override (demo: 'a bit farther'). v5-R was trained on the cfg's box; anything outside it is
+    # OOD for the reacher. Applied BEFORE v5s_regime.install (it reads pos_y[1] for the anchor filter) and before the
+    # adapter / LatchedEstimator, which take the box centre from these ranges at run time -- so PRIOR, the estimator's
+    # cold-start centre and the rendered target sphere all follow the override consistently.
+    r = cfg.commands.right_ee_pose.ranges; TRAINED_BOX = dict(x=tuple(r.pos_x), y=tuple(r.pos_y), z=tuple(r.pos_z))
+    for ax, val in (('x', args_cli.target_x), ('y', args_cli.target_y), ('z', args_cli.target_z)):
+        if val is not None:
+            assert val[0] < val[1], f'--target-{ax}: need lo < hi, got {val}'
+            setattr(r, f'pos_{ax}', (float(val[0]), float(val[1])))
     cfg.scene.num_envs = args_cli.num_envs; cfg.sim.device = args_cli.device; cfg.seed = args_cli.seed
     cfg.actions.right_arm_action.seed = args_cli.seed
     regime = v5s_regime.install(cfg, regime="R-deploy", start_pose="home", right_anchor_q=args_cli.right_anchor_q)
@@ -315,7 +327,11 @@ def main():
     N = env.num_envs
     R = {"args": {k: v for k, v in vars(args_cli).items() if k != "device"}, "regime": regime, "adapter": dict(vars(aspec), cam=None),
          "housing_hidden": env.n_housing_hidden, "action_terms": terms}
-    print(f"[p1b] N={N} spacing={cfg.scene.env_spacing} obs policy {nS} reacher {nR}; v5-R ckpt {args_cli.v5r_ckpt}", flush=True)
+    rb = cfg.commands.right_ee_pose.ranges; box = dict(x=tuple(rb.pos_x), y=tuple(rb.pos_y), z=tuple(rb.pos_z))
+    trained = dict(x=(0.25, 0.40), y=(-0.30, -0.05), z=(0.25, 0.45))   # dual_piper_v5r_env_cfg.py:96-98
+    ood = any(box[a][0] < trained[a][0] - 1e-9 or box[a][1] > trained[a][1] + 1e-9 for a in box)
+    box_txt = f"target box x={box['x']} y={box['y']} z={box['z']}" + ("" if box == trained else f"  OVERRIDE (v5-R trained on x={trained['x']} y={trained['y']} z={trained['z']})" + ("  -- partly OUTSIDE the trained box: reacher OOD" if ood else "  -- inside the trained box"))
+    print(f"[p1b] N={N} spacing={cfg.scene.env_spacing} obs policy {nS} reacher {nR}; v5-R ckpt {args_cli.v5r_ckpt}; {box_txt}", flush=True)
 
     def inter_arm():
         lp, rp = robot.data.body_pos_w[:, LEFT], robot.data.body_pos_w[:, RIGHT]
