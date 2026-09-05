@@ -42,9 +42,17 @@ parser.add_argument("--n-xcheck", type=int, default=50)
 parser.add_argument("--success-m", type=float, default=0.03)
 parser.add_argument("--hold-steps", type=int, default=30)
 parser.add_argument("--latch-mode", default="range", choices=["range", "base"], help="V3.1 (l): stability on the base-frame lifted point")
-parser.add_argument("--post-success-hold", action="store_true", help="V3.1 (l): after the 30-step hold, freeze the reacher (q_des = current q)")
+parser.add_argument("--post-success-hold", action="store_true",
+                    help="V3.1 (l'): freeze the reacher when it has FINISHED -- within 3 cm AND settled (EE displacement "
+                         "< --settle-mm over --settle-steps), or --freeze-timeout steps after the 3 cm crossing (flagged)")
+parser.add_argument("--settle-mm", type=float, default=1.0)
+parser.add_argument("--settle-steps", type=int, default=10)
+parser.add_argument("--freeze-timeout", type=int, default=150)
+parser.add_argument("--freeze-dwell", type=int, default=0,
+                    help="if > 0: freeze at exactly this many steps after the 3 cm crossing (the data-derived rule, STEP43 dwell curve); the settle test is then ignored")
 parser.add_argument("--live", action="store_true", help="ONE env, Isaac viewer, real-time, wrist window with the gate overlays, episodes loop; ESC in the wrist window stops. Nothing recorded.")
 parser.add_argument("--live-episode-steps", type=int, default=900)
+parser.add_argument("--live-episodes", type=int, default=0, help="stop after this many live episodes (0 = loop until ESC)")
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
 if args_cli.live:
@@ -182,7 +190,7 @@ def live_loop(env, robot, left, right, ad, v5s, v5r, lids, rids, LEFT, RIGHT, ee
     ep = 0
     print(f"[live] ONE env, viewer on {os.environ.get('DISPLAY')}; base-frame latch, post-success hold ON; episodes of {args_cli.live_episode_steps} steps with a new target each; ESC in the wrist window stops. Nothing recorded.", flush=True)
     with torch.inference_mode():
-        while simulation_app.is_running() and not stop["esc"]:
+        while simulation_app.is_running() and not stop["esc"] and (args_cli.live_episodes <= 0 or ep < args_cli.live_episodes):
             torch.manual_seed(args_cli.seed + ep)
             obs, _ = env.reset()
             # deployment start: operator home -> transition (V3.1 (i)), real-time paced
@@ -203,12 +211,13 @@ def live_loop(env, robot, left, right, ad, v5s, v5r, lids, rids, LEFT, RIGHT, ee
             if stop["esc"] or not simulation_app.is_running(): break
             ad.reset(None); env.dp_target_estimator.reset(None)
             hold = 0; reached_at = -1; latch_t = -1; latch_err = float("nan"); end_err = float("nan"); dmin_ep = 1e9; wb_run = 0; wb = 0
+            crossed = -1; frozen_t = -1; frozen_err = float("nan"); frozen_timeout = False; ee_hist = []; hold_a = None
             t_wall = time.perf_counter()
             for t in range(args_cli.live_episode_steps):
                 a_left = policy_loader.act(v5s, obs["policy"]); a_right = policy_loader.act(v5r, obs["reacher"])
-                frozen = reached_at >= 0
+                frozen = frozen_t >= 0
                 if frozen:
-                    a_right = right.q_norm(robot.data.joint_pos[:, rids])
+                    a_right = right.q_norm(robot.data.joint_pos[:, rids])   # ratchet hold (see the measured path)
                 obs, _, _, _, _ = env.step(torch.cat([a_right, a_left], -1).clamp(-1, 1))
                 L = ad.last
                 p_cam, cos_a, theta = mdp.camera_target_geometry(env, **CAM)
@@ -219,6 +228,18 @@ def live_loop(env, robot, left, right, ad, v5s, v5r, lids, rids, LEFT, RIGHT, ee
                 if latched and err < args_cli.success_m: hold += 1
                 elif not frozen: hold = 0
                 if reached_at < 0 and hold >= args_cli.hold_steps: reached_at = t
+                # (l') freeze: within 3 cm AND settled (EE diameter over the last settle_steps < settle_mm), or timeout
+                within_now = latched and err < args_cli.success_m
+                if within_now and crossed < 0: crossed = t
+                ee_hist.append(ee[0].clone()); ee_hist = ee_hist[-args_cli.settle_steps:]
+                E = torch.stack(ee_hist); diam_mm = float((E[:, None] - E[None, :]).norm(dim=-1).max()) * 1000 if len(ee_hist) >= args_cli.settle_steps else float("inf")
+                if frozen_t < 0 and latched and crossed >= 0:
+                    if args_cli.freeze_dwell > 0:
+                        if t - crossed >= args_cli.freeze_dwell: frozen_t = t; frozen_err = err * 1000; hold_a = a_right.clone()
+                    elif within_now and t - crossed >= args_cli.settle_steps - 1 and diam_mm < args_cli.settle_mm:
+                        frozen_t = t; frozen_err = err * 1000; hold_a = a_right.clone()
+                    elif t - crossed >= args_cli.freeze_timeout:
+                        frozen_t = t; frozen_err = err * 1000; frozen_timeout = True; hold_a = a_right.clone()
                 # (j') would-be abort, logged
                 est_root = ad._win_pts[-1][0]
                 dis = float((est_root - ad.latched_point_root[0]).norm()) * 1000 > 20.0
@@ -249,8 +270,9 @@ def live_loop(env, robot, left, right, ad, v5s, v5r, lids, rids, LEFT, RIGHT, ee
                     else:
                         dt.text((4, y + 40), "not latched", fill=(150, 150, 150), font=FONT_B)
                     if not latched: st = "WITHHELD"
-                    elif frozen: st = f"HELD (frozen after {args_cli.hold_steps}-step hold)   end error {err*1000:5.1f} mm"
-                    elif err < args_cli.success_m: st = f"SUCCESS held {hold:2d}/{args_cli.hold_steps}   EE-to-target {err*1000:5.1f} mm"
+                    elif frozen: st = f"HELD (frozen at step {frozen_t}{', TIMEOUT' if frozen_timeout else ''})   error {err*1000:5.1f} mm"
+                    elif err < args_cli.success_m: st = (f"SETTLING   EE-to-target {err*1000:5.1f} mm   dwell {t - crossed:3d}/{args_cli.freeze_dwell}" if args_cli.freeze_dwell > 0 else
+                                                        f"SETTLING   EE-to-target {err*1000:5.1f} mm   |dEE| {diam_mm if diam_mm < 1e9 else float('nan'):4.1f} mm / {args_cli.settle_steps} steps   held {hold:2d}/{args_cli.hold_steps}")
                     elif t - latch_t < 10: st = f"RELEASED   EE-to-target {err*1000:6.1f} mm"
                     else: st = f"REACHING   EE-to-target {err*1000:6.1f} mm"
                     dt.text((4, y + 66), f"reacher: {st}", fill=(60, 200, 255), font=FONT_B)
@@ -264,8 +286,9 @@ def live_loop(env, robot, left, right, ad, v5s, v5r, lids, rids, LEFT, RIGHT, ee
                 if lag > 0: time.sleep(lag)
                 if stop["esc"] or not simulation_app.is_running(): break
                 end_err = err
-            print(f"[live] episode {ep}: latch step {latch_t if latch_t >= 0 else 'never'}  latch error {latch_err:.1f} mm  reach step {reached_at if reached_at >= 0 else 'never'}"
-                  f"{'' if reached_at < 0 or latch_t < 0 else f' ({reached_at - latch_t} after latch)'}  end error {end_err*1000:.1f} mm  inter-arm min {dmin_ep:.3f} m  would-be aborts {wb}", flush=True)
+            print(f"[live] episode {ep}: latch step {latch_t if latch_t >= 0 else 'never'}  latch error {latch_err:.1f} mm  3cm crossing {crossed if crossed >= 0 else 'never'}  "
+                  f"freeze step {frozen_t if frozen_t >= 0 else 'never'}{' TIMEOUT' if frozen_timeout else ''}  error at freeze {frozen_err:.1f} mm  end error {end_err*1000:.1f} mm  "
+                  f"inter-arm min {dmin_ep:.3f} m  would-be aborts {wb}", flush=True)
             ep += 1
     print("[live] stopped", flush=True)
 
@@ -333,12 +356,23 @@ def main():
         xc = []
         latched_pt_w_true = torch.zeros(N, 3, device=env.device)
         hold = torch.zeros(N, dtype=torch.long, device=env.device); reached_at = torch.full((N,), -1, dtype=torch.long, device=env.device)
+        # (l') freeze state: 3 cm crossing, EE history for the settle test, freeze step / error / timeout flag
+        crossed_at = torch.full((N,), -1, dtype=torch.long, device=env.device)
+        frozen_at = torch.full((N,), -1, dtype=torch.long, device=env.device); freeze_err = torch.zeros(N, device=env.device)
+        hold_a = torch.zeros((N, 6), device=env.device)
+        freeze_timeout = torch.zeros(N, dtype=torch.bool, device=env.device)
+        ee_hist = torch.full((args_cli.settle_steps, N, 3), float("nan"), device=env.device)
         wb_run = torch.zeros(N, dtype=torch.long, device=env.device); wb_abort_step = torch.full((N,), -1, dtype=torch.long, device=env.device)
         contact_prev = torch.zeros(N, dtype=torch.bool, device=env.device); contact_events = torch.zeros(N, dtype=torch.long, device=env.device)
         for t in range(T):
             a_left = policy_loader.act(v5s, obs["policy"]); a_right = policy_loader.act(v5r, obs["reacher"])
             if args_cli.post_success_hold:
-                frozen = reached_at >= 0                             # V3.1 (l): grasp entry -- the reacher holds
+                frozen = frozen_at >= 0                              # V3.1 (l'): the reacher has FINISHED -> hold
+                # Hold = re-target to the current joint reading each step. Under the implicit PD this
+                # ratchets ~1 mm at the EE over 400 steps (STEP43: 2.2 mm at freeze -> 3.2 mm at the end,
+                # 3 seeds). Holding the LAST COMMAND constant was tried and is WORSE (4.0-4.3 / 6.2-7.6 mm):
+                # the policy's command at the freeze is not the arm's equilibrium, so the arm keeps moving
+                # toward it. Both are sim PD artefacts of the hold; the deployment number is err_at_freeze.
                 a_right = torch.where(frozen[:, None], right.q_norm(robot.data.joint_pos[:, rids]), a_right)
             obs, _, _, _, _ = env.step(torch.cat([a_right, a_left], -1).clamp(-1, 1))
             L = ad.last
@@ -350,6 +384,20 @@ def main():
             within = (err < args_cli.success_m) & ad.latched
             hold = torch.where(within, hold + 1, torch.zeros_like(hold))
             reached_at = torch.where((reached_at < 0) & (hold >= args_cli.hold_steps), torch.full_like(reached_at, t), reached_at)
+            # (l') freeze rule: within 3 cm AND settled, or timeout after the 3 cm crossing
+            crossed_at = torch.where((crossed_at < 0) & within, torch.full_like(crossed_at, t), crossed_at)
+            ee_hist = torch.roll(ee_hist, -1, 0); ee_hist[-1] = ee
+            diam = (ee_hist[:, None] - ee_hist[None, :]).norm(dim=-1).nan_to_num(0.0).amax(dim=(0, 1))
+            if args_cli.freeze_dwell > 0:
+                settled = (crossed_at >= 0) & ((t - crossed_at) >= args_cli.freeze_dwell)
+                timeout = torch.zeros_like(settled)
+            else:
+                settled = within & (crossed_at >= 0) & ((t - crossed_at) >= args_cli.settle_steps - 1) & (diam * 1000.0 < args_cli.settle_mm)
+                timeout = (crossed_at >= 0) & ((t - crossed_at) >= args_cli.freeze_timeout)
+            new_freeze = (frozen_at < 0) & ad.latched & (settled | timeout)
+            frozen_at = torch.where(new_freeze, torch.full_like(frozen_at, t), frozen_at)
+            hold_a = torch.where(new_freeze[:, None], a_right, hold_a)   # the command that was in force at the freeze
+            freeze_err = torch.where(new_freeze, err, freeze_err); freeze_timeout = freeze_timeout | (new_freeze & timeout & ~settled)
             # (j') would-be abort: confident AND both masks clear AND sustained 10 frames disagreeing > 20 mm (LOGGED only)
             est_root = ad._win_pts[-1]                                       # this step's estimated point (root frame)
             dis = (est_root - ad.latched_point_root).norm(dim=-1) * 1000.0 > 20.0
@@ -408,11 +456,21 @@ def main():
               f"ee_err end med/p90 {res['ee_err_end_m_med_p90']}; inter-arm during reach q10/50/min {res['min_inter_arm_during_reach_m_q10_50_min']}; contact envs {res['contact_events_envs']}; "
               f"(j') would-be aborts {res['wb_aborts_jprime']}/{res['n_latched']}; xcheck B2 max {res['xcheck_B2_max_residual_m']:.2e} m (ulp {res['float32_ulp_world_m']:.1e}); searcher post-latch in_view {res['searcher_after_latch_in_view']} tight {res['searcher_after_latch_tight15']}", flush=True)
         res["false_latches_gt20mm"] = int((latch_err_mm[latched] > 20.0).sum()); res["never_latched"] = int((~latched).sum())
+        fa = frozen_at.cpu().numpy(); fe = freeze_err.cpu().numpy() * 1000; ft = freeze_timeout.cpu().numpy(); ca = crossed_at.cpu().numpy()
+        fz = (fa >= 0) & latched
+        res["freeze_rule"] = {"enabled": bool(args_cli.post_success_hold), "settle_mm": args_cli.settle_mm, "settle_steps": args_cli.settle_steps, "timeout_steps": args_cli.freeze_timeout,
+                              "frozen": int(fz.sum()), "timeouts": int((ft & fz).sum()),
+                              "steps_latch_to_freeze_med_p90": [float(np.median((fa - ls)[fz])), float(np.percentile((fa - ls)[fz], 90))] if fz.any() else None,
+                              "steps_crossing_to_freeze_med_p90": [float(np.median((fa - ca)[fz])), float(np.percentile((fa - ca)[fz], 90))] if fz.any() else None,
+                              "err_at_freeze_mm_med_p90": [float(np.median(fe[fz])), float(np.percentile(fe[fz], 90))] if fz.any() else None,
+                              "not_frozen_by_end": int((latched & (fa < 0)).sum())}
         res["ee_err_end_m_p90_latched"] = float(np.percentile(M["ee_err"][-1][latched], 90)) if latched.any() else None
         res["ee_err_end_m_max_latched"] = float(M["ee_err"][-1][latched].max()) if latched.any() else None
         R["result"] = res
         adapter_arrays = {("adapter_" + k): v for k, v in ad.arrays().items()}
-        np.savez_compressed(out / "phase1b.npz", **M, **adapter_arrays, latch_step=ls, latched_point_root=lp, target_root=tw_root, reached_at=ra, wb_abort_step=wb_s, contact_events=ce)
+        np.savez_compressed(out / "phase1b.npz", **M, **adapter_arrays, latch_step=ls, latched_point_root=lp, target_root=tw_root, reached_at=ra, wb_abort_step=wb_s, contact_events=ce,
+                            frozen_at=fa, freeze_err_mm=fe, freeze_timeout=ft, crossed_at=ca)
+        print(f"[p1b] freeze rule {res['freeze_rule']}", flush=True)
     (out / "phase1b.json").write_text(json.dumps(R, indent=2, default=float))
     sys.stdout.flush(); sys.stderr.flush(); os._exit(0)
 

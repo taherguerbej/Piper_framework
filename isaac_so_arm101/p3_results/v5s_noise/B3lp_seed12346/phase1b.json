@@ -1,0 +1,169 @@
+{
+  "args": {
+    "v5s_ckpt": "logs/rsl_rl/dual_piper_search_v5s/2026-08-29_13-39-57/model_399.pt",
+    "v5r_ckpt": "logs/rsl_rl/dual_piper_reach_v5r_j5clip/2026-08-25_17-04-21/model_1499.pt",
+    "num_envs": 128,
+    "steps": 1050,
+    "seed": 12346,
+    "outdir": "p3_results/v5s_noise/B3lp_seed12346",
+    "env_spacing": 12.0,
+    "right_anchor_q": [
+      -0.7249,
+      2.494,
+      -2.3962,
+      1.0888,
+      0.7642,
+      -0.2077
+    ],
+    "start": "operator-home",
+    "n_xcheck": 50,
+    "success_m": 0.03,
+    "hold_steps": 30,
+    "latch_mode": "base",
+    "post_success_hold": true,
+    "settle_mm": 1.0,
+    "settle_steps": 10,
+    "freeze_timeout": 150,
+    "live": false,
+    "live_episode_steps": 900,
+    "enable_cameras": true,
+    "xr": false,
+    "cpu": false,
+    "verbose": false,
+    "info": false,
+    "rendering_mode": null,
+    "kit_args": "",
+    "anim_recording_enabled": false,
+    "anim_recording_start_time": 0,
+    "anim_recording_stop_time": 10,
+    "headless": true,
+    "hide_ui": true,
+    "create_new_stage": false,
+    "physics_gpu": 0,
+    "active_gpu": 0
+  },
+  "regime": {
+    "regime": "R-deploy",
+    "start_pose": "home",
+    "max_right_link6_y": -0.05,
+    "resampling_time_range": [
+      37.0,
+      37.0
+    ],
+    "episode_length_s": 36.0,
+    "fixed_anchor": [
+      -0.7249,
+      2.494,
+      -2.3962,
+      1.0888,
+      0.7642,
+      -0.2077
+    ],
+    "fixed_anchor_right_link6_y": -0.4827003353022392,
+    "home_pose": [
+      -1.4639,
+      0.2013,
+      -0.2473,
+      -1.202,
+      -0.7802,
+      -0.342
+    ],
+    "left_reset_position_range": [
+      1.0,
+      1.0
+    ]
+  },
+  "adapter": {
+    "name": "student-gate-base",
+    "bridge": true,
+    "bridge_max_rot_deg": 30.0,
+    "bridge_max_steps": 60,
+    "gap_start": null,
+    "gap_len": 60,
+    "student_ckpt": "/mnt/data/isaac_so_arm101/p3_results/p4_pilot_ld1/phasec_seed20260902/phaseC_seed20260902_selected.pt",
+    "live_border_px": 20.0,
+    "claim_border_px": 20.0,
+    "claim_fk_mask": true,
+    "fk_mask_r": 0.04,
+    "latch_n": 10,
+    "latch_dr_mm": 10.0,
+    "latch_mode": "base",
+    "cam": null
+  },
+  "housing_hidden": 128,
+  "action_terms": [
+    "right_arm_action",
+    "left_arm_action"
+  ],
+  "transition": {
+    "order": "simultaneous",
+    "steps": 400,
+    "planned_min_clearance_m": 0.2779278599404113,
+    "realised_min_clearance_m": 0.2720102369785309,
+    "held_steps": 0
+  },
+  "no_reset_in_rollout": true,
+  "result": {
+    "n_envs": 128,
+    "n_latched": 128,
+    "time_to_latch_steps_med_p90": [
+      9.5,
+      37.3
+    ],
+    "false_latches_gt10mm": 0,
+    "latch_err_mm_med_p95": [
+      1.0569227933883667,
+      1.8189738810062404
+    ],
+    "reach_success_given_latch": 128,
+    "reach_success_frac": 1.0,
+    "time_to_reach_steps_after_latch_med_p90": [
+      290.0,
+      352.5
+    ],
+    "ee_err_end_m_med_p90": [
+      0.005605708807706833,
+      0.019011022336781026
+    ],
+    "min_inter_arm_during_reach_m_q10_50_min": [
+      0.2810444861650467,
+      0.2956247627735138,
+      0.2420687973499298
+    ],
+    "contact_events_envs": 0,
+    "contact_events_total": 0,
+    "joint_limit_min_margin_rad": -0.5642859935760498,
+    "wb_aborts_jprime": 0,
+    "searcher_after_latch_in_view": 1.0,
+    "searcher_after_latch_tight15": 0.46807189690940204,
+    "xcheck_B2_max_residual_m": 1.1091109399785637e-06,
+    "xcheck_B2_n": 50,
+    "float32_ulp_world_m": 7.62939453125e-06,
+    "stale_after_latch_frac_zero": 0.9990308756946653,
+    "false_latches_gt20mm": 0,
+    "never_latched": 0,
+    "freeze_rule": {
+      "enabled": true,
+      "settle_mm": 1.0,
+      "settle_steps": 10,
+      "timeout_steps": 150,
+      "frozen": 128,
+      "timeouts": 1,
+      "steps_latch_to_freeze_med_p90": [
+        351.0,
+        370.0
+      ],
+      "steps_crossing_to_freeze_med_p90": [
+        87.5,
+        124.0
+      ],
+      "err_at_freeze_mm_med_p90": [
+        4.196986675262451,
+        19.277339935302734
+      ],
+      "not_frozen_by_end": 0
+    },
+    "ee_err_end_m_p90_latched": 0.019011022336781026,
+    "ee_err_end_m_max_latched": 0.023430194705724716
+  }
+}

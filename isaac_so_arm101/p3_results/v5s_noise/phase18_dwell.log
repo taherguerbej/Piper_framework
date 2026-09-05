@@ -1,0 +1,9 @@
+=== p3_results/v5s_noise/B3dwell300_seed12346 start 22:24:28
+    end 22:26:25 0 tb
+[p1b] latched 128/128 (t med/p90 [9.5, 37.3]), false latches 0, latch err med/p95 [1.0592403411865234, 1.8222376823425288] mm; reach success 128/128 = 1.0000, time-to-reach [290.0, 352.5]; ee_err end med/p90 [0.0032309009693562984, 0.00487994197756052]; inter-arm during reach q10/50/min [0.27754907608032225, 0.2941541075706482, 0.2338094562292099]; contact envs 0; (j') would-be aborts 0/128; xcheck B2 max 1.11e-06 m (ulp 7.6e-06); searcher post-latch in_view 1.0 tight 0.45600738951688
+[p1b] freeze rule {'enabled': True, 'settle_mm': 1.0, 'settle_steps': 10, 'timeout_steps': 150, 'frozen': 128, 'timeouts': 0, 'steps_latch_to_freeze_med_p90': [561.0, 623.5], 'steps_crossing_to_freeze_med_p90': [300.0, 300.0], 'err_at_freeze_mm_med_p90': [2.2103614807128906, 3.827790331840515], 'not_frozen_by_end': 0}
+=== p3_results/v5s_noise/B3dwell300_seed12347 start 22:26:25
+    end 22:28:21 0 tb
+[p1b] latched 128/128 (t med/p90 [9.0, 37.599999999999994]), false latches 0, latch err med/p95 [1.0947299003601074, 1.9460692882537833] mm; reach success 128/128 = 1.0000, time-to-reach [284.5, 354.0]; ee_err end med/p90 [0.0032250061631202698, 0.00505771953612566]; inter-arm during reach q10/50/min [0.27725949883461, 0.2935625910758972, 0.23324735462665558]; contact envs 0; (j') would-be aborts 0/128; xcheck B2 max 1.13e-06 m (ulp 7.6e-06); searcher post-latch in_view 1.0 tight 0.45829708363278737
+[p1b] freeze rule {'enabled': True, 'settle_mm': 1.0, 'settle_steps': 10, 'timeout_steps': 150, 'frozen': 128, 'timeouts': 0, 'steps_latch_to_freeze_med_p90': [555.5, 625.0], 'steps_crossing_to_freeze_med_p90': [300.0, 300.0], 'err_at_freeze_mm_med_p90': [2.1821398735046387, 3.959662532806396], 'not_frozen_by_end': 0}
+ALL DONE 22:28:21
