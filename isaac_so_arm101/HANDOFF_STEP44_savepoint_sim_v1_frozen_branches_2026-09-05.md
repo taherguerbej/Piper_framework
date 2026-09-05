@@ -11,7 +11,8 @@ student `phasec_seed20260902/phaseC_seed20260902_selected.pt`.
 | object | value |
 |---|---|
 | commit 1 — STEP43 artefacts | **`db8282bae`** on `version-deployment-package`: 27 files, 349 KB, 0 `.pt`/`.npz`/`datasets/`/videos (verified on the staged list, §1) |
-| commit 2 — this savepoint | the commit this file first appears in (hash in the tag: `git log -1 sim-v1-phase1b-closed-2026-09-05`): HANDOFF_STEP44, `RUN_DEMO.md` at the git root, the strategy doc's header paragraph |
+| commit 2 — this savepoint | **`efef490f0`** = the tagged commit: HANDOFF_STEP44, `RUN_DEMO.md` at the git root, the strategy doc's header paragraph |
+| commit 3 — the closing commit | the tip of `freeze/sim-v1` (`git log -1 freeze/sim-v1`), cherry-picked onto `dev/hw-mainset`: the §4 smoke record into RUN_DEMO.md §(a)/§(e) and this file. Nothing else ever lands on `freeze/sim-v1` |
 | tag | **`sim-v1-phase1b-closed-2026-09-05`**, annotated; message = STEP42 §1 table + §2 configuration + the three checkpoint paths + the pilot dataset path (outside the repo) |
 | `freeze/sim-v1` | created at the tag. Receives ONE closing commit (the §4 smoke record into RUN_DEMO.md and this file), then **is never committed to again** |
 | `dev/hw-mainset` | created at the tag. **All future work goes here**: HW-0 capture scoring (`scripts/hw/hw0_perception.py` on a real capture), the batched generator runs (smoke → 5k gate → main set, STEP43 §3), the main set, HW-1. Strategy amendments land here too |
@@ -62,10 +63,26 @@ Two things to know about it:
 - `--live` already forces `--latch-mode base` and `--post-success-hold` in code (`v5s_phase1b.py:58-59`); the
   command spells both out anyway, as asked, so the configuration reads off the command line.
 
-## 4. Verification from a fresh worktree of the tag
+## 4. Verification from a fresh worktree of the tag — PASS
 
-_Filled in by the closing commit on `freeze/sim-v1`: the worktree path, the exact invocation, the summary line,
-the peak GPU memory, and what had to be supplied to a bare checkout (the three ignored checkpoints)._
+`git worktree add --detach <scratch>/wt-sim-v1 sim-v1-phase1b-closed-2026-09-05` (HEAD `efef490f0`, exact-match
+tag; 1,543 files; removed afterwards). Supplied to the bare checkout, nothing else: the two policy checkpoints by
+absolute `--v5s-ckpt` / `--v5r-ckpt` (`logs/` is ignored), the student checkpoint symlinked at its hard-coded relative
+path (no flag exists — `v5s_student_adapter.py:50`), and the working checkout's `.venv/bin/python` by absolute path.
+The documented command with `--live-episodes 1`, foreground, `DISPLAY=:0`, seed 4343:
+
+```
+[live] episode 0: latch step 9  latch error 0.9 mm  3cm crossing 282  freeze step 582  error at freeze 2.4 mm  end error 4.0 mm  inter-arm min 0.282 m  would-be aborts 0
+```
+
+Exit 0 by itself after `[live] stopped`, 105 s wall (15:24:58–15:26:43, ~60 s of it Isaac start-up), 0 tracebacks,
+`--outdir` empty (nothing recorded, as documented). **Identical to STEP43 §1.4 episode 0 on all seven printed fields
+except the end error (4.0 vs 6.4 mm)** — the §1.4 episodes ran the last-command hold that STEP43 §0 retracted; the
+frozen code holds by ratchet, and the smaller post-freeze drift (+1.6 vs +4.0 mm) is the direction STEP43 §0 measured.
+So the tag reproduces the live result from a fresh checkout, not merely launches.
+
+**GPU memory, N = 1 live run: 4,943 MiB peak for the python process, 6,018 MiB total on the card** (nvidia-smi, 51
+samples 2 s apart, desktop baseline ~0.9 GB). Recorded in RUN_DEMO.md §(a).
 
 ## 5. Where work continues
 
