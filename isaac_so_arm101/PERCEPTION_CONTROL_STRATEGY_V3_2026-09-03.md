@@ -6,6 +6,12 @@ pipeline), which stays authoritative for the student. Every design number below 
 the step that measured it; anything unmeasured is marked **[unmeasured]** and appears in a
 phase as a sweep.
 
+Branches (STEP44, 2026-09-05): the sim-v1 result this document describes is frozen at tag
+`sim-v1-phase1b-closed-2026-09-05` = branch `freeze/sim-v1` (`RUN_DEMO.md` at the git root runs it).
+Neither is committed to again. All further work — HW-0 capture scoring, the batched generator runs,
+the main set, HW-1 — goes on `dev/hw-mainset`, branched from the same tag; amendments to this document
+land there from here on.
+
 ---
 
 ## 0. THE THREE FACTS THIS STRATEGY IS BUILT ON
