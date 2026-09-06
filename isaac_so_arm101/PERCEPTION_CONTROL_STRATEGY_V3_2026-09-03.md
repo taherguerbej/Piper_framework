@@ -363,3 +363,64 @@ deployment number; the sim hold then drifts under the implicit PD (ratchet hold 
 last command instead is worse, +2 mm, because the command is not the equilibrium), a sim artefact a
 position-controlled arm does not have. The 3 cm radius is a detector, not a tolerance: the grasp
 tolerance decision (STEP42 §3) stands open, and 10 s from the crossing is the dwell that buys 2 mm.
+
+**(o) RECOVER's contract and its metrics (STEP50, 2026-09-06; `dev/hw-mainset` only).**
+- **Contract.** The RECOVER **action** is any 2-D tangential velocity on the viewing sphere. The
+  **executor** is the OSC: analytic roll-free pointing + the range barrier + joint-bound projection
+  (a commanded component that drives a joint into its 0.9 bound, margin < 0.05 rad, is projected out)
+  + the joint-rate CBF; it returns the **executed** tangential velocity, and the policy observes
+  executed against commanded. **No trajectory is part of the contract** — the circular orbit of
+  STEP47–50 is a diagnostic sweep of the executor, not the primitive and not a template.
+- **Metrics.** RECOVER's co-primaries: `in_view`; **LIVE-zone fraction** (the TRUE target projected
+  into the 224 × 126 image, ≥ 20 px from every border — the (j′) rule the release gate applies to the
+  student's keypoint, applied to ground truth); **range inside [0.90, 1.10] r0 on every env**;
+  **inter-arm ≥ 0.20 m**; recovery within one revolution reported for continuity. **`tight<15` stays
+  TRACK's metric** and is not a RECOVER bar: RECOVER is bought by giving up boresight accuracy, so
+  scoring it on TRACK's metric scores it on what it trades away. Bars: in_view ≥ 0.99, LIVE-zone
+  ≥ 0.95 at A ≤ 0.30, band on every env, inter-arm ≥ 0.20 m.
+- **Why the re-pin.** STEP49 scored RECOVER on TRACK's `tight<15` and on a ±5 % range bar the barrier
+  is not built to hold, and reported as failures what is, under the primitive's own contract, the
+  primitive working (STEP50 §1–2). The LIVE-zone column was computed from the existing rollouts by
+  exact trilateration of the fixed target (self-check 0.038 px), no new runs.
+
+**(n) RECOVER is a task-space primitive that keeps the arm — no hand-off back to v5-S (STEP49/50,
+2026-09-06; `dev/hw-mainset` only, sim-v1 untouched).** The left-arm sequence under occlusion is
+TRACK (v5-S) → RECOVER (the executor of (o): analytic roll-free pointing on all SIX joints in the
+FULL 0.9 command envelope, **J6 FREE**, range held as a CBF barrier |r − r0| ≤ 5 % r0, joint-bound
+projection, joint-rate CBF) → CLEAR held by the same OSC at A = 0 → latch → freeze. v5-S is never
+handed the arm back: STEP47 §5 measured the hand-off failing in both J6 configurations (J6 free
+returns on 2.3–3.9 % of envs, v5-S gets the arm 21.6–24.6° off), and the OSC holds a converged state
+better than v5-S acquires one (STEP49 B4: hold tight 0.94–0.97 vs 0.81–0.85, drift p90 0.024–0.027 vs
+0.038–0.039). When no occlusion occurs the path is sim-v1's, byte for byte (TRACK → latch → freeze
+under v5-S; `mask_aware=False`, `STUDENT_CKPT` unchanged there).
+- **Student on dev = the STEP46 retrain + D1d (`student-gate-base-rd1d`)**, for the SOURCE switch and
+  the release gate alike; the gate bar is 20 mm with 10 mm as the diagnostic (STEP48 §1: D1d precision
+  ≥ 0.9953 at every K, recall unchanged by the mask). `STUDENT_CKPT` and every sim-v1 spec are untouched.
+- **Measured on (o)'s metrics, K = 3 leaves, 128 envs × 3 seeds (STEP49 sweep, STEP50 §2–3):** the
+  executor passes all four co-primaries at A = 0 and A = 0.20 as is (LIVE-zone 0.993–0.999 / 0.982–0.990,
+  band 128/128 on every seed, inter-arm ≥ 0.39 m), and at **A = 0.30 with the joint-bound projection**
+  (LIVE-zone 0.971–0.980, in_view 1.000, band 128/128, inter-arm 0.393–0.400 m); without the projection
+  A = 0.30 fails LIVE-zone (0.919–0.923) and A = 0.45 fails LIVE-zone and the band. J6 LOCKED fails
+  three of four (in_view 0.97–0.99, LIVE 0.94–0.96, inter-arm 0.086 m) and is not a candidate.
+- **Measured limits, on the record.** (i) The range barrier is a BOUND, not a setpoint: the range rides
+  at 83 % of the way to the ±5 % edge (median env-step 92 %), 16.5 % of env-steps sit just outside it,
+  all inside ±10 % — the rate clamp does NOT eat the correction (j4 keeps 97.8 % of its push; STEP50
+  §1, the pre-registered clamp mechanism falsified). A weak pull toward r0 inside the band is the
+  indicated fix if ±5 % is ever needed; the one-QP reformulation is unneeded on this evidence.
+  (ii) j4 sits within 0.05 rad of its 0.9-envelope bound on 86–91 % of post-take-over steps at
+  A = 0.30 **with or without the projection** — it is the pointing + range solve's operating point in
+  this envelope, not the orbit's doing; the pre-registered "j4 time-at-bound < 20 %" is FALSE and the
+  projection helps by removing the half of the sphere (phases ~210–360°, toward the box the arm is
+  pressed against) where the command was infeasible, not by freeing j4 (STEP50 §3, the feasibility
+  map). (iii) `tight<15` under the orbit is 0.70–0.73 at A = 0.30 with the projection (TRACK's
+  metric, reported).
+- **Latch under the OSC hold vs under v5-S, same student, same gate (STEP49 B4):** the controller is
+  not the axis. CLEAR-only (vf ≥ 0.90 through the window) latch is **100 % within 40 steps in both
+  rows** (96/89/100 of 96/89/100 under v5-S, 97/93/104 of 97/93/104 under the OSC), median 9 steps,
+  error 1.60–2.06 mm; every non-latched env is leaf-occluded and WITHHELD (claim fraction ≈ 0), not
+  mis-claimed; false latches > 20 mm: 0 / 686. The rows are paired in distribution, not per env
+  (STEP49 §9).
+- Not in (n): the RECOVER trigger (when TRACK yields to RECOVER) and the CLEAR detector that ends the
+  motion are **[unmeasured]** — the sweep starts at a fixed step and ends by count; the student's
+  `c_hat` run-length is the candidate for both and is AP-2's business. K = 3 is the working
+  difficulty; K = 6 and K = 10 are not claimed.
