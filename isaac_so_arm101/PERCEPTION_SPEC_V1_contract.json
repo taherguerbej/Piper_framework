@@ -1,0 +1,37 @@
+{
+  "sets": {
+    "K3": 300,
+    "K6": 300,
+    "K10": 300,
+    "sphere": 300,
+    "pilot": 600
+  },
+  "outputs": [
+    "u",
+    "v",
+    "c_hat",
+    "claim",
+    "live",
+    "n_red",
+    "n_fp_hat",
+    "vf_hat"
+  ],
+  "tolerance": {
+    "float": 1e-05,
+    "exact": [
+      "n_red",
+      "claim",
+      "live",
+      "NaN pattern",
+      "hashes"
+    ]
+  },
+  "hashes": {
+    "checkpoint_sha256": "c6dec4dc81217bfe017eb50b84e55e39fac80dbbd36df2ee3638b01d18b81de5",
+    "manifest_sha256": "e232d05584674ffe836b2413d50967f2d3b4344ef62f13570e1fc0d361f4bb08",
+    "student_predict_sha256": "bfd5a588040c863ca278271f79ff6c363f04701678e2c460b5265201085fd1b8",
+    "red_mask_t_sha256": "f22f26de7dd2393216a86a7ad980f1951d21fad775faf7e6bc01c23a54c9ec40",
+    "vf_perenv_sha256": "c612c61451344e87ebe62fed17b70e1c25217297754c37c42df63832b8e419dd"
+  },
+  "notes": "claim = c_hat >= T_RANGE AND border margin. The claim's FK sightline mask needs both arms' joint state and is exercised in-sim, not here. The forward pass is the deployed student_predict(mask_aware=True) source, exec'd from the adapter and hash-pinned."
+}

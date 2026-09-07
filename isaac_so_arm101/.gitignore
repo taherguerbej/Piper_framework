@@ -61,6 +61,12 @@ logs/
 # pre-registration and skips without it.
 *.npz
 
+# ...with ONE exception. `PERCEPTION_SPEC_V1_contract.npz` (46 KB) is not a pixel payload: it IS the
+# frozen reference the perception spec v1 regression guard compares against, and
+# `scripts/rsl_rl/perception_contract_test.py` cannot run without it. Committed deliberately, in the
+# same spirit as `p05_results/prereg_predicted_floor.csv` above.
+!PERCEPTION_SPEC_V1_contract.npz
+
 # ── Generated datasets live OUTSIDE the repo (2026-09-01) ────────────────
 # /mnt/data/datasets/ — see its README. Bulk, regenerable, must never enter git.
 # Kept out of the tree by construction rather than by a rule someone can forget;
