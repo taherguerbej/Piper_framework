@@ -129,6 +129,31 @@ parser.add_argument("--stop-rule", choices=["true_vf", "vf_hat", "claim"], defau
                          "consecutive claims, the (n) candidate. The TRUE exit is recorded on every row either way.")
 parser.add_argument("--stop-vf-hat", type=float, default=0.90)
 parser.add_argument("--stop-hold", type=int, default=10)
+parser.add_argument("--post-stop-hold", choices=["task", "joint"], default="task",
+                    help="AP-3.1 item 3: what holds the arm after the STOP. task = today: the OSC keeps running its pointing task at\n"
+                         "A = 0 (measured on STEP53 env 90: 109 mm of camera travel and 2.0 rad of joint wind-up over a 345-step hold\n"
+                         "with EVERY task velocity zero -- the pointing term re-aims through a CBF-clamped null space). joint = the\n"
+                         "joint configuration at the stop is FROZEN and commanded as-is; the OSC still runs for its logs. NOTE the OSC\n"
+                         "points at the PRIVILEGED target on every step (:763), never at the live claim, so a latched-point hold would\n"
+                         "change nothing about the aim; this is the hold that addresses the env-90 intent.")
+parser.add_argument("--reenter-vf-hat", type=float, default=0.0,
+                    help="AP-3.1 item 3: re-enter RECOVER from the hold iff vf_hat < this, held --reenter-hold steps, no claim window\n"
+                         "in progress (claim_run == 0), and drive budget left. 0 = never (today's behaviour).")
+parser.add_argument("--reenter-hold", type=int, default=10)
+parser.add_argument("--stop-gate", choices=["live", "claim"], default="live",
+                    help="AP-3.2 (c): which frames the vf_hat stop run counts. live = today: every LIVE frame (c_hat >= 0.10).\n"
+                         "claim = only CLAIM frames (c_hat >= 0.90 AND border AND FK-clear -- the (p) gate, applied to the stop\n"
+                         "itself). Counterfactual on STEP53's logs: false stops 0.181 -> 0.056, recall after true exit 0.976 -> 0.929.")
+parser.add_argument("--stop-vf-hat-max", type=float, default=float("inf"),
+                    help="AP-3.3: the stop hold-counter additionally requires vf_hat <= this. Default inf = no-op (STEP56 unchanged). "
+                         "1.036 = one quantum above 1.0: excludes physically impossible readings (env 90: vf_hat 4.98 on a claim "
+                         "frame) that the joint hold can freeze into a latchable false stop (STEP56 6.1).")
+parser.add_argument("--w-radial", type=float, default=1.0,
+                    help="AP-3.1 item 4: weight of the RADIAL row of the linear task, fh.(Jv qdot) vs fh.v_rng. The brief's\n"
+                         "'range task weight' does not exist -- v_des = v_tan + v_rng enters as ONE 3-row block (:272, :285) --\n"
+                         "so the block is split along fh: w_r^2 ||fh.(Jv qd) - fh.v||^2 + w_t^2 ||P_perp (Jv qd - v)||^2. At\n"
+                         "(w_r, w_t) = (1, 1) the ORIGINAL two lines run unchanged (offline: max |dqd| 2.6e-13 on 256 states).")
+parser.add_argument("--w-tangential", type=float, default=1.0)
 parser.add_argument("--cue-interval", type=int, default=10)
 parser.add_argument("--mem-window", type=int, default=30)
 parser.add_argument("--mem-floor", type=float, default=1.0, help="ap2 memory: |grad vf| (1/m) below which the heading is kept")
@@ -282,8 +307,19 @@ class OSC:
         P = torch.stack([rt, up], dim=1)                                    # (B,2,3), both _|_ zc-ish
         Jwp = torch.einsum("bij,bjk->bik", P, Jwc)                          # (B,2,ncols)
         wp = torch.einsum("bij,bj->bi", P, w_des)                           # (B,2)
-        M = torch.cat([Jvc, args_cli.rho * Jwp], dim=1)                     # (B,5,ncols)
-        b = torch.cat([v_des, args_cli.rho * wp], dim=1)                    # (B,5)
+        if args_cli.w_radial == 1.0 and args_cli.w_tangential == 1.0:
+            M = torch.cat([Jvc, args_cli.rho * Jwp], dim=1)                     # (B,5,ncols)
+            b = torch.cat([v_des, args_cli.rho * wp], dim=1)                    # (B,5)
+        else:
+            # AP-3.1 item 4: the linear task split along the range direction (see --w-radial)
+            I3 = torch.eye(3, dtype=torch.float64, device=self.dev)
+            Pp = I3[None] - fh[:, :, None] * fh[:, None, :]                            # (B,3,3) projector _|_ fh
+            Mr = args_cli.w_radial * torch.einsum("bj,bjk->bk", fh, Jvc)[:, None, :]     # (B,1,ncols)
+            Mt = args_cli.w_tangential * torch.einsum("bij,bjk->bik", Pp, Jvc)           # (B,3,ncols), rank 2
+            br = args_cli.w_radial * (fh * v_des).sum(-1, keepdim=True)
+            bt = args_cli.w_tangential * torch.einsum("bij,bj->bi", Pp, v_des)
+            M = torch.cat([Mr, Mt, args_cli.rho * Jwp], dim=1)                          # (B,6,ncols)
+            b = torch.cat([br, bt, args_cli.rho * wp], dim=1)                            # (B,6)
         I_n = torch.eye(self.ncols, dtype=torch.float64, device=self.dev)
         hi_rate = torch.minimum(torch.full((B, self.ncols), QDOT_MAX, dtype=torch.float64, device=self.dev),
                                 args_cli.klim * (self.hi[:, :self.ncols] - q_meas[:, :self.ncols])).clamp(min=0.0)
@@ -606,6 +642,8 @@ def main() -> int:
         assert total <= args_cli.steps, (total, args_cli.steps)
         drv = Driver(args_cli.driver, N, dev, dt, A * V_MAX)
         exited = torch.zeros(N, dtype=torch.bool, device=dev)
+        q_hold = torch.zeros(N, 6, dtype=torch.float64, device=dev)       # item 3: the frozen stop configuration
+        reenter_run = torch.zeros(N, dtype=torch.long, device=dev); n_reenter = 0; reenter_steps = []
         exit_step = torch.full((N,), -1, dtype=torch.long, device=dev)
         # the TRUE exit is recorded whatever stops the drive, so the rows stay comparable (STEP52 (b))
         true_exited = torch.zeros(N, dtype=torch.bool, device=dev)
@@ -799,13 +837,16 @@ def main() -> int:
                         vfh = ada.last_vf_hat
                         if vfh is None:
                             raise SystemExit("ABORT: --stop-rule vf_hat needs a --student-spec with vf_hat_diag")
-                        vfh_run = torch.where(torch.isfinite(vfh) & (vfh >= args_cli.stop_vf_hat), vfh_run + 1,
-                                              torch.zeros_like(vfh_run))
+                        hot_ = torch.isfinite(vfh) & (vfh >= args_cli.stop_vf_hat) & (vfh <= args_cli.stop_vf_hat_max)
+                        if args_cli.stop_gate == "claim":
+                            hot_ = hot_ & ada.last_claim                            # AP-3.2 (c)
+                        vfh_run = torch.where(hot_, vfh_run + 1, torch.zeros_like(vfh_run))
                         stop_sig = vfh_run >= args_cli.stop_hold
                     new_exit = (~exited) & stop_sig
                     if bool(new_exit.any()):
                         ids = torch.nonzero(new_exit).flatten()
                         exit_step[ids] = k; exited[ids] = True
+                        q_hold[ids] = q_meas[ids]                                  # item 3: freeze the stop configuration
                         if k > 0:
                             ada.reset(env_ids=ids)                                 # the latch clock restarts at the exit
                     zw = torch.tensor([0.0, 0.0, 1.0], dtype=torch.float64, device=dev)
@@ -826,6 +867,15 @@ def main() -> int:
                                                              args_cli.wall_margin, osc.ncols)[0].norm(dim=-1)
                                               for i in range(NDIR)], dim=1)
                     dirs = drv.command(k, vf_prev, last_dop, dvf_prev, rt_w, up_w, probe, exec_w)
+                    if args_cli.reenter_vf_hat > 0.0 and ada.last_vf_hat is not None:
+                        # item 3 hysteresis: vf_hat < T held N steps, no claim window in progress, budget left
+                        vfh_ = ada.last_vf_hat
+                        low = exited & torch.isfinite(vfh_) & (vfh_ < args_cli.reenter_vf_hat)
+                        reenter_run = torch.where(low, reenter_run + 1, torch.zeros_like(reenter_run))
+                        back = exited & (reenter_run >= args_cli.reenter_hold) & (ada._claim_run == 0) & (k < args_cli.ap2_steps)
+                        if bool(back.any()):
+                            rid = torch.nonzero(back).flatten()
+                            exited[rid] = False; reenter_run[rid] = 0; n_reenter += int(rid.numel()); reenter_steps.append(k)
                     driving = (~exited) & (k < args_cli.ap2_steps)
                     amp_vec = torch.where(driving, torch.full((N,), A, dtype=torch.float64, device=dev), torch.zeros(N, dtype=torch.float64, device=dev))
                     ph_log = torch.atan2(dirs[:, 1], dirs[:, 0]) % (2 * math.pi)
@@ -835,6 +885,11 @@ def main() -> int:
                     amp_vec = torch.full((N,), amp, dtype=torch.float64, device=dev)
                     ph_log = torch.full((N,), float(ph % (2 * math.pi)), dtype=torch.float64, device=dev)
                 a, info = osc.step(q_meas, p_tgt, R0, dirs, amp_vec, dt, V_MAX, null_j6=nj6, phase_log=ph_log)
+                if AP2 and args_cli.post_stop_hold == "joint" and bool(exited.any()):
+                    # item 3: held envs command their frozen stop configuration; the OSC state follows so its
+                    # next inverse starts from the commanded pose. Its logged rdot/v are the would-be solve.
+                    osc.q_cmd = torch.where(exited[:, None], q_hold, osc.q_cmd)
+                    a = torch.where(exited[:, None], (q_hold - osc.c) / osc.s, a)
                 a = a.to(torch.float32)
                 LOG["frac_cbf"].append(info["frac_cbf"])
                 RD["cmd"].append(info["rdot_cmd"].cpu()); RD["exec"].append(info["rdot_exec"].cpu())
@@ -910,6 +965,7 @@ def main() -> int:
     rdot_report = {"K_R": args_cli.range_setpoint, "a3": args_cli.a3, "band_hi": args_cli.range_band_hi}
     if RD["cmd"]:
         rc = torch.stack(RD["cmd"]).numpy(); re_ = torch.stack(RD["exec"]).numpy(); rs = torch.stack(RD["r_star"]).numpy()
+        np.savez_compressed(out / "radial.npz", rdot_cmd=rc, rdot_exec=re_, r_star=rs)     # AP-3.1 item 4
         rdot_report.update(
             r_star_over_r0_med=float(np.median(rs / np.maximum(RG[ctrl_start - 1:ctrl_start], 1e-9))),
             rdot_cmd_mps_absmed=float(np.median(np.abs(rc))), rdot_exec_mps_absmed=float(np.median(np.abs(re_))),
@@ -1042,7 +1098,9 @@ def main() -> int:
                 "border_px", "fk_clear", "src",
                 # STEP52 (b)+(g): the stop signal's two counts, the occluder-direction histogram, and the
                 # camera pose + keypoint the offline validation needs
-                "n_red", "n_fp_hat", "vf_hat", "occ_sector", "occ_n", "uv", "opt_pos_root", "opt_quat_w", "point_cam")
+                "n_red", "n_fp_hat", "vf_hat", "occ_sector", "occ_n", "uv", "opt_pos_root", "opt_quat_w", "point_cam",
+                # AP-3.1 item 2: the tracked denominator's own quantities (absent when the spec is untracked)
+                "n_fp_tracked", "r_fk", "entry_src", "entry_r")
         al = {k: arr[k] for k in keep if k in arr}
         ok_len = al["claim"].shape[0] == Tc; ok_lat = ok_len and np.array_equal(al["latched"], L2["latched"])
         print(f"[adapter] arrays {al['claim'].shape} vs the ap2 log ({Tc}, {N}): length {'PASS' if ok_len else 'FAIL'}, "
@@ -1076,6 +1134,8 @@ def main() -> int:
         res["ap2"] = {
             "driver": args_cli.driver, "exit_vf": args_cli.exit_vf, "exit_claims": args_cli.exit_claims, "drive_steps": SD,
             "stop_rule": args_cli.stop_rule, "stop_vf_hat": args_cli.stop_vf_hat, "stop_hold": args_cli.stop_hold,
+            "post_stop_hold": args_cli.post_stop_hold, "reenter_vf_hat": args_cli.reenter_vf_hat, "stop_gate": args_cli.stop_gate, "stop_vf_hat_max": args_cli.stop_vf_hat_max,
+            "reenter_hold": args_cli.reenter_hold, "n_reenter": int(n_reenter), "reenter_steps": reenter_steps,
             "success_true_within_horizon": float(succ_true.sum() / max(part.sum(), 1)), "n_success_true": int(succ_true.sum()),
             "stop_at_true_clear_frac": float((vf_at_stop[succ] >= args_cli.exit_vf).mean()) if succ.any() else float("nan"),
             "vf_at_stop_med": g(vf_at_stop[succ]), "vf_at_stop_p10": (float(np.percentile(vf_at_stop[succ], 10)) if succ.any() else float("nan")),

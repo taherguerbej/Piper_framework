@@ -1,0 +1,28 @@
+[
+  {
+    "tag": "all PARTIAL frames",
+    "n_partial_driving": 3191,
+    "n_gate_open_driving": 1295,
+    "gate_open_frac": 0.40582889376371045,
+    "n_scored_gate_open": 1887,
+    "same_sector": 0.7286698463169051,
+    "within_45": 0.9114997350291468,
+    "same_sector_vs_circmean": 0.5887652358240594,
+    "err_med": 0.0,
+    "pass_same_sector": true,
+    "pass_gate_open": true
+  },
+  {
+    "tag": "first 30 steps after RECOVER entry",
+    "n_partial_driving": 410,
+    "n_gate_open_driving": 140,
+    "gate_open_frac": 0.34146341463414637,
+    "n_scored_gate_open": 143,
+    "same_sector": 0.6643356643356644,
+    "within_45": 0.9300699300699301,
+    "same_sector_vs_circmean": 0.5734265734265734,
+    "err_med": 0.0,
+    "pass_same_sector": false,
+    "pass_gate_open": true
+  }
+]

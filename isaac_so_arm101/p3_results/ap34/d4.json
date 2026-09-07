@@ -1,0 +1,122 @@
+{
+  "rows": {
+    "planner privileged  (true_vf stop)": {
+      "stop": "privileged",
+      "pooled": {
+        "n_cells": 3,
+        "n_partial": 73,
+        "success_150": 0.4246575342465753,
+        "n_success_150": 31,
+        "success_300": 0.6027397260273972,
+        "n_success_300": 44,
+        "exec_over_cmd_mean": 0.7925895952839325,
+        "frac_fully_blocked": 0.036778535947298845,
+        "in_view": 1.0,
+        "inter_arm_min": 0.3993539810180664
+      },
+      "rollout": {
+        "n_partial": 73,
+        "stops_at_truly_clear": 0.9555555555555556,
+        "n_stopped": 45,
+        "n_never": 28,
+        "latch_med": 2.657992341296877,
+        "latch_p90": 4.25605057004629,
+        "latch_gt20": 0.0,
+        "n_latch": 41,
+        "horizon_med": 6.270001453491534,
+        "horizon_p90": 8.727329537856292,
+        "n_horizon": 19
+      },
+      "of_reachable_300": 0.6991780821917808
+    },
+    "planner deployable  ((p) stop)": {
+      "stop": "(p)",
+      "pooled": {
+        "n_cells": 3,
+        "n_partial": 72,
+        "success_150": 0.4027777777777778,
+        "n_success_150": 29,
+        "success_300": 0.5416666666666666,
+        "n_success_300": 39,
+        "exec_over_cmd_mean": 0.780788818384162,
+        "frac_fully_blocked": 0.030357316134536624,
+        "in_view": 1.0,
+        "inter_arm_min": 0.39941465854644775
+      },
+      "rollout": {
+        "n_partial": 72,
+        "stops_at_truly_clear": 0.8095238095238095,
+        "n_stopped": 42,
+        "n_never": 30,
+        "latch_med": 2.22466329035153,
+        "latch_p90": 3.852523628550211,
+        "latch_gt20": 0.0,
+        "n_latch": 42,
+        "horizon_med": 5.32422374642449,
+        "horizon_p90": 8.48289291111064,
+        "n_horizon": 22
+      },
+      "of_reachable_300": 0.6283333333333333
+    },
+    "D4 memory privileged (STEP51)": {
+      "stop": "privileged",
+      "pooled": {
+        "n_cells": 3,
+        "n_partial": 73,
+        "success_150": 0.3424657534246575,
+        "n_success_150": 25,
+        "success_300": 0.5616438356164384,
+        "n_success_300": 41,
+        "exec_over_cmd_mean": 0.8036591420912383,
+        "frac_fully_blocked": 0.026022543020362592,
+        "in_view": 1.0,
+        "inter_arm_min": 0.3992224335670471
+      },
+      "rollout": {
+        "n_partial": 73,
+        "stops_at_truly_clear": 0.8837209302325582,
+        "n_stopped": 43,
+        "n_never": 30,
+        "latch_med": 2.6639144155961287,
+        "latch_p90": 4.316342425388284,
+        "latch_gt20": 0.0,
+        "n_latch": 41,
+        "horizon_med": 6.302485903249145,
+        "horizon_p90": 9.650498242168439,
+        "n_horizon": 18
+      },
+      "of_reachable_300": 0.6515068493150685
+    },
+    "D4 memory deployable ((p) stop)": {
+      "stop": "(p)",
+      "pooled": {
+        "n_cells": 3,
+        "n_partial": 72,
+        "success_150": 0.2777777777777778,
+        "n_success_150": 20,
+        "success_300": 0.5138888888888888,
+        "n_success_300": 37,
+        "exec_over_cmd_mean": 0.7951754070509217,
+        "frac_fully_blocked": 0.017698091756098235,
+        "in_view": 1.0,
+        "inter_arm_min": 0.3991703391075134
+      },
+      "rollout": {
+        "n_partial": 72,
+        "stops_at_truly_clear": 0.7380952380952381,
+        "n_stopped": 42,
+        "n_never": 30,
+        "latch_med": 2.3381927039010604,
+        "latch_p90": 3.8210438531106963,
+        "latch_gt20": 0.0,
+        "n_latch": 42,
+        "horizon_med": 6.056602276963315,
+        "horizon_p90": 8.976741166133051,
+        "n_horizon": 20
+      },
+      "of_reachable_300": 0.596111111111111
+    }
+  },
+  "residual_14cm": 0.13793103448275867,
+  "aa_envs": 2
+}

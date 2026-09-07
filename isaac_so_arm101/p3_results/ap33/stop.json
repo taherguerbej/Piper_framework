@@ -1,0 +1,66 @@
+{
+  "arm 2  claim gate (STEP56)": {
+    "false_stops": {
+      "n": 72,
+      "n_false": 3,
+      "rate": 0.041666666666666664,
+      "fired": 12,
+      "trusted": 0.05128205128205128,
+      "not": 0.030303030303030304,
+      "not_n": [
+        33,
+        1
+      ],
+      "recall": 0.7441860465116279,
+      "delay": 10.0
+    },
+    "rollout": {
+      "n_partial": 72,
+      "stops_at_truly_clear": 0.7560975609756098,
+      "n_stopped": 41,
+      "n_never": 31,
+      "latch_med": 2.097421366054597,
+      "latch_p90": 4.375326270843775,
+      "latch_gt20": 0.024390243902439025,
+      "n_latch": 41,
+      "horizon_med": 5.990427528237128,
+      "horizon_p90": 9.457929188545016,
+      "n_horizon": 24
+    },
+    "n_roll": 3,
+    "fails": [
+      "gt20"
+    ]
+  },
+  "arm 2 + upper gate vf_hat <= 1.036 (AP-3.3)": {
+    "false_stops": {
+      "n": 72,
+      "n_false": 2,
+      "rate": 0.027777777777777776,
+      "fired": 11,
+      "trusted": 0.02564102564102564,
+      "not": 0.030303030303030304,
+      "not_n": [
+        33,
+        1
+      ],
+      "recall": 0.7209302325581395,
+      "delay": 10.0
+    },
+    "rollout": {
+      "n_partial": 72,
+      "stops_at_truly_clear": 0.775,
+      "n_stopped": 40,
+      "n_never": 32,
+      "latch_med": 2.3646264041014966,
+      "latch_p90": 4.1543043522794525,
+      "latch_gt20": 0.0,
+      "n_latch": 38,
+      "horizon_med": 4.953451879227961,
+      "horizon_p90": 9.403730867288827,
+      "n_horizon": 23
+    },
+    "n_roll": 3,
+    "fails": []
+  }
+}

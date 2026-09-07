@@ -1,0 +1,41 @@
+{
+  "STEP55 privileged (true_vf)": {
+    "n_cells": 3,
+    "n_partial": 73,
+    "success_150": 0.4246575342465753,
+    "n_success_150": 31,
+    "success_300": 0.6027397260273972,
+    "n_success_300": 44,
+    "exec_over_cmd_mean": 0.7925895952839325,
+    "frac_fully_blocked": 0.036778535947298845,
+    "in_view": 1.0,
+    "inter_arm_min": 0.3993539810180664,
+    "of_reachable_300": 0.6991780821917808
+  },
+  "STEP55 deployable, LIVE stop on LIVE frames": {
+    "n_cells": 3,
+    "n_partial": 72,
+    "success_150": 0.375,
+    "n_success_150": 27,
+    "success_300": 0.4722222222222222,
+    "n_success_300": 34,
+    "exec_over_cmd_mean": 0.7606789957330187,
+    "frac_fully_blocked": 0.033265519597766455,
+    "in_view": 1.0,
+    "inter_arm_min": 0.39942917227745056,
+    "of_reachable_300": 0.5477777777777778
+  },
+  "deployable, stop on CLAIM frames + upper gate 1.036": {
+    "n_cells": 3,
+    "n_partial": 72,
+    "success_150": 0.4027777777777778,
+    "n_success_150": 29,
+    "success_300": 0.5416666666666666,
+    "n_success_300": 39,
+    "exec_over_cmd_mean": 0.780788818384162,
+    "frac_fully_blocked": 0.030357316134536624,
+    "in_view": 1.0,
+    "inter_arm_min": 0.39941465854644775,
+    "of_reachable_300": 0.6283333333333333
+  }
+}

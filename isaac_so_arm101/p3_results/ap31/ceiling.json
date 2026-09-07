@@ -1,0 +1,45 @@
+{
+  "rows": {
+    "(f) STEP53, task hold, live, stop = true_vf": {
+      "n_cells": 3,
+      "n_partial": 72,
+      "success_150": 0.4166666666666667,
+      "n_success_150": 30,
+      "success_300": 0.5972222222222222,
+      "n_success_300": 43,
+      "exec_over_cmd_mean": 0.7938659473078816,
+      "frac_fully_blocked": 0.035645081536231644,
+      "in_view": 1.0,
+      "inter_arm_min": 0.40022093057632446,
+      "of_reachable_300": 0.6927777777777778
+    },
+    "item 6, pinned executor (w_r 1, joint hold, live), stop = true_vf": {
+      "n_cells": 3,
+      "n_partial": 73,
+      "success_150": 0.4246575342465753,
+      "n_success_150": 31,
+      "success_300": 0.6027397260273972,
+      "n_success_300": 44,
+      "exec_over_cmd_mean": 0.7925895952839325,
+      "frac_fully_blocked": 0.036778535947298845,
+      "in_view": 1.0,
+      "inter_arm_min": 0.3993539810180664,
+      "of_reachable_300": 0.6991780821917808
+    },
+    "item 6, pinned executor (w_r 1, joint hold, live), stop = vf_hat": {
+      "n_cells": 3,
+      "n_partial": 72,
+      "success_150": 0.375,
+      "n_success_150": 27,
+      "success_300": 0.4722222222222222,
+      "n_success_300": 34,
+      "exec_over_cmd_mean": 0.7606789957330187,
+      "frac_fully_blocked": 0.033265519597766455,
+      "in_view": 1.0,
+      "inter_arm_min": 0.39942917227745056,
+      "of_reachable_300": 0.5477777777777778
+    }
+  },
+  "resid7": 0.3931034482758621,
+  "resid14": 0.13793103448275867
+}

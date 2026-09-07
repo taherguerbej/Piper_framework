@@ -359,6 +359,24 @@ class AdapterSpec:
     #: pixels inside the claimed footprint that are nearer than the claimed surface. Diagnostics
     #: only -- nothing here reaches b_out or r_out, and the policy path is untouched.
     vf_hat_diag: bool = False
+    #: AP-3.1 item 2: the vf_hat DENOMINATOR is tracked from a point frozen at RECOVER entry instead of
+    #: recomputed at the live claim each step. At entry the base-frame point of the last trusted claim is
+    #: frozen (latched point > current claim > the box-centre PRIOR, in that order) together with its
+    #: footprint n_fp_entry and range r_entry; thereafter
+    #:     n_fp(t) = n_fp_entry * (r_entry / r_FK(t))^2,   r_FK(t) = |entry point - camera(t)| by FK.
+    #: This removes the CLAIM noise from the denominator (the defect) while tracking the GEOMETRY (which
+    #: is known). A frozen SCALAR would instead mis-read vf_hat by +10.8 % at 0.95 r0 and -17.4 % at
+    #: 1.10 r0 -- larger than the bias below -- and would fight a trained a3, which parks the range at
+    #: exactly those band edges. False = the STEP52/53 path, byte for byte.
+    vf_hat_tracked: bool = False
+    #: AP-3.1 item 2: one multiplicative bias on n_red/n_fp, fitted OUT-OF-SAMPLE on the STEP53 (b)
+    #: CLEAR population and reported. 1.0 = no correction.
+    vf_hat_bias: float = 1.0
+    #: AP-3.2 (b): how the tracked denominator follows the frozen point. 'scalar' = STEP55's
+    #: n_fp_entry (r_entry / r_FK)^2 (float-exact, and the wrong model: STEP55 §6.1); 'perenv' = vf_perenv
+    #: RECOMPUTED each frame at the point's FK re-projection, border clipping included -- pose and clipping,
+    #: not range, drive the footprint under a hold (corr with n_red 0.74-0.77 live vs 0.02-0.35 scalar).
+    vf_hat_law: str = "scalar"
     cam: dict = field(default_factory=dict)
 
 
@@ -379,6 +397,20 @@ SPECS = {
     "student-gate-base-rd1d-diag": AdapterSpec("student-gate-base-rd1d-diag", live_border_px=20.0, claim_border_px=20.0,
                                                claim_fk_mask=True, latch_mode="base", student_ckpt=STUDENT_CKPT_RETRAINED,
                                                mask_aware=True, vf_hat_diag=True),
+    # AP-3.1 item 2: the SAME spec with the tracked vf_hat denominator and the out-of-sample bias.
+    # ONE axis against `student-gate-base-rd1d-diag`. bias 0.9899 = median(true_vf / vf_hat) over the
+    # 337,316 CLEAR+LIVE frames of the nine STEP53 (b) cells (p3_results/ap31/vf_hat_bias.json).
+    "student-gate-base-rd1d-diag-tracked": AdapterSpec("student-gate-base-rd1d-diag-tracked",
+                                               live_border_px=20.0, claim_border_px=20.0,
+                                               claim_fk_mask=True, latch_mode="base", student_ckpt=STUDENT_CKPT_RETRAINED,
+                                               mask_aware=True, vf_hat_diag=True,
+                                               vf_hat_tracked=True, vf_hat_bias=0.9899),
+    # AP-3.2 arm 3: the frozen point with the per-frame vf_perenv law (b). Arming as STEP55 (latched > claim > PRIOR).
+    "student-gate-base-rd1d-diag-perenv": AdapterSpec("student-gate-base-rd1d-diag-perenv",
+                                               live_border_px=20.0, claim_border_px=20.0,
+                                               claim_fk_mask=True, latch_mode="base", student_ckpt=STUDENT_CKPT_RETRAINED,
+                                               mask_aware=True, vf_hat_diag=True,
+                                               vf_hat_tracked=True, vf_hat_bias=0.9899, vf_hat_law="perenv"),
 }
 
 
@@ -400,6 +432,7 @@ class StudentAdapter(ManagerTermBase):
         self._acc = {}
         self.last = None
         self.last_vf_hat = None                 # STEP52 (b): the stop signal, when spec.vf_hat_diag
+        self.last_claim = None                  # AP-3.2 (c): this frame's CLAIM, for --stop-gate claim
         # latch state (Phase 1b): consecutive-claim counter, window of estimated points (root frame)
         self._claim_run = torch.zeros(N, dtype=torch.long, device=dev)
         self._win_pts = torch.zeros(self.spec.latch_n, N, 3, device=dev)
@@ -407,6 +440,12 @@ class StudentAdapter(ManagerTermBase):
         self.latched = torch.zeros(N, dtype=torch.bool, device=dev)
         self.latch_step = torch.full((N,), -1, dtype=torch.long, device=dev)
         self.latched_point_root = torch.zeros(N, 3, device=dev)
+        # AP-3.1 item 2: the frozen entry point and its footprint/range (see AdapterSpec.vf_hat_tracked)
+        self._entry_ok = torch.zeros(N, dtype=torch.bool, device=dev)
+        self._entry_pt_root = torch.zeros(N, 3, device=dev)
+        self._entry_nfp = torch.zeros(N, dtype=torch.float64, device=dev)
+        self._entry_r = torch.zeros(N, dtype=torch.float64, device=dev)
+        self._entry_src = torch.zeros(N, dtype=torch.int8, device=dev)     # 0 latched, 1 claim, 2 PRIOR
         self._gm = _fk_segments_np() if self.spec.claim_fk_mask else None
         env.v5s_student_adapter = self
 
@@ -421,6 +460,7 @@ class StudentAdapter(ManagerTermBase):
         self._claim_run[idx] = 0
         self.latched[idx] = False
         self.latch_step[idx] = -1
+        self._entry_ok[idx] = False
         return {}
 
     def _push(self, k, v):
@@ -503,6 +543,7 @@ class StudentAdapter(ManagerTermBase):
         # --- latch bookkeeping (Phase 1b): N consecutive claims, |dR| < dr over the window
         p_root = lift(opt_pos, opt_quat, pr["point_cam"]) - env.scene.env_origins
         self._claim_run = torch.where(claim, self._claim_run + 1, torch.zeros_like(self._claim_run))
+        self.last_claim = claim
         self._win_pts = torch.roll(self._win_pts, -1, 0); self._win_pts[-1] = p_root
         self._win_r = torch.roll(self._win_r, -1, 0); self._win_r[-1] = r_student
         if spec.latch_mode == "base":
@@ -537,8 +578,58 @@ class StudentAdapter(ManagerTermBase):
             # vf_hat is defined on LIVE frames only (the (j') border rule); the range it is evaluated at is
             # THIS frame's estimate, not the last claimed one -- strictly more available than the deployment
             # rule the brief describes, and the difference is reported rather than assumed away.
-            vfh = torch.where(live & (n_fp_hat > 0), n_red.double() / n_fp_hat.clamp(min=1.0),
-                              torch.full_like(n_fp_hat, float("nan")))
+            if spec.vf_hat_tracked:
+                # AP-3.1 item 2. (a) ARM at RECOVER entry -- reset() clears _entry_ok, so this fires on the
+                # first step of each RECOVER window; the frozen point is the last TRUSTED claim, in order
+                # latched point > current claim > box-centre PRIOR (entry_src 0/1/2, logged so the false-stop
+                # column can be split by range source: a PRIOR entry is the STEP38 15 mm-1.5 m regime).
+                import ap1_common as _C
+                origins_w = env.scene.env_origins
+                arm = ~self._entry_ok
+                if bool(arm.any()):
+                    src_pt = torch.where(self.latched[:, None], self.latched_point_root,
+                                         torch.where(claim[:, None], p_root, centre_w - origins_w))
+                    esrc = torch.where(self.latched, torch.zeros_like(self._entry_src),
+                                       torch.where(claim, torch.ones_like(self._entry_src),
+                                                   torch.full_like(self._entry_src, 2)))
+                    p_e_cam = reproject(opt_pos, opt_quat, src_pt + origins_w).double()
+                    zc = torch.zeros(self.num_envs, 1, 3, dtype=torch.float64, device=self.device)
+                    zn = zc.clone(); zn[..., 2] = 1.0
+                    zr = torch.zeros(self.num_envs, 1, dtype=torch.float64, device=self.device)
+                    fx, fy = float(K[0, 0]), float(K[1, 1]); cx, cy = float(K[0, 2]), float(K[1, 2])
+                    Hh, Ww = int(dep.shape[-2]), int(dep.shape[-1])
+                    nfp_e = _C.vf_perenv(p_e_cam, zc, zn, zr, (fx, fy, cx, cy, Ww, Hh, _C.PAD),
+                                         dtype=torch.float32)[2].double()
+                    self._entry_pt_root = torch.where(arm[:, None], src_pt, self._entry_pt_root)
+                    self._entry_nfp = torch.where(arm, nfp_e, self._entry_nfp)
+                    self._entry_r = torch.where(arm, p_e_cam.norm(dim=-1), self._entry_r)
+                    self._entry_src = torch.where(arm, esrc, self._entry_src)
+                    self._entry_ok = self._entry_ok | arm
+                # (b) TRACK: the frozen point re-projected by FK gives the range; the footprint scales 1/r^2.
+                p_fz_cam = reproject(opt_pos, opt_quat, self._entry_pt_root + origins_w).double()
+                r_fk = p_fz_cam.norm(dim=-1)
+                if spec.vf_hat_law == "perenv":
+                    # AP-3.2 (b): the footprint the label rule would count for a sphere at the FROZEN point as
+                    # seen from THIS frame's camera -- geometry (pose, border clipping) followed exactly.
+                    zc2 = torch.zeros(self.num_envs, 1, 3, dtype=torch.float64, device=self.device)
+                    zn2 = zc2.clone(); zn2[..., 2] = 1.0
+                    zr2 = torch.zeros(self.num_envs, 1, dtype=torch.float64, device=self.device)
+                    fx2, fy2 = float(K[0, 0]), float(K[1, 1]); cx2, cy2 = float(K[0, 2]), float(K[1, 2])
+                    nfp_fz = _C.vf_perenv(p_fz_cam, zc2, zn2, zr2, (fx2, fy2, cx2, cy2, int(dep.shape[-1]), int(dep.shape[-2]), _C.PAD),
+                                          dtype=torch.float32)[2].double()
+                    n_fp_used = torch.where(self._entry_ok & (p_fz_cam[:, 2] > 1e-6), nfp_fz, n_fp_hat.double())
+                else:
+                    n_fp_used = torch.where(self._entry_ok & (r_fk > 1e-6),
+                                            self._entry_nfp * (self._entry_r / r_fk.clamp(min=1e-6)) ** 2,
+                                            n_fp_hat.double())
+                vfh = torch.where(live & (n_fp_used > 0),
+                                  spec.vf_hat_bias * n_red.double() / n_fp_used.clamp(min=1.0),
+                                  torch.full_like(n_fp_used, float("nan")))
+                self._push("n_fp_tracked", n_fp_used); self._push("r_fk", r_fk)
+                self._push("entry_src", self._entry_src); self._push("entry_r", self._entry_r)
+            else:
+                vfh = torch.where(live & (n_fp_hat > 0), n_red.double() / n_fp_hat.clamp(min=1.0),
+                                  torch.full_like(n_fp_hat, float("nan")))
             self.last_vf_hat = vfh
             self._push("n_red", n_red); self._push("n_fp_hat", n_fp_hat); self._push("vf_hat", vfh)
             self._push("occ_sector", occ_sec); self._push("occ_n", occ_n)
