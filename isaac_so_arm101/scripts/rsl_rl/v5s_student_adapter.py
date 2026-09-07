@@ -43,11 +43,14 @@ from isaac_so_arm101.training.dual_piper_vision_env_cfg import (  # noqa: E402
     CAMERA_CLIPPING_RANGE, CAMERA_HALF_FOV_DEG, CAMERA_HEIGHT, CAMERA_HORIZONTAL_APERTURE, CAMERA_WIDTH,
     TARGET_MARKER_CFG, URDF_OPTICAL_OFFSET_POS, URDF_OPTICAL_OFFSET_QUAT, _focal_length_for_half_fov)
 from isaac_so_arm101.training.mdp.dual_piper_v5s_obs import camera_target_geometry  # noqa: E402
+from isaac_so_arm101.perception import fk as _pfk, geometry as _pgeo, labels as _plabels, occluders, occluders_isaac  # noqa: E402
 
 T_NONE, T_RANGE = 0.10, 0.90          # p4_phase_c D2c; pinned here to avoid importing torch-heavy code twice
 RANGE_NORM_M = 2.0
 FRUSTUM_DEG = 52.640
 STUDENT_CKPT = str(ROOT / "p3_results/p4_pilot_ld1/phasec_seed20260902/phaseC_seed20260902_selected.pt")
+#: AP-1c: the STEP46 retrain, adopted for AP work only (switch AND gate). sim-v1 keeps STUDENT_CKPT.
+STUDENT_CKPT_RETRAINED = str(ROOT / "p3_results/ap0/student_retrain/phasec_seed20260901/phaseC_seed20260901_selected.pt")
 
 
 # ------------------------------------------------------------------ scene additions (--render)
@@ -65,6 +68,15 @@ class RenderEnv(ManagerBasedRLEnv):
             if "/Robot/left_zed_camera_center/visuals" in p and p.endswith("visuals"):
                 UsdGeom.Imageable(prim).MakeInvisible(); n += 1
         self.n_housing_hidden = n
+        # AP-0 occluders (opt-in through add_render_scene(occluder=...); None = the frozen sim-v1 scene, untouched)
+        self._ap0 = getattr(cfg, "ap0_occluder", None)
+        if self._ap0 is not None:
+            self._leaf_k = int(getattr(cfg, "ap0_leaf_k", 6))
+            self._leaves = occluders_isaac.LeafPrims(self.sim.stage, self.num_envs, occluders.LEAF_K_MAX, fabric=bool(self.sim.cfg.use_fabric)) if self._ap0 == "leaf" else None
+            self._occ_rng = [np.random.default_rng(np.random.SeedSequence([int(cfg.seed or 0), 4243, i])) for i in range(self.num_envs)]
+            self._lids = [self.scene["robot"].joint_names.index(f"left_joint{i}") for i in range(1, 7)]
+            self.ap0_discs_w = [() for _ in range(self.num_envs)]          # placed leaves, WORLD frame (diagnostics / analytic vf)
+            self.ap0_sphere_w = np.full((self.num_envs, 4), np.nan)         # placed sphere: centre xyz + radius, WORLD frame
         self._sync_target_marker()
 
     def _sync_target_marker(self):
@@ -79,12 +91,88 @@ class RenderEnv(ManagerBasedRLEnv):
 
     def _reset_idx(self, env_ids):
         super()._reset_idx(env_ids); self._sync_target_marker()
+        if self._ap0 is not None:
+            self._place_occluders(env_ids)
+
+    # ---- AP-0: occluders placed at RESET around the episode's target (fixed in the world for the episode)
+    def _target_w(self, env_ids):
+        robot = self.scene["robot"]; command = self.command_manager.get_command("right_ee_pose")
+        pos_w, _ = combine_frame_transforms(robot.data.root_pos_w[env_ids], robot.data.root_quat_w[env_ids], command[env_ids, :3], command[env_ids, 3:7])
+        return pos_w.double().cpu().numpy()
+
+    def _camera_T_w_at_reset(self, env_ids):
+        """FK camera pose from the joint state the reset just wrote. `body_pos_w` is STALE before the first
+        sim.step (2026-08-14 trap), so the pose is composed: root ⊕ left base ⊕ FK(q) ⊕ T_link6_optical."""
+        robot = self.scene["robot"]
+        q = robot.data.joint_pos[env_ids][:, self._lids].double().cpu().numpy()
+        rp = robot.data.root_pos_w[env_ids].double().cpu().numpy(); rq = robot.data.root_quat_w[env_ids].double().cpu().numpy()
+        out = []
+        for i in range(len(q)):
+            T_root = np.eye(4); T_root[:3, :3] = _pgeo.quat_wxyz_to_matrix(rq[i]); T_root[:3, 3] = rp[i]
+            T_base = np.eye(4); T_base[:3, 3] = LEFT_BASE_XYZ
+            out.append(T_root @ T_base @ _pfk.left_base_to_link6(q[i]) @ _pgeo.T_link6_optical())
+        return out
+
+    def _place_occluders(self, env_ids):
+        ids = [int(i) for i in (env_ids.tolist() if torch.is_tensor(env_ids) else env_ids)]
+        tw = self._target_w(env_ids)
+        if self._ap0 == "leaf":
+            for j, n in enumerate(ids):
+                discs = occluders.sample_leaf_discs(self._occ_rng[n], tw[j], occluders.LEAF_K_MAX)[: self._leaf_k]
+                self.ap0_discs_w[n] = discs; self._leaves.place(n, discs)
+        elif self._ap0 == "sphere":
+            # the pilot's occluder, planned on the RESET camera's ray to the target and then FROZEN in the world
+            Ts = self._camera_T_w_at_reset(env_ids); sph: RigidObject = self.scene["ap0_sphere"]
+            K = _plabels.default_intrinsics(); HW = (_plabels.IMAGE_HEIGHT, _plabels.IMAGE_WIDTH)
+            pose = torch.zeros((len(ids), 7), dtype=torch.float32); pose[:, 3] = 1.0
+            for j, n in enumerate(ids):
+                p_cam = _pgeo.transform_point(_pgeo.invert_transform(Ts[j]), tw[j])
+                plan = (occluders.plan_ray_sphere_partial(self._occ_rng[n], p_cam, K, HW, _plabels.TAU_LO, _plabels.TAU_HI, radius_m=AP0_SPHERE_RADIUS)
+                        if _plabels.in_frustum(p_cam, K) else None)
+                if plan is None:
+                    pose[j, :3] = torch.tensor(occluders_isaac.PARK_POS); self.ap0_sphere_w[n] = np.nan
+                else:
+                    c_w = _pgeo.transform_point(Ts[j], plan.sphere_in_camera(p_cam).centre_cam)
+                    pose[j, :3] = torch.tensor(c_w, dtype=torch.float32); self.ap0_sphere_w[n] = [*c_w, AP0_SPHERE_RADIUS]
+            sph.write_root_pose_to_sim(pose.to(sph.device), env_ids=env_ids)
 
 
-def add_render_scene(cfg, env_spacing: float | None = None) -> float:
-    """Camera + marker + AA off + rerender on reset; returns the solved focal length."""
+def _left_base_xyz():
+    import xml.etree.ElementTree as ET
+    for j in ET.parse(_pfk._URDF_PATH).getroot().findall("joint"):
+        if j.get("name") == "left_base_joint":
+            return np.array([float(x) for x in j.find("origin").get("xyz").split()])
+    raise RuntimeError("left_base_joint not in the URDF")
+
+
+LEFT_BASE_XYZ = _left_base_xyz()
+AP0_SPHERE_RADIUS = 0.045          # == p3_isaac_batched.OCC_RADIUS: a spawned sphere cannot be rescaled at run time
+
+
+def add_render_scene(cfg, env_spacing: float | None = None, occluder: str | None = None, leaf_k: int = 6) -> float:
+    """Camera + marker + AA off + rerender on reset; returns the solved focal length.
+
+    `occluder` (AP-0, opt-in; None = the frozen sim-v1 scene, byte-for-byte the same code path):
+      "leaf"   -- LEAF_K_MAX leaf prims per env (`occluders_isaac`), the first `leaf_k` placed at every
+                  reset around the episode's target by `occluders.sample_leaf_discs` (ONE implementation
+                  with the P3 generator), fixed in the world for the episode;
+      "sphere" -- the pilot's sphere, planned on the reset camera's ray (`plan_ray_sphere_partial`) and
+                  frozen in the world for the episode. Kinematic, no collider, physics-neutral.
+    """
     if env_spacing is not None:
         cfg.scene.env_spacing = env_spacing
+    if occluder == "leaf":
+        occluders_isaac.install_leaf_assets(cfg.scene, occluders.LEAF_K_MAX)
+    elif occluder == "sphere":
+        from isaaclab.assets import RigidObjectCfg
+        cfg.scene.ap0_sphere = RigidObjectCfg(
+            prim_path="{ENV_REGEX_NS}/AP0Sphere",
+            spawn=sim_utils.SphereCfg(radius=AP0_SPHERE_RADIUS, visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=occluders.LEAF_COLOR, metallic=0.0, roughness=0.9),
+                                      rigid_props=sim_utils.RigidBodyPropertiesCfg(kinematic_enabled=True, disable_gravity=True), mass_props=sim_utils.MassPropertiesCfg(mass=1e-4)),
+            init_state=RigidObjectCfg.InitialStateCfg(pos=occluders_isaac.PARK_POS))
+    elif occluder is not None:
+        raise ValueError(f"occluder must be None, 'leaf' or 'sphere', got {occluder!r}")
+    cfg.ap0_occluder = occluder; cfg.ap0_leaf_k = int(leaf_k)
     cfg.commands.right_ee_pose.debug_vis = False
     cfg.scene.target_marker = TARGET_MARKER_CFG
     focal = _focal_length_for_half_fov(CAMERA_HALF_FOV_DEG, CAMERA_HORIZONTAL_APERTURE)
@@ -107,15 +195,26 @@ def load_student(ckpt=STUDENT_CKPT):
 
 
 @torch.no_grad()
-def student_predict(net, pc, rgb_u8, depth, K):
-    """EXACTLY `p4_smoke_p2.Data.batch` + `Net.forward` + `backproject_t` on live tensors."""
+def student_predict(net, pc, rgb_u8, depth, K, mask_aware: bool = False):
+    """EXACTLY `p4_smoke_p2.Data.batch` + `Net.forward` + `backproject_t` on live tensors.
+
+    `mask_aware` is D1d: the `valid` mask handed to the DEPTH REDUCTION is intersected with the
+    detected target's own pixels, so a leaf or a link inside the 1 px disk cannot supply the depth.
+    The network input is unchanged, so `u`, `v` and `c_hat` are bit-identical either way -- only the
+    range moves. False is the sim-v1 path.
+    """
     rgb = rgb_u8.float() / 255.0
     d = depth.float()
     valid = torch.isfinite(d) & (d > 0.01) & (d < 20.0)
     d = torch.where(valid, d, torch.zeros_like(d))
     dn = ((d.clamp(0.10, 2.00) - 0.10) / 1.90) * valid
     x = torch.cat([rgb.permute(0, 3, 1, 2), dn[:, None], valid.float()[:, None]], 1)
-    o = net(x, d, K)
+    if mask_aware:
+        import ap1_common as _C
+        vred = (valid & _C.red_mask_t(rgb_u8, depth)).float()
+        o = net.head(net.bb(x), d, vred, K)
+    else:
+        o = net(x, d, K)
     p = pc.p4.backproject_t(o["u"], o["v"], o["z"], K)
     return {"u": o["u"], "v": o["v"], "z": o["z"], "c_hat": torch.sigmoid(o["conf_logit"]).flatten(), "point_cam": p}
 
@@ -136,6 +235,64 @@ def fk_sightline_clear(gm, qL, qR, opt_pos_root, opt_quat_root, p_cam, r):
     segs, _ = gm.segments_both_arms(qL, qR)
     pw = opt_pos_root + gm.qapply(opt_quat_root, p_cam)
     return gm.ray_min_dist(opt_pos_root, pw, segs).min(1) >= r
+
+
+N_SECTOR = 8
+
+
+def vf_hat_observables(rgb_u8, depth, point_cam, K, opt_quat):
+    """STEP52 (b)+(g): the deployment-side observables of "how much of the target do I see, and from
+    which way is it blocked", computed from the CLAIM alone -- no privileged geometry enters.
+
+    * `n_red` -- the D1d red-mask pixel count (`ap1_common.red_mask_t`, the batched
+      `detect_red_blob(strict=False)` rule);
+    * `n_fp_hat` -- the LABEL rule's own footprint count for a target sphere at the CLAIMED point:
+      `vf_perenv` with no occluders at the live intrinsics, so `vf_hat = n_red / n_fp_hat` carries the
+      same pixel quantisation as the label's `visible_fraction` (one pixel of a 28 px footprint is
+      0.036 of vf_hat);
+    * `occ_sector` -- of the pixels whose ray meets that claimed sphere, those whose DEPTH BUFFER is
+      nearer than the sphere's own surface by more than the label's tolerance, histogrammed into
+      `N_SECTOR` sectors of the OSC's (rt, up) tangent basis at the CLAIMED ray, projected into the
+      image (an image offset (du, dv) is the tangent-plane vector (du/fx, dv/fy)).
+
+    Returns n_red (N,), n_fp_hat (N,), occ_sector (N, N_SECTOR), occ_n (N,). All diagnostics.
+    """
+    import ap1_common as _C
+    dev = depth.device
+    N, H, W = depth.shape
+    fx, fy, cx, cy = float(K[0, 0]), float(K[1, 1]), float(K[0, 2]), float(K[1, 2])
+    n_red = _C.red_mask_t(rgb_u8, depth).flatten(1).sum(1)
+    zc = torch.zeros(N, 1, 3, dtype=torch.float64, device=dev)
+    zn = zc.clone(); zn[..., 2] = 1.0
+    zr = torch.zeros(N, 1, dtype=torch.float64, device=dev)
+    n_fp = _C.vf_perenv(point_cam.double(), zc, zn, zr, (fx, fy, cx, cy, W, H, _C.PAD), dtype=torch.float32)[2]
+
+    c = point_cam.float()
+    dx = ((torch.arange(W, device=dev, dtype=torch.float32) + 0.5 - cx) / fx)[None, None, :]
+    dy = ((torch.arange(H, device=dev, dtype=torch.float32) + 0.5 - cy) / fy)[None, :, None]
+    dd = dx * dx + dy * dy + 1.0
+    dcp = dx * c[:, 0, None, None] + dy * c[:, 1, None, None] + c[:, 2, None, None]
+    cc = (c * c).sum(1) - _C.R_T * _C.R_T
+    disc = dcp * dcp - dd * cc[:, None, None]
+    t = (dcp - torch.sqrt(disc.clamp(min=0.0))) / dd
+    hit = (disc > 0.0) & (t > 0.0)
+    d = depth.float()
+    occ = hit & torch.isfinite(d) & (d > 0.0) & ((t - d) > _C.TOL)
+
+    from isaaclab.utils.math import matrix_from_quat
+    Rc = matrix_from_quat(opt_quat).float()                                  # camera -> world
+    fh_c = c / c.norm(dim=-1, keepdim=True).clamp(min=1e-9)
+    fh_w = torch.einsum("bij,bj->bi", Rc, fh_c)
+    rt_w, up_w = _C.tangent_basis(fh_w.double())
+    rt_c = torch.einsum("bji,bj->bi", Rc, rt_w.float()); up_c = torch.einsum("bji,bj->bi", Rc, up_w.float())
+    ox = dx - (c[:, 0] / c[:, 2].clamp(min=1e-9))[:, None, None]             # offset from the claimed keypoint,
+    oy = dy - (c[:, 1] / c[:, 2].clamp(min=1e-9))[:, None, None]             # in normalised image coordinates
+    a = ox * rt_c[:, 0, None, None] + oy * rt_c[:, 1, None, None]
+    b = ox * up_c[:, 0, None, None] + oy * up_c[:, 1, None, None]
+    sec = torch.floor((torch.atan2(b, a) % (2 * math.pi)) / (2 * math.pi / N_SECTOR)).long().clamp(0, N_SECTOR - 1)
+    hist = torch.zeros(N, N_SECTOR, dtype=torch.float32, device=dev)
+    hist.scatter_add_(1, sec.reshape(N, -1), occ.reshape(N, -1).float())
+    return n_red, n_fp, hist, occ.flatten(1).sum(1)
 
 
 def border_dist_px(u, v, W=CAMERA_WIDTH, H=CAMERA_HEIGHT):
@@ -179,6 +336,9 @@ class AdapterSpec:
     gap_start: int | None = None        # dump index of the first blanked step (None = no gap)
     gap_len: int = 60
     student_ckpt: str = STUDENT_CKPT
+    #: D1d (AP-1c, STEP48 A1): intersect the depth-reduction disk with `detect_red_blob`'s mask.
+    #: False is the sim-v1 path, byte for byte.
+    mask_aware: bool = False
     #: V3.1 (j'): LIVE additionally requires the keypoint >= this many px from the image border
     #: (None = the STEP38 rule, c_hat only). B0's one axis.
     live_border_px: float | None = None
@@ -193,6 +353,12 @@ class AdapterSpec:
     #: whenever the camera moves radially); "base" = the DIAMETER of the FK-lifted base-frame points
     #: over the window (the camera's own motion cancels).
     latch_mode: str = "range"
+    #: STEP52 (b)+(g): log, per frame, the three observables a deployment stop could read --
+    #: `n_red` (the D1d red-mask pixel count), `n_fp_hat` (the label rule's footprint count at the
+    #: CLAIMED point, so vf_hat = n_red / n_fp_hat), and the 8-sector histogram of depth-buffer
+    #: pixels inside the claimed footprint that are nearer than the claimed surface. Diagnostics
+    #: only -- nothing here reaches b_out or r_out, and the policy path is untouched.
+    vf_hat_diag: bool = False
     cam: dict = field(default_factory=dict)
 
 
@@ -203,6 +369,16 @@ SPECS = {
     "student-gate-base": AdapterSpec("student-gate-base", live_border_px=20.0, claim_border_px=20.0, claim_fk_mask=True, latch_mode="base"),  # V3.1 (l)
     "student-gap-bridge": AdapterSpec("student-gap-bridge", bridge=True, gap_start=300, gap_len=60),
     "student-gap-prior": AdapterSpec("student-gap-prior", bridge=False, gap_start=300, gap_len=60),
+    # AP-1c: the retrained student, with and without D1d, on the Phase 1b gate + base-frame latch
+    "student-gate-base-r": AdapterSpec("student-gate-base-r", live_border_px=20.0, claim_border_px=20.0,
+                                       claim_fk_mask=True, latch_mode="base", student_ckpt=STUDENT_CKPT_RETRAINED),
+    "student-gate-base-rd1d": AdapterSpec("student-gate-base-rd1d", live_border_px=20.0, claim_border_px=20.0,
+                                          claim_fk_mask=True, latch_mode="base", student_ckpt=STUDENT_CKPT_RETRAINED,
+                                          mask_aware=True),
+    # STEP52 (b)+(g): the adopted spec with the vf_hat / occluder-direction logging on. ONE axis.
+    "student-gate-base-rd1d-diag": AdapterSpec("student-gate-base-rd1d-diag", live_border_px=20.0, claim_border_px=20.0,
+                                               claim_fk_mask=True, latch_mode="base", student_ckpt=STUDENT_CKPT_RETRAINED,
+                                               mask_aware=True, vf_hat_diag=True),
 }
 
 
@@ -223,6 +399,7 @@ class StudentAdapter(ManagerTermBase):
         self.output_range_norm = torch.zeros(N, 1, device=dev)
         self._acc = {}
         self.last = None
+        self.last_vf_hat = None                 # STEP52 (b): the stop signal, when spec.vf_hat_diag
         # latch state (Phase 1b): consecutive-claim counter, window of estimated points (root frame)
         self._claim_run = torch.zeros(N, dtype=torch.long, device=dev)
         self._win_pts = torch.zeros(self.spec.latch_n, N, 3, device=dev)
@@ -265,7 +442,7 @@ class StudentAdapter(ManagerTermBase):
             if bool(gap.any()):
                 rgb = torch.where(gap[:, None, None, None], torch.zeros_like(rgb), rgb)
                 dep = torch.where(gap[:, None, None], torch.zeros_like(dep), dep)     # 0 -> invalid
-        pr = student_predict(self.net, self.pc, rgb, dep, K)
+        pr = student_predict(self.net, self.pc, rgb, dep, K, mask_aware=self.spec.mask_aware)
         opt_pos, opt_quat = _optical_frame_world_pose(env, spec.cam["body_name"], spec.cam["offset_pos"], spec.cam["offset_quat"])
         robot: Articulation = env.scene["robot"]
         r = getattr(env.cfg.commands, spec.cam["command_name"]).ranges
@@ -355,6 +532,16 @@ class StudentAdapter(ManagerTermBase):
         self._push("p_cam_true", p_cam); self._push("uv", torch.stack([pr["u"], pr["v"]], -1))
         self._push("border_px", bd); self._push("fk_clear", fk_clear); self._push("latched", self.latched)
         self._push("p_est_root", p_root); self._push("opt_pos_root", opt_pos - env.scene.env_origins); self._push("win_stable", stable)
+        if spec.vf_hat_diag:
+            n_red, n_fp_hat, occ_sec, occ_n = vf_hat_observables(rgb, dep, pr["point_cam"], K, opt_quat)
+            # vf_hat is defined on LIVE frames only (the (j') border rule); the range it is evaluated at is
+            # THIS frame's estimate, not the last claimed one -- strictly more available than the deployment
+            # rule the brief describes, and the difference is reported rather than assumed away.
+            vfh = torch.where(live & (n_fp_hat > 0), n_red.double() / n_fp_hat.clamp(min=1.0),
+                              torch.full_like(n_fp_hat, float("nan")))
+            self.last_vf_hat = vfh
+            self._push("n_red", n_red); self._push("n_fp_hat", n_fp_hat); self._push("vf_hat", vfh)
+            self._push("occ_sector", occ_sec); self._push("occ_n", occ_n)
         self.last = {"u": pr["u"], "v": pr["v"], "c_hat": pr["c_hat"], "K": K, "src": src}
         self._step = self._step + 1
         return b_out
