@@ -1,0 +1,155 @@
+{
+  "rows": {
+    "planner privileged": {
+      "stop": "privileged",
+      "pooled": {
+        "n_cells": 3,
+        "n_partial": 130,
+        "success_150": 0.3769230769230769,
+        "n_success_150": 49,
+        "success_300": 0.5615384615384615,
+        "n_success_300": 73,
+        "exec_over_cmd_mean": 0.771914255677915,
+        "frac_fully_blocked": 0.06192134027295452,
+        "in_view": 1.0,
+        "inter_arm_min": 0.4006258249282837
+      },
+      "rollout": {
+        "n_partial": 130,
+        "stops_at_truly_clear": 0.8648648648648649,
+        "n_stopped": 74,
+        "n_never": 56,
+        "latch_med": 2.980086238542608,
+        "latch_p90": 5.216554565070173,
+        "latch_gt20": 0.0,
+        "n_latch": 67,
+        "horizon_med": 5.853934586349954,
+        "horizon_p90": 8.510315107646942,
+        "n_horizon": 32
+      },
+      "extra": {
+        "trunc_early": 0,
+        "N1": 56,
+        "N2": 0,
+        "N3": 0,
+        "n_stopped": 74,
+        "stops_at_truly_clear": 1.0
+      },
+      "of_reachable_300": 0.6697247706422018
+    },
+    "planner deployable": {
+      "stop": "(p)",
+      "pooled": {
+        "n_cells": 3,
+        "n_partial": 130,
+        "success_150": 0.35384615384615387,
+        "n_success_150": 46,
+        "success_300": 0.49230769230769234,
+        "n_success_300": 64,
+        "exec_over_cmd_mean": 0.7697927149198188,
+        "frac_fully_blocked": 0.056999566587197216,
+        "in_view": 1.0,
+        "inter_arm_min": 0.40061816573143005
+      },
+      "rollout": {
+        "n_partial": 130,
+        "stops_at_truly_clear": 0.7536231884057971,
+        "n_stopped": 69,
+        "n_never": 61,
+        "latch_med": 2.418269333795576,
+        "latch_p90": 4.5853657517798165,
+        "latch_gt20": 0.0,
+        "n_latch": 67,
+        "horizon_med": 5.569758068642207,
+        "horizon_p90": 8.808971329451472,
+        "n_horizon": 36
+      },
+      "extra": {
+        "trunc_early": 16,
+        "N1": 52,
+        "N2": 9,
+        "N3": 0,
+        "n_stopped": 69,
+        "stops_at_truly_clear": 0.7391304347826086
+      },
+      "of_reachable_300": 0.5871559633027523
+    },
+    "D4 memory privileged": {
+      "stop": "privileged",
+      "pooled": {
+        "n_cells": 3,
+        "n_partial": 130,
+        "success_150": 0.3,
+        "n_success_150": 39,
+        "success_300": 0.5230769230769231,
+        "n_success_300": 68,
+        "exec_over_cmd_mean": 0.7885220691699102,
+        "frac_fully_blocked": 0.034360192300456414,
+        "in_view": 1.0,
+        "inter_arm_min": 0.3980954885482788
+      },
+      "rollout": {
+        "n_partial": 130,
+        "stops_at_truly_clear": 0.8857142857142857,
+        "n_stopped": 70,
+        "n_never": 60,
+        "latch_med": 2.632431098081976,
+        "latch_p90": 5.126968428560637,
+        "latch_gt20": 0.0,
+        "n_latch": 62,
+        "horizon_med": 6.1834865313618455,
+        "horizon_p90": 9.757505395116064,
+        "n_horizon": 30
+      },
+      "extra": {
+        "trunc_early": 0,
+        "N1": 60,
+        "N2": 0,
+        "N3": 0,
+        "n_stopped": 70,
+        "stops_at_truly_clear": 1.0
+      },
+      "of_reachable_300": 0.6238532110091743
+    },
+    "D4 memory deployable": {
+      "stop": "(p)",
+      "pooled": {
+        "n_cells": 3,
+        "n_partial": 130,
+        "success_150": 0.2846153846153846,
+        "n_success_150": 37,
+        "success_300": 0.47692307692307695,
+        "n_success_300": 62,
+        "exec_over_cmd_mean": 0.78781129649782,
+        "frac_fully_blocked": 0.031772752757640264,
+        "in_view": 1.0,
+        "inter_arm_min": 0.3980332612991333
+      },
+      "rollout": {
+        "n_partial": 130,
+        "stops_at_truly_clear": 0.7605633802816901,
+        "n_stopped": 71,
+        "n_never": 59,
+        "latch_med": 2.902127035213711,
+        "latch_p90": 5.503209378336068,
+        "latch_gt20": 0.0,
+        "n_latch": 68,
+        "horizon_med": 6.278765180763035,
+        "horizon_p90": 8.73299693366208,
+        "n_horizon": 31
+      },
+      "extra": {
+        "trunc_early": 15,
+        "N1": 54,
+        "N2": 5,
+        "N3": 0,
+        "n_stopped": 71,
+        "stops_at_truly_clear": 0.7746478873239436
+      },
+      "of_reachable_300": 0.5688073394495413
+    }
+  },
+  "residual_14cm": 0.16153846153846152,
+  "N": 130,
+  "band_envs": 3
+}

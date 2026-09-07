@@ -146,6 +146,11 @@ def main() -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--drivers", nargs="+", default=list(DRIVERS))
+    ap.add_argument("--cells-root", type=Path, default=None,
+                    help="AP-3.7: read the take-over states from THIS directory instead of p3_results/ap2. "
+                         "Default None = today's behaviour, byte for byte.")
+    ap.add_argument("--cell-pattern", default="{d}_A0.30_seed{s}",
+                    help="AP-3.7: how a cell directory is named under --cells-root.")
     ap.add_argument("--seeds", type=int, nargs="+", default=list(SEEDS))
     ap.add_argument("--leaf-k", type=int, default=3)
     ap.add_argument("--supersample", type=int, default=4)
@@ -173,7 +178,7 @@ def main() -> int:
     st = {k: [] for k in ("q", "tgt", "lo", "hi", "vf_log", "seed", "env", "driver")}
     for d in args.drivers:
         for s in args.seeds:
-            cell = AP2 / f"{d}_A0.30_seed{s}"
+            cell = (args.cells_root or AP2) / args.cell_pattern.format(d=d, s=s)
             if not (cell / "per_env.npz").exists():
                 continue
             z = np.load(cell / "per_env.npz"); z2 = np.load(cell / "ap2.npz")
@@ -185,7 +190,7 @@ def main() -> int:
                 st["lo"].append(z["limits_lo"]); st["hi"].append(z["limits_hi"]); st["vf_log"].append(float(sv[n]))
                 st["seed"].append(s); st["env"].append(int(n)); st["driver"].append(d)
     if not st["q"]:
-        raise SystemExit(f"no AP-2 cells under {AP2}")
+        raise SystemExit(f"no AP-2 cells under {args.cells_root or AP2}")
     if args.limit:
         for k in st:
             st[k] = st[k][: args.limit]

@@ -1,0 +1,138 @@
+{
+  "summary": {
+    "i": {
+      "n": 520,
+      "exist": {
+        "2 cm": 0.19230769230769232,
+        "4 cm": 0.3230769230769231,
+        "5.7 cm (150 steps executed x0.82)": 0.43846153846153846,
+        "6.2 cm (150 steps executed x0.89)": 0.43846153846153846,
+        "7 cm (150 steps nominal)": 0.46153846153846156,
+        "10 cm": 0.5307692307692308,
+        "11.5 cm (300 steps x0.82)": 0.5538461538461539,
+        "12.5 cm (300 steps x0.89)": 0.5615384615384615,
+        "14 cm (300 steps nominal)": 0.5692307692307692
+      },
+      "exist_7cm": 0.46153846153846156,
+      "exist_14cm": 0.5692307692307692,
+      "dist_cm_med": 3.412750272411172,
+      "dist_cm_p90": 10.225720490349211,
+      "unreachable_frac": 0.4076923076923077,
+      "clear_range_m_med": 0.36062519541238636,
+      "student_err_mm_at_med": 1.6
+    },
+    "ii": {
+      "n": 520,
+      "exist": {
+        "2 cm": 0.23846153846153847,
+        "4 cm": 0.36153846153846153,
+        "5.7 cm (150 steps executed x0.82)": 0.4846153846153846,
+        "6.2 cm (150 steps executed x0.89)": 0.5,
+        "7 cm (150 steps nominal)": 0.5692307692307692,
+        "10 cm": 0.7384615384615385,
+        "11.5 cm (300 steps x0.82)": 0.7769230769230769,
+        "12.5 cm (300 steps x0.89)": 0.801923076923077,
+        "14 cm (300 steps nominal)": 0.8384615384615385
+      },
+      "exist_7cm": 0.5692307692307692,
+      "exist_14cm": 0.8384615384615385,
+      "dist_cm_med": 5.0,
+      "dist_cm_p90": 11.25,
+      "unreachable_frac": 0.16153846153846155,
+      "clear_range_m_med": 0.37151331832318385,
+      "student_err_mm_at_med": 1.6
+    },
+    "ii_prime": {
+      "n": 520,
+      "exist": {
+        "2 cm": 0.23846153846153847,
+        "4 cm": 0.36153846153846153,
+        "5.7 cm (150 steps executed x0.82)": 0.47692307692307695,
+        "6.2 cm (150 steps executed x0.89)": 0.5,
+        "7 cm (150 steps nominal)": 0.5692307692307692,
+        "10 cm": 0.7307692307692307,
+        "11.5 cm (300 steps x0.82)": 0.7769230769230769,
+        "12.5 cm (300 steps x0.89)": 0.801923076923077,
+        "14 cm (300 steps nominal)": 0.8384615384615385
+      },
+      "exist_7cm": 0.5692307692307692,
+      "exist_14cm": 0.8384615384615385,
+      "dist_cm_med": 5.0,
+      "dist_cm_p90": 11.5,
+      "unreachable_frac": 0.16153846153846155,
+      "clear_range_m_med": 0.37151331832318385,
+      "student_err_mm_at_med": 1.6
+    },
+    "iii": {
+      "n": 520,
+      "exist": {
+        "2 cm": 0.23846153846153847,
+        "4 cm": 0.36153846153846153,
+        "5.7 cm (150 steps executed x0.82)": 0.47692307692307695,
+        "6.2 cm (150 steps executed x0.89)": 0.5,
+        "7 cm (150 steps nominal)": 0.5692307692307692,
+        "10 cm": 0.7326923076923076,
+        "11.5 cm (300 steps x0.82)": 0.7788461538461539,
+        "12.5 cm (300 steps x0.89)": 0.8038461538461539,
+        "14 cm (300 steps nominal)": 0.8403846153846154
+      },
+      "exist_7cm": 0.5692307692307692,
+      "exist_14cm": 0.8403846153846154,
+      "dist_cm_med": 5.0,
+      "dist_cm_p90": 11.5,
+      "unreachable_frac": 0.1596153846153846,
+      "clear_range_m_med": 0.37151990911264443,
+      "student_err_mm_at_med": 1.6
+    },
+    "decision_a3": {
+      "added_points_14cm": 0.19230769230769162,
+      "p90_cm_ii_prime": 11.5,
+      "p90_cm_iii": 11.5,
+      "n_newly_reachable": 1,
+      "student_err_ratio_added_vs_ii_prime": 1.5875,
+      "train_a3": false
+    },
+    "outward_effect": {
+      "dvf_max_outward_med": 0.003009987274017356,
+      "dvf_max_outward_p90": 0.010379646323750413,
+      "dvf_max_outward_max": 0.05127829031978651,
+      "frac_probe_poses_clear_only_with_outward_med": 0.0,
+      "frac_states_any_such_pose": 0.3019230769230769
+    }
+  },
+  "gaps": {
+    "barrier (i)->(ii)": -0.2692307692307693,
+    "walls (ii)->(ii')": 0.0,
+    "outward (ii')->(iii)": 0.0019230769230769162
+  },
+  "recon_max_dvf": 0.0008857311982829463,
+  "args": {
+    "out": "p3_results/ap37/map_k6",
+    "device": "cuda",
+    "drivers": [
+      "planner_priv",
+      "planner_deploy",
+      "memory_priv",
+      "memory_deploy"
+    ],
+    "cells_root": "p3_results/ap37/k6",
+    "cell_pattern": "{d}_seed{s}",
+    "seeds": [
+      12345,
+      12346,
+      12347
+    ],
+    "leaf_k": 6,
+    "supersample": 4,
+    "ndir": 16,
+    "exec_bar": 0.5,
+    "max_cm": 14.0,
+    "step_cm": 0.5,
+    "band_hi": 0.1,
+    "n_radial": 4,
+    "step_rad": 0.025,
+    "search_rad": 0.5,
+    "chunk": 4,
+    "limit": 0
+  }
+}
