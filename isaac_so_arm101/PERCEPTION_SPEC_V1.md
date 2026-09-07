@@ -140,4 +140,20 @@ env -u PYTHONPATH .venv/bin/python -u scripts/rsl_rl/perception_spec_v1.py      
 env -u PYTHONPATH .venv/bin/python -u scripts/rsl_rl/perception_contract_test.py  # outputs vs reference
 ```
 
+**FRAGILITY — vf_hat's unbiasedness is a CANCELLATION, not a property.** Measured population-wide,
+`k = (n_red / true_vf) / n_fp_hat` = **0.9963** over 918,756 CLEAR+LIVE frames (STEP60), i.e. `vf_hat` is
+unbiased. That is **not** because either side is right on its own. It is two ~4.5 % terms cancelling:
+
+* `red_mask_t` (rendered) against `vf_perenv` (analytic) on the AP side, and
+* `_red_mask` against `visible_fraction_from_depth` on the label-generator side — measured directly at
+  **0.9564 / 0.9545 / 0.9516 / 0.9344** on the unoccluded frames of leaf_k3 / k6 / k10 / sphere
+  (STEP60 addendum, `n_target_px / n_analytic_px` in the AP-0 manifests).
+
+**Change either analytic routine — `vf_perenv`, `visible_fraction_from_depth`, or either red mask — and
+the cancellation breaks silently**: `vf_hat` acquires a ~4.5 % bias, the stop's 0.90 threshold moves
+relative to the truth, and nothing in the running system complains. The contract test below is what
+catches it: `n_red`, `n_fp_hat` and `vf_hat` are all pinned per frame, and `red_mask_t`/`vf_perenv` are
+hash-pinned by source. Run it after ANY edit to the perception or label geometry, not only after edits
+to the spec.
+
 The contract test replays the frozen spec over 1,800 fixed frames (STEP45 K3/K6/K10/sphere + 600 LD-1 pilot) and compares `u`, `v`, `c_hat`, `claim`, `live`, `n_red`, `n_fp_hat`, `vf_hat`. It runs the **deployed** `student_predict(mask_aware=True)` source, exec'd out of the adapter module (which cannot be imported without a live SimulationApp) and **hash-pinned** — so editing the deployed forward pass fails the guard before the net even runs. Tolerance: 1e-5 absolute on floats with NaN patterns exact; counts, gates and all five hashes exact. Measured reproduction: **bit-identical, max |Δ| = 0**.
