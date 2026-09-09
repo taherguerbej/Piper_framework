@@ -1327,6 +1327,10 @@ def main() -> int:
         arr = ada.arrays()
         keep = ("point_err_mm", "r_hat", "r_true", "c_hat", "claim", "p_est_root", "p_cam_true", "latched", "win_stable",
                 "border_px", "fk_clear", "src",
+                # STAGE-0 item 7: the bearing and range ACTUALLY FED, so RL_AP_OBS_SPEC_V0 can be
+                # assembled from a cell without reconstructing the BRIDGE/PRIOR rows (p_est_root is
+                # the raw student point and is NOT what was fed on those rows).
+                "b_fed", "r_fed",
                 # STEP52 (b)+(g): the stop signal's two counts, the occluder-direction histogram, and the
                 # camera pose + keypoint the offline validation needs
                 "n_red", "n_fp_hat", "vf_hat", "occ_sector", "occ_n", "uv", "opt_pos_root", "opt_quat_w", "point_cam",

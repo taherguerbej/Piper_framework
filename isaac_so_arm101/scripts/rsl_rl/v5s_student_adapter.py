@@ -709,6 +709,7 @@ class StudentAdapter(ManagerTermBase):
         ang = lambda b: torch.rad2deg(torch.acos((b * b_true).sum(-1).clamp(-1.0, 1.0)))
         self._push("src", src.to(torch.int8)); self._push("c_hat", pr["c_hat"]); self._push("claim", claim)
         self._push("b_err_student_deg", ang(b_live)); self._push("b_err_fed_deg", ang(b_out))
+        self._push("b_fed", b_out)      # STAGE-0 item 7: the bearing the policy WOULD read (RL_AP_OBS_SPEC_V0)
         self._push("r_hat", r_student); self._push("r_fed", r_out); self._push("r_true", r_true)
         self._push("theta_true_deg", torch.rad2deg(theta)); self._push("in_frustum", theta <= math.radians(FRUSTUM_DEG))
         self._push("gap", gap); self._push("hold_rot_deg", torch.rad2deg(rot)); self._push("hold_steps", self._hold_steps)
