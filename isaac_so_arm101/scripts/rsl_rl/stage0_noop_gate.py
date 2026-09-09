@@ -48,23 +48,36 @@ def main() -> int:
     if jr.get("mode") != "sweep":
         print(f"REFUSING: reference mode is {jr.get('mode')!r}, not 'sweep' -- see this file's docstring.")
         return 2
-    #: wall_clock_s is the one field that MUST differ; leaf_place is the new field under test.
+    #: wall_clock_s is the one field that MUST differ.
     SKIP = {"wall_clock_s"}
+    #: A key the NEW run writes and the reference does not is a field ADDED since the reference was
+    #: recorded -- additive logging, not a perturbation. It is reported and does not fail. A key the
+    #: reference has and the new run does not is a field REMOVED, which is a regression and fails.
+    added = []
     for k in sorted(set(jr) | set(jn)):
         if k in SKIP:
             continue
         checked += 1
-        if jr.get(k, "<missing>") != jn.get(k, "<missing>"):
-            fails.append(f"json[{k}]: {jr.get(k, '<missing>')!r} vs {jn.get(k, '<missing>')!r}")
+        if k not in jr:
+            added.append(f"json[{k}] (new field: {jn[k]!r})")
+        elif k not in jn:
+            fails.append(f"json[{k}]: present in REF, gone from NEW -- a removed field is a regression")
+        elif jr[k] != jn[k]:
+            fails.append(f"json[{k}]: {jr[k]!r} vs {jn[k]!r}")
 
     names = sorted({p.name for p in ref.glob("*.npz")} | {p.name for p in new.glob("*.npz")})
     for nm in names:
-        if not (ref / nm).exists() or not (new / nm).exists():
-            fails.append(f"{nm}: present in only one dir")
+        if not (ref / nm).exists():
+            added.append(f"{nm} (new output file)")
+            continue
+        if not (new / nm).exists():
+            fails.append(f"{nm}: present in REF, not written by NEW -- a regression")
             continue
         za, zb = np.load(ref / nm), np.load(new / nm)
-        if set(za.files) != set(zb.files):
-            fails.append(f"{nm}: key sets differ ({sorted(set(za.files) ^ set(zb.files))})")
+        for key in sorted(set(zb.files) - set(za.files)):
+            added.append(f"{nm}[{key}] (new array)")
+        for key in sorted(set(za.files) - set(zb.files)):
+            fails.append(f"{nm}[{key}]: present in REF, not in NEW -- a regression")
         for key in sorted(set(za.files) & set(zb.files)):
             checked += 1
             ok, why = _eq(za[key], zb[key])
@@ -73,12 +86,16 @@ def main() -> int:
 
     print(f"NO-OP GATE  ref {ref}\n            new {new}")
     print(f"  arrays + scalars compared: {checked}")
+    if added:
+        print(f"  ADDITIVE (reported, not a failure) -- {len(added)} field(s) the reference predates:")
+        for a in added:
+            print(f"    {a}")
     if fails:
         print(f"  FAIL -- {len(fails)} difference(s):")
         for f in fails[:40]:
             print(f"    {f}")
         return 1
-    print("  PASS -- every array and scalar identical")
+    print("  PASS -- every array and scalar the reference contains is identical")
     return 0
 
 

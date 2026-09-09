@@ -101,6 +101,15 @@ class FilteredExogenousRightArmAction(ExogenousRightArmAction):
         )
         self._q_cmd[idx] = anchor
         self._q_target[idx] = anchor
+        if self.cfg.fixed_anchor_cmd is not None:
+            # STAGE-0 item 2: the arm is TELEPORTED to `fixed_anchor` but HOLDS `fixed_anchor_cmd` -- the
+            # gravity-compensated vector whose PD equilibrium IS the anchor. With cmd == anchor the arm sags
+            # 0.094 rad over ~3 s after every teleport (HANDOFF_STEP63 section 9); with the compensated command
+            # the teleport pose is the equilibrium and nothing moves.
+            cmd = torch.as_tensor(self.cfg.fixed_anchor_cmd, dtype=torch.float32,
+                                  device=self.device).unsqueeze(0).expand(n, 6).clone()
+            self._q_cmd[idx] = cmd
+            self._q_target[idx] = cmd
         self._t[idx] = 0
 
 
@@ -114,8 +123,14 @@ class FilteredExogenousRightArmActionCfg(ExogenousRightArmActionCfg):
     fixed_anchor: tuple | None = None
     """STEP35: one right-arm posture (rad, right_joint1..6) used as EVERY episode's anchor."""
 
+    fixed_anchor_cmd: tuple | None = None
+    """STAGE-0 item 2: the joint COMMAND held while the arm sits at `fixed_anchor`. None = command the
+    anchor itself (STEP35 behaviour; the arm then settles 0.094 rad off it under gravity). Set to the
+    compensated vector 2*anchor - q_settled so the teleport pose is the PD equilibrium. Only meaningful
+    with `fixed_anchor`; `motion` must be off for it to mean anything."""
 
-def install(cfg, *, regime: str, start_pose: str, right_anchor_q=None) -> dict:
+
+def install(cfg, *, regime: str, start_pose: str, right_anchor_q=None, right_anchor_cmd=None) -> dict:
     """Edit the env cfg IN PLACE before `gym.make`. Returns what was pinned, for the JSON."""
     info = {"regime": regime, "start_pose": start_pose}
     if right_anchor_q is not None and regime != "R-deploy":
@@ -140,6 +155,13 @@ def install(cfg, *, regime: str, start_pose: str, right_anchor_q=None) -> dict:
                 raise ValueError(f"fixed anchor has right link6 y = {y:+.4f} > {new.max_right_link6_y}")
             new.fixed_anchor = tuple(float(v) for v in qa)
             info.update(fixed_anchor=list(new.fixed_anchor), fixed_anchor_right_link6_y=y)
+            if right_anchor_cmd is not None:
+                qc = np.asarray(right_anchor_cmd, np.float64)
+                assert qc.shape == (6,)
+                new.fixed_anchor_cmd = tuple(float(v) for v in qc)
+                info.update(fixed_anchor_cmd=list(new.fixed_anchor_cmd))
+        elif right_anchor_cmd is not None:
+            raise ValueError("right_anchor_cmd needs right_anchor_q (the pose it holds)")
     elif regime != "old":
         raise ValueError(regime)
     if start_pose == "home":

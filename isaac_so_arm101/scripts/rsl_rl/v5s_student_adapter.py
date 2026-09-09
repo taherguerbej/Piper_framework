@@ -73,11 +73,26 @@ class RenderEnv(ManagerBasedRLEnv):
         if self._ap0 is not None:
             self._leaf_k = int(getattr(cfg, "ap0_leaf_k", 6))
             self._leaf_place = str(getattr(cfg, "ap0_leaf_place", "spec"))
+            self._leaf_band = tuple(getattr(cfg, "ap0_leaf_band", RAY_BANDS["legacy"]))
+            # STAGE-0 item 1/5: "pool" = the LEFT arm's start pose is drawn at every reset from the
+            # ground-clear pool over the 0.9 envelope (the same sampler the exogenous terms use), teleported,
+            # and THEN the leaf is planted on that camera's ray -- one reset, one scene identity. "cfg" = the
+            # regime's start pose (home / trained), today's path, byte for byte.
+            self._start_pose = str(getattr(cfg, "ap0_start_pose", "cfg"))
+            if self._start_pose == "pool":
+                from isaac_so_arm101.training.mdp.dual_piper_left_exogenous_action import sample_ground_clear_anchors
+                self._left_pool = torch.as_tensor(sample_ground_clear_anchors(LEFT_POOL_N, seed=int(cfg.seed or 0) + 4244),
+                                                  dtype=torch.float32, device=self.device)
+                self._pose_rng = [np.random.default_rng(np.random.SeedSequence([int(cfg.seed or 0), 4244, i])) for i in range(self.num_envs)]
+                self.ap0_left_start_q = np.full((self.num_envs, 6), np.nan)
+                self._start_range = tuple(getattr(cfg, "ap0_start_range", (0.15, 0.80)))
+                self.ap0_left_pool_draws = np.zeros(self.num_envs, dtype=np.int64)   # draws spent per env at the last reset
             self._leaves = occluders_isaac.LeafPrims(self.sim.stage, self.num_envs, occluders.LEAF_K_MAX, fabric=bool(self.sim.cfg.use_fabric)) if self._ap0 == "leaf" else None
             self._occ_rng = [np.random.default_rng(np.random.SeedSequence([int(cfg.seed or 0), 4243, i])) for i in range(self.num_envs)]
             self._lids = [self.scene["robot"].joint_names.index(f"left_joint{i}") for i in range(1, 7)]
             self.ap0_discs_w = [() for _ in range(self.num_envs)]          # placed leaves, WORLD frame (diagnostics / analytic vf)
             self.ap0_leaf_ray_ok = [None] * self.num_envs                  # leaf_place="ray": did disc 0 find a PARTIAL plan at reset
+            self.ap0_leaf_ray_vf = np.full(self.num_envs, np.nan)      # and the vf it was ACCEPTED at (the start distribution, item 3)
             self.ap0_sphere_w = np.full((self.num_envs, 4), np.nan)         # placed sphere: centre xyz + radius, WORLD frame
         self._sync_target_marker()
 
@@ -92,9 +107,46 @@ class RenderEnv(ManagerBasedRLEnv):
         self._sync_target_marker(); out = super().step(action); self._sync_target_marker(); return out
 
     def _reset_idx(self, env_ids):
-        super()._reset_idx(env_ids); self._sync_target_marker()
+        super()._reset_idx(env_ids)
+        if self._ap0 is not None and getattr(self, "_start_pose", "cfg") == "pool":
+            self._teleport_left_from_pool(env_ids)
+        self._sync_target_marker()
         if self._ap0 is not None:
             self._place_occluders(env_ids)
+
+    def _teleport_left_from_pool(self, env_ids):
+        """One pool posture per env (its own stream, 4244, separate from the leaf stream 4243 so the leaf
+        draw count is untouched), written as the joint STATE with zero velocity -- the same write the
+        right-arm anchor uses."""
+        ids = [int(i) for i in (env_ids.tolist() if torch.is_tensor(env_ids) else env_ids)]
+        robot = self.scene["robot"]
+        # The pool is uniform over the ground-clear 0.9 envelope, which points the wrist camera ANYWHERE:
+        # measured 2026-09-09, only ~6 % of draws had the target inside the 52.64 deg cone (acceptance per
+        # draw 0.067, HANDOFF_STEP63 s13). So the draw is CONDITIONED, by FK alone (no render), on the
+        # target being in the cone and in the executor's range band -- the start distribution is then
+        # "uniform over pool poses that see the target", which is the meaningful AP problem item 4 asks
+        # for. The full validity rules still run in the harness afterwards.
+        tw = self._target_w(env_ids)
+        Kl = _plabels.default_intrinsics(); r_lo, r_hi = self._start_range
+        rp = robot.data.root_pos_w[env_ids].double().cpu().numpy(); rq = robot.data.root_quat_w[env_ids].double().cpu().numpy()
+        pool = self._left_pool.cpu().numpy().astype(np.float64)
+        qs = np.zeros((len(ids), 6))
+        for j, n in enumerate(ids):
+            T_root = np.eye(4); T_root[:3, :3] = _pgeo.quat_wxyz_to_matrix(rq[j]); T_root[:3, 3] = rp[j]
+            T_rb = T_root @ np.block([[np.eye(3), LEFT_BASE_XYZ[:, None]], [np.zeros((1, 3)), np.ones((1, 1))]])
+            rng = self._pose_rng[n]; q = pool[int(rng.integers(0, pool.shape[0]))]; draws = 1
+            for _ in range(LEFT_POOL_MAX_DRAWS - 1):
+                T = T_rb @ _pfk.left_base_to_link6(q) @ _pgeo.T_link6_optical()
+                p_cam = _pgeo.transform_point(_pgeo.invert_transform(T), tw[j])
+                r = float(np.linalg.norm(p_cam))
+                if _plabels.in_frustum(p_cam, Kl) and r_lo <= r <= r_hi:
+                    break
+                q = pool[int(rng.integers(0, pool.shape[0]))]; draws += 1
+            qs[j] = q; self.ap0_left_pool_draws[n] = draws
+        qt = torch.as_tensor(qs, dtype=torch.float32, device=self.device)
+        eid = torch.as_tensor(ids, device=self.device)
+        robot.write_joint_state_to_sim(qt, torch.zeros_like(qt), joint_ids=self._lids, env_ids=eid)
+        self.ap0_left_start_q[ids] = qs
 
     # ---- AP-0: occluders placed at RESET around the episode's target (fixed in the world for the episode)
     def _target_w(self, env_ids):
@@ -130,9 +182,10 @@ class RenderEnv(ManagerBasedRLEnv):
                     # 1..K-1 are the spec draw untouched. Frozen in the world with the rest for the episode.
                     p_cam = _pgeo.transform_point(_pgeo.invert_transform(Ts[j]), tw[j])
                     plan = (plan_leaf_on_ray(self._occ_rng[n], p_cam, discs[0].radius_m, Kl, HWl,
-                                             _plabels.TAU_LO, _plabels.TAU_HI)
+                                             self._leaf_band[0], self._leaf_band[1])
                             if _plabels.in_frustum(p_cam, Kl) else None)
                     self.ap0_leaf_ray_ok[n] = plan is not None
+                    self.ap0_leaf_ray_vf[n] = np.nan if plan is None else plan[2]
                     if plan is not None:
                         c_w = _pgeo.transform_point(Ts[j], plan[0])
                         n_w = Ts[j][:3, :3] @ plan[1]
@@ -155,6 +208,18 @@ class RenderEnv(ManagerBasedRLEnv):
             sph.write_root_pose_to_sim(pose.to(sph.device), env_ids=env_ids)
 
 
+#: STAGE-0 item 1 (operator, 2026-09-09): the ray placement's visible-fraction bands, HALF-OPEN
+#: [lo, hi). `train` is the Stage-0 training distribution; `stress` is an evaluation-only
+#: distribution that is KEPT, not discarded; `legacy` is the label's own PARTIAL band, which is what
+#: the planner used before the bands existed and is retained only to reproduce STEP62's cells.
+#: The two named distributions are NEVER pooled -- see `add_render_scene`'s `leaf_place` note.
+RAY_BANDS: dict[str, tuple[float, float]] = {
+    "train": (0.20, 0.90),
+    "stress": (0.10, 0.20),
+    "legacy": (_plabels.TAU_LO, _plabels.TAU_HI),
+}
+
+
 def plan_leaf_on_ray(rng, p_cam, radius_m, K, image_size, tau_lo=_plabels.TAU_LO, tau_hi=_plabels.TAU_HI, tries: int = 40):
     """ONE disc planted on the camera->target ray, FACING the camera, in the CAMERA frame.
 
@@ -162,7 +227,7 @@ def plan_leaf_on_ray(rng, p_cam, radius_m, K, image_size, tau_lo=_plabels.TAU_LO
     depth, lateral offset U(-1.6, 1.6) r along camera x or y, up to `tries` rejections -- with two
     differences: acceptance runs the LEAF evaluator (`occluders.leaf_visible_fraction`, the label's own
     rule) rather than the sphere's, and the radius is the SPEC draw's, not a fresh one. Returns
-    (centre_cam, normal_cam) or None if no draw landed in [tau_lo, tau_hi].
+    (centre_cam, normal_cam, vf_achieved) or None if no draw landed in [tau_lo, tau_hi).
 
     NOT the pilot sphere. That one is re-planted on the render pose's ray in EVERY frame, which is why
     the pilot's vf has no viewpoint derivative (STEP30 section 3). This is planted once, at reset, and
@@ -180,8 +245,11 @@ def plan_leaf_on_ray(rng, p_cam, radius_m, K, image_size, tau_lo=_plabels.TAU_LO
         nrm = -centre / max(float(np.linalg.norm(centre)), 1e-12)      # face the camera (at the origin)
         disc = occluders.LeafDisc(centre=centre, normal=nrm, radius_m=float(radius_m))
         vf = occluders.leaf_visible_fraction(tgt, (disc,), K, image_size)[0]
-        if tau_lo <= vf <= tau_hi:
-            return centre, nrm
+        # HALF-OPEN [lo, hi): vf == hi is not in the band. At the training band's hi = 0.90 that
+        # matters -- 0.90 IS the CLEAR threshold (`--exit-vf`), so a closed interval would accept a
+        # start that is already solved.
+        if tau_lo <= vf < tau_hi:
+            return centre, nrm, float(vf)
     return None
 
 
@@ -194,11 +262,14 @@ def _left_base_xyz():
 
 
 LEFT_BASE_XYZ = _left_base_xyz()
+LEFT_POOL_N = 16384              # STAGE-0: the left start-pose pool (== the exogenous terms' anchor_pool_size)
+LEFT_POOL_MAX_DRAWS = 64         # per env per reset; at ~6 % in-cone per draw, P(all miss) ~ 2 % -> the harness re-resets
 AP0_SPHERE_RADIUS = 0.045          # == p3_isaac_batched.OCC_RADIUS: a spawned sphere cannot be rescaled at run time
 
 
 def add_render_scene(cfg, env_spacing: float | None = None, occluder: str | None = None, leaf_k: int = 6,
-                     leaf_place: str = "spec") -> float:
+                     leaf_place: str = "spec", leaf_band: tuple[float, float] | None = None,
+                     start_pose: str = "cfg", start_range: tuple[float, float] = (0.15, 0.80)) -> float:
     """Camera + marker + AA off + rerender on reset; returns the solved focal length.
 
     `occluder` (AP-0, opt-in; None = the frozen sim-v1 scene, byte-for-byte the same code path):
@@ -229,7 +300,17 @@ def add_render_scene(cfg, env_spacing: float | None = None, occluder: str | None
         raise ValueError(f"occluder must be None, 'leaf' or 'sphere', got {occluder!r}")
     if leaf_place not in ("spec", "ray"):
         raise ValueError(f"leaf_place must be 'spec' or 'ray', got {leaf_place!r}")
+    if leaf_place == "ray" and leaf_band is None:
+        raise ValueError("leaf_place='ray' requires an explicit leaf_band -- STAGE-0 item 1: the training "
+                         "path must not silently inherit the legacy [0.10, 0.90]. Use RAY_BANDS['train'] "
+                         "(0.20, 0.90), RAY_BANDS['stress'] (0.10, 0.20), or RAY_BANDS['legacy'].")
+    band = tuple(leaf_band) if leaf_band is not None else RAY_BANDS["legacy"]
+    if not (0.0 <= band[0] < band[1] <= 1.0):
+        raise ValueError(f"leaf_band must satisfy 0 <= lo < hi <= 1, got {band}")
     cfg.ap0_occluder = occluder; cfg.ap0_leaf_k = int(leaf_k); cfg.ap0_leaf_place = str(leaf_place)
+    if start_pose not in ("cfg", "pool"):
+        raise ValueError(f"start_pose must be 'cfg' or 'pool', got {start_pose!r}")
+    cfg.ap0_leaf_band = band; cfg.ap0_start_pose = str(start_pose); cfg.ap0_start_range = tuple(start_range)
     cfg.commands.right_ee_pose.debug_vis = False
     cfg.scene.target_marker = TARGET_MARKER_CFG
     focal = _focal_length_for_half_fov(CAMERA_HALF_FOV_DEG, CAMERA_HORIZONTAL_APERTURE)
@@ -508,7 +589,15 @@ class StudentAdapter(ManagerTermBase):
 
     def reset(self, env_ids=None):
         idx = slice(None) if env_ids is None else env_ids
-        if env_ids is None or (torch.is_tensor(env_ids) and env_ids.numel() == self.num_envs):
+        # STAGE-0 item 12: the diagnostic history is cleared ONLY by a whole-adapter reset (env_ids is
+        # None). It used to be cleared whenever `env_ids.numel() == self.num_envs` too, which is the
+        # same thing at N > 1 by accident and NOT the same thing at N = 1: there a PER-ENV reset -- the
+        # one the AP-2 stop issues for the envs that stopped -- wiped the entire log. Measured before
+        # the fix, N = 1, stop at k = 194: `adapter.npz` carried 166 rows against the ap2 log's 360,
+        # exactly 360 - 194, and the harness's own alignment check said `length FAIL` (STEP62 section 11).
+        # `_acc` is not purely diagnostic -- `v5s_phase1b.py` reads `_acc["fk_clear"][-1]` and
+        # `_acc["claim"][-1]` as live gate state -- so clearing it LESS often is safe in both callers.
+        if env_ids is None:
             self._acc = {}
         self._have_point[idx] = False
         self._hold_steps[idx] = 0

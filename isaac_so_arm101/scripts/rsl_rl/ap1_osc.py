@@ -87,8 +87,31 @@ parser.add_argument("--leaf-place", choices=["spec", "ray"], default="spec",
                          "so the target starts PARTIAL by construction (discs 1..K-1 unchanged), then frozen in the "
                          "world like every other leaf -- it is a DEMONSTRATION placement and the offline "
                          "reconstructions (ap3_map.py, aggregate_ap31_cue.py) will NOT reproduce such a cell.")
+parser.add_argument("--ray-band", choices=["train", "stress", "legacy"], default=None,
+                    help="STAGE-0 item 1: the NAMED visible-fraction band the ray placement accepts into, "
+                         "HALF-OPEN [lo, hi). train = [0.20, 0.90) (the Stage-0 training distribution); "
+                         "stress = [0.10, 0.20) (evaluation only, kept not discarded); legacy = [0.10, 0.90) "
+                         "(the label's PARTIAL band, only to reproduce STEP62). REQUIRED with --leaf-place ray: "
+                         "the training path must not silently inherit legacy. The two named distributions are "
+                         "never pooled.")
 parser.add_argument("--supersample", type=int, default=4)
+parser.add_argument("--reset-mode", choices=["v5s_handoff", "direct"], default="v5s_handoff",
+                    help="STAGE-0 item 1. v5s_handoff = today: reset to the regime's home pose, 90 steps of v5-S, then the "
+                         "driver (evaluation route). direct = the episode STARTS in RECOVER: the left pose is drawn from the "
+                         "ground-clear pool at reset, the leaf is planted on THAT camera's ray, the relaxed validity rules "
+                         "(item 4) re-reset only the rejected envs, and the driver owns step 0. Requires --leaf-place ray.")
+parser.add_argument("--reset-max-tries", type=int, default=20, help="direct: per-env re-reset budget before the env is kept and FLAGGED invalid (never dropped)")
+parser.add_argument("--start-clearance-m", type=float, default=0.08, help="direct validity: min inter-arm link-origin distance at the start")
+parser.add_argument("--start-range-m", type=float, nargs=2, default=(0.15, 0.80), metavar=("LO", "HI"), help="direct validity: camera-target range the executor can hold")
+parser.add_argument("--start-exec-bar", type=float, default=0.5, help="direct: a tangent direction counts as EXECUTABLE when executed/commanded > this (recorded as a fraction of 16)")
 parser.add_argument("--right-anchor-q", type=float, nargs=6, default=None, metavar="RAD")
+parser.add_argument("--right-anchor-cmd", nargs="+", default=None, metavar="RAD|auto",
+                    help="STAGE-0 item 2: the joint command the right arm HOLDS while teleported to --right-anchor-q. "
+                         "Six floats = the gravity-compensated vector, pinned; 'auto' = calibrate it in-process (settle "
+                         "150 steps under the plain anchor, command 2*anchor - q_settled, then reset again) and PRINT it so "
+                         "it can be pinned. NOTE auto costs one extra reset: the episode's leaves are then per-env draw 3, "
+                         "not draw 2 (ap3_map.N_RESET_DRAWS), so an auto cell is not draw-comparable to a pinned one. "
+                         "Default None = command the anchor itself (STEP35; the arm sags 0.094 rad, HANDOFF_STEP63 s9).")
 parser.add_argument("--env-spacing", type=float, default=None)
 parser.add_argument("--recover-steps", type=int, default=200)
 parser.add_argument("--return-steps", type=int, default=120)
@@ -176,6 +199,24 @@ parser.add_argument("--viewer-env", default="partial", help="'partial' = the fir
 parser.add_argument("--viewer-slow", type=float, default=2.0, help="real-time slow-down factor for the live run")
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
+RIGHT_CMD, RIGHT_CMD_AUTO = None, False
+if args_cli.right_anchor_cmd is not None:
+    if args_cli.right_anchor_q is None:
+        parser.error("--right-anchor-cmd needs --right-anchor-q (the pose it holds)")
+    if len(args_cli.right_anchor_cmd) == 1 and args_cli.right_anchor_cmd[0] == "auto":
+        RIGHT_CMD_AUTO = True
+    elif len(args_cli.right_anchor_cmd) == 6:
+        RIGHT_CMD = [float(x) for x in args_cli.right_anchor_cmd]
+    else:
+        parser.error("--right-anchor-cmd takes six floats or the single token auto")
+if args_cli.leaf_place == "ray" and args_cli.ray_band is None:
+    parser.error("--leaf-place ray requires --ray-band {train,stress,legacy} (STAGE-0 item 1)")
+if args_cli.leaf_place != "ray" and args_cli.ray_band is not None:
+    parser.error("--ray-band applies only to --leaf-place ray")
+if args_cli.reset_mode == "direct" and args_cli.leaf_place != "ray":
+    parser.error("--reset-mode direct requires --leaf-place ray (a spec K=1 draw almost never occludes; STEP63)")
+if args_cli.reset_mode == "direct" and args_cli.mode != "ap2":
+    parser.error("--reset-mode direct is an ap2 (driver) mode")
 args_cli.headless = not args_cli.viewer
 args_cli.enable_cameras = True
 app_launcher = AppLauncher(args_cli)
@@ -201,6 +242,9 @@ from isaac_so_arm101.training.mdp.dual_piper_v5s_obs import (  # noqa: E402
 from isaac_so_arm101.perception import occluders, synthetic  # noqa: E402
 import ap1_common as C  # noqa: E402
 import v5s_student_adapter as sa  # noqa: E402
+import ap3_map  # noqa: E402  (sphere_probe for nearest-CLEAR on the episode's actual leaves)
+RAY_BAND = None if args_cli.ray_band is None else sa.RAY_BANDS[args_cli.ray_band]
+_BANDSTR = "" if RAY_BAND is None else f" band {args_cli.ray_band} [{RAY_BAND[0]:.2f}, {RAY_BAND[1]:.2f})"
 
 SMOKE = ROOT / "scripts" / "analysis" / "v5s_smoke.py"
 
@@ -529,14 +573,17 @@ def main() -> int:
         cfg.viewer.eye = (1.15, -1.0, 0.85); cfg.viewer.lookat = (0.22, -0.18, 0.28)      # v5s_phase1b --live's framing, env 0
     cfg.actions.right_arm_action.seed = args_cli.seed
     import v5s_regime
-    print(f"[regime] {v5s_regime.install(cfg, regime='R-deploy', start_pose='home', right_anchor_q=args_cli.right_anchor_q)}")
+    print(f"[regime] {v5s_regime.install(cfg, regime='R-deploy', start_pose='home', right_anchor_q=args_cli.right_anchor_q, right_anchor_cmd=RIGHT_CMD)}")
     if args_cli.mode in ("latch", "ap2"):
         aspec = sa.SPECS[args_cli.student_spec]
         sa.install(cfg, aspec, CAM)
         print(f"[student] spec {aspec.name}  ckpt {Path(aspec.student_ckpt).parent.name}  mask_aware {aspec.mask_aware}  "
               f"latch {aspec.latch_n} claims, {aspec.latch_mode}-frame < {aspec.latch_dr_mm} mm, "
               f"border {aspec.claim_border_px} px, fk mask {aspec.claim_fk_mask}")
-    sa.add_render_scene(cfg, env_spacing=args_cli.env_spacing, occluder="leaf", leaf_k=args_cli.leaf_k, leaf_place=args_cli.leaf_place)
+    sa.add_render_scene(cfg, env_spacing=args_cli.env_spacing, occluder="leaf", leaf_k=args_cli.leaf_k,
+                        leaf_place=args_cli.leaf_place, leaf_band=RAY_BAND,
+                        start_pose="pool" if args_cli.reset_mode == "direct" else "cfg",
+                        start_range=tuple(args_cli.start_range_m))
     env_w = sa.RenderEnv(cfg=cfg)
     agent_cfg = DualPiperV5SPPORunnerCfg()
     wrapped = RslRlVecEnvWrapper(env_w, clip_actions=agent_cfg.clip_actions)
@@ -564,6 +611,9 @@ def main() -> int:
     for i in range(6):
         print(f"    left_joint{i+1}: [{float(lo[i]):+.4f}, {float(hi[i]):+.4f}]  width {float(hi[i]-lo[i]):.4f}")
     left_dof = [robot.joint_names.index(f"left_joint{i}") for i in range(1, 7)]
+    # STAGE-0 item 2/5: the right arm is meant to be STATIC for the whole AP episode. `right` is the
+    # exogenous term (motion already off, anchor fixed); `processed_actions` is the q it COMMANDS.
+    right_dof = [robot.joint_names.index(f"right_joint{i}") for i in range(1, 7)]
     li = [robot.body_names.index(b) for b in LEFT_LINKS]; ri = [robot.body_names.index(b) for b in RIGHT_LINKS]
     dt = float(env.step_dt)
     # V_MAX, pinned exactly as STEP46: median over 2000 envelope configs x random directions
@@ -588,6 +638,26 @@ def main() -> int:
 
     right.set_motion(False); right.reseed(args_cli.seed); torch.manual_seed(args_cli.seed)
     obs, _ = env.reset()
+    RIGHT_CAL = None
+    if RIGHT_CMD_AUTO:
+        # STAGE-0 item 2 calibration: settle under the plain anchor (left arm held at zero action), read the
+        # equilibrium, command its first-order gravity compensation, and start the episode over. 150 steps
+        # = 5 s > 5 tau; the settle is flat from ~90 (HANDOFF_STEP63 s9). The anchor is identical on every
+        # env, so the settled q is averaged over envs as well as over the last 30 steps.
+        REST_T = torch.as_tensor(args_cli.right_anchor_q, dtype=torch.float32, device=env.device)
+        qs = []
+        for _ in range(150):
+            obs, _, _, _, _ = env.step(torch.zeros(env.num_envs, 6, device=env.device))
+            qs.append(robot.data.joint_pos[:, right_dof].clone())
+        q_settled = torch.stack(qs[-30:]).mean(0).mean(0)
+        comp = 2.0 * REST_T - q_settled
+        right.cfg.fixed_anchor_cmd = tuple(float(v) for v in comp.cpu())
+        RIGHT_CAL = {"q_settled_under_anchor": q_settled.cpu().numpy().tolist(), "cmd": list(right.cfg.fixed_anchor_cmd),
+                     "sag_rad": (q_settled - REST_T).abs().max().item(), "settle_steps": 150}
+        print(f"[right-arm] CALIBRATED: under the plain anchor the arm settled {RIGHT_CAL['sag_rad']:.4f} rad off it; "
+              f"holding --right-anchor-cmd {' '.join(f'{v:.4f}' for v in right.cfg.fixed_anchor_cmd)}  (pin this)", flush=True)
+        torch.manual_seed(args_cli.seed)                       # the TARGET draw of the restart matches a plain cell
+        obs, _ = env.reset()                                    # the LEAF draw is now per-env draw 3, documented
     ada = getattr(env, "v5s_student_adapter", None)
     N = env.num_envs
     kmax = max(1, max(len(d) for d in env.ap0_discs_w))
@@ -629,13 +699,18 @@ def main() -> int:
     assert abs(qdot_max_live - QDOT_MAX) < 1e-9, (qdot_max_live, QDOT_MAX)
     osc = OSC(chain, lo[None, :].expand(N, 6).clone(), hi[None, :].expand(N, 6).clone(),
               c_env.double(), s_env.double(), dev, args_cli.j6 == "locked", J6_V5S, k_bridge)
-    LOG = {k: [] for k in ("theta", "in_view", "rng", "op", "q", "vf", "inter", "src", "frac_cbf", "a_absmax")}
+    LOG = {k: [] for k in ("theta", "in_view", "rng", "op", "q", "vf", "inter", "src", "frac_cbf", "a_absmax",
+                           "q_right", "q_right_cmd", "root_pose", "tau_right")}
     ctrl_start = SETTLE_STEPS
     if args_cli.mode == "latch":
         ctrl_start = SETTLE_STEPS + args_cli.latch_converge_steps
     if args_cli.mode == "handoff":
         rs = np.random.default_rng(args_cli.handoff_seed)
         ctrl_start = int(rs.integers(SETTLE_STEPS + 30, SETTLE_STEPS + 200))
+    DIRECT = args_cli.reset_mode == "direct"
+    if DIRECT:
+        ctrl_start = 0                                   # STAGE-0 item 1: the driver owns step 0
+    DUMP_T0 = max(ctrl_start - 1, 0)                     # the frame dumped/labelled as 'pre take-over'
     rec_end = ctrl_start + args_cli.recover_steps
     ret_end = rec_end + args_cli.return_steps
     total = args_cli.steps if args_cli.mode == "sweep" else min(args_cli.steps, ret_end + args_cli.post_steps)
@@ -659,7 +734,7 @@ def main() -> int:
         AP2LOG = {k: [] for k in ("p_cam", "claim_run", "latched", "v_cmd", "v_exec", "dirs", "amp", "dop", "exited",
                                   "rdot_cmd", "rdot_exec", "r_star")}
         print(f"[ap2] driver {args_cli.driver}  drive {ctrl_start}->{drive_end}, hold ->{total}; exit vf >= {args_cli.exit_vf}; "
-              f"detector = {args_cli.exit_claims} consecutive claims; K = {args_cli.leaf_k} ({args_cli.leaf_place})")
+              f"detector = {args_cli.exit_claims} consecutive claims; K = {args_cli.leaf_k} ({args_cli.leaf_place}{_BANDSTR})")
 
         def oracle_probe(op, Rm, p_cam, rt, up, vf_cur, radii=None):
             """The label's own vf (x{SS} raster, same evaluator, same discs) at 16 directions x {2, 5} cm on the
@@ -797,6 +872,100 @@ def main() -> int:
     print(f"[phase] control from step {ctrl_start}" + (f"; RECOVER->{rec_end}, J6 return->{ret_end}, v5-S->{total}" if args_cli.mode == "handoff" else ""))
 
     with torch.inference_mode():
+        START = None
+        VF0 = None
+        if DIRECT:
+            # ---- STAGE-0 items 4/5/14: relaxed validity at the ACTUAL start state, per-env re-reset of the
+            # rejected, every metric recorded, nothing dropped. The scene identity (left q, target, leaf) is
+            # re-drawn as a whole by the env's own _reset_idx; only the accept/reject decision lives here.
+            COS_FOV_ = COS_FOV
+            band_lo, band_hi = RAY_BAND
+            R_LO, R_HI = args_cli.start_range_m
+            th_e = torch.arange(NDIR, dtype=torch.float64, device=dev) * (2 * math.pi / NDIR)
+            reasons_hist = {}; tries = torch.zeros(N, dtype=torch.long, device=dev); accepted = torch.zeros(N, dtype=torch.bool, device=dev)
+            last_reason = [""] * N
+            def _refresh_discs(ids_np):
+                for n in ids_np:
+                    dd = tuple(env_w.ap0_discs_w[n])
+                    for k_, d in enumerate(dd):
+                        dcw[n, k_] = torch.tensor(d.centre, device=dev); dnw[n, k_] = torch.tensor(d.normal, device=dev); drw[n, k_] = float(d.radius_m)
+            def _start_metrics():
+                q_ = robot.data.joint_pos[:, left_dof].double()
+                p_cam_, cos_a_, th_ = mdp.camera_target_geometry(env, **CAM)
+                op_, Rm_ = cam_frames()
+                vf_ = vf_now(p_cam_, op_, Rm_).double()
+                rng_ = p_cam_.double().norm(dim=-1)
+                lp_, rp_ = robot.data.body_pos_w[:, li], robot.data.body_pos_w[:, ri]
+                clr_ = (lp_.unsqueeze(2) - rp_.unsqueeze(1)).norm(dim=-1).flatten(1).min(dim=1).values.double()
+                # executable fraction: the (o) G-row rule on 16 tangent directions at THIS q
+                T_, Jv_, Jw_ = chain.forward(q_)
+                fh_w_ = torch.einsum("bij,bj->bi", Rm_.double(), p_cam_.double()); fh_w_ = fh_w_ / fh_w_.norm(dim=-1, keepdim=True).clamp(min=1e-12)
+                zw_ = torch.tensor([0.0, 0.0, 1.0], dtype=torch.float64, device=dev)
+                rt_ = torch.cross(fh_w_, zw_.expand(N, 3), dim=-1); rt_ = rt_ / rt_.norm(dim=-1, keepdim=True).clamp(min=1e-12)
+                up_ = torch.cross(rt_, fh_w_, dim=-1); up_ = up_ / up_.norm(dim=-1, keepdim=True).clamp(min=1e-12)
+                dw_ = torch.cos(th_e)[None, :, None] * rt_[:, None, :] + torch.sin(th_e)[None, :, None] * up_[:, None, :]
+                ex_ = torch.stack([C.wall_project(Jv_, Jw_, rt_, up_, q_, osc.lo, osc.hi, dw_[:, i], args_cli.rho, args_cli.lam,
+                                                  args_cli.wall_margin, osc.ncols)[0].norm(dim=-1) for i in range(NDIR)], dim=1)   # executed |v| per dir, cmd |v| = 1
+                exec_frac_ = (ex_ > args_cli.start_exec_bar).double().mean(1)
+                ob_ = obs["policy"] if isinstance(obs, dict) and "policy" in obs else obs
+                obs_ok_ = torch.isfinite(ob_).all(dim=1) if torch.is_tensor(ob_) else torch.ones(N, dtype=torch.bool, device=dev)
+                return dict(q=q_, p_cam=p_cam_, cos_a=cos_a_, theta=th_, op=op_, Rm=Rm_, vf=vf_, rng=rng_, clr=clr_, exec_frac=exec_frac_, obs_ok=obs_ok_, rt=rt_, up=up_)
+            for attempt in range(args_cli.reset_max_tries + 1):
+                m = _start_metrics()
+                bad = {"vf_out_of_band": ~((m["vf"] >= band_lo) & (m["vf"] < band_hi)),
+                       "no_ray_plan": torch.tensor([not bool(env_w.ap0_leaf_ray_ok[n]) for n in range(N)], device=dev),
+                       "target_out_of_fov": ~(m["cos_a"] > COS_FOV_),
+                       "inter_arm_clearance": m["clr"] < args_cli.start_clearance_m,
+                       "range_out_of_band": ~((m["rng"] >= R_LO) & (m["rng"] <= R_HI)),
+                       "no_executable_motion": m["exec_frac"] <= 0.0,
+                       "obs_not_finite": ~m["obs_ok"]}
+                rej = torch.zeros(N, dtype=torch.bool, device=dev)
+                for nm_, msk in bad.items():
+                    rej |= msk
+                newly = rej & ~accepted
+                accepted |= ~rej
+                for n in torch.nonzero(newly).flatten().tolist():
+                    rs = [nm_ for nm_, msk in bad.items() if bool(msk[n])]
+                    last_reason[n] = "+".join(rs)
+                    for r_ in rs: reasons_hist[r_] = reasons_hist.get(r_, 0) + 1
+                if not bool(newly.any()) or attempt == args_cli.reset_max_tries:
+                    break
+                ids = torch.nonzero(newly).flatten()
+                tries[ids] += 1
+                env.unwrapped._reset_idx(ids)                        # a FRESH scene for those envs only
+                if env.unwrapped.sim.has_rtx_sensors():
+                    env.unwrapped.sim.render()
+                env.unwrapped.scene.update(dt=env.unwrapped.physics_dt)
+                obs = env.observation_manager.compute()          # `env` is the bare ManagerBasedRLEnv here
+                _refresh_discs(ids.cpu().numpy())
+            m = _start_metrics(); VF0 = m["vf"].float().cpu()
+            # nearest-CLEAR on the episode's ACTUAL leaves (item 5), 1x raster, chunked
+            arcs_ = torch.tensor([0.01, 0.02, 0.03, 0.05, 0.07, 0.09, 0.11, 0.14], dtype=torch.float64, device=dev)
+            fr0_ = torch.zeros(1, dtype=torch.float64, device=dev)
+            dirs_w_ = torch.cos(th_e)[None, :, None] * m["rt"][:, None, :] + torch.sin(th_e)[None, :, None] * m["up"][:, None, :]
+            p_tgt_w_ = m["op"].double() + torch.einsum("bij,bj->bi", m["Rm"].double(), m["p_cam"].double())
+            near_clear = torch.full((N,), float("nan"), dtype=torch.float64, device=dev)
+            for c0 in range(0, N, 8):
+                sl = slice(c0, min(N, c0 + 8))
+                opp, Rm1, dist, _ = ap3_map.sphere_probe(m["op"][sl].double(), m["Rm"][sl].double(), p_tgt_w_[sl], dirs_w_[sl], arcs_, fr0_)
+                B_, P_ = opp.shape[:2]
+                RT1 = Rm1.transpose(-1, -2)
+                c_cam1 = torch.einsum("bpij,bpj->bpi", RT1, p_tgt_w_[sl][:, None, :] - opp)
+                dc1 = torch.einsum("bpij,bpkj->bpki", RT1, dcw[sl][:, None] - opp[:, :, None]); dn1 = torch.einsum("bpij,bpkj->bpki", RT1, dnw[sl][:, None].expand(B_, P_, -1, -1))
+                vf1 = C.vf_perenv(c_cam1.reshape(B_ * P_, 3), dc1.reshape(B_ * P_, -1, 3), dn1.reshape(B_ * P_, -1, 3), drw[sl][:, None].expand(B_, P_, -1).reshape(B_ * P_, -1), C.CAM1, dtype=torch.float32)[0].reshape(B_, P_).double()
+                clear1 = vf1 >= args_cli.exit_vf
+                dist_c = torch.where(clear1, dist, torch.full_like(dist, float("inf"))).min(dim=1).values
+                near_clear[sl] = torch.where(torch.isfinite(dist_c), dist_c, torch.full_like(dist_c, float("nan")))
+            START = {"vf": VF0.numpy(), "range_m": m["rng"].cpu().numpy(), "in_fov": (m["cos_a"] > COS_FOV_).cpu().numpy(),
+                     "clearance_m": m["clr"].cpu().numpy(), "exec_frac": m["exec_frac"].cpu().numpy(), "obs_finite": m["obs_ok"].cpu().numpy(),
+                     "nearest_clear_m": near_clear.cpu().numpy(), "tries": tries.cpu().numpy(), "accepted": accepted.cpu().numpy(),
+                     "reason": np.array(last_reason), "left_q": m["q"].cpu().numpy(), "leaf_vf_at_plan": np.asarray(env_w.ap0_leaf_ray_vf, dtype=np.float64)}
+            n_acc = int(accepted.sum()); tot_tries = int(tries.sum())
+            print(f"[direct-reset] accepted {n_acc}/{N} within {args_cli.reset_max_tries} tries; re-resets {tot_tries} "
+                  f"(acceptance per draw {N / max(N + tot_tries, 1):.3f}); reasons {reasons_hist}", flush=True)
+            print(f"[direct-reset] start vf med {np.median(START['vf']):.3f} [{START['vf'].min():.3f}, {START['vf'].max():.3f}] | range med {np.median(START['range_m']):.3f} m | "
+                  f"clearance min {START['clearance_m'].min():.3f} m | exec_frac med {np.median(START['exec_frac']):.2f} | "
+                  f"nearest-CLEAR med {np.nanmedian(START['nearest_clear_m']) * 100:.1f} cm (none within 14 cm: {int(np.isnan(START['nearest_clear_m']).sum())})", flush=True)
         for t in range(total):
             q_meas = robot.data.joint_pos[:, left_dof].double()
             p_cam_pre, _, _ = mdp.camera_target_geometry(env, **CAM)
@@ -824,8 +993,8 @@ def main() -> int:
                     ada.reset()
                 if AP2:
                     k = t - ctrl_start
-                    vf_prev = LOG["vf"][-1].double().to(dev)                      # the last RENDERED state's label
-                    dvf_prev = (LOG["vf"][-1] - LOG["vf"][-2]).double().to(dev) if k > 0 else torch.zeros(N, dtype=torch.float64, device=dev)
+                    vf_prev = (LOG["vf"][-1] if LOG["vf"] else VF0).double().to(dev)   # the last RENDERED state's label (VF0 = the accepted start, direct mode)
+                    dvf_prev = (LOG["vf"][-1] - (LOG["vf"][-2] if len(LOG["vf"]) >= 2 else VF0)).double().to(dev) if k > 0 else torch.zeros(N, dtype=torch.float64, device=dev)
                     if k == 0:
                         start_vf = vf_prev.clone(); ada.reset()
                     # THE STOP, one step latent (like every signal here): the driver stops the env and the
@@ -911,6 +1080,17 @@ def main() -> int:
             LOG["theta"].append(torch.rad2deg(th).cpu()); LOG["in_view"].append((cos_a > COS_FOV).cpu())
             LOG["rng"].append(p_cam.norm(dim=-1).cpu()); LOG["op"].append(op.cpu())
             LOG["q"].append(robot.data.joint_pos[:, left_dof].cpu())
+            # STAGE-0 item 2: commanded vs MEASURED right-arm q. The command is asserted bit-constant
+            # below; the measured state is not expected to be -- a teleported arm on an implicit PD
+            # settles on tau = k_d/k_p, so the first ~15 steps carry a hold transient by construction.
+            LOG["q_right"].append(robot.data.joint_pos[:, right_dof].cpu())
+            LOG["q_right_cmd"].append(right.processed_actions.detach().cpu())
+            # STAGE-0 item 2 investigation: does the BASE move? Both arms are one articulation on base_link;
+            # a right-shoulder creep under sustained fast left-arm motion with no contact points at the root.
+            LOG["root_pose"].append(torch.cat([robot.data.root_pos_w, robot.data.root_quat_w], -1).cpu())
+            # and the torque the PD is applying to hold it: at steady state this IS the gravity torque, so the
+            # sag magnitude can be checked as tau / k_p instead of estimated from link masses.
+            LOG["tau_right"].append(robot.data.applied_torque[:, right_dof].cpu())
             LOG["vf"].append(vf_now(p_cam, op, Rm).float().cpu())
             lp, rp = robot.data.body_pos_w[:, li], robot.data.body_pos_w[:, ri]
             LOG["inter"].append((lp.unsqueeze(2) - rp.unsqueeze(1)).norm(dim=-1).flatten(1).min(dim=1).values.cpu())
@@ -923,9 +1103,9 @@ def main() -> int:
                     last_dop = d
                     AP2LOG["dop"].append(d.cpu()); AP2LOG["p_cam"].append(p_cam.double().cpu())
                     AP2LOG["claim_run"].append(ada._claim_run.clone().cpu()); AP2LOG["latched"].append(ada.latched.clone().cpu())
-            if AP2 and (args_cli.dump_envs or view is not None) and t >= ctrl_start - 1:
-                if t == ctrl_start - 1:
-                    v0 = LOG["vf"][-1].numpy()
+            if AP2 and (args_cli.dump_envs or view is not None) and t >= DUMP_T0:
+                if t == DUMP_T0:
+                    v0 = (VF0 if DIRECT else LOG["vf"][-1]).numpy()
                     partial_ids = [int(n) for n in range(N) if 0.10 < v0[n] < 0.90]
                     if args_cli.dump_envs:
                         dump_set = partial_ids if args_cli.dump_envs == "partial" else [int(x) for x in args_cli.dump_envs.split(",")]
@@ -935,10 +1115,10 @@ def main() -> int:
                         print(f"[viewer] PARTIAL-start envs {partial_ids} -> watching env {view['env']} (start vf {v0[view['env']]:.2f})", flush=True)
                     if view is not None:
                         view_park(view["env"])
-                if dump_set is not None and (t == ctrl_start - 1 or (t - ctrl_start) % args_cli.dump_every == 0):
+                if dump_set is not None and (t == DUMP_T0 or (t - ctrl_start) % args_cli.dump_every == 0):
                     dump_frame(t, t - ctrl_start)
             if view is not None:
-                if t % 2 == 0 or t == ctrl_start - 1:
+                if t % 2 == 0 or t == DUMP_T0:
                     view_update(t, t - ctrl_start)
                 if view["t_wall"] is None:
                     view["t_wall"] = time.perf_counter()
@@ -959,6 +1139,34 @@ def main() -> int:
         while not view["esc"] and simulation_app.is_running():
             simulation_app.update(); vfig.canvas.flush_events(); time.sleep(0.05)
     st = {k: torch.stack(v).numpy() for k, v in LOG.items() if k not in ("src", "frac_cbf", "a_absmax")}
+    # STAGE-0 direct mode: there is no step before take-over -- the reference row for "the state at take-over"
+    # is the accepted start state (what the OSC took as R0), held in START.
+    def _ref_row(arr, key):
+        return arr[ctrl_start - 1:ctrl_start] if ctrl_start > 0 else np.asarray(START[key], dtype=arr.dtype)[None, :]
+    # ---- STAGE-0 item 2/5: is the right arm actually static?
+    QR, QRC = st["q_right"], st["q_right_cmd"]                       # (T, N, 6)
+    cmd_const = bool(np.all(QRC == QRC[0]))                          # BITWISE, every step vs step 0
+    cmd_drift = float(np.abs(QRC - QRC[0]).max())
+    meas_drift_per_env = np.abs(QR - QR[0]).max(axis=(0, 2))         # (N,) max over steps and joints
+    meas_drift = float(meas_drift_per_env.max())
+    #: the operator's Stage-0 bar (2026-09-09): measured hold error above this is worth investigating,
+    #: below it is the simulator's hold error and is reported, not failed.
+    RIGHT_DRIFT_BAR_RAD = 0.01
+    right_static = {"cmd_bitwise_constant": cmd_const, "cmd_max_abs_drift_rad": cmd_drift,
+                    "meas_max_abs_drift_rad": meas_drift, "bar_rad": RIGHT_DRIFT_BAR_RAD,
+                    "meas_within_bar": bool(meas_drift <= RIGHT_DRIFT_BAR_RAD),
+                    "meas_drift_p50_rad": float(np.median(meas_drift_per_env)),
+                    "meas_drift_p90_rad": float(np.percentile(meas_drift_per_env, 90)),
+                    "n_envs_over_bar": int((meas_drift_per_env > RIGHT_DRIFT_BAR_RAD).sum()),
+                    "settle_excluded_steps": 0,
+                    "cmd_mode": "auto" if RIGHT_CMD_AUTO else ("explicit" if RIGHT_CMD is not None else "anchor"),
+                    "cmd_vector": QRC[0, 0].tolist(), "anchor": list(args_cli.right_anchor_q) if args_cli.right_anchor_q else None,
+                    "calibration": RIGHT_CAL}
+    print(f"[right-arm] q_cmd bitwise constant: {cmd_const} (max|d| {cmd_drift:.3e} rad) | "
+          f"MEASURED max drift {meas_drift:.5f} rad over {QR.shape[0]} steps x {QR.shape[1]} envs "
+          f"(p50 {np.median(meas_drift_per_env):.5f}, p90 {np.percentile(meas_drift_per_env, 90):.5f}); "
+          f"bar {RIGHT_DRIFT_BAR_RAD} -> {'PASS' if meas_drift <= RIGHT_DRIFT_BAR_RAD else 'INVESTIGATE'} "
+          f"({int((meas_drift_per_env > RIGHT_DRIFT_BAR_RAD).sum())} env(s) over)", flush=True)
     src = np.array(LOG["src"]); OP = st["op"]
     ctl = src == 1
     TH, IV, RG, VF, Q = st["theta"], st["in_view"], st["rng"], st["vf"], st["q"]
@@ -973,15 +1181,32 @@ def main() -> int:
         rc = torch.stack(RD["cmd"]).numpy(); re_ = torch.stack(RD["exec"]).numpy(); rs = torch.stack(RD["r_star"]).numpy()
         np.savez_compressed(out / "radial.npz", rdot_cmd=rc, rdot_exec=re_, r_star=rs)     # AP-3.1 item 4
         rdot_report.update(
-            r_star_over_r0_med=float(np.median(rs / np.maximum(RG[ctrl_start - 1:ctrl_start], 1e-9))),
+            r_star_over_r0_med=float(np.median(rs / np.maximum(_ref_row(RG, "range_m"), 1e-9))),
             rdot_cmd_mps_absmed=float(np.median(np.abs(rc))), rdot_exec_mps_absmed=float(np.median(np.abs(re_))),
             rdot_exec_over_cmd_med=(float(np.median(re_[np.abs(rc) > 1e-9] / rc[np.abs(rc) > 1e-9]))
                                     if args_cli.range_setpoint > 0.0 and (np.abs(rc) > 1e-9).any() else float("nan")))
+    # STAGE-0 item 3: the leaf DISTRIBUTION is provenance on EVERY cell, not only ap2 ones -- a spec
+    # cell and a ray cell must never be pooled, so which one this is has to be readable from the
+    # file itself. (This dict is built after the rollout; adding keys cannot touch the arrays.)
     res = {"mode": args_cli.mode, "amplitude": A, "j6": args_cli.j6, "V_MAX_mps": V_MAX, "v_cmd_mps": A * V_MAX,
+           "leaf_k": args_cli.leaf_k, "leaf_place": args_cli.leaf_place, "ray_band": args_cli.ray_band,
+           "ray_band_lohi": None if RAY_BAND is None else list(RAY_BAND),
            "seed": args_cli.seed, "num_envs": N, "dt": dt, "settle_steps": SETTLE_STEPS, "ctrl_start": ctrl_start,
            "gains": {"kp": args_cli.kp, "kr": args_cli.kr, "rho": args_cli.rho, "lam": args_cli.lam,
                      "klim": args_cli.klim, "wmax": args_cli.wmax, "omega": args_cli.omega},
            "limits_lo": lo.cpu().numpy().tolist(), "limits_hi": hi.cpu().numpy().tolist(), "xcheck_a": xa,
+           "right_static": right_static, "reset_mode": args_cli.reset_mode,
+           "start_state": None if START is None else {
+               "n_accepted": int(START["accepted"].sum()), "n_envs": int(N), "re_resets": int(START["tries"].sum()),
+               "acceptance_per_draw": float(N / max(N + int(START["tries"].sum()), 1)), "reasons": reasons_hist,
+               "band": list(RAY_BAND), "clearance_bar_m": args_cli.start_clearance_m, "range_band_m": list(args_cli.start_range_m),
+               "exec_bar": args_cli.start_exec_bar, "max_tries": args_cli.reset_max_tries,
+               "vf_p10_p50_p90": [float(np.percentile(START["vf"], q)) for q in (10, 50, 90)],
+               "range_p10_p50_p90": [float(np.percentile(START["range_m"], q)) for q in (10, 50, 90)],
+               "exec_frac_p10_p50_p90": [float(np.percentile(START["exec_frac"], q)) for q in (10, 50, 90)],
+               "nearest_clear_cm_p10_p50_p90": [float(np.nanpercentile(START["nearest_clear_m"], q) * 100) for q in (10, 50, 90)],
+               "nearest_clear_none_within_14cm": int(np.isnan(START["nearest_clear_m"]).sum()),
+               "clearance_min_m": float(START["clearance_m"].min())},
            "in_view_frac": float(IV[sel].mean()), "tight_lt15_frac": float((TH[sel] < 15.0).mean()),
            "bearing_deg_p50": float(np.median(TH[sel])), "bearing_deg_p95": float(np.percentile(TH[sel], 95)),
            "range_drift_rel_p50": float(np.median(drel)), "range_drift_rel_p90": float(np.percentile(drel, 90)),
@@ -1133,7 +1358,7 @@ def main() -> int:
         v = pc[..., 1] / np.where(np.abs(zc) < 1e-9, 1e-9, zc) * C.CAM1[1] + C.CAM1[3]
         live = (zc > 0) & (np.minimum(np.minimum(u, C.W_IMG - u), np.minimum(v, C.H_IMG - v)) >= 20.0)
         dm_p = drv_mask[:, part]
-        r_c = RG[ctrl_start:ctrl_start + Tc]; r0 = RG[ctrl_start - 1:ctrl_start]
+        r_c = RG[ctrl_start:ctrl_start + Tc]; r0 = _ref_row(RG, "range_m")
         band_ok = ((r_c / np.maximum(r0, 1e-9) >= 0.90) & (r_c / np.maximum(r0, 1e-9) <= 1.10)).all(0)
         g = lambda x: float(np.median(x)) if np.size(x) else float("nan")
         p90 = lambda x: float(np.percentile(x, 90)) if np.size(x) else float("nan")
@@ -1145,7 +1370,8 @@ def main() -> int:
             "success_true_within_horizon": float(succ_true.sum() / max(part.sum(), 1)), "n_success_true": int(succ_true.sum()),
             "stop_at_true_clear_frac": float((vf_at_stop[succ] >= args_cli.exit_vf).mean()) if succ.any() else float("nan"),
             "vf_at_stop_med": g(vf_at_stop[succ]), "vf_at_stop_p10": (float(np.percentile(vf_at_stop[succ], 10)) if succ.any() else float("nan")),
-            "horizon": S, "post_steps": args_cli.ap2_post, "leaf_k": args_cli.leaf_k, "leaf_place": args_cli.leaf_place, "wall_aware": bool(args_cli.wall_aware),
+            "horizon": S, "post_steps": args_cli.ap2_post, "leaf_k": args_cli.leaf_k, "leaf_place": args_cli.leaf_place, "ray_band": args_cli.ray_band,
+            "ray_band_lohi": None if RAY_BAND is None else list(RAY_BAND), "wall_aware": bool(args_cli.wall_aware),
             "n_partial_start": int(part.sum()), "n_hidden_start": int(hid.sum()), "n_clear_start": int(clr.sum()),
             "success_within_drive": float(succ.sum() / max(part.sum(), 1)), "n_success": int(succ.sum()),
             "success_within_full_drive": float(succ_full.sum() / max(part.sum(), 1)), "n_success_full": int(succ_full.sum()),
@@ -1218,7 +1444,10 @@ def main() -> int:
     np.savez_compressed(out / "per_env.npz", theta_deg=TH, in_view=IV, range_m=RG, opt_pos=OP, q_left=Q,
                         vf=VF, src=src, v_real=vr, limits_lo=lo.cpu().numpy(), limits_hi=hi.cpu().numpy(),
                         amplitude=np.array(A), seed=np.array(args_cli.seed), dt=np.array(dt),
-                        ctrl_start=np.array(ctrl_start), settle_steps=np.array(SETTLE_STEPS))
+                        ctrl_start=np.array(ctrl_start), settle_steps=np.array(SETTLE_STEPS),
+                        q_right=QR, q_right_cmd=QRC, inter_arm_min=st["inter"], root_pose=st["root_pose"], tau_right=st["tau_right"])
+    if START is not None:
+        np.savez_compressed(out / "start_state.npz", **START)
     for k in ("in_view_frac", "tight_lt15_frac", "range_drift_rel_p90", "v_tan_realised_over_cmd", "radial_share_p50",
               "frac_cbf_steps", "j6_range_per_env_med", "vf_mean", "frac_partial_start_reaching_CLEAR_in_1rev"):
         if k in res:
