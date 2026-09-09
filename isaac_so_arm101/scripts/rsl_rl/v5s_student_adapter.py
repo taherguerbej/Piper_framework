@@ -43,7 +43,7 @@ from isaac_so_arm101.training.dual_piper_vision_env_cfg import (  # noqa: E402
     CAMERA_CLIPPING_RANGE, CAMERA_HALF_FOV_DEG, CAMERA_HEIGHT, CAMERA_HORIZONTAL_APERTURE, CAMERA_WIDTH,
     TARGET_MARKER_CFG, URDF_OPTICAL_OFFSET_POS, URDF_OPTICAL_OFFSET_QUAT, _focal_length_for_half_fov)
 from isaac_so_arm101.training.mdp.dual_piper_v5s_obs import camera_target_geometry  # noqa: E402
-from isaac_so_arm101.perception import fk as _pfk, geometry as _pgeo, labels as _plabels, occluders, occluders_isaac  # noqa: E402
+from isaac_so_arm101.perception import fk as _pfk, geometry as _pgeo, labels as _plabels, occluders, occluders_isaac, synthetic as _psynth  # noqa: E402
 
 T_NONE, T_RANGE = 0.10, 0.90          # p4_phase_c D2c; pinned here to avoid importing torch-heavy code twice
 RANGE_NORM_M = 2.0
@@ -72,10 +72,12 @@ class RenderEnv(ManagerBasedRLEnv):
         self._ap0 = getattr(cfg, "ap0_occluder", None)
         if self._ap0 is not None:
             self._leaf_k = int(getattr(cfg, "ap0_leaf_k", 6))
+            self._leaf_place = str(getattr(cfg, "ap0_leaf_place", "spec"))
             self._leaves = occluders_isaac.LeafPrims(self.sim.stage, self.num_envs, occluders.LEAF_K_MAX, fabric=bool(self.sim.cfg.use_fabric)) if self._ap0 == "leaf" else None
             self._occ_rng = [np.random.default_rng(np.random.SeedSequence([int(cfg.seed or 0), 4243, i])) for i in range(self.num_envs)]
             self._lids = [self.scene["robot"].joint_names.index(f"left_joint{i}") for i in range(1, 7)]
             self.ap0_discs_w = [() for _ in range(self.num_envs)]          # placed leaves, WORLD frame (diagnostics / analytic vf)
+            self.ap0_leaf_ray_ok = [None] * self.num_envs                  # leaf_place="ray": did disc 0 find a PARTIAL plan at reset
             self.ap0_sphere_w = np.full((self.num_envs, 4), np.nan)         # placed sphere: centre xyz + radius, WORLD frame
         self._sync_target_marker()
 
@@ -117,8 +119,24 @@ class RenderEnv(ManagerBasedRLEnv):
         ids = [int(i) for i in (env_ids.tolist() if torch.is_tensor(env_ids) else env_ids)]
         tw = self._target_w(env_ids)
         if self._ap0 == "leaf":
+            ray = self._leaf_place == "ray"
+            Ts = self._camera_T_w_at_reset(env_ids) if ray else None
+            Kl = _plabels.default_intrinsics() if ray else None
+            HWl = (_plabels.IMAGE_HEIGHT, _plabels.IMAGE_WIDTH)
             for j, n in enumerate(ids):
                 discs = occluders.sample_leaf_discs(self._occ_rng[n], tw[j], occluders.LEAF_K_MAX)[: self._leaf_k]
+                if ray:
+                    # DISC 0 ONLY is re-placed, on the reset camera's ray, keeping its SPEC radius; discs
+                    # 1..K-1 are the spec draw untouched. Frozen in the world with the rest for the episode.
+                    p_cam = _pgeo.transform_point(_pgeo.invert_transform(Ts[j]), tw[j])
+                    plan = (plan_leaf_on_ray(self._occ_rng[n], p_cam, discs[0].radius_m, Kl, HWl,
+                                             _plabels.TAU_LO, _plabels.TAU_HI)
+                            if _plabels.in_frustum(p_cam, Kl) else None)
+                    self.ap0_leaf_ray_ok[n] = plan is not None
+                    if plan is not None:
+                        c_w = _pgeo.transform_point(Ts[j], plan[0])
+                        n_w = Ts[j][:3, :3] @ plan[1]
+                        discs = (occluders.LeafDisc(centre=c_w, normal=n_w, radius_m=discs[0].radius_m),) + tuple(discs[1:])
                 self.ap0_discs_w[n] = discs; self._leaves.place(n, discs)
         elif self._ap0 == "sphere":
             # the pilot's occluder, planned on the RESET camera's ray to the target and then FROZEN in the world
@@ -137,6 +155,36 @@ class RenderEnv(ManagerBasedRLEnv):
             sph.write_root_pose_to_sim(pose.to(sph.device), env_ids=env_ids)
 
 
+def plan_leaf_on_ray(rng, p_cam, radius_m, K, image_size, tau_lo=_plabels.TAU_LO, tau_hi=_plabels.TAU_HI, tries: int = 40):
+    """ONE disc planted on the camera->target ray, FACING the camera, in the CAMERA frame.
+
+    The draw mirrors `occluders.plan_ray_sphere_partial` -- z fraction U(0.45, 0.80) of the target's
+    depth, lateral offset U(-1.6, 1.6) r along camera x or y, up to `tries` rejections -- with two
+    differences: acceptance runs the LEAF evaluator (`occluders.leaf_visible_fraction`, the label's own
+    rule) rather than the sphere's, and the radius is the SPEC draw's, not a fresh one. Returns
+    (centre_cam, normal_cam) or None if no draw landed in [tau_lo, tau_hi].
+
+    NOT the pilot sphere. That one is re-planted on the render pose's ray in EVERY frame, which is why
+    the pilot's vf has no viewpoint derivative (STEP30 section 3). This is planted once, at reset, and
+    then frozen in the world like every other leaf -- only the STARTING configuration is chosen, so
+    d(vf)/d(camera pose) is nonzero and the viewpoint can still drive out from behind it.
+    """
+    p = np.asarray(p_cam, dtype=np.float64)
+    tgt = _psynth.Sphere(p, _plabels.TARGET_RADIUS_M)
+    z_frac = float(rng.uniform(0.45, 0.80))
+    for _ in range(int(tries)):
+        off = float(rng.uniform(-1.6, 1.6) * radius_m)
+        axis = 0 if rng.random() < 0.5 else 1
+        centre = p * z_frac
+        centre[axis] += off
+        nrm = -centre / max(float(np.linalg.norm(centre)), 1e-12)      # face the camera (at the origin)
+        disc = occluders.LeafDisc(centre=centre, normal=nrm, radius_m=float(radius_m))
+        vf = occluders.leaf_visible_fraction(tgt, (disc,), K, image_size)[0]
+        if tau_lo <= vf <= tau_hi:
+            return centre, nrm
+    return None
+
+
 def _left_base_xyz():
     import xml.etree.ElementTree as ET
     for j in ET.parse(_pfk._URDF_PATH).getroot().findall("joint"):
@@ -149,7 +197,8 @@ LEFT_BASE_XYZ = _left_base_xyz()
 AP0_SPHERE_RADIUS = 0.045          # == p3_isaac_batched.OCC_RADIUS: a spawned sphere cannot be rescaled at run time
 
 
-def add_render_scene(cfg, env_spacing: float | None = None, occluder: str | None = None, leaf_k: int = 6) -> float:
+def add_render_scene(cfg, env_spacing: float | None = None, occluder: str | None = None, leaf_k: int = 6,
+                     leaf_place: str = "spec") -> float:
     """Camera + marker + AA off + rerender on reset; returns the solved focal length.
 
     `occluder` (AP-0, opt-in; None = the frozen sim-v1 scene, byte-for-byte the same code path):
@@ -158,6 +207,12 @@ def add_render_scene(cfg, env_spacing: float | None = None, occluder: str | None
                   with the P3 generator), fixed in the world for the episode;
       "sphere" -- the pilot's sphere, planned on the reset camera's ray (`plan_ray_sphere_partial`) and
                   frozen in the world for the episode. Kinematic, no collider, physics-neutral.
+
+    `leaf_place` ("spec" = the frozen AP-0 draw, the default and the byte-identical path; "ray" =
+    disc 0 is re-placed on the RESET camera's ray by `plan_leaf_on_ray` so the target starts PARTIAL
+    by construction, discs 1..K-1 unchanged). "ray" is a DEMONSTRATION placement: the offline
+    reconstructions (`ap3_map.py`, `aggregate_ap31_cue.py`) regenerate leaves from the RNG stream
+    assuming "spec" and will NOT reproduce a "ray" cell.
     """
     if env_spacing is not None:
         cfg.scene.env_spacing = env_spacing
@@ -172,7 +227,9 @@ def add_render_scene(cfg, env_spacing: float | None = None, occluder: str | None
             init_state=RigidObjectCfg.InitialStateCfg(pos=occluders_isaac.PARK_POS))
     elif occluder is not None:
         raise ValueError(f"occluder must be None, 'leaf' or 'sphere', got {occluder!r}")
-    cfg.ap0_occluder = occluder; cfg.ap0_leaf_k = int(leaf_k)
+    if leaf_place not in ("spec", "ray"):
+        raise ValueError(f"leaf_place must be 'spec' or 'ray', got {leaf_place!r}")
+    cfg.ap0_occluder = occluder; cfg.ap0_leaf_k = int(leaf_k); cfg.ap0_leaf_place = str(leaf_place)
     cfg.commands.right_ee_pose.debug_vis = False
     cfg.scene.target_marker = TARGET_MARKER_CFG
     focal = _focal_length_for_half_fov(CAMERA_HALF_FOV_DEG, CAMERA_HORIZONTAL_APERTURE)

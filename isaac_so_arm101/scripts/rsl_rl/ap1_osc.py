@@ -81,6 +81,12 @@ parser.add_argument("--lam", type=float, default=0.02)
 parser.add_argument("--wmax", type=float, default=1.5, help="pointing angular rate cap, rad/s")
 parser.add_argument("--klim", type=float, default=4.0, help="CBF class-K gain, 1/s")
 parser.add_argument("--leaf-k", type=int, default=3, help="AP-1c: K = 3 is the working difficulty (K = 6 was STEP46/47)")
+parser.add_argument("--leaf-place", choices=["spec", "ray"], default="spec",
+                    help="where the leaves go. spec = the frozen AP-0 draw (default, the byte-identical path). "
+                         "ray = disc 0 is planted on the RESET camera's ray by v5s_student_adapter.plan_leaf_on_ray "
+                         "so the target starts PARTIAL by construction (discs 1..K-1 unchanged), then frozen in the "
+                         "world like every other leaf -- it is a DEMONSTRATION placement and the offline "
+                         "reconstructions (ap3_map.py, aggregate_ap31_cue.py) will NOT reproduce such a cell.")
 parser.add_argument("--supersample", type=int, default=4)
 parser.add_argument("--right-anchor-q", type=float, nargs=6, default=None, metavar="RAD")
 parser.add_argument("--env-spacing", type=float, default=None)
@@ -530,7 +536,7 @@ def main() -> int:
         print(f"[student] spec {aspec.name}  ckpt {Path(aspec.student_ckpt).parent.name}  mask_aware {aspec.mask_aware}  "
               f"latch {aspec.latch_n} claims, {aspec.latch_mode}-frame < {aspec.latch_dr_mm} mm, "
               f"border {aspec.claim_border_px} px, fk mask {aspec.claim_fk_mask}")
-    sa.add_render_scene(cfg, env_spacing=args_cli.env_spacing, occluder="leaf", leaf_k=args_cli.leaf_k)
+    sa.add_render_scene(cfg, env_spacing=args_cli.env_spacing, occluder="leaf", leaf_k=args_cli.leaf_k, leaf_place=args_cli.leaf_place)
     env_w = sa.RenderEnv(cfg=cfg)
     agent_cfg = DualPiperV5SPPORunnerCfg()
     wrapped = RslRlVecEnvWrapper(env_w, clip_actions=agent_cfg.clip_actions)
@@ -653,7 +659,7 @@ def main() -> int:
         AP2LOG = {k: [] for k in ("p_cam", "claim_run", "latched", "v_cmd", "v_exec", "dirs", "amp", "dop", "exited",
                                   "rdot_cmd", "rdot_exec", "r_star")}
         print(f"[ap2] driver {args_cli.driver}  drive {ctrl_start}->{drive_end}, hold ->{total}; exit vf >= {args_cli.exit_vf}; "
-              f"detector = {args_cli.exit_claims} consecutive claims; K = {args_cli.leaf_k}")
+              f"detector = {args_cli.exit_claims} consecutive claims; K = {args_cli.leaf_k} ({args_cli.leaf_place})")
 
         def oracle_probe(op, Rm, p_cam, rt, up, vf_cur, radii=None):
             """The label's own vf (x{SS} raster, same evaluator, same discs) at 16 directions x {2, 5} cm on the
@@ -1139,7 +1145,7 @@ def main() -> int:
             "success_true_within_horizon": float(succ_true.sum() / max(part.sum(), 1)), "n_success_true": int(succ_true.sum()),
             "stop_at_true_clear_frac": float((vf_at_stop[succ] >= args_cli.exit_vf).mean()) if succ.any() else float("nan"),
             "vf_at_stop_med": g(vf_at_stop[succ]), "vf_at_stop_p10": (float(np.percentile(vf_at_stop[succ], 10)) if succ.any() else float("nan")),
-            "horizon": S, "post_steps": args_cli.ap2_post, "leaf_k": args_cli.leaf_k, "wall_aware": bool(args_cli.wall_aware),
+            "horizon": S, "post_steps": args_cli.ap2_post, "leaf_k": args_cli.leaf_k, "leaf_place": args_cli.leaf_place, "wall_aware": bool(args_cli.wall_aware),
             "n_partial_start": int(part.sum()), "n_hidden_start": int(hid.sum()), "n_clear_start": int(clr.sum()),
             "success_within_drive": float(succ.sum() / max(part.sum(), 1)), "n_success": int(succ.sum()),
             "success_within_full_drive": float(succ_full.sum() / max(part.sum(), 1)), "n_success_full": int(succ_full.sum()),
