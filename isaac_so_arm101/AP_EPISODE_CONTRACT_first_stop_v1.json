@@ -1,0 +1,36 @@
+{
+  "contract_id": "first_stop_v1",
+  "date": "2026-09-10",
+  "status": "adopted_for_this_offline_rescoring_and_prospective_episode_build",
+  "legacy_contract_id": "legacy_reentry",
+  "budget_transitions": 300,
+  "report_horizons": [150, 300],
+  "true_clear_threshold": 0.9,
+  "primary_endpoint": "correct_stop_at_300",
+  "clock": "elapsed_control_transitions",
+  "stop_at_budget_is_eligible": true,
+  "stop_precedes_timeout": true,
+  "include_start_truth": true,
+  "include_terminal_truth": true,
+  "allow_reentry": false,
+  "truth_mapping": "s_0=start_state.vf; s_k=ap2.vf[k-1] for k>=1",
+  "decision_mapping": "stop_state_at_s_k=ap2.exited[k], before env.step",
+  "missing_event_json": null,
+  "missing_event_csv": "",
+  "classification": {"A": "CORRECT_STOP", "B": "FALSE_STOP", "C": "TIMEOUT"},
+  "stop_evidence": "first true in chronological exited trace, not final exit_step",
+  "frozen_stop": {
+    "stop_rule": "vf_hat", "stop_gate": "claim", "stop_vf_hat": 0.9,
+    "stop_vf_hat_max": 1.036, "stop_hold": 10
+  },
+  "population": {
+    "relative_root": "p3_results/stage0b/k1_mixed",
+    "drivers": ["circle", "memory", "oracle"],
+    "scene_seeds": [12345, 12346, 12347],
+    "envs_per_cell": 128,
+    "pairing_key": ["scene_seed", "env_id"],
+    "stratum_quotas_per_cell": [19, 19, 90]
+  },
+  "ni_margin": {"candidate_percentage_points": 5, "status": "unpinned"},
+  "interpretation": "offline rescoring of existing trajectories; not an unseen confirmatory experiment or a live-wrapper validation"
+}

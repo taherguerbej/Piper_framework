@@ -1,0 +1,2763 @@
+{
+  "created_at_utc": "2026-09-09T22:52:57.223462+00:00",
+  "source_head": "d016a3bfdcedfb35cf584066b9699b5b41f14f33",
+  "worktree_tracked_changes": [
+    " M scripts/rsl_rl/v5s_phase1b.py",
+    " M scripts/vision/p4_phase_c.py"
+  ],
+  "source_provenance_limit": "Current source review plus saved metadata/logs; historical cells have no full source/checkpoint-byte attestation",
+  "scorer_version": "1.0.0",
+  "python_version": "3.10.12",
+  "numpy_version": "1.26.4",
+  "contract_id": "first_stop_v1",
+  "contract_sha256": "7bb92613a15b73555a8260faaf3498d20c249a73ecf306220469d61b3a8caa2d",
+  "invocation": [
+    "scripts/rsl_rl/rescore_ap_first_stop_v1.py",
+    "--project-root",
+    "/mnt/data/isaac_so_arm101",
+    "--out",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0c/first_stop_v1"
+  ],
+  "inputs_and_sources_sha256": {
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12345/ap2.npz": "6411365b384ccfdba42d74f08ee41d78ad5669714ed70e58d552abea76dc14bf",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12345/start_state.npz": "7b9fde8fb3833687c1ca662fde25048df6ec210e46dc56eaf4f873e7b18f01ae",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12345/adapter.npz": "dcbe4705045dfc9b4521656ead49d48b00a4fcb1ac0a527cbaecd71437782ed3",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12345/per_env.npz": "7354e4fdef904a686372f7688d30137e8dbf14dc2977ad56d6f2f66697f92f1e",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12345/ap1_osc.json": "56aa221bc12cf3a317873bcf27bd6b8e2506c6b825b7495605d8c56e59bf8147",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12345/log.txt": "d2deae61a19d92e25c368b54a3e8885c18b62aec92d3328c232af807221a84c2",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12346/ap2.npz": "56104435bc8ab746ddeb4230ee1d5bfcb73c17e50363a89a2a88d5a3083f4ed6",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12346/start_state.npz": "4b73cf4fb716d445bd9c9f791f35f740f6bececeb2ee5f6bfe6313eaf8d93e09",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12346/adapter.npz": "c400e4d1c08e2cb0747ed765ed46fc9ee02ff6b17d9d9a944c4ddc0f50216c72",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12346/per_env.npz": "b635aa7216f68e92ff267c0cefd563fa8bca92a4b736674e8d1414bf90b53c57",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12346/ap1_osc.json": "3720dc2ba7dfc1abe6a46169241becf3ab4252d9cdcc76d94871b1fe08a34f00",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12346/log.txt": "a99d78adc9697b5983d13e44f2327083fc1c6f4e6fd8fbfa598e97929d3144d2",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12347/ap2.npz": "aedd5831450e76f0ace34e0ad52d4de738d7ef204557b9d17b6db7a69eb7688d",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12347/start_state.npz": "d1f127f066d55c0cc61ebc4cc1af7cc8bbce1b098b3a2714e25c4d5465d0d489",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12347/adapter.npz": "b01caa34e7581d7be8b0acc854124375cd0ee5a48f0272e8152b405ad97b9217",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12347/per_env.npz": "8c0c4cc95c4fa66df0a7bea3d887d6835a380443c5c2f806d29ed8f8f8f9241d",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12347/ap1_osc.json": "d32cdbd6de844c97da81d449113dd7464479a2571aabd12681bda974699a18e5",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12347/log.txt": "c1d572aead8fd3d05e35724a572c8739ebd6e5ba7e64210847597968e3b881fd",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12345/ap2.npz": "ae05aea010de1eb048dd718b1dd75d10f504b9848ea9cb1aab336a9b2089320f",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12345/start_state.npz": "7b9fde8fb3833687c1ca662fde25048df6ec210e46dc56eaf4f873e7b18f01ae",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12345/adapter.npz": "78b5db7af2a19b92a17e5131e0eb7f2d8db1fbe1d6ac12157222dc33b21e4ff2",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12345/per_env.npz": "529265ede98d2f5fdd8b053d768bf99700248d203999131ca09662209fff5ca5",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12345/ap1_osc.json": "4fa5f5e1849f376779dca20bd9f511f7922ef2dc992a8f44aa3d908a6b8968b8",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12345/log.txt": "0df032715b4d8a155acd596426133de2bbb8bb09ce73315fed0f96ee2c501e82",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12346/ap2.npz": "b8e2251d6ad56d9315fcaa4b9c369f0439a1af41f0e2e15f82a30876e30d0941",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12346/start_state.npz": "4b73cf4fb716d445bd9c9f791f35f740f6bececeb2ee5f6bfe6313eaf8d93e09",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12346/adapter.npz": "dde9ebcb8633bf280f3e02455bbe6407a8958986fe070030542703c39d246ceb",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12346/per_env.npz": "0eab926e4825e5194e872ef34618912eae924665708e52bae3738830f86dc60b",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12346/ap1_osc.json": "cc6155b0e7fd64266bb0199f24a3cee92755639a47159c8d52138c0b58e1df0f",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12346/log.txt": "fbcb6ba24fa52b4f996f6ad6dce78d938952439baf181adb69fff1c845add075",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12347/ap2.npz": "59056c6c0b30459884391167d73b5843af96ee6619ecce1a7bae2d9255d36abf",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12347/start_state.npz": "d1f127f066d55c0cc61ebc4cc1af7cc8bbce1b098b3a2714e25c4d5465d0d489",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12347/adapter.npz": "d9cc60fe72c4c46b0e27d6830f456a0f35f2df01e4182fd74e415df686951287",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12347/per_env.npz": "c3bbd87f0cc76d9fa497eee9d2dc8e465fc5a009ac2d17c891b16c2a80e960f5",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12347/ap1_osc.json": "90d5fbb26e34916e3ce0404dbcc10f412ba1e7fc094ec7df9e1165ceee874972",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12347/log.txt": "dfe8a05d8e4150ea4b69d2a798747cb2bd526b6dbfdeb91cc248e23f6df57cef",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12345/ap2.npz": "3c1e3400e9326db75d8e797ff1b15b4315709511fe16518167d27a4134457245",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12345/start_state.npz": "7b9fde8fb3833687c1ca662fde25048df6ec210e46dc56eaf4f873e7b18f01ae",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12345/adapter.npz": "9224fc5c6ac1dce2900d211695fb61cd9231f42e4c8eaf822c6b243b4053f7e4",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12345/per_env.npz": "af72461b330060e531e0c99560da3a2358f7e7ed70b3f9e2bc863634ed0bd9d2",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12345/ap1_osc.json": "033fcca53bc78177a7979a148b216bb0ce682a88594bb196ba98fb9ffbf9d8e8",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12345/log.txt": "1c2bb262dc8dd3b2da67d44ec441b7ca6a29a9ea4fa830bf8e990d9c9c477852",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12346/ap2.npz": "98b6cd8a1db9ac5cd117c4f53c4fa20824ef4b9adcaf57190351911c16b569f1",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12346/start_state.npz": "4b73cf4fb716d445bd9c9f791f35f740f6bececeb2ee5f6bfe6313eaf8d93e09",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12346/adapter.npz": "93dc9228a7858125549bbe4001b6f0433375436ec9bc47dc679322997aedcd77",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12346/per_env.npz": "0c875d1c2a5025141ddfe3cbf05f02efe1a6c3e667c1130f1f2088b60a1ce595",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12346/ap1_osc.json": "c289ccafa21fba6cc877d28e24158566c9946c413805ac400d7142d716a2a0a5",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12346/log.txt": "37187cf647409cb6364d9ff57f9881068e62180619e0113eab00feeb5b57d77d",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12347/ap2.npz": "32228062019265209e3ec8188f5fbf3e9babd261050e95fd60efe30857c26ae1",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12347/start_state.npz": "d1f127f066d55c0cc61ebc4cc1af7cc8bbce1b098b3a2714e25c4d5465d0d489",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12347/adapter.npz": "93843181f2adb9ed28ebd01c88bd720b1f2dca8d63e9a4647b4365d3914a755d",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12347/per_env.npz": "0c773255d45513f2ed7bc107d0231ee25e51e657d0d574bf54626d96161ee7cd",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12347/ap1_osc.json": "1f91fd45aa5b3eff678dd793017aa13a79b4c23de648dc151d0cd0a6e8590e15",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12347/log.txt": "db0b4e778a9cbf8702ae5bfc950a6af81597266165c39871891743421eab1e8f",
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/ap1_osc.py": "93b8d7b8dead7e738f2248b049fa1df8d488951fe6f64a6c36f4760702ef0b26",
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/v5s_student_adapter.py": "2e73388a3849a01407a6a63d2657336bd15d24df867d569fbcb9d4bc27b866a2",
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/aggregate_stage0_k1.py": "e45137c5a0e76a4c48430283dbcffa2feb1d43d41074e3212e08604c3a7d8049",
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/run_stage0b_mixed.sh": "07d528c7751cc70275d69bfb9e5f97dd5a4f0dd4da31ec2fdabce0ea9c794850",
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/stage0b_paired_drivers.py": "e70fec93425e4f24e087b1926b9c6c1f1400449ee6ac37bb3aeb6c11ed9ffc8e",
+    "/mnt/data/isaac_so_arm101/AP_EPISODE_CONTRACT_first_stop_v1.json": "7bb92613a15b73555a8260faaf3498d20c249a73ecf306220469d61b3a8caa2d",
+    "/mnt/data/isaac_so_arm101/AP_EPISODE_CONTRACT_first_stop_v1.md": "d20e40890d02bb65f964cbaeb6df207493ea033ef8b7b5c26933e3dc64a32e42",
+    "/mnt/data/isaac_so_arm101/AP_EPISODE_CONTRACT_first_stop_v1.freeze.json": "8a26792297cf6f8054ec7398765a503bc3696edd689161803ab1d7dd260011fa",
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/rescore_ap_first_stop_v1.py": "d068a32933e124a3ea0463d206f0aa9edb4ff1131c8a49c0064c04d698de68e0",
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/ap_episode_first_stop_v1.py": "204e60e074294bab5bd46916b51c56e4b63bce3fdcfd6ffe8e659e0962297d8d",
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/test_ap_episode_first_stop_v1.py": "42a474e4c1791250c88d72f49cb5e42adf2ce5fee84e5b66e8978c50fd72eaf9"
+  },
+  "cells": {
+    "circle_seed12345": {
+      "rows": 360,
+      "envs": 128,
+      "dt_seconds": 0.03333333333333333,
+      "achieved_stratum_counts": [
+        19,
+        19,
+        90
+      ],
+      "first_stop_predicate_windows_checked": 56,
+      "first_stop_windows_involving_unarchived_start": 0,
+      "configuration": {
+        "mode": "ap2",
+        "amplitude": 0.3,
+        "j6": "free",
+        "leaf_k": 1,
+        "leaf_place": "ray",
+        "ray_band": "train",
+        "reset_mode": "direct",
+        "gains": {
+          "kp": 1.0,
+          "kr": 2.0,
+          "rho": 0.3,
+          "lam": 0.02,
+          "klim": 4.0,
+          "wmax": 0.12,
+          "omega": 0.3
+        },
+        "limits_lo": [
+          -2.3561999797821045,
+          0.15700006484985352,
+          -2.8186497688293457,
+          -1.5704998970031738,
+          -1.097999930381775,
+          -1.8849596977233887
+        ],
+        "limits_hi": [
+          2.3561999797821045,
+          2.982999801635742,
+          -0.14835000038146973,
+          1.5704998970031738,
+          1.097999930381775,
+          1.8849596977233887
+        ],
+        "dt": 0.03333333333333333,
+        "range_barrier_frac": 0.05,
+        "barrier_alpha": 4.0,
+        "stop_and_hold": {
+          "stop_rule": "vf_hat",
+          "stop_gate": "claim",
+          "stop_vf_hat": 0.9,
+          "stop_vf_hat_max": 1.036,
+          "stop_hold": 10,
+          "exit_vf": 0.9,
+          "drive_steps": 300,
+          "horizon": 150,
+          "post_steps": 60,
+          "reenter_vf_hat": 0.8,
+          "reenter_hold": 10,
+          "post_stop_hold": "joint",
+          "wall_aware": true
+        },
+        "student_log": "[student] spec student-gate-base-rd1d-diag  ckpt phasec_seed20260901  mask_aware True  latch 10 claims, base-frame < 10.0 mm, border 20.0 px, fk mask True",
+        "right_command": [
+          -0.7253000140190125,
+          2.3935000896453857,
+          -2.470400094985962,
+          1.0927000045776367,
+          0.7608000040054321,
+          -0.2076999992132187
+        ],
+        "right_anchor": [
+          -0.7249,
+          2.494,
+          -2.3962,
+          1.0888,
+          0.7642,
+          -0.2077
+        ],
+        "start_validity": {
+          "band": [
+            0.2,
+            0.9
+          ],
+          "clearance_bar_m": 0.08,
+          "range_band_m": [
+            0.15,
+            0.8
+          ],
+          "exec_bar": 0.5,
+          "max_tries": 20
+        }
+      },
+      "student_provenance_limit": "logged spec/checkpoint label; checkpoint bytes not archived with cell",
+      "shape_dtype": {
+        "p_cam": {
+          "shape": [
+            360,
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "claim_run": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "int64"
+        },
+        "latched": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "v_cmd": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "v_exec": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "dirs": {
+          "shape": [
+            360,
+            128,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "amp": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "dop": {
+          "shape": [
+            360,
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "exited": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "rdot_cmd": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "rdot_exec": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "r_star": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "start_vf": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "vf": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float32"
+        },
+        "path_to_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "ratio_env": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "true_exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "stop_rule": {
+          "shape": [],
+          "dtype": "<U6"
+        },
+        "false_exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "vf_at_false_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "latch_delay": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "live": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "band_ok": {
+          "shape": [
+            128
+          ],
+          "dtype": "bool"
+        },
+        "n_turn": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "ctrl_start": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "dt": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "point_err_at_false_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "wouldbe_latch_err": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "target_root": {
+          "shape": [
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "horizon": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "drive_steps": {
+          "shape": [],
+          "dtype": "int64"
+        }
+      }
+    },
+    "circle_seed12346": {
+      "rows": 360,
+      "envs": 128,
+      "dt_seconds": 0.03333333333333333,
+      "achieved_stratum_counts": [
+        19,
+        19,
+        90
+      ],
+      "first_stop_predicate_windows_checked": 70,
+      "first_stop_windows_involving_unarchived_start": 1,
+      "configuration": {
+        "mode": "ap2",
+        "amplitude": 0.3,
+        "j6": "free",
+        "leaf_k": 1,
+        "leaf_place": "ray",
+        "ray_band": "train",
+        "reset_mode": "direct",
+        "gains": {
+          "kp": 1.0,
+          "kr": 2.0,
+          "rho": 0.3,
+          "lam": 0.02,
+          "klim": 4.0,
+          "wmax": 0.12,
+          "omega": 0.3
+        },
+        "limits_lo": [
+          -2.3561999797821045,
+          0.15700006484985352,
+          -2.8186497688293457,
+          -1.5704998970031738,
+          -1.097999930381775,
+          -1.8849596977233887
+        ],
+        "limits_hi": [
+          2.3561999797821045,
+          2.982999801635742,
+          -0.14835000038146973,
+          1.5704998970031738,
+          1.097999930381775,
+          1.8849596977233887
+        ],
+        "dt": 0.03333333333333333,
+        "range_barrier_frac": 0.05,
+        "barrier_alpha": 4.0,
+        "stop_and_hold": {
+          "stop_rule": "vf_hat",
+          "stop_gate": "claim",
+          "stop_vf_hat": 0.9,
+          "stop_vf_hat_max": 1.036,
+          "stop_hold": 10,
+          "exit_vf": 0.9,
+          "drive_steps": 300,
+          "horizon": 150,
+          "post_steps": 60,
+          "reenter_vf_hat": 0.8,
+          "reenter_hold": 10,
+          "post_stop_hold": "joint",
+          "wall_aware": true
+        },
+        "student_log": "[student] spec student-gate-base-rd1d-diag  ckpt phasec_seed20260901  mask_aware True  latch 10 claims, base-frame < 10.0 mm, border 20.0 px, fk mask True",
+        "right_command": [
+          -0.7253000140190125,
+          2.3935000896453857,
+          -2.470400094985962,
+          1.0927000045776367,
+          0.7608000040054321,
+          -0.2076999992132187
+        ],
+        "right_anchor": [
+          -0.7249,
+          2.494,
+          -2.3962,
+          1.0888,
+          0.7642,
+          -0.2077
+        ],
+        "start_validity": {
+          "band": [
+            0.2,
+            0.9
+          ],
+          "clearance_bar_m": 0.08,
+          "range_band_m": [
+            0.15,
+            0.8
+          ],
+          "exec_bar": 0.5,
+          "max_tries": 20
+        }
+      },
+      "student_provenance_limit": "logged spec/checkpoint label; checkpoint bytes not archived with cell",
+      "shape_dtype": {
+        "p_cam": {
+          "shape": [
+            360,
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "claim_run": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "int64"
+        },
+        "latched": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "v_cmd": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "v_exec": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "dirs": {
+          "shape": [
+            360,
+            128,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "amp": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "dop": {
+          "shape": [
+            360,
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "exited": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "rdot_cmd": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "rdot_exec": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "r_star": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "start_vf": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "vf": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float32"
+        },
+        "path_to_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "ratio_env": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "true_exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "stop_rule": {
+          "shape": [],
+          "dtype": "<U6"
+        },
+        "false_exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "vf_at_false_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "latch_delay": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "live": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "band_ok": {
+          "shape": [
+            128
+          ],
+          "dtype": "bool"
+        },
+        "n_turn": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "ctrl_start": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "dt": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "point_err_at_false_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "wouldbe_latch_err": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "target_root": {
+          "shape": [
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "horizon": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "drive_steps": {
+          "shape": [],
+          "dtype": "int64"
+        }
+      }
+    },
+    "circle_seed12347": {
+      "rows": 360,
+      "envs": 128,
+      "dt_seconds": 0.03333333333333333,
+      "achieved_stratum_counts": [
+        19,
+        19,
+        90
+      ],
+      "first_stop_predicate_windows_checked": 70,
+      "first_stop_windows_involving_unarchived_start": 1,
+      "configuration": {
+        "mode": "ap2",
+        "amplitude": 0.3,
+        "j6": "free",
+        "leaf_k": 1,
+        "leaf_place": "ray",
+        "ray_band": "train",
+        "reset_mode": "direct",
+        "gains": {
+          "kp": 1.0,
+          "kr": 2.0,
+          "rho": 0.3,
+          "lam": 0.02,
+          "klim": 4.0,
+          "wmax": 0.12,
+          "omega": 0.3
+        },
+        "limits_lo": [
+          -2.3561999797821045,
+          0.15700006484985352,
+          -2.8186497688293457,
+          -1.5704998970031738,
+          -1.097999930381775,
+          -1.8849596977233887
+        ],
+        "limits_hi": [
+          2.3561999797821045,
+          2.982999801635742,
+          -0.14835000038146973,
+          1.5704998970031738,
+          1.097999930381775,
+          1.8849596977233887
+        ],
+        "dt": 0.03333333333333333,
+        "range_barrier_frac": 0.05,
+        "barrier_alpha": 4.0,
+        "stop_and_hold": {
+          "stop_rule": "vf_hat",
+          "stop_gate": "claim",
+          "stop_vf_hat": 0.9,
+          "stop_vf_hat_max": 1.036,
+          "stop_hold": 10,
+          "exit_vf": 0.9,
+          "drive_steps": 300,
+          "horizon": 150,
+          "post_steps": 60,
+          "reenter_vf_hat": 0.8,
+          "reenter_hold": 10,
+          "post_stop_hold": "joint",
+          "wall_aware": true
+        },
+        "student_log": "[student] spec student-gate-base-rd1d-diag  ckpt phasec_seed20260901  mask_aware True  latch 10 claims, base-frame < 10.0 mm, border 20.0 px, fk mask True",
+        "right_command": [
+          -0.7253000140190125,
+          2.3935000896453857,
+          -2.470400094985962,
+          1.0927000045776367,
+          0.7608000040054321,
+          -0.2076999992132187
+        ],
+        "right_anchor": [
+          -0.7249,
+          2.494,
+          -2.3962,
+          1.0888,
+          0.7642,
+          -0.2077
+        ],
+        "start_validity": {
+          "band": [
+            0.2,
+            0.9
+          ],
+          "clearance_bar_m": 0.08,
+          "range_band_m": [
+            0.15,
+            0.8
+          ],
+          "exec_bar": 0.5,
+          "max_tries": 20
+        }
+      },
+      "student_provenance_limit": "logged spec/checkpoint label; checkpoint bytes not archived with cell",
+      "shape_dtype": {
+        "p_cam": {
+          "shape": [
+            360,
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "claim_run": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "int64"
+        },
+        "latched": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "v_cmd": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "v_exec": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "dirs": {
+          "shape": [
+            360,
+            128,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "amp": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "dop": {
+          "shape": [
+            360,
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "exited": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "rdot_cmd": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "rdot_exec": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "r_star": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "start_vf": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "vf": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float32"
+        },
+        "path_to_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "ratio_env": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "true_exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "stop_rule": {
+          "shape": [],
+          "dtype": "<U6"
+        },
+        "false_exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "vf_at_false_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "latch_delay": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "live": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "band_ok": {
+          "shape": [
+            128
+          ],
+          "dtype": "bool"
+        },
+        "n_turn": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "ctrl_start": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "dt": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "point_err_at_false_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "wouldbe_latch_err": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "target_root": {
+          "shape": [
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "horizon": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "drive_steps": {
+          "shape": [],
+          "dtype": "int64"
+        }
+      }
+    },
+    "memory_seed12345": {
+      "rows": 360,
+      "envs": 128,
+      "dt_seconds": 0.03333333333333333,
+      "achieved_stratum_counts": [
+        19,
+        19,
+        90
+      ],
+      "first_stop_predicate_windows_checked": 80,
+      "first_stop_windows_involving_unarchived_start": 0,
+      "configuration": {
+        "mode": "ap2",
+        "amplitude": 0.3,
+        "j6": "free",
+        "leaf_k": 1,
+        "leaf_place": "ray",
+        "ray_band": "train",
+        "reset_mode": "direct",
+        "gains": {
+          "kp": 1.0,
+          "kr": 2.0,
+          "rho": 0.3,
+          "lam": 0.02,
+          "klim": 4.0,
+          "wmax": 0.12,
+          "omega": 0.3
+        },
+        "limits_lo": [
+          -2.3561999797821045,
+          0.15700006484985352,
+          -2.8186497688293457,
+          -1.5704998970031738,
+          -1.097999930381775,
+          -1.8849596977233887
+        ],
+        "limits_hi": [
+          2.3561999797821045,
+          2.982999801635742,
+          -0.14835000038146973,
+          1.5704998970031738,
+          1.097999930381775,
+          1.8849596977233887
+        ],
+        "dt": 0.03333333333333333,
+        "range_barrier_frac": 0.05,
+        "barrier_alpha": 4.0,
+        "stop_and_hold": {
+          "stop_rule": "vf_hat",
+          "stop_gate": "claim",
+          "stop_vf_hat": 0.9,
+          "stop_vf_hat_max": 1.036,
+          "stop_hold": 10,
+          "exit_vf": 0.9,
+          "drive_steps": 300,
+          "horizon": 150,
+          "post_steps": 60,
+          "reenter_vf_hat": 0.8,
+          "reenter_hold": 10,
+          "post_stop_hold": "joint",
+          "wall_aware": true
+        },
+        "student_log": "[student] spec student-gate-base-rd1d-diag  ckpt phasec_seed20260901  mask_aware True  latch 10 claims, base-frame < 10.0 mm, border 20.0 px, fk mask True",
+        "right_command": [
+          -0.7253000140190125,
+          2.3935000896453857,
+          -2.470400094985962,
+          1.0927000045776367,
+          0.7608000040054321,
+          -0.2076999992132187
+        ],
+        "right_anchor": [
+          -0.7249,
+          2.494,
+          -2.3962,
+          1.0888,
+          0.7642,
+          -0.2077
+        ],
+        "start_validity": {
+          "band": [
+            0.2,
+            0.9
+          ],
+          "clearance_bar_m": 0.08,
+          "range_band_m": [
+            0.15,
+            0.8
+          ],
+          "exec_bar": 0.5,
+          "max_tries": 20
+        }
+      },
+      "student_provenance_limit": "logged spec/checkpoint label; checkpoint bytes not archived with cell",
+      "shape_dtype": {
+        "p_cam": {
+          "shape": [
+            360,
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "claim_run": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "int64"
+        },
+        "latched": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "v_cmd": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "v_exec": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "dirs": {
+          "shape": [
+            360,
+            128,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "amp": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "dop": {
+          "shape": [
+            360,
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "exited": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "rdot_cmd": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "rdot_exec": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "r_star": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "start_vf": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "vf": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float32"
+        },
+        "path_to_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "ratio_env": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "true_exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "stop_rule": {
+          "shape": [],
+          "dtype": "<U6"
+        },
+        "false_exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "vf_at_false_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "latch_delay": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "live": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "band_ok": {
+          "shape": [
+            128
+          ],
+          "dtype": "bool"
+        },
+        "n_turn": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "ctrl_start": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "dt": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "point_err_at_false_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "wouldbe_latch_err": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "target_root": {
+          "shape": [
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "horizon": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "drive_steps": {
+          "shape": [],
+          "dtype": "int64"
+        }
+      }
+    },
+    "memory_seed12346": {
+      "rows": 360,
+      "envs": 128,
+      "dt_seconds": 0.03333333333333333,
+      "achieved_stratum_counts": [
+        19,
+        19,
+        90
+      ],
+      "first_stop_predicate_windows_checked": 85,
+      "first_stop_windows_involving_unarchived_start": 1,
+      "configuration": {
+        "mode": "ap2",
+        "amplitude": 0.3,
+        "j6": "free",
+        "leaf_k": 1,
+        "leaf_place": "ray",
+        "ray_band": "train",
+        "reset_mode": "direct",
+        "gains": {
+          "kp": 1.0,
+          "kr": 2.0,
+          "rho": 0.3,
+          "lam": 0.02,
+          "klim": 4.0,
+          "wmax": 0.12,
+          "omega": 0.3
+        },
+        "limits_lo": [
+          -2.3561999797821045,
+          0.15700006484985352,
+          -2.8186497688293457,
+          -1.5704998970031738,
+          -1.097999930381775,
+          -1.8849596977233887
+        ],
+        "limits_hi": [
+          2.3561999797821045,
+          2.982999801635742,
+          -0.14835000038146973,
+          1.5704998970031738,
+          1.097999930381775,
+          1.8849596977233887
+        ],
+        "dt": 0.03333333333333333,
+        "range_barrier_frac": 0.05,
+        "barrier_alpha": 4.0,
+        "stop_and_hold": {
+          "stop_rule": "vf_hat",
+          "stop_gate": "claim",
+          "stop_vf_hat": 0.9,
+          "stop_vf_hat_max": 1.036,
+          "stop_hold": 10,
+          "exit_vf": 0.9,
+          "drive_steps": 300,
+          "horizon": 150,
+          "post_steps": 60,
+          "reenter_vf_hat": 0.8,
+          "reenter_hold": 10,
+          "post_stop_hold": "joint",
+          "wall_aware": true
+        },
+        "student_log": "[student] spec student-gate-base-rd1d-diag  ckpt phasec_seed20260901  mask_aware True  latch 10 claims, base-frame < 10.0 mm, border 20.0 px, fk mask True",
+        "right_command": [
+          -0.7253000140190125,
+          2.3935000896453857,
+          -2.470400094985962,
+          1.0927000045776367,
+          0.7608000040054321,
+          -0.2076999992132187
+        ],
+        "right_anchor": [
+          -0.7249,
+          2.494,
+          -2.3962,
+          1.0888,
+          0.7642,
+          -0.2077
+        ],
+        "start_validity": {
+          "band": [
+            0.2,
+            0.9
+          ],
+          "clearance_bar_m": 0.08,
+          "range_band_m": [
+            0.15,
+            0.8
+          ],
+          "exec_bar": 0.5,
+          "max_tries": 20
+        }
+      },
+      "student_provenance_limit": "logged spec/checkpoint label; checkpoint bytes not archived with cell",
+      "shape_dtype": {
+        "p_cam": {
+          "shape": [
+            360,
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "claim_run": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "int64"
+        },
+        "latched": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "v_cmd": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "v_exec": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "dirs": {
+          "shape": [
+            360,
+            128,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "amp": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "dop": {
+          "shape": [
+            360,
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "exited": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "rdot_cmd": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "rdot_exec": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "r_star": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "start_vf": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "vf": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float32"
+        },
+        "path_to_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "ratio_env": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "true_exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "stop_rule": {
+          "shape": [],
+          "dtype": "<U6"
+        },
+        "false_exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "vf_at_false_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "latch_delay": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "live": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "band_ok": {
+          "shape": [
+            128
+          ],
+          "dtype": "bool"
+        },
+        "n_turn": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "ctrl_start": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "dt": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "point_err_at_false_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "wouldbe_latch_err": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "target_root": {
+          "shape": [
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "horizon": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "drive_steps": {
+          "shape": [],
+          "dtype": "int64"
+        }
+      }
+    },
+    "memory_seed12347": {
+      "rows": 360,
+      "envs": 128,
+      "dt_seconds": 0.03333333333333333,
+      "achieved_stratum_counts": [
+        19,
+        19,
+        90
+      ],
+      "first_stop_predicate_windows_checked": 83,
+      "first_stop_windows_involving_unarchived_start": 1,
+      "configuration": {
+        "mode": "ap2",
+        "amplitude": 0.3,
+        "j6": "free",
+        "leaf_k": 1,
+        "leaf_place": "ray",
+        "ray_band": "train",
+        "reset_mode": "direct",
+        "gains": {
+          "kp": 1.0,
+          "kr": 2.0,
+          "rho": 0.3,
+          "lam": 0.02,
+          "klim": 4.0,
+          "wmax": 0.12,
+          "omega": 0.3
+        },
+        "limits_lo": [
+          -2.3561999797821045,
+          0.15700006484985352,
+          -2.8186497688293457,
+          -1.5704998970031738,
+          -1.097999930381775,
+          -1.8849596977233887
+        ],
+        "limits_hi": [
+          2.3561999797821045,
+          2.982999801635742,
+          -0.14835000038146973,
+          1.5704998970031738,
+          1.097999930381775,
+          1.8849596977233887
+        ],
+        "dt": 0.03333333333333333,
+        "range_barrier_frac": 0.05,
+        "barrier_alpha": 4.0,
+        "stop_and_hold": {
+          "stop_rule": "vf_hat",
+          "stop_gate": "claim",
+          "stop_vf_hat": 0.9,
+          "stop_vf_hat_max": 1.036,
+          "stop_hold": 10,
+          "exit_vf": 0.9,
+          "drive_steps": 300,
+          "horizon": 150,
+          "post_steps": 60,
+          "reenter_vf_hat": 0.8,
+          "reenter_hold": 10,
+          "post_stop_hold": "joint",
+          "wall_aware": true
+        },
+        "student_log": "[student] spec student-gate-base-rd1d-diag  ckpt phasec_seed20260901  mask_aware True  latch 10 claims, base-frame < 10.0 mm, border 20.0 px, fk mask True",
+        "right_command": [
+          -0.7253000140190125,
+          2.3935000896453857,
+          -2.470400094985962,
+          1.0927000045776367,
+          0.7608000040054321,
+          -0.2076999992132187
+        ],
+        "right_anchor": [
+          -0.7249,
+          2.494,
+          -2.3962,
+          1.0888,
+          0.7642,
+          -0.2077
+        ],
+        "start_validity": {
+          "band": [
+            0.2,
+            0.9
+          ],
+          "clearance_bar_m": 0.08,
+          "range_band_m": [
+            0.15,
+            0.8
+          ],
+          "exec_bar": 0.5,
+          "max_tries": 20
+        }
+      },
+      "student_provenance_limit": "logged spec/checkpoint label; checkpoint bytes not archived with cell",
+      "shape_dtype": {
+        "p_cam": {
+          "shape": [
+            360,
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "claim_run": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "int64"
+        },
+        "latched": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "v_cmd": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "v_exec": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "dirs": {
+          "shape": [
+            360,
+            128,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "amp": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "dop": {
+          "shape": [
+            360,
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "exited": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "rdot_cmd": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "rdot_exec": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "r_star": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "start_vf": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "vf": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float32"
+        },
+        "path_to_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "ratio_env": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "true_exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "stop_rule": {
+          "shape": [],
+          "dtype": "<U6"
+        },
+        "false_exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "vf_at_false_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "latch_delay": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "live": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "band_ok": {
+          "shape": [
+            128
+          ],
+          "dtype": "bool"
+        },
+        "n_turn": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "ctrl_start": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "dt": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "point_err_at_false_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "wouldbe_latch_err": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "target_root": {
+          "shape": [
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "horizon": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "drive_steps": {
+          "shape": [],
+          "dtype": "int64"
+        }
+      }
+    },
+    "oracle_seed12345": {
+      "rows": 360,
+      "envs": 128,
+      "dt_seconds": 0.03333333333333333,
+      "achieved_stratum_counts": [
+        19,
+        19,
+        90
+      ],
+      "first_stop_predicate_windows_checked": 81,
+      "first_stop_windows_involving_unarchived_start": 0,
+      "configuration": {
+        "mode": "ap2",
+        "amplitude": 0.3,
+        "j6": "free",
+        "leaf_k": 1,
+        "leaf_place": "ray",
+        "ray_band": "train",
+        "reset_mode": "direct",
+        "gains": {
+          "kp": 1.0,
+          "kr": 2.0,
+          "rho": 0.3,
+          "lam": 0.02,
+          "klim": 4.0,
+          "wmax": 0.12,
+          "omega": 0.3
+        },
+        "limits_lo": [
+          -2.3561999797821045,
+          0.15700006484985352,
+          -2.8186497688293457,
+          -1.5704998970031738,
+          -1.097999930381775,
+          -1.8849596977233887
+        ],
+        "limits_hi": [
+          2.3561999797821045,
+          2.982999801635742,
+          -0.14835000038146973,
+          1.5704998970031738,
+          1.097999930381775,
+          1.8849596977233887
+        ],
+        "dt": 0.03333333333333333,
+        "range_barrier_frac": 0.05,
+        "barrier_alpha": 4.0,
+        "stop_and_hold": {
+          "stop_rule": "vf_hat",
+          "stop_gate": "claim",
+          "stop_vf_hat": 0.9,
+          "stop_vf_hat_max": 1.036,
+          "stop_hold": 10,
+          "exit_vf": 0.9,
+          "drive_steps": 300,
+          "horizon": 150,
+          "post_steps": 60,
+          "reenter_vf_hat": 0.8,
+          "reenter_hold": 10,
+          "post_stop_hold": "joint",
+          "wall_aware": true
+        },
+        "student_log": "[student] spec student-gate-base-rd1d-diag  ckpt phasec_seed20260901  mask_aware True  latch 10 claims, base-frame < 10.0 mm, border 20.0 px, fk mask True",
+        "right_command": [
+          -0.7253000140190125,
+          2.3935000896453857,
+          -2.470400094985962,
+          1.0927000045776367,
+          0.7608000040054321,
+          -0.2076999992132187
+        ],
+        "right_anchor": [
+          -0.7249,
+          2.494,
+          -2.3962,
+          1.0888,
+          0.7642,
+          -0.2077
+        ],
+        "start_validity": {
+          "band": [
+            0.2,
+            0.9
+          ],
+          "clearance_bar_m": 0.08,
+          "range_band_m": [
+            0.15,
+            0.8
+          ],
+          "exec_bar": 0.5,
+          "max_tries": 20
+        }
+      },
+      "student_provenance_limit": "logged spec/checkpoint label; checkpoint bytes not archived with cell",
+      "shape_dtype": {
+        "p_cam": {
+          "shape": [
+            360,
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "claim_run": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "int64"
+        },
+        "latched": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "v_cmd": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "v_exec": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "dirs": {
+          "shape": [
+            360,
+            128,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "amp": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "dop": {
+          "shape": [
+            360,
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "exited": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "rdot_cmd": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "rdot_exec": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "r_star": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "start_vf": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "vf": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float32"
+        },
+        "path_to_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "ratio_env": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "true_exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "stop_rule": {
+          "shape": [],
+          "dtype": "<U6"
+        },
+        "false_exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "vf_at_false_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "latch_delay": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "live": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "band_ok": {
+          "shape": [
+            128
+          ],
+          "dtype": "bool"
+        },
+        "n_turn": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "ctrl_start": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "dt": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "point_err_at_false_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "wouldbe_latch_err": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "target_root": {
+          "shape": [
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "horizon": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "drive_steps": {
+          "shape": [],
+          "dtype": "int64"
+        }
+      }
+    },
+    "oracle_seed12346": {
+      "rows": 360,
+      "envs": 128,
+      "dt_seconds": 0.03333333333333333,
+      "achieved_stratum_counts": [
+        19,
+        19,
+        90
+      ],
+      "first_stop_predicate_windows_checked": 74,
+      "first_stop_windows_involving_unarchived_start": 1,
+      "configuration": {
+        "mode": "ap2",
+        "amplitude": 0.3,
+        "j6": "free",
+        "leaf_k": 1,
+        "leaf_place": "ray",
+        "ray_band": "train",
+        "reset_mode": "direct",
+        "gains": {
+          "kp": 1.0,
+          "kr": 2.0,
+          "rho": 0.3,
+          "lam": 0.02,
+          "klim": 4.0,
+          "wmax": 0.12,
+          "omega": 0.3
+        },
+        "limits_lo": [
+          -2.3561999797821045,
+          0.15700006484985352,
+          -2.8186497688293457,
+          -1.5704998970031738,
+          -1.097999930381775,
+          -1.8849596977233887
+        ],
+        "limits_hi": [
+          2.3561999797821045,
+          2.982999801635742,
+          -0.14835000038146973,
+          1.5704998970031738,
+          1.097999930381775,
+          1.8849596977233887
+        ],
+        "dt": 0.03333333333333333,
+        "range_barrier_frac": 0.05,
+        "barrier_alpha": 4.0,
+        "stop_and_hold": {
+          "stop_rule": "vf_hat",
+          "stop_gate": "claim",
+          "stop_vf_hat": 0.9,
+          "stop_vf_hat_max": 1.036,
+          "stop_hold": 10,
+          "exit_vf": 0.9,
+          "drive_steps": 300,
+          "horizon": 150,
+          "post_steps": 60,
+          "reenter_vf_hat": 0.8,
+          "reenter_hold": 10,
+          "post_stop_hold": "joint",
+          "wall_aware": true
+        },
+        "student_log": "[student] spec student-gate-base-rd1d-diag  ckpt phasec_seed20260901  mask_aware True  latch 10 claims, base-frame < 10.0 mm, border 20.0 px, fk mask True",
+        "right_command": [
+          -0.7253000140190125,
+          2.3935000896453857,
+          -2.470400094985962,
+          1.0927000045776367,
+          0.7608000040054321,
+          -0.2076999992132187
+        ],
+        "right_anchor": [
+          -0.7249,
+          2.494,
+          -2.3962,
+          1.0888,
+          0.7642,
+          -0.2077
+        ],
+        "start_validity": {
+          "band": [
+            0.2,
+            0.9
+          ],
+          "clearance_bar_m": 0.08,
+          "range_band_m": [
+            0.15,
+            0.8
+          ],
+          "exec_bar": 0.5,
+          "max_tries": 20
+        }
+      },
+      "student_provenance_limit": "logged spec/checkpoint label; checkpoint bytes not archived with cell",
+      "shape_dtype": {
+        "p_cam": {
+          "shape": [
+            360,
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "claim_run": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "int64"
+        },
+        "latched": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "v_cmd": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "v_exec": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "dirs": {
+          "shape": [
+            360,
+            128,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "amp": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "dop": {
+          "shape": [
+            360,
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "exited": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "rdot_cmd": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "rdot_exec": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "r_star": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "start_vf": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "vf": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float32"
+        },
+        "path_to_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "ratio_env": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "true_exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "stop_rule": {
+          "shape": [],
+          "dtype": "<U6"
+        },
+        "false_exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "vf_at_false_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "latch_delay": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "live": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "band_ok": {
+          "shape": [
+            128
+          ],
+          "dtype": "bool"
+        },
+        "n_turn": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "ctrl_start": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "dt": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "point_err_at_false_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "wouldbe_latch_err": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "target_root": {
+          "shape": [
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "horizon": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "drive_steps": {
+          "shape": [],
+          "dtype": "int64"
+        }
+      }
+    },
+    "oracle_seed12347": {
+      "rows": 360,
+      "envs": 128,
+      "dt_seconds": 0.03333333333333333,
+      "achieved_stratum_counts": [
+        19,
+        19,
+        90
+      ],
+      "first_stop_predicate_windows_checked": 74,
+      "first_stop_windows_involving_unarchived_start": 1,
+      "configuration": {
+        "mode": "ap2",
+        "amplitude": 0.3,
+        "j6": "free",
+        "leaf_k": 1,
+        "leaf_place": "ray",
+        "ray_band": "train",
+        "reset_mode": "direct",
+        "gains": {
+          "kp": 1.0,
+          "kr": 2.0,
+          "rho": 0.3,
+          "lam": 0.02,
+          "klim": 4.0,
+          "wmax": 0.12,
+          "omega": 0.3
+        },
+        "limits_lo": [
+          -2.3561999797821045,
+          0.15700006484985352,
+          -2.8186497688293457,
+          -1.5704998970031738,
+          -1.097999930381775,
+          -1.8849596977233887
+        ],
+        "limits_hi": [
+          2.3561999797821045,
+          2.982999801635742,
+          -0.14835000038146973,
+          1.5704998970031738,
+          1.097999930381775,
+          1.8849596977233887
+        ],
+        "dt": 0.03333333333333333,
+        "range_barrier_frac": 0.05,
+        "barrier_alpha": 4.0,
+        "stop_and_hold": {
+          "stop_rule": "vf_hat",
+          "stop_gate": "claim",
+          "stop_vf_hat": 0.9,
+          "stop_vf_hat_max": 1.036,
+          "stop_hold": 10,
+          "exit_vf": 0.9,
+          "drive_steps": 300,
+          "horizon": 150,
+          "post_steps": 60,
+          "reenter_vf_hat": 0.8,
+          "reenter_hold": 10,
+          "post_stop_hold": "joint",
+          "wall_aware": true
+        },
+        "student_log": "[student] spec student-gate-base-rd1d-diag  ckpt phasec_seed20260901  mask_aware True  latch 10 claims, base-frame < 10.0 mm, border 20.0 px, fk mask True",
+        "right_command": [
+          -0.7253000140190125,
+          2.3935000896453857,
+          -2.470400094985962,
+          1.0927000045776367,
+          0.7608000040054321,
+          -0.2076999992132187
+        ],
+        "right_anchor": [
+          -0.7249,
+          2.494,
+          -2.3962,
+          1.0888,
+          0.7642,
+          -0.2077
+        ],
+        "start_validity": {
+          "band": [
+            0.2,
+            0.9
+          ],
+          "clearance_bar_m": 0.08,
+          "range_band_m": [
+            0.15,
+            0.8
+          ],
+          "exec_bar": 0.5,
+          "max_tries": 20
+        }
+      },
+      "student_provenance_limit": "logged spec/checkpoint label; checkpoint bytes not archived with cell",
+      "shape_dtype": {
+        "p_cam": {
+          "shape": [
+            360,
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "claim_run": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "int64"
+        },
+        "latched": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "v_cmd": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "v_exec": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "dirs": {
+          "shape": [
+            360,
+            128,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "amp": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "dop": {
+          "shape": [
+            360,
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "exited": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "rdot_cmd": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "rdot_exec": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "r_star": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "start_vf": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "vf": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "float32"
+        },
+        "path_to_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "ratio_env": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "true_exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "stop_rule": {
+          "shape": [],
+          "dtype": "<U6"
+        },
+        "false_exit_step": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64"
+        },
+        "vf_at_false_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "latch_delay": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "live": {
+          "shape": [
+            360,
+            128
+          ],
+          "dtype": "bool"
+        },
+        "band_ok": {
+          "shape": [
+            128
+          ],
+          "dtype": "bool"
+        },
+        "n_turn": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "ctrl_start": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "dt": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "point_err_at_false_exit": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "wouldbe_latch_err": {
+          "shape": [
+            128
+          ],
+          "dtype": "float64"
+        },
+        "target_root": {
+          "shape": [
+            128,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "horizon": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "drive_steps": {
+          "shape": [],
+          "dtype": "int64"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "AP_EPISODE_CONTRACT_first_stop_v1.ERRATA.md": "ac47ca65b8d4d81f84cc673a5c2a4b4ff3d15f69fbf89e4f19edb08bf9269826",
+ "AP_EPISODE_CONTRACT_first_stop_v1.freeze.json": "8a26792297cf6f8054ec7398765a503bc3696edd689161803ab1d7dd260011fa",
+ "AP_EPISODE_CONTRACT_first_stop_v1.json": "7bb92613a15b73555a8260faaf3498d20c249a73ecf306220469d61b3a8caa2d",
+ "AP_EPISODE_CONTRACT_first_stop_v1.md": "d20e40890d02bb65f964cbaeb6df207493ea033ef8b7b5c26933e3dc64a32e42",
+ "AP_NI_MARGIN_MEMO_first_stop_v1_2026-09-10.md": "d4e4f030460169180ebf3a164098514df47010c148d2463630c29a28abfbc284",
+ "HANDOFF_STEP68_ap_first_stop_contract_2026-09-10.md": "bcc8a25fd85f85138146c54a7b8cb8f5efab9234d463479f3dc292ecf424896e",
+ "HANDOFF_STEP69_first_stop_v1_audit_and_test_closure_2026-09-10.md": "6047d5e4e7577b58f9ef33298264ba3179d59807c07fea516f393861f9a5dc1e",
+ "p3_results/stage0c/first_stop_v1/REPORT.md": "2f72909ce79d0ea45d1e5e8b83e70cf129a01937594e20fae3b454971cd3b718",
+ "p3_results/stage0c/first_stop_v1/manifest.json": "d9305b85f47fd480497c8603cc469f45bfb968383423bf3b2d927d514c256098",
+ "p3_results/stage0c/first_stop_v1/paired_descriptive.json": "ebd1d75dbfabd783ef7aa70ad04ac56e3eb85b00a27c1f5698a7c5936030a1e2",
+ "p3_results/stage0c/first_stop_v1/per_env.csv": "e727fd2b1a71f66badd2e2b856a608c9b5c5650f589cf80c1bca16a3798f410e",
+ "p3_results/stage0c/first_stop_v1/per_env.json": "a98b5d6e44980c7d1e2952247ad50487b0d326cc112455b6bd08e93ae3fe171c",
+ "p3_results/stage0c/first_stop_v1/run.log": "f6e41d98db715586416365cd47f2efdaeb8b260004723025c7a03ca8e177f46e",
+ "p3_results/stage0c/first_stop_v1/summary.json": "300ced251f236ad71e85d16775bc09cb6e68a8939690302efb14303c2205fb38",
+ "p3_results/stage0c/first_stop_v1/tests.log": "d68a4ae557bff1edd53dd30ce78658e1b3496266b10788634f13699e9effb3f5",
+ "p3_results/stage0c/first_stop_v1/validation.json": "2a7830c5d577697317aefd5858d85a5d1a63e2b8be15144c603deef4830fd7bb",
+ "scripts/rsl_rl/ap_episode_first_stop_v1.py": "204e60e074294bab5bd46916b51c56e4b63bce3fdcfd6ffe8e659e0962297d8d",
+ "scripts/rsl_rl/rescore_ap_first_stop_v1.py": "9c86d7d9d6ce96798f462c1a2125f219a548e27e632583d5f068bc9b9aaab33a",
+ "scripts/rsl_rl/test_ap_episode_first_stop_v1.py": "96a2b0a5c73e6b8b1347aeaf70d6aad1897d0f76e2fe36e8e9c32ec894cfd8b5"
+}

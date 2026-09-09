@@ -1,0 +1,9 @@
+{
+  "recorded_at_utc": "2026-09-09T22:40:18.144921+00:00",
+  "phase": "before new endpoint rescoring",
+  "source_head": "d016a3bfdcedfb35cf584066b9699b5b41f14f33",
+  "files": {
+    "AP_EPISODE_CONTRACT_first_stop_v1.json": "7bb92613a15b73555a8260faaf3498d20c249a73ecf306220469d61b3a8caa2d",
+    "AP_EPISODE_CONTRACT_first_stop_v1.md": "d20e40890d02bb65f964cbaeb6df207493ea033ef8b7b5c26933e3dc64a32e42"
+  }
+}

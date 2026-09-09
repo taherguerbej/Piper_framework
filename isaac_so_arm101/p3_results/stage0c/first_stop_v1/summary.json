@@ -1,0 +1,1280 @@
+{
+  "circle": {
+    "12345": {
+      "planned": 128,
+      "reconstructable": 128,
+      "unresolved": 0,
+      "rates": {
+        "correct_stop_at_300": {
+          "numerator": 43,
+          "denominator": 128,
+          "percentage": 33.59375
+        },
+        "true_clear_at_300": {
+          "numerator": 63,
+          "denominator": 128,
+          "percentage": 49.21875
+        },
+        "correct_stop_at_150": {
+          "numerator": 31,
+          "denominator": 128,
+          "percentage": 24.21875
+        },
+        "true_clear_at_150": {
+          "numerator": 50,
+          "denominator": 128,
+          "percentage": 39.0625
+        },
+        "false_stop_at_300": {
+          "numerator": 9,
+          "denominator": 128,
+          "percentage": 7.03125
+        },
+        "timeout_at_300": {
+          "numerator": 76,
+          "denominator": 128,
+          "percentage": 59.375
+        },
+        "clear_without_correct_stop": {
+          "numerator": 20,
+          "denominator": 128,
+          "percentage": 15.625
+        }
+      },
+      "ABC": {
+        "A": 43,
+        "B": 9,
+        "C": 76
+      },
+      "legacy_reentry": {
+        "bucket_A": 45,
+        "bucket_B": 11,
+        "bucket_C": 72,
+        "bucket_D": 0,
+        "true_clear_at_150": 53,
+        "true_clear_at_300": 67
+      },
+      "audit": {
+        "legacy_final_stop_differs_from_first": 1,
+        "legacy_final_stop_after_300": 5,
+        "legacy_first_clear_after_termination": 6,
+        "legacy_first_clear_after_termination_by_300": 4,
+        "first_stop_exactly_300": 0,
+        "first_true_clear_exactly_300": 0,
+        "start_already_clear": 0,
+        "legacy_scenes_with_reentry": 5,
+        "legacy_reentry_events": 5,
+        "legacy_scenes_with_stop_after_300": 5,
+        "legacy_stop_events_after_300": 5
+      },
+      "timings": {
+        "first_true_clear_step": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_step",
+          "n": 63,
+          "median": 34.0,
+          "p90": 208.80000000000004
+        },
+        "first_true_clear_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_seconds",
+          "n": 63,
+          "median": 1.1333333333333333,
+          "p90": 6.960000000000002
+        },
+        "first_correct_stop_step": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_step",
+          "n": 43,
+          "median": 49.0,
+          "p90": 239.20000000000005
+        },
+        "first_correct_stop_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_seconds",
+          "n": 43,
+          "median": 1.6333333333333333,
+          "p90": 7.973333333333335
+        },
+        "clear_to_correct_stop_delay_steps": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_steps",
+          "n": 43,
+          "median": 9.0,
+          "p90": 98.80000000000003
+        },
+        "clear_to_correct_stop_delay_seconds": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_seconds",
+          "n": 43,
+          "median": 0.3,
+          "p90": 3.2933333333333343
+        }
+      }
+    },
+    "12346": {
+      "planned": 128,
+      "reconstructable": 128,
+      "unresolved": 0,
+      "rates": {
+        "correct_stop_at_300": {
+          "numerator": 56,
+          "denominator": 128,
+          "percentage": 43.75
+        },
+        "true_clear_at_300": {
+          "numerator": 75,
+          "denominator": 128,
+          "percentage": 58.59375
+        },
+        "correct_stop_at_150": {
+          "numerator": 40,
+          "denominator": 128,
+          "percentage": 31.25
+        },
+        "true_clear_at_150": {
+          "numerator": 59,
+          "denominator": 128,
+          "percentage": 46.09375
+        },
+        "false_stop_at_300": {
+          "numerator": 10,
+          "denominator": 128,
+          "percentage": 7.8125
+        },
+        "timeout_at_300": {
+          "numerator": 62,
+          "denominator": 128,
+          "percentage": 48.4375
+        },
+        "clear_without_correct_stop": {
+          "numerator": 19,
+          "denominator": 128,
+          "percentage": 14.84375
+        }
+      },
+      "ABC": {
+        "A": 56,
+        "B": 10,
+        "C": 62
+      },
+      "legacy_reentry": {
+        "bucket_A": 60,
+        "bucket_B": 11,
+        "bucket_C": 57,
+        "bucket_D": 0,
+        "true_clear_at_150": 62,
+        "true_clear_at_300": 79
+      },
+      "audit": {
+        "legacy_final_stop_differs_from_first": 1,
+        "legacy_final_stop_after_300": 5,
+        "legacy_first_clear_after_termination": 4,
+        "legacy_first_clear_after_termination_by_300": 4,
+        "first_stop_exactly_300": 0,
+        "first_true_clear_exactly_300": 1,
+        "start_already_clear": 0,
+        "legacy_scenes_with_reentry": 2,
+        "legacy_reentry_events": 2,
+        "legacy_scenes_with_stop_after_300": 5,
+        "legacy_stop_events_after_300": 5
+      },
+      "timings": {
+        "first_true_clear_step": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_step",
+          "n": 75,
+          "median": 65.0,
+          "p90": 231.40000000000003
+        },
+        "first_true_clear_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_seconds",
+          "n": 75,
+          "median": 2.1666666666666665,
+          "p90": 7.713333333333334
+        },
+        "first_correct_stop_step": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_step",
+          "n": 56,
+          "median": 84.0,
+          "p90": 254.0
+        },
+        "first_correct_stop_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_seconds",
+          "n": 56,
+          "median": 2.8,
+          "p90": 8.466666666666665
+        },
+        "clear_to_correct_stop_delay_steps": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_steps",
+          "n": 56,
+          "median": 11.0,
+          "p90": 106.5
+        },
+        "clear_to_correct_stop_delay_seconds": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_seconds",
+          "n": 56,
+          "median": 0.3666666666666667,
+          "p90": 3.55
+        }
+      }
+    },
+    "12347": {
+      "planned": 128,
+      "reconstructable": 128,
+      "unresolved": 0,
+      "rates": {
+        "correct_stop_at_300": {
+          "numerator": 50,
+          "denominator": 128,
+          "percentage": 39.0625
+        },
+        "true_clear_at_300": {
+          "numerator": 72,
+          "denominator": 128,
+          "percentage": 56.25
+        },
+        "correct_stop_at_150": {
+          "numerator": 43,
+          "denominator": 128,
+          "percentage": 33.59375
+        },
+        "true_clear_at_150": {
+          "numerator": 60,
+          "denominator": 128,
+          "percentage": 46.875
+        },
+        "false_stop_at_300": {
+          "numerator": 17,
+          "denominator": 128,
+          "percentage": 13.28125
+        },
+        "timeout_at_300": {
+          "numerator": 61,
+          "denominator": 128,
+          "percentage": 47.65625
+        },
+        "clear_without_correct_stop": {
+          "numerator": 22,
+          "denominator": 128,
+          "percentage": 17.1875
+        }
+      },
+      "ABC": {
+        "A": 50,
+        "B": 17,
+        "C": 61
+      },
+      "legacy_reentry": {
+        "bucket_A": 54,
+        "bucket_B": 17,
+        "bucket_C": 57,
+        "bucket_D": 0,
+        "true_clear_at_150": 65,
+        "true_clear_at_300": 81
+      },
+      "audit": {
+        "legacy_final_stop_differs_from_first": 2,
+        "legacy_final_stop_after_300": 4,
+        "legacy_first_clear_after_termination": 9,
+        "legacy_first_clear_after_termination_by_300": 9,
+        "first_stop_exactly_300": 0,
+        "first_true_clear_exactly_300": 0,
+        "start_already_clear": 0,
+        "legacy_scenes_with_reentry": 4,
+        "legacy_reentry_events": 4,
+        "legacy_scenes_with_stop_after_300": 4,
+        "legacy_stop_events_after_300": 4
+      },
+      "timings": {
+        "first_true_clear_step": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_step",
+          "n": 72,
+          "median": 27.0,
+          "p90": 210.89999999999998
+        },
+        "first_true_clear_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_seconds",
+          "n": 72,
+          "median": 0.9,
+          "p90": 7.0299999999999985
+        },
+        "first_correct_stop_step": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_step",
+          "n": 50,
+          "median": 50.0,
+          "p90": 218.9
+        },
+        "first_correct_stop_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_seconds",
+          "n": 50,
+          "median": 1.6666666666666665,
+          "p90": 7.296666666666667
+        },
+        "clear_to_correct_stop_delay_steps": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_steps",
+          "n": 50,
+          "median": 12.5,
+          "p90": 91.4
+        },
+        "clear_to_correct_stop_delay_seconds": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_seconds",
+          "n": 50,
+          "median": 0.41666666666666663,
+          "p90": 3.046666666666667
+        }
+      }
+    },
+    "pooled": {
+      "planned": 384,
+      "reconstructable": 384,
+      "unresolved": 0,
+      "rates": {
+        "correct_stop_at_300": {
+          "numerator": 149,
+          "denominator": 384,
+          "percentage": 38.802083333333336
+        },
+        "true_clear_at_300": {
+          "numerator": 210,
+          "denominator": 384,
+          "percentage": 54.6875
+        },
+        "correct_stop_at_150": {
+          "numerator": 114,
+          "denominator": 384,
+          "percentage": 29.6875
+        },
+        "true_clear_at_150": {
+          "numerator": 169,
+          "denominator": 384,
+          "percentage": 44.010416666666664
+        },
+        "false_stop_at_300": {
+          "numerator": 36,
+          "denominator": 384,
+          "percentage": 9.375
+        },
+        "timeout_at_300": {
+          "numerator": 199,
+          "denominator": 384,
+          "percentage": 51.822916666666664
+        },
+        "clear_without_correct_stop": {
+          "numerator": 61,
+          "denominator": 384,
+          "percentage": 15.885416666666666
+        }
+      },
+      "ABC": {
+        "A": 149,
+        "B": 36,
+        "C": 199
+      },
+      "legacy_reentry": {
+        "bucket_A": 159,
+        "bucket_B": 39,
+        "bucket_C": 186,
+        "bucket_D": 0,
+        "true_clear_at_150": 180,
+        "true_clear_at_300": 227
+      },
+      "audit": {
+        "legacy_final_stop_differs_from_first": 4,
+        "legacy_final_stop_after_300": 14,
+        "legacy_first_clear_after_termination": 19,
+        "legacy_first_clear_after_termination_by_300": 17,
+        "first_stop_exactly_300": 0,
+        "first_true_clear_exactly_300": 1,
+        "start_already_clear": 0,
+        "legacy_scenes_with_reentry": 11,
+        "legacy_reentry_events": 11,
+        "legacy_scenes_with_stop_after_300": 14,
+        "legacy_stop_events_after_300": 14
+      },
+      "timings": {
+        "first_true_clear_step": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_step",
+          "n": 210,
+          "median": 39.5,
+          "p90": 217.39999999999998
+        },
+        "first_true_clear_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_seconds",
+          "n": 210,
+          "median": 1.3166666666666667,
+          "p90": 7.246666666666666
+        },
+        "first_correct_stop_step": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_step",
+          "n": 149,
+          "median": 63.0,
+          "p90": 232.60000000000005
+        },
+        "first_correct_stop_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_seconds",
+          "n": 149,
+          "median": 2.1,
+          "p90": 7.753333333333335
+        },
+        "clear_to_correct_stop_delay_steps": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_steps",
+          "n": 149,
+          "median": 10.0,
+          "p90": 99.20000000000002
+        },
+        "clear_to_correct_stop_delay_seconds": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_seconds",
+          "n": 149,
+          "median": 0.3333333333333333,
+          "p90": 3.306666666666667
+        }
+      }
+    }
+  },
+  "memory": {
+    "12345": {
+      "planned": 128,
+      "reconstructable": 128,
+      "unresolved": 0,
+      "rates": {
+        "correct_stop_at_300": {
+          "numerator": 53,
+          "denominator": 128,
+          "percentage": 41.40625
+        },
+        "true_clear_at_300": {
+          "numerator": 76,
+          "denominator": 128,
+          "percentage": 59.375
+        },
+        "correct_stop_at_150": {
+          "numerator": 34,
+          "denominator": 128,
+          "percentage": 26.5625
+        },
+        "true_clear_at_150": {
+          "numerator": 58,
+          "denominator": 128,
+          "percentage": 45.3125
+        },
+        "false_stop_at_300": {
+          "numerator": 16,
+          "denominator": 128,
+          "percentage": 12.5
+        },
+        "timeout_at_300": {
+          "numerator": 59,
+          "denominator": 128,
+          "percentage": 46.09375
+        },
+        "clear_without_correct_stop": {
+          "numerator": 23,
+          "denominator": 128,
+          "percentage": 17.96875
+        }
+      },
+      "ABC": {
+        "A": 53,
+        "B": 16,
+        "C": 59
+      },
+      "legacy_reentry": {
+        "bucket_A": 58,
+        "bucket_B": 22,
+        "bucket_C": 48,
+        "bucket_D": 0,
+        "true_clear_at_150": 61,
+        "true_clear_at_300": 81
+      },
+      "audit": {
+        "legacy_final_stop_differs_from_first": 6,
+        "legacy_final_stop_after_300": 13,
+        "legacy_first_clear_after_termination": 10,
+        "legacy_first_clear_after_termination_by_300": 5,
+        "first_stop_exactly_300": 0,
+        "first_true_clear_exactly_300": 0,
+        "start_already_clear": 0,
+        "legacy_scenes_with_reentry": 8,
+        "legacy_reentry_events": 8,
+        "legacy_scenes_with_stop_after_300": 13,
+        "legacy_stop_events_after_300": 13
+      },
+      "timings": {
+        "first_true_clear_step": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_step",
+          "n": 76,
+          "median": 47.0,
+          "p90": 201.0
+        },
+        "first_true_clear_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_seconds",
+          "n": 76,
+          "median": 1.5666666666666667,
+          "p90": 6.699999999999999
+        },
+        "first_correct_stop_step": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_step",
+          "n": 53,
+          "median": 58.0,
+          "p90": 219.4
+        },
+        "first_correct_stop_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_seconds",
+          "n": 53,
+          "median": 1.9333333333333333,
+          "p90": 7.3133333333333335
+        },
+        "clear_to_correct_stop_delay_steps": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_steps",
+          "n": 53,
+          "median": 8.0,
+          "p90": 87.40000000000008
+        },
+        "clear_to_correct_stop_delay_seconds": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_seconds",
+          "n": 53,
+          "median": 0.26666666666666666,
+          "p90": 2.9133333333333358
+        }
+      }
+    },
+    "12346": {
+      "planned": 128,
+      "reconstructable": 128,
+      "unresolved": 0,
+      "rates": {
+        "correct_stop_at_300": {
+          "numerator": 66,
+          "denominator": 128,
+          "percentage": 51.5625
+        },
+        "true_clear_at_300": {
+          "numerator": 79,
+          "denominator": 128,
+          "percentage": 61.71875
+        },
+        "correct_stop_at_150": {
+          "numerator": 45,
+          "denominator": 128,
+          "percentage": 35.15625
+        },
+        "true_clear_at_150": {
+          "numerator": 64,
+          "denominator": 128,
+          "percentage": 50.0
+        },
+        "false_stop_at_300": {
+          "numerator": 16,
+          "denominator": 128,
+          "percentage": 12.5
+        },
+        "timeout_at_300": {
+          "numerator": 46,
+          "denominator": 128,
+          "percentage": 35.9375
+        },
+        "clear_without_correct_stop": {
+          "numerator": 13,
+          "denominator": 128,
+          "percentage": 10.15625
+        }
+      },
+      "ABC": {
+        "A": 66,
+        "B": 16,
+        "C": 46
+      },
+      "legacy_reentry": {
+        "bucket_A": 68,
+        "bucket_B": 18,
+        "bucket_C": 42,
+        "bucket_D": 0,
+        "true_clear_at_150": 68,
+        "true_clear_at_300": 88
+      },
+      "audit": {
+        "legacy_final_stop_differs_from_first": 4,
+        "legacy_final_stop_after_300": 5,
+        "legacy_first_clear_after_termination": 9,
+        "legacy_first_clear_after_termination_by_300": 9,
+        "first_stop_exactly_300": 0,
+        "first_true_clear_exactly_300": 0,
+        "start_already_clear": 0,
+        "legacy_scenes_with_reentry": 6,
+        "legacy_reentry_events": 6,
+        "legacy_scenes_with_stop_after_300": 5,
+        "legacy_stop_events_after_300": 5
+      },
+      "timings": {
+        "first_true_clear_step": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_step",
+          "n": 79,
+          "median": 62.0,
+          "p90": 205.4
+        },
+        "first_true_clear_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_seconds",
+          "n": 79,
+          "median": 2.0666666666666664,
+          "p90": 6.846666666666667
+        },
+        "first_correct_stop_step": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_step",
+          "n": 66,
+          "median": 93.0,
+          "p90": 237.0
+        },
+        "first_correct_stop_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_seconds",
+          "n": 66,
+          "median": 3.0999999999999996,
+          "p90": 7.9
+        },
+        "clear_to_correct_stop_delay_steps": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_steps",
+          "n": 66,
+          "median": 10.0,
+          "p90": 134.0
+        },
+        "clear_to_correct_stop_delay_seconds": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_seconds",
+          "n": 66,
+          "median": 0.3333333333333333,
+          "p90": 4.466666666666667
+        }
+      }
+    },
+    "12347": {
+      "planned": 128,
+      "reconstructable": 128,
+      "unresolved": 0,
+      "rates": {
+        "correct_stop_at_300": {
+          "numerator": 59,
+          "denominator": 128,
+          "percentage": 46.09375
+        },
+        "true_clear_at_300": {
+          "numerator": 85,
+          "denominator": 128,
+          "percentage": 66.40625
+        },
+        "correct_stop_at_150": {
+          "numerator": 40,
+          "denominator": 128,
+          "percentage": 31.25
+        },
+        "true_clear_at_150": {
+          "numerator": 64,
+          "denominator": 128,
+          "percentage": 50.0
+        },
+        "false_stop_at_300": {
+          "numerator": 20,
+          "denominator": 128,
+          "percentage": 15.625
+        },
+        "timeout_at_300": {
+          "numerator": 49,
+          "denominator": 128,
+          "percentage": 38.28125
+        },
+        "clear_without_correct_stop": {
+          "numerator": 26,
+          "denominator": 128,
+          "percentage": 20.3125
+        }
+      },
+      "ABC": {
+        "A": 59,
+        "B": 20,
+        "C": 49
+      },
+      "legacy_reentry": {
+        "bucket_A": 65,
+        "bucket_B": 19,
+        "bucket_C": 44,
+        "bucket_D": 0,
+        "true_clear_at_150": 68,
+        "true_clear_at_300": 95
+      },
+      "audit": {
+        "legacy_final_stop_differs_from_first": 6,
+        "legacy_final_stop_after_300": 6,
+        "legacy_first_clear_after_termination": 12,
+        "legacy_first_clear_after_termination_by_300": 10,
+        "first_stop_exactly_300": 0,
+        "first_true_clear_exactly_300": 0,
+        "start_already_clear": 0,
+        "legacy_scenes_with_reentry": 8,
+        "legacy_reentry_events": 8,
+        "legacy_scenes_with_stop_after_300": 6,
+        "legacy_stop_events_after_300": 6
+      },
+      "timings": {
+        "first_true_clear_step": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_step",
+          "n": 85,
+          "median": 34.0,
+          "p90": 216.2000000000001
+        },
+        "first_true_clear_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_seconds",
+          "n": 85,
+          "median": 1.1333333333333333,
+          "p90": 7.20666666666667
+        },
+        "first_correct_stop_step": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_step",
+          "n": 59,
+          "median": 85.0,
+          "p90": 226.4
+        },
+        "first_correct_stop_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_seconds",
+          "n": 59,
+          "median": 2.8333333333333335,
+          "p90": 7.546666666666667
+        },
+        "clear_to_correct_stop_delay_steps": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_steps",
+          "n": 59,
+          "median": 13.0,
+          "p90": 116.0000000000001
+        },
+        "clear_to_correct_stop_delay_seconds": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_seconds",
+          "n": 59,
+          "median": 0.43333333333333335,
+          "p90": 3.86666666666667
+        }
+      }
+    },
+    "pooled": {
+      "planned": 384,
+      "reconstructable": 384,
+      "unresolved": 0,
+      "rates": {
+        "correct_stop_at_300": {
+          "numerator": 178,
+          "denominator": 384,
+          "percentage": 46.354166666666664
+        },
+        "true_clear_at_300": {
+          "numerator": 240,
+          "denominator": 384,
+          "percentage": 62.5
+        },
+        "correct_stop_at_150": {
+          "numerator": 119,
+          "denominator": 384,
+          "percentage": 30.989583333333332
+        },
+        "true_clear_at_150": {
+          "numerator": 186,
+          "denominator": 384,
+          "percentage": 48.4375
+        },
+        "false_stop_at_300": {
+          "numerator": 52,
+          "denominator": 384,
+          "percentage": 13.541666666666666
+        },
+        "timeout_at_300": {
+          "numerator": 154,
+          "denominator": 384,
+          "percentage": 40.104166666666664
+        },
+        "clear_without_correct_stop": {
+          "numerator": 62,
+          "denominator": 384,
+          "percentage": 16.145833333333332
+        }
+      },
+      "ABC": {
+        "A": 178,
+        "B": 52,
+        "C": 154
+      },
+      "legacy_reentry": {
+        "bucket_A": 191,
+        "bucket_B": 59,
+        "bucket_C": 134,
+        "bucket_D": 0,
+        "true_clear_at_150": 197,
+        "true_clear_at_300": 264
+      },
+      "audit": {
+        "legacy_final_stop_differs_from_first": 16,
+        "legacy_final_stop_after_300": 24,
+        "legacy_first_clear_after_termination": 31,
+        "legacy_first_clear_after_termination_by_300": 24,
+        "first_stop_exactly_300": 0,
+        "first_true_clear_exactly_300": 0,
+        "start_already_clear": 0,
+        "legacy_scenes_with_reentry": 22,
+        "legacy_reentry_events": 22,
+        "legacy_scenes_with_stop_after_300": 24,
+        "legacy_stop_events_after_300": 24
+      },
+      "timings": {
+        "first_true_clear_step": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_step",
+          "n": 240,
+          "median": 48.0,
+          "p90": 207.1
+        },
+        "first_true_clear_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_seconds",
+          "n": 240,
+          "median": 1.6,
+          "p90": 6.903333333333332
+        },
+        "first_correct_stop_step": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_step",
+          "n": 178,
+          "median": 76.0,
+          "p90": 230.4000000000001
+        },
+        "first_correct_stop_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_seconds",
+          "n": 178,
+          "median": 2.533333333333333,
+          "p90": 7.680000000000002
+        },
+        "clear_to_correct_stop_delay_steps": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_steps",
+          "n": 178,
+          "median": 9.5,
+          "p90": 109.0
+        },
+        "clear_to_correct_stop_delay_seconds": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_seconds",
+          "n": 178,
+          "median": 0.31666666666666665,
+          "p90": 3.6333333333333333
+        }
+      }
+    }
+  },
+  "oracle": {
+    "12345": {
+      "planned": 128,
+      "reconstructable": 128,
+      "unresolved": 0,
+      "rates": {
+        "correct_stop_at_300": {
+          "numerator": 57,
+          "denominator": 128,
+          "percentage": 44.53125
+        },
+        "true_clear_at_300": {
+          "numerator": 73,
+          "denominator": 128,
+          "percentage": 57.03125
+        },
+        "correct_stop_at_150": {
+          "numerator": 38,
+          "denominator": 128,
+          "percentage": 29.6875
+        },
+        "true_clear_at_150": {
+          "numerator": 64,
+          "denominator": 128,
+          "percentage": 50.0
+        },
+        "false_stop_at_300": {
+          "numerator": 14,
+          "denominator": 128,
+          "percentage": 10.9375
+        },
+        "timeout_at_300": {
+          "numerator": 57,
+          "denominator": 128,
+          "percentage": 44.53125
+        },
+        "clear_without_correct_stop": {
+          "numerator": 16,
+          "denominator": 128,
+          "percentage": 12.5
+        }
+      },
+      "ABC": {
+        "A": 57,
+        "B": 14,
+        "C": 57
+      },
+      "legacy_reentry": {
+        "bucket_A": 62,
+        "bucket_B": 19,
+        "bucket_C": 47,
+        "bucket_D": 0,
+        "true_clear_at_150": 70,
+        "true_clear_at_300": 82
+      },
+      "audit": {
+        "legacy_final_stop_differs_from_first": 6,
+        "legacy_final_stop_after_300": 11,
+        "legacy_first_clear_after_termination": 13,
+        "legacy_first_clear_after_termination_by_300": 9,
+        "first_stop_exactly_300": 0,
+        "first_true_clear_exactly_300": 0,
+        "start_already_clear": 0,
+        "legacy_scenes_with_reentry": 7,
+        "legacy_reentry_events": 7,
+        "legacy_scenes_with_stop_after_300": 11,
+        "legacy_stop_events_after_300": 11
+      },
+      "timings": {
+        "first_true_clear_step": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_step",
+          "n": 73,
+          "median": 43.0,
+          "p90": 155.0
+        },
+        "first_true_clear_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_seconds",
+          "n": 73,
+          "median": 1.4333333333333333,
+          "p90": 5.166666666666666
+        },
+        "first_correct_stop_step": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_step",
+          "n": 57,
+          "median": 73.0,
+          "p90": 260.4
+        },
+        "first_correct_stop_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_seconds",
+          "n": 57,
+          "median": 2.433333333333333,
+          "p90": 8.68
+        },
+        "clear_to_correct_stop_delay_steps": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_steps",
+          "n": 57,
+          "median": 13.0,
+          "p90": 167.19999999999993
+        },
+        "clear_to_correct_stop_delay_seconds": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_seconds",
+          "n": 57,
+          "median": 0.43333333333333335,
+          "p90": 5.5733333333333315
+        }
+      }
+    },
+    "12346": {
+      "planned": 128,
+      "reconstructable": 128,
+      "unresolved": 0,
+      "rates": {
+        "correct_stop_at_300": {
+          "numerator": 55,
+          "denominator": 128,
+          "percentage": 42.96875
+        },
+        "true_clear_at_300": {
+          "numerator": 78,
+          "denominator": 128,
+          "percentage": 60.9375
+        },
+        "correct_stop_at_150": {
+          "numerator": 39,
+          "denominator": 128,
+          "percentage": 30.46875
+        },
+        "true_clear_at_150": {
+          "numerator": 59,
+          "denominator": 128,
+          "percentage": 46.09375
+        },
+        "false_stop_at_300": {
+          "numerator": 19,
+          "denominator": 128,
+          "percentage": 14.84375
+        },
+        "timeout_at_300": {
+          "numerator": 54,
+          "denominator": 128,
+          "percentage": 42.1875
+        },
+        "clear_without_correct_stop": {
+          "numerator": 23,
+          "denominator": 128,
+          "percentage": 17.96875
+        }
+      },
+      "ABC": {
+        "A": 55,
+        "B": 19,
+        "C": 54
+      },
+      "legacy_reentry": {
+        "bucket_A": 55,
+        "bucket_B": 20,
+        "bucket_C": 53,
+        "bucket_D": 0,
+        "true_clear_at_150": 66,
+        "true_clear_at_300": 88
+      },
+      "audit": {
+        "legacy_final_stop_differs_from_first": 3,
+        "legacy_final_stop_after_300": 2,
+        "legacy_first_clear_after_termination": 16,
+        "legacy_first_clear_after_termination_by_300": 10,
+        "first_stop_exactly_300": 0,
+        "first_true_clear_exactly_300": 0,
+        "start_already_clear": 0,
+        "legacy_scenes_with_reentry": 7,
+        "legacy_reentry_events": 7,
+        "legacy_scenes_with_stop_after_300": 2,
+        "legacy_stop_events_after_300": 2
+      },
+      "timings": {
+        "first_true_clear_step": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_step",
+          "n": 78,
+          "median": 58.5,
+          "p90": 198.29999999999995
+        },
+        "first_true_clear_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_seconds",
+          "n": 78,
+          "median": 1.95,
+          "p90": 6.6099999999999985
+        },
+        "first_correct_stop_step": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_step",
+          "n": 55,
+          "median": 73.0,
+          "p90": 229.40000000000003
+        },
+        "first_correct_stop_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_seconds",
+          "n": 55,
+          "median": 2.433333333333333,
+          "p90": 7.646666666666667
+        },
+        "clear_to_correct_stop_delay_steps": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_steps",
+          "n": 55,
+          "median": 12.0,
+          "p90": 94.0
+        },
+        "clear_to_correct_stop_delay_seconds": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_seconds",
+          "n": 55,
+          "median": 0.4,
+          "p90": 3.1333333333333337
+        }
+      }
+    },
+    "12347": {
+      "planned": 128,
+      "reconstructable": 128,
+      "unresolved": 0,
+      "rates": {
+        "correct_stop_at_300": {
+          "numerator": 58,
+          "denominator": 128,
+          "percentage": 45.3125
+        },
+        "true_clear_at_300": {
+          "numerator": 82,
+          "denominator": 128,
+          "percentage": 64.0625
+        },
+        "correct_stop_at_150": {
+          "numerator": 38,
+          "denominator": 128,
+          "percentage": 29.6875
+        },
+        "true_clear_at_150": {
+          "numerator": 67,
+          "denominator": 128,
+          "percentage": 52.34375
+        },
+        "false_stop_at_300": {
+          "numerator": 17,
+          "denominator": 128,
+          "percentage": 13.28125
+        },
+        "timeout_at_300": {
+          "numerator": 53,
+          "denominator": 128,
+          "percentage": 41.40625
+        },
+        "clear_without_correct_stop": {
+          "numerator": 24,
+          "denominator": 128,
+          "percentage": 18.75
+        }
+      },
+      "ABC": {
+        "A": 58,
+        "B": 17,
+        "C": 53
+      },
+      "legacy_reentry": {
+        "bucket_A": 59,
+        "bucket_B": 16,
+        "bucket_C": 53,
+        "bucket_D": 0,
+        "true_clear_at_150": 71,
+        "true_clear_at_300": 90
+      },
+      "audit": {
+        "legacy_final_stop_differs_from_first": 4,
+        "legacy_final_stop_after_300": 0,
+        "legacy_first_clear_after_termination": 13,
+        "legacy_first_clear_after_termination_by_300": 8,
+        "first_stop_exactly_300": 0,
+        "first_true_clear_exactly_300": 0,
+        "start_already_clear": 0,
+        "legacy_scenes_with_reentry": 5,
+        "legacy_reentry_events": 5,
+        "legacy_scenes_with_stop_after_300": 0,
+        "legacy_stop_events_after_300": 0
+      },
+      "timings": {
+        "first_true_clear_step": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_step",
+          "n": 82,
+          "median": 27.5,
+          "p90": 222.8
+        },
+        "first_true_clear_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_seconds",
+          "n": 82,
+          "median": 0.9166666666666667,
+          "p90": 7.426666666666668
+        },
+        "first_correct_stop_step": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_step",
+          "n": 58,
+          "median": 73.5,
+          "p90": 226.70000000000005
+        },
+        "first_correct_stop_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_seconds",
+          "n": 58,
+          "median": 2.45,
+          "p90": 7.556666666666668
+        },
+        "clear_to_correct_stop_delay_steps": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_steps",
+          "n": 58,
+          "median": 12.5,
+          "p90": 164.80000000000007
+        },
+        "clear_to_correct_stop_delay_seconds": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_seconds",
+          "n": 58,
+          "median": 0.4166666666666667,
+          "p90": 5.493333333333335
+        }
+      }
+    },
+    "pooled": {
+      "planned": 384,
+      "reconstructable": 384,
+      "unresolved": 0,
+      "rates": {
+        "correct_stop_at_300": {
+          "numerator": 170,
+          "denominator": 384,
+          "percentage": 44.270833333333336
+        },
+        "true_clear_at_300": {
+          "numerator": 233,
+          "denominator": 384,
+          "percentage": 60.677083333333336
+        },
+        "correct_stop_at_150": {
+          "numerator": 115,
+          "denominator": 384,
+          "percentage": 29.947916666666668
+        },
+        "true_clear_at_150": {
+          "numerator": 190,
+          "denominator": 384,
+          "percentage": 49.479166666666664
+        },
+        "false_stop_at_300": {
+          "numerator": 50,
+          "denominator": 384,
+          "percentage": 13.020833333333334
+        },
+        "timeout_at_300": {
+          "numerator": 164,
+          "denominator": 384,
+          "percentage": 42.708333333333336
+        },
+        "clear_without_correct_stop": {
+          "numerator": 63,
+          "denominator": 384,
+          "percentage": 16.40625
+        }
+      },
+      "ABC": {
+        "A": 170,
+        "B": 50,
+        "C": 164
+      },
+      "legacy_reentry": {
+        "bucket_A": 176,
+        "bucket_B": 55,
+        "bucket_C": 153,
+        "bucket_D": 0,
+        "true_clear_at_150": 207,
+        "true_clear_at_300": 260
+      },
+      "audit": {
+        "legacy_final_stop_differs_from_first": 13,
+        "legacy_final_stop_after_300": 13,
+        "legacy_first_clear_after_termination": 42,
+        "legacy_first_clear_after_termination_by_300": 27,
+        "first_stop_exactly_300": 0,
+        "first_true_clear_exactly_300": 0,
+        "start_already_clear": 0,
+        "legacy_scenes_with_reentry": 19,
+        "legacy_reentry_events": 19,
+        "legacy_scenes_with_stop_after_300": 13,
+        "legacy_stop_events_after_300": 13
+      },
+      "timings": {
+        "first_true_clear_step": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_step",
+          "n": 233,
+          "median": 42.0,
+          "p90": 192.80000000000007
+        },
+        "first_true_clear_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_true_clear_seconds",
+          "n": 233,
+          "median": 1.4,
+          "p90": 6.426666666666669
+        },
+        "first_correct_stop_step": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_step",
+          "n": 170,
+          "median": 73.0,
+          "p90": 239.49999999999997
+        },
+        "first_correct_stop_seconds": {
+          "conditioning": "reconstructable episodes with non-null first_correct_stop_seconds",
+          "n": 170,
+          "median": 2.433333333333333,
+          "p90": 7.9833333333333325
+        },
+        "clear_to_correct_stop_delay_steps": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_steps",
+          "n": 170,
+          "median": 12.0,
+          "p90": 150.99999999999994
+        },
+        "clear_to_correct_stop_delay_seconds": {
+          "conditioning": "reconstructable episodes with non-null clear_to_correct_stop_delay_seconds",
+          "n": 170,
+          "median": 0.4,
+          "p90": 5.033333333333331
+        }
+      }
+    }
+  }
+}

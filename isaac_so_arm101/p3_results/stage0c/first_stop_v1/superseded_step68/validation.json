@@ -1,0 +1,166 @@
+{
+  "common_configuration_across_all_cells": {
+    "status": "PASS"
+  },
+  "pairing_seed_12345": {
+    "status": "PASS",
+    "all_saved_start_fields_identical": true,
+    "target_root_identical": true,
+    "common_configuration_identical": true,
+    "leaf_geometry_identity": "unverified: not archived"
+  },
+  "pairing_seed_12346": {
+    "status": "PASS",
+    "all_saved_start_fields_identical": true,
+    "target_root_identical": true,
+    "common_configuration_identical": true,
+    "leaf_geometry_identity": "unverified: not archived"
+  },
+  "pairing_seed_12347": {
+    "status": "PASS",
+    "all_saved_start_fields_identical": true,
+    "target_root_identical": true,
+    "common_configuration_identical": true,
+    "leaf_geometry_identity": "unverified: not archived"
+  },
+  "unchanged_historical_aggregator": {
+    "status": "PASS",
+    "cells": {
+      "circle_seed12345": {
+        "n": 128,
+        "sA": 45,
+        "sB": 11,
+        "sC": 72,
+        "sD": 0,
+        "s150": 53,
+        "s300": 67
+      },
+      "circle_seed12346": {
+        "n": 128,
+        "sA": 60,
+        "sB": 11,
+        "sC": 57,
+        "sD": 0,
+        "s150": 62,
+        "s300": 79
+      },
+      "circle_seed12347": {
+        "n": 128,
+        "sA": 54,
+        "sB": 17,
+        "sC": 57,
+        "sD": 0,
+        "s150": 65,
+        "s300": 81
+      },
+      "memory_seed12345": {
+        "n": 128,
+        "sA": 58,
+        "sB": 22,
+        "sC": 48,
+        "sD": 0,
+        "s150": 61,
+        "s300": 81
+      },
+      "memory_seed12346": {
+        "n": 128,
+        "sA": 68,
+        "sB": 18,
+        "sC": 42,
+        "sD": 0,
+        "s150": 68,
+        "s300": 88
+      },
+      "memory_seed12347": {
+        "n": 128,
+        "sA": 65,
+        "sB": 19,
+        "sC": 44,
+        "sD": 0,
+        "s150": 68,
+        "s300": 95
+      },
+      "oracle_seed12345": {
+        "n": 128,
+        "sA": 62,
+        "sB": 19,
+        "sC": 47,
+        "sD": 0,
+        "s150": 70,
+        "s300": 82
+      },
+      "oracle_seed12346": {
+        "n": 128,
+        "sA": 55,
+        "sB": 20,
+        "sC": 53,
+        "sD": 0,
+        "s150": 66,
+        "s300": 88
+      },
+      "oracle_seed12347": {
+        "n": 128,
+        "sA": 59,
+        "sB": 16,
+        "sC": 53,
+        "sD": 0,
+        "s150": 71,
+        "s300": 90
+      }
+    }
+  },
+  "audit_anchors_circle": {
+    "expected": [
+      180,
+      227,
+      210
+    ],
+    "actual": [
+      180,
+      227,
+      210
+    ],
+    "status": "PASS"
+  },
+  "audit_anchors_memory": {
+    "expected": [
+      197,
+      264,
+      240
+    ],
+    "actual": [
+      197,
+      264,
+      240
+    ],
+    "status": "PASS"
+  },
+  "audit_anchors_oracle": {
+    "expected": [
+      207,
+      260,
+      233
+    ],
+    "actual": [
+      207,
+      260,
+      233
+    ],
+    "status": "PASS"
+  },
+  "input_and_source_immutability": {
+    "status": "PASS",
+    "changed_paths": [],
+    "hashed_files": 65
+  },
+  "population": {
+    "planned_records": 1152,
+    "actual_records": 1152,
+    "reconstructable": 1152,
+    "distinct_scene_ids": 384,
+    "interpretation": "384 cases per driver, not 1152 independent scenes"
+  },
+  "status": "PASS",
+  "errors": [],
+  "cpu_wall_seconds": 0.5232560009972076
+}
