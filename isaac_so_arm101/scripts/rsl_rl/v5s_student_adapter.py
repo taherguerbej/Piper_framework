@@ -80,9 +80,17 @@ class RenderEnv(ManagerBasedRLEnv):
             # regime's start pose (home / trained), today's path, byte for byte.
             self._start_pose = str(getattr(cfg, "ap0_start_pose", "cfg"))
             if self._start_pose == "pool":
-                from isaac_so_arm101.training.mdp.dual_piper_left_exogenous_action import sample_ground_clear_anchors
-                self._left_pool = torch.as_tensor(sample_ground_clear_anchors(LEFT_POOL_N, seed=int(cfg.seed or 0) + 4244),
-                                                  dtype=torch.float32, device=self.device)
+                from isaac_so_arm101.training.mdp.dual_piper_left_exogenous_action import (
+                    ANCHOR_MIN_LINK_Z, sample_ground_clear_anchors)
+                plain = sample_ground_clear_anchors(LEFT_POOL_N, seed=int(cfg.seed or 0) + 4244)
+                # the mask must accept every pose the frozen sampler produced, or the two have diverged
+                assert bool(ground_clear_mask(plain, ANCHOR_MIN_LINK_Z).all()), \
+                    "ground_clear_mask disagrees with sample_ground_clear_anchors"
+                self._left_pool = torch.as_tensor(plain, dtype=torch.float32, device=self.device)
+                self._pool_by_draw = {DRAW_PLAIN: plain}
+                #: set by the harness before a reset: which pool each env draws from (STAGE-0b item B)
+                self.ap0_draw_type = np.zeros(self.num_envs, dtype=np.int64)
+                self._pool_seed = int(cfg.seed or 0)
                 self._pose_rng = [np.random.default_rng(np.random.SeedSequence([int(cfg.seed or 0), 4244, i])) for i in range(self.num_envs)]
                 self.ap0_left_start_q = np.full((self.num_envs, 6), np.nan)
                 self._start_range = tuple(getattr(cfg, "ap0_start_range", (0.15, 0.80)))
@@ -114,6 +122,22 @@ class RenderEnv(ManagerBasedRLEnv):
         if self._ap0 is not None:
             self._place_occluders(env_ids)
 
+    def build_wall_pools(self, osc_lo, osc_hi) -> dict:
+        """STAGE-0b item B: build the wall-adjacent pools. The OSC box is only known after the harness
+        has intersected the command envelope with the realised one, which happens AFTER construction --
+        so this is called by the harness, once, before the stratified resets. Idempotent."""
+        from isaac_so_arm101.training.mdp.dual_piper_left_exogenous_action import ANCHOR_MIN_LINK_Z
+        from isaac_so_arm101.bridge import training_envelope
+        if DRAW_2J in self._pool_by_draw:
+            return {k: len(v) for k, v in self._pool_by_draw.items()}
+        envp = training_envelope("left")
+        lo = np.asarray(osc_lo, dtype=np.float64); hi = np.asarray(osc_hi, dtype=np.float64)
+        for dt, nj in ((DRAW_2J, 2), (DRAW_3J, 3)):
+            self._pool_by_draw[dt] = wall_adjacent_pool(
+                LEFT_POOL_N // 4, self._pool_seed + 4245 + nj, nj, lo, hi,
+                envp.soft_lo, envp.soft_hi, ANCHOR_MIN_LINK_Z)
+        return {k: len(v) for k, v in self._pool_by_draw.items()}
+
     def _teleport_left_from_pool(self, env_ids):
         """One pool posture per env (its own stream, 4244, separate from the leaf stream 4243 so the leaf
         draw count is untouched), written as the joint STATE with zero velocity -- the same write the
@@ -129,11 +153,11 @@ class RenderEnv(ManagerBasedRLEnv):
         tw = self._target_w(env_ids)
         Kl = _plabels.default_intrinsics(); r_lo, r_hi = self._start_range
         rp = robot.data.root_pos_w[env_ids].double().cpu().numpy(); rq = robot.data.root_quat_w[env_ids].double().cpu().numpy()
-        pool = self._left_pool.cpu().numpy().astype(np.float64)
         qs = np.zeros((len(ids), 6))
         for j, n in enumerate(ids):
             T_root = np.eye(4); T_root[:3, :3] = _pgeo.quat_wxyz_to_matrix(rq[j]); T_root[:3, 3] = rp[j]
             T_rb = T_root @ np.block([[np.eye(3), LEFT_BASE_XYZ[:, None]], [np.zeros((1, 3)), np.ones((1, 1))]])
+            pool = self._pool_by_draw.get(int(self.ap0_draw_type[n]), self._pool_by_draw[DRAW_PLAIN])
             rng = self._pose_rng[n]; q = pool[int(rng.integers(0, pool.shape[0]))]; draws = 1
             for _ in range(LEFT_POOL_MAX_DRAWS - 1):
                 T = T_rb @ _pfk.left_base_to_link6(q) @ _pgeo.T_link6_optical()
@@ -264,12 +288,60 @@ def _left_base_xyz():
 LEFT_BASE_XYZ = _left_base_xyz()
 LEFT_POOL_N = 16384              # STAGE-0: the left start-pose pool (== the exogenous terms' anchor_pool_size)
 LEFT_POOL_MAX_DRAWS = 64         # per env per reset; at ~6 % in-cone per draw, P(all miss) ~ 2 % -> the harness re-resets
+#: STAGE-0b item B: the plain pool cannot produce blocked terrain -- measured offline, 0 of 156 in-cone
+#: poses below exec_frac 0.7 and a minimum of 0.81, because the wall projection only blocks a direction
+#: when a joint sits within `--wall-margin` of its OSC bound and a uniform envelope draw rarely does.
+#: A WALL-ADJACENT draw does: pushing 2 joints to within 0.03 rad of a bound gives 21 % below 0.7 and
+#: 62 % in [0.7, 0.9); 3 joints gives 70 % below 0.7. Both keep the ground-clear guarantee via
+#: `ground_clear_mask`, which is asserted to accept every pose the frozen sampler itself returns.
+WALL_ADJACENT_DELTA_RAD = 0.03
+DRAW_PLAIN, DRAW_2J, DRAW_3J = 0, 1, 2
+
+
+def ground_clear_mask(q: np.ndarray, min_z: float) -> np.ndarray:
+    """(n,) bool: does every left link origin sit at or above `min_z`? The SAME chain and rule as
+    `dual_piper_left_exogenous_action.sample_ground_clear_anchors`, applied to arbitrary postures
+    rather than to its own uniform draw. Cross-checked at construction against that function's output:
+    every pose it returns must pass here, so the two cannot silently diverge."""
+    q = np.atleast_2d(np.asarray(q, dtype=np.float64))
+    joints = _pfk.load_left_arm_joints()
+    T = np.broadcast_to(np.eye(4), (q.shape[0], 4, 4)).copy()
+    z_min = np.full(q.shape[0], np.inf)
+    for i, j in enumerate(joints):
+        fixed = np.eye(4); fixed[:3, :3] = _pgeo.rpy_to_matrix(j.rpy); fixed[:3, 3] = j.xyz
+        T = T @ fixed
+        axis = np.asarray(j.axis, dtype=np.float64); axis = axis / np.linalg.norm(axis)
+        Kx = np.array([[0.0, -axis[2], axis[1]], [axis[2], 0.0, -axis[0]], [-axis[1], axis[0], 0.0]])
+        th = q[:, i][:, None, None]
+        rot = np.broadcast_to(np.eye(4), (q.shape[0], 4, 4)).copy()
+        rot[:, :3, :3] = np.eye(3) + np.sin(th) * Kx + (1.0 - np.cos(th)) * (Kx @ Kx)
+        T = T @ rot
+        z_min = np.minimum(z_min, T[:, 2, 3])
+    return z_min >= min_z
+
+
+def wall_adjacent_pool(n: int, seed: int, n_joints: int, lo: np.ndarray, hi: np.ndarray,
+                       env_lo: np.ndarray, env_hi: np.ndarray, min_z: float,
+                       delta: float = WALL_ADJACENT_DELTA_RAD, oversample: int = 6) -> np.ndarray:
+    """`n` ground-clear postures with `n_joints` joints pushed to within `delta` of an OSC bound."""
+    rng = np.random.default_rng(seed)
+    m = n * oversample
+    q = env_lo + rng.uniform(size=(m, 6)) * (env_hi - env_lo)
+    for r in range(m):
+        for jj in rng.choice(6, size=n_joints, replace=False):
+            q[r, jj] = (lo[jj] + rng.uniform(0, delta)) if rng.random() < 0.5 else (hi[jj] - rng.uniform(0, delta))
+    q = np.clip(q, env_lo, env_hi)
+    keep = q[ground_clear_mask(q, min_z)]
+    if len(keep) < n:
+        raise RuntimeError(f"only {len(keep)}/{n} ground-clear wall-adjacent anchors; raise oversample")
+    return keep[:n]
 AP0_SPHERE_RADIUS = 0.045          # == p3_isaac_batched.OCC_RADIUS: a spawned sphere cannot be rescaled at run time
 
 
 def add_render_scene(cfg, env_spacing: float | None = None, occluder: str | None = None, leaf_k: int = 6,
                      leaf_place: str = "spec", leaf_band: tuple[float, float] | None = None,
-                     start_pose: str = "cfg", start_range: tuple[float, float] = (0.15, 0.80)) -> float:
+                     start_pose: str = "cfg", start_range: tuple[float, float] = (0.15, 0.80),
+                     osc_limits: tuple | None = None) -> float:
     """Camera + marker + AA off + rerender on reset; returns the solved focal length.
 
     `occluder` (AP-0, opt-in; None = the frozen sim-v1 scene, byte-for-byte the same code path):
@@ -311,6 +383,8 @@ def add_render_scene(cfg, env_spacing: float | None = None, occluder: str | None
     if start_pose not in ("cfg", "pool"):
         raise ValueError(f"start_pose must be 'cfg' or 'pool', got {start_pose!r}")
     cfg.ap0_leaf_band = band; cfg.ap0_start_pose = str(start_pose); cfg.ap0_start_range = tuple(start_range)
+    cfg.ap0_osc_lo = None if osc_limits is None else list(osc_limits[0])
+    cfg.ap0_osc_hi = None if osc_limits is None else list(osc_limits[1])
     cfg.commands.right_ee_pose.debug_vis = False
     cfg.scene.target_marker = TARGET_MARKER_CFG
     focal = _focal_length_for_half_fov(CAMERA_HALF_FOV_DEG, CAMERA_HORIZONTAL_APERTURE)

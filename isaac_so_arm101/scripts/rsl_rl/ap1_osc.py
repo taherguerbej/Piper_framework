@@ -104,6 +104,13 @@ parser.add_argument("--reset-max-tries", type=int, default=20, help="direct: per
 parser.add_argument("--start-clearance-m", type=float, default=0.08, help="direct validity: min inter-arm link-origin distance at the start")
 parser.add_argument("--start-range-m", type=float, nargs=2, default=(0.15, 0.80), metavar=("LO", "HI"), help="direct validity: camera-target range the executor can hold")
 parser.add_argument("--start-exec-bar", type=float, default=0.5, help="direct: a tangent direction counts as EXECUTABLE when executed/commanded > this (recorded as a fraction of 16)")
+parser.add_argument("--start-strata", nargs=3, type=float, default=None, metavar=("F_LO", "F_MID", "F_HI"),
+                    help="STAGE-0b item B: the TARGET start-state mixture by executable-direction fraction -- "
+                         "(share with exec_frac < 0.7, share in [0.7, 0.9), share >= 0.9). The operator's pinned "
+                         "pool is 0.15 0.15 0.70. Each env is assigned a stratum by index (exact quotas), draws "
+                         "from the matching pool (plain / 2-joint / 3-joint wall-adjacent), and is re-reset until "
+                         "its ACHIEVED exec_frac lands in its stratum. Default None = STEP64's unstratified draw, "
+                         "which measured 0 of 156 in-cone poses below exec_frac 0.7 (minimum 0.81).")
 parser.add_argument("--right-anchor-q", type=float, nargs=6, default=None, metavar="RAD")
 parser.add_argument("--right-anchor-cmd", nargs="+", default=None, metavar="RAD|auto",
                     help="STAGE-0 item 2: the joint command the right arm HOLDS while teleported to --right-anchor-q. "
@@ -476,7 +483,7 @@ class OSC:
             self.q_cmd[:, 5] = self.j6_hold
         a = (self.q_cmd - self.c) / self.s
         return a, {"theta": theta, "R": R.squeeze(-1), "v_tan_cmd": v_tan, "v_tan_raw": v_tan_raw, "fh": fh,
-                   "rt": rt, "up": up, "qd": qd, "frac_cbf": frac_cbf,
+                   "rt": rt, "up": up, "qd": qd, "frac_cbf": frac_cbf, "cbf_env": act.double().mean(-1),
                    "rdot_exec": rdot_exec, "rdot_cmd": rdot_cmd, "r_star": r_star.squeeze(-1)}
 
 
@@ -615,6 +622,10 @@ def main() -> int:
     # exogenous term (motion already off, anchor fixed); `processed_actions` is the q it COMMANDS.
     right_dof = [robot.joint_names.index(f"right_joint{i}") for i in range(1, 7)]
     li = [robot.body_names.index(b) for b in LEFT_LINKS]; ri = [robot.body_names.index(b) for b in RIGHT_LINKS]
+    # STAGE-0b item D: the creep investigation needs ALL links, not the link3-6 subset the executor
+    # metric uses -- a self-collision between (say) link2 and link7 is invisible to `inter`.
+    li_all = [i for i, b in enumerate(robot.body_names) if b.startswith("left_")]
+    ri_all = [i for i, b in enumerate(robot.body_names) if b.startswith("right_")]
     dt = float(env.step_dt)
     # V_MAX, pinned exactly as STEP46: median over 2000 envelope configs x random directions
     rng = np.random.default_rng(0)
@@ -700,7 +711,7 @@ def main() -> int:
     osc = OSC(chain, lo[None, :].expand(N, 6).clone(), hi[None, :].expand(N, 6).clone(),
               c_env.double(), s_env.double(), dev, args_cli.j6 == "locked", J6_V5S, k_bridge)
     LOG = {k: [] for k in ("theta", "in_view", "rng", "op", "q", "vf", "inter", "src", "frac_cbf", "a_absmax",
-                           "q_right", "q_right_cmd", "root_pose", "tau_right")}
+                           "q_right", "q_right_cmd", "root_pose", "tau_right", "inter_all", "cbf_env")}
     ctrl_start = SETTLE_STEPS
     if args_cli.mode == "latch":
         ctrl_start = SETTLE_STEPS + args_cli.latch_converge_steps
@@ -883,7 +894,6 @@ def main() -> int:
             R_LO, R_HI = args_cli.start_range_m
             th_e = torch.arange(NDIR, dtype=torch.float64, device=dev) * (2 * math.pi / NDIR)
             reasons_hist = {}; tries = torch.zeros(N, dtype=torch.long, device=dev); accepted = torch.zeros(N, dtype=torch.bool, device=dev)
-            last_reason = [""] * N
             def _refresh_discs(ids_np):
                 for n in ids_np:
                     dd = tuple(env_w.ap0_discs_w[n])
@@ -910,6 +920,25 @@ def main() -> int:
                 ob_ = obs["policy"] if isinstance(obs, dict) and "policy" in obs else obs
                 obs_ok_ = torch.isfinite(ob_).all(dim=1) if torch.is_tensor(ob_) else torch.ones(N, dtype=torch.bool, device=dev)
                 return dict(q=q_, p_cam=p_cam_, cos_a=cos_a_, theta=th_, op=op_, Rm=Rm_, vf=vf_, rng=rng_, clr=clr_, exec_frac=exec_frac_, obs_ok=obs_ok_, rt=rt_, up=up_)
+            # STAGE-0b item B: assign each env its target stratum by INDEX, so the quota is exact rather
+            # than sampled, and tell the env which pool to draw from.
+            STRATA_EDGES = (0.0, 0.7, 0.9, 1.01)
+            want_stratum = None
+            if args_cli.start_strata is not None:
+                fr = np.asarray(args_cli.start_strata, dtype=np.float64); fr = fr / fr.sum()
+                counts = np.floor(fr * N).astype(int); counts[-1] = N - counts[:-1].sum()
+                want_stratum = np.concatenate([np.full(c, i) for i, c in enumerate(counts)])
+                draw_of = {0: sa.DRAW_3J, 1: sa.DRAW_2J, 2: sa.DRAW_PLAIN}
+                env_w.ap0_draw_type = np.array([draw_of[int(w)] for w in want_stratum], dtype=np.int64)
+                print(f"[strata] target {counts.tolist()} envs in [<0.7, 0.7-0.9, >=0.9]; "
+                      f"pool sizes {env_w.build_wall_pools(osc.lo[0].cpu().numpy(), osc.hi[0].cpu().numpy())}", flush=True)
+                env.unwrapped._reset_idx(torch.arange(N, device=dev))     # redraw every env from its stratum's pool
+                if env.unwrapped.sim.has_rtx_sensors():
+                    env.unwrapped.sim.render()
+                env.unwrapped.scene.update(dt=env.unwrapped.physics_dt)
+                obs = env.observation_manager.compute()
+                _refresh_discs(np.arange(N))
+            last_reason = [""] * N
             for attempt in range(args_cli.reset_max_tries + 1):
                 m = _start_metrics()
                 bad = {"vf_out_of_band": ~((m["vf"] >= band_lo) & (m["vf"] < band_hi)),
@@ -919,6 +948,10 @@ def main() -> int:
                        "range_out_of_band": ~((m["rng"] >= R_LO) & (m["rng"] <= R_HI)),
                        "no_executable_motion": m["exec_frac"] <= 0.0,
                        "obs_not_finite": ~m["obs_ok"]}
+                if want_stratum is not None:
+                    xf = m["exec_frac"].cpu().numpy()
+                    got = np.digitize(xf, STRATA_EDGES[1:-1])           # 0: <0.7, 1: [0.7,0.9), 2: >=0.9
+                    bad["wrong_stratum"] = torch.as_tensor(got != want_stratum, device=dev)
                 rej = torch.zeros(N, dtype=torch.bool, device=dev)
                 for nm_, msk in bad.items():
                     rej |= msk
@@ -1085,6 +1118,11 @@ def main() -> int:
             # settles on tau = k_d/k_p, so the first ~15 steps carry a hold transient by construction.
             LOG["q_right"].append(robot.data.joint_pos[:, right_dof].cpu())
             LOG["q_right_cmd"].append(right.processed_actions.detach().cpu())
+            lpa, rpa = robot.data.body_pos_w[:, li_all], robot.data.body_pos_w[:, ri_all]
+            LOG["inter_all"].append((lpa.unsqueeze(2) - rpa.unsqueeze(1)).norm(dim=-1).flatten(1).min(dim=1).values.cpu())
+            _inf = locals().get("info")
+            LOG["cbf_env"].append(_inf["cbf_env"].cpu() if (src == 1 and isinstance(_inf, dict) and "cbf_env" in _inf)
+                                  else torch.zeros(env.num_envs))
             # STAGE-0 item 2 investigation: does the BASE move? Both arms are one articulation on base_link;
             # a right-shoulder creep under sustained fast left-arm motion with no contact points at the root.
             LOG["root_pose"].append(torch.cat([robot.data.root_pos_w, robot.data.root_quat_w], -1).cpu())
@@ -1449,7 +1487,8 @@ def main() -> int:
                         vf=VF, src=src, v_real=vr, limits_lo=lo.cpu().numpy(), limits_hi=hi.cpu().numpy(),
                         amplitude=np.array(A), seed=np.array(args_cli.seed), dt=np.array(dt),
                         ctrl_start=np.array(ctrl_start), settle_steps=np.array(SETTLE_STEPS),
-                        q_right=QR, q_right_cmd=QRC, inter_arm_min=st["inter"], root_pose=st["root_pose"], tau_right=st["tau_right"])
+                        q_right=QR, q_right_cmd=QRC, inter_arm_min=st["inter"], root_pose=st["root_pose"], tau_right=st["tau_right"],
+                        inter_all_min=st["inter_all"], cbf_env=st["cbf_env"])
     if START is not None:
         np.savez_compressed(out / "start_state.npz", **START)
     for k in ("in_view_frac", "tight_lt15_frac", "range_drift_rel_p90", "v_tan_realised_over_cmd", "radial_share_p50",
