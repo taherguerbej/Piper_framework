@@ -3,8 +3,8 @@
 **Purpose of this file.** The operator's "reload memory" entry point. It says where the AP work stands, what is frozen, what
 was retracted, what is next, and which document is authoritative for each thing. It is a map, not a copy: every number here has
 a handoff behind it. Update this file at the end of every session (it sits next to the `HANDOFF_STEP*.md` files; the handoffs
-stay the evidence). Branch `dev/hw-mainset`, git root `/mnt/data`, last commit `3781c0232` (STEP70–72); **everything from
-STEP73 on is uncommitted** (Phase A/B/C files, ~40 scripts + results + 7 handoffs). Updated at the close of 2026-09-13 (STEP79).
+stay the evidence). Branch `dev/hw-mainset`, git root `/mnt/data`, **last commit `951ff45a8` (STEP73–79 + launcher v2; results/logs stay untracked)**.
+Updated at the close of 2026-09-13 (STEP80).
 
 ---
 
@@ -17,7 +17,7 @@ STEP73 on is uncommitted** (Phase A/B/C files, ~40 scripts + results + 7 handoff
   its own paired Tango 95 % interval, for EVERY training seed. **D4 memory and oracle are privileged reference rows, never gates.**
   (STEP74 rev 1 mis-stated this; corrected.)
 - **Roadmap:** Phase A (instrumentation, DONE) → Phase B (pre-registration, FROZEN under executor E0) → Phase C (environment build +
-  F3, DONE) → Phase D (the 18-policy grid, validation selection, benchmark confirmation — launcher BUILT and plan PREPARED, NOT RUN) → Phase D2 (SEARCH → BEST →
+  F3, DONE) → Phase D (the 18-policy grid, ONE POLICY PER SESSION in the frozen order, one-time per-config validation, selection, then benchmark confirmation — launcher v2 committed, plan prepared from `951ff45a8`, Session 1 NOT started) → Phase D2 (SEARCH → BEST →
   PARTIAL) → later: usable-view / v5-R validation, HIDDEN, coupled OSCBF + yielding right arm (Phase E, deferred by the operator).
 
 ## 2. What is frozen and where it lives
@@ -34,6 +34,7 @@ STEP73 on is uncommitted** (Phase A/B/C files, ~40 scripts + results + 7 handoff
 | executor | **E0** = the (o) OSC/CBF with NO inter-arm term; the benchmark's sphere penetration (2–7 envs/cell) is recorded, reported per policy, flagged at 2× the circle's | PHASE_B §3, STEP75 |
 | reward grid | w_dense {0, 1, 5} × w_time {0, 1/300}; false-stop pinned NEUTRAL; no action cost; 3 seeds → 18 policies | PHASE_B §5.1 |
 | training length | **I = 2000 iterations** (F3: 5.30 s/iter at N = 128 → 2.94 h per policy-seed; grid ≈ 53 h) | PHASE_B §8, STEP76 |
+| **Phase D execution** | one policy per operator session (`next`); order `wd1_wt0` → `wd0_wt0` → `wd5_wt0` → `wd1_wt1` → `wd0_wt1` → `wd5_wt1` (seeds 0/1/2 each); one-time `validate CONFIG` after its 3 seeds (interim median descriptive only); explicit `restart` only; `select` after all six; plan pins commit `951ff45a8` | PHASE_B §8 "Phase D EXECUTION", STEP80 |
 | seeds | benchmark 12345–7; validation 22345–7; training `30000 + 7·seed` (per-env streams advance at every reset); disjointness asserted by `test_ap_scene_disjoint.py` | PHASE_B §1.2 + §8 |
 | PPO | `DualPiperV5SStandardPPORunnerCfg` verbatim except name/iterations; `clip_actions` INERT on this path (recorded) | PHASE_B §4 + §8 am. 1 |
 | action mapping | normalise-raw: unit a/‖a‖, ‖a‖ ≤ 0.05 keeps the previous direction, non-finite raises; ONE function `ap_rl_action.direction_from_action` for training, evaluation and the path check | PHASE_B §8 am. 1, STEP78 |
@@ -77,6 +78,11 @@ STEP73 on is uncommitted** (Phase A/B/C files, ~40 scripts + results + 7 handoff
   **Incident 14:41–14:54:** the operator launched the grid; I deleted its root at 14:44 while carrying out a 5 → 3 dense-grid amendment
   (un-gated `rm -rf`), the run crashed at iteration 95 of `wd0_wt0_seed0`; the amendment was then WITHDRAWN by the operator and fully
   reverted (PHASE_B unchanged, grid {0, 1, 5}); plan re-prepared 14:55, NOT run. ≈ 9 min GPU lost, nothing else. STEP79 §3b/§3c.
+- **STEP80 (09-13)** PHASE_B §8 "Phase D EXECUTION" amendment (operator-approved order with `wd0_wt0` second, one policy per session,
+  one-time validation, explicit restart, readout frozen before the first validate, the 14:41 accident recorded); launcher v2
+  (`status/next/validate/restart/select`, no continuous mode, 11 tests); CPU suite ALL PASS; **commit `951ff45a8`**; plan v2 prepared from
+  it at `p3_results/phaseD/grid_e0` (127 stages, 337 pins, next = `wd1_wt0_seed0`); `tools/ap_phase_d_health.py` end-of-session readout
+  (smoke on F3: no flags). **Session 1 not started.**
 
 ## 4. Standing rules (the ones that bit us)
 
@@ -99,16 +105,17 @@ STEP73 on is uncommitted** (Phase A/B/C files, ~40 scripts + results + 7 handoff
 
 **Operator:** confirm the grid budget (60 h proposed; else §5.3's reduction order: drop w_time first, then w_dense = 5; seeds never
 below 3). Whether to run memory/random/oracle on the validation pool (only circle exists there). Phase E (coupled executor) deferred.
-**Next action (operator):** `ap_phase_d_grid.py run --root p3_results/phaseD/grid_e0 --execute` (the launch line is in STEP79 §2) once the
-budget is confirmed — the plan is the FULL grid (≈ 54–55 h); §5.3's reduction order is not encoded, a reduced grid is a fresh `prepare`
-with the launcher edited. Any edit to a pinned file invalidates the plan (delete the root, re-`prepare`). **Not built:** the winner's
-benchmark run + the policy A/A on 12345 (`select` stops at `selection.json`); memory/random rows on the validation pool.
+**Next action (operator): Session 1** = `ap_phase_d_grid.py next --root p3_results/phaseD/grid_e0 --execute` (protocol in STEP80 §4), then
+`ap_phase_d_health.py` on `wd1_wt0_seed0`; Sessions 2–3 = seeds 1, 2; then (after the readout commit) `validate wd1_wt0`; continue in the
+frozen order regardless of the interim number. Any edit to a pinned file invalidates the plan (it is refused, not silently used).
+**Mine, CPU, during Sessions 1–3:** the §6.1 readout, committed BEFORE the first `validate`. **Not built:** the winner's benchmark run +
+the policy A/A on 12345 (after `select`); memory/random rows on the validation pool.
 **Known residuals:** 5 unexplained creep envs (8, 91, 127); the start sampler admits penetrating starts (3 envs/cell); no
 proprioception in the actor (post-Phase-D ablation candidate); a support gate on the student's direction (A4 follow-up, not opened).
 
 ## 6. Reload checklist
 
-Read, in this order: this file → `PHASE_B_PREREG_2026-09-13.md` (with §8 amendments, now 1–5 of the audit) → `HANDOFF_STEP79_*` → `HANDOFF_STEP78_*` →
+Read, in this order: this file → `PHASE_B_PREREG_2026-09-13.md` (§8: the audit amendments + "Phase D EXECUTION") → `HANDOFF_STEP80_*` → `HANDOFF_STEP79_*` → `HANDOFF_STEP78_*` →
 `HANDOFF_STEP76_*` → `HANDOFF_STEP74_*` §0 → `AP_PLAN_SHARPENED_2026-09-12.md` §1–2; the audit itself is
 `/mnt/data/oscbf-piper-fork/PHASE_C_ENV_DESIGN_AUDIT_2026-09-13.md`. Then `git -C /mnt/data status --short | grep isaac_so_arm101/scripts/rsl_rl` to see what is
 still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory index at
