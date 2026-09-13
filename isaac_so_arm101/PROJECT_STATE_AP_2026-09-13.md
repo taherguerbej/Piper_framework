@@ -92,6 +92,11 @@ Updated at the close of 2026-09-13 (STEP80).
   **SESSION 1 COMPLETE 19:21** (4.03 h; disjointness PASS; health readout `p3_results/phaseD/health/wd1_wt0_seed0.json`: NO flags;
   std final 0.24 / 0.039, |μ| median 3.46 on validation obs, |μ|/σ 14.4 (< 20 flag) — compare across seeds; buckets all-run A 0.370
   B 0.082 C 0.548, last quarter A 0.367 — flat end to end, DESCRIPTIVE ONLY). **Next = Session 2, `next` → wd1_wt0_seed1.**
+- **STEP81 (09-13)** Session 1 analysed: the policy converged to a CONFIDENCE-KEYED two-mode rule (claimed → heading ≈ 0° = orbit right,
+  tight; lost → ≈ −70…−120°, wide) with NO bearing dependence (|corr| ≤ 0.08); ≈ deterministic from it ~1000 (1-σ sample moves the
+  heading 0.6–4°); outcome unchanged from it 0 to 2000. By start vf it tracks the circle's validation SHAPE except [0.8, 0.9) (0.48 vs 0.70,
+  different pools — first thing to read in the like-for-like validation). D2 candidates recorded, not applied: occluder cue in the obs,
+  exploration floor. Retracted: lr "collapsed" (rounding), Copilot-index leak theory. Handoff HANDOFF_STEP81.
 
 ## 4. Standing rules (the ones that bit us)
 
@@ -124,7 +129,7 @@ proprioception in the actor (post-Phase-D ablation candidate); a support gate on
 
 ## 6. Reload checklist
 
-Read, in this order: this file → `PHASE_B_PREREG_2026-09-13.md` (§8: the audit amendments + "Phase D EXECUTION") → `HANDOFF_STEP80_*` → `HANDOFF_STEP79_*` → `HANDOFF_STEP78_*` →
+Read, in this order: this file → `PHASE_B_PREREG_2026-09-13.md` (§8: the audit amendments + "Phase D EXECUTION") → `HANDOFF_STEP81_*` → `HANDOFF_STEP80_*` → `HANDOFF_STEP79_*` → `HANDOFF_STEP78_*` →
 `HANDOFF_STEP76_*` → `HANDOFF_STEP74_*` §0 → `AP_PLAN_SHARPENED_2026-09-12.md` §1–2; the audit itself is
 `/mnt/data/oscbf-piper-fork/PHASE_C_ENV_DESIGN_AUDIT_2026-09-13.md`. Then `git -C /mnt/data status --short | grep isaac_so_arm101/scripts/rsl_rl` to see what is
 still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory index at
