@@ -86,3 +86,17 @@ None. STEP79 §0's "not run" line was retracted in STEP79 itself.
   `AP_PHASE_A_DESIGN`, `PREREG_phaseA_cells`, `REVIEW_AP3_*`, all `scripts/rsl_rl/` + `scripts/vision/` AP scripts, the fork's `tools/ap_phase_d_grid.py`
   + tests and its AP design/review documents. Not committed (unchanged policy): `p3_results/`, `logs/`, `AIOS/`, the fork's `dual_arm/dual_config.py` edit.
 - After the commit (not pinned, so the plan stays valid): `tools/ap_phase_d_health.py`, this handoff, the PROJECT_STATE update — committed separately.
+
+## 8. Session 1 record (appended 2026-09-13 19:25)
+
+`wd1_wt0_seed0`: launched 15:19:24, COMPLETE 19:21 (4.03 h, 7.24 s/it — slower than F3's 5.30 because a VS Code extension host grew to
+3–4.5 GB and pinned a CPU core for most of the run; three restarts of it each helped for ~1 h; the culprit extension is NOT identified —
+my Copilot-index theory was wrong; the workspace file now carries watcher/search exclusions for `p3_results`, `logs/rsl_rl`, `datasets`,
+`.venv`, which cut inotify watches 112k → 11k). Disjointness PASS (0 ∩ benchmark, 0 ∩ validation, 29,020 starts).
+Health readout (`p3_results/phaseD/health/wd1_wt0_seed0.json`): **no implementation flags.** std 0.99 → 0.24 (dim 0) / 0.039 (dim 1); actor
+|μ| median 3.46 on the 46,208 validation observation rows, |μ|/σ 14.4 (flag at 20 — the number to compare across seeds); 0 % dead-zone;
+lr median 2.6e-4 mid-run, 1e-4 at the end; VRAM 0.94 GB; reset tries max 4; 0 flagged starts.
+Descriptive only (PHASE_B §8 item 5): 28,892 training episodes, A 0.370 / B 0.082 / C 0.548 / length 212 over the whole run; last quarter
+A 0.367 / B 0.081 / C 0.552 — no movement from the first 100 iterations to the last. Not a result; the wd1_wt0 validation median after
+Session 3 is the first quotable number. Mid-run I wrongly read the learning rate as collapsed (print rounding) — retracted the same hour.
+Next: Session 2 = `next` → `wd1_wt0_seed1`. Before it: restart the extension host (or identify and disable the offender) so the run keeps F3's pace.

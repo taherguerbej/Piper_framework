@@ -82,7 +82,16 @@ Updated at the close of 2026-09-13 (STEP80).
   one-time validation, explicit restart, readout frozen before the first validate, the 14:41 accident recorded); launcher v2
   (`status/next/validate/restart/select`, no continuous mode, 11 tests); CPU suite ALL PASS; **commit `951ff45a8`**; plan v2 prepared from
   it at `p3_results/phaseD/grid_e0` (127 stages, 337 pins, next = `wd1_wt0_seed0`); `tools/ap_phase_d_health.py` end-of-session readout
-  (smoke on F3: no flags). **Session 1 not started.**
+  (smoke on F3: no flags). **Session 1 STARTED 2026-09-13 15:19** (`wd1_wt0_seed0`, launcher PID 60869, log `p3_results/phaseD/session_20260913-1519.log`,
+  stage log `grid_e0/stages/wd1_wt0_seed0_train.log`); first iterations 3.7–4.3 s/it; expected end ≈ 17:30–18:20; then the health readout.
+  **Mid-run notes (16:40, iteration ~700, NOT a result):** std 0.99 → 0.49 / 0.25 per dim, entropy 2.8 → 0.7, correct-stop flat at 0.37 in every
+  100-iteration block; learning rate median 2.6e-4 at it 600 (half of init, NOT collapsed — my earlier "near zero" reading was print rounding,
+  retracted); iteration time drifted 3.8 → 7 s (memory pressure from a VS Code extension host that grows to 3–4.5 GB and pins a core —
+  restarting it helps for ~1 h; the Copilot-index theory was WRONG, the culprit is not identified — use "Developer: Show Running
+  Extensions"; watcher exclusions for p3_results/logs/datasets ARE in the workspace file and did cut watches 112k → 11k).
+  **SESSION 1 COMPLETE 19:21** (4.03 h; disjointness PASS; health readout `p3_results/phaseD/health/wd1_wt0_seed0.json`: NO flags;
+  std final 0.24 / 0.039, |μ| median 3.46 on validation obs, |μ|/σ 14.4 (< 20 flag) — compare across seeds; buckets all-run A 0.370
+  B 0.082 C 0.548, last quarter A 0.367 — flat end to end, DESCRIPTIVE ONLY). **Next = Session 2, `next` → wd1_wt0_seed1.**
 
 ## 4. Standing rules (the ones that bit us)
 
