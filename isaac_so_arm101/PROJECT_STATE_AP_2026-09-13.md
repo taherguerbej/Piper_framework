@@ -1,0 +1,115 @@
+# PROJECT STATE — the Active Perception (AP) line, as of 2026-09-13 close of day
+
+**Purpose of this file.** The operator's "reload memory" entry point. It says where the AP work stands, what is frozen, what
+was retracted, what is next, and which document is authoritative for each thing. It is a map, not a copy: every number here has
+a handoff behind it. Update this file at the end of every session (it sits next to the `HANDOFF_STEP*.md` files; the handoffs
+stay the evidence). Branch `dev/hw-mainset`, git root `/mnt/data`, last commit `3781c0232` (STEP70–72); **everything from
+STEP73 on is uncommitted** (Phase A/B/C files, ~40 scripts + results + 7 handoffs). Updated at the close of 2026-09-13 (STEP79).
+
+---
+
+## 1. The question and the roadmap (frozen)
+
+- **Claim under test** (`AP_PLAN_SHARPENED_2026-09-12.md` §1, `PHASE_B_PREREG_2026-09-13.md` §1): a policy on *target observations*
+  (deployable, `RL_AP_OBS_SPEC_V1`) improves active viewpoint recovery over *undirected exploration*, under the frozen
+  `first_stop_v1` endpoint, on the frozen Stage-0b `k1_mixed` pool (3 scene seeds × 128 = 384 scenes).
+- **G1 gate:** the policy must beat BOTH undirected comparators — the **blind circle** and the **random-direction driver** — each on
+  its own paired Tango 95 % interval, for EVERY training seed. **D4 memory and oracle are privileged reference rows, never gates.**
+  (STEP74 rev 1 mis-stated this; corrected.)
+- **Roadmap:** Phase A (instrumentation, DONE) → Phase B (pre-registration, FROZEN under executor E0) → Phase C (environment build +
+  F3, DONE) → Phase D (the 18-policy grid, validation selection, benchmark confirmation — launcher BUILT and plan PREPARED, NOT RUN) → Phase D2 (SEARCH → BEST →
+  PARTIAL) → later: usable-view / v5-R validation, HIDDEN, coupled OSCBF + yielding right arm (Phase E, deferred by the operator).
+
+## 2. What is frozen and where it lives
+
+| thing | value | authority |
+|---|---|---|
+| episode contract | `first_stop_v1`: 300 decisions, (p) stop = `claim` ∧ `vf_hat ∈ [0.90, 1.036]` held 10, scored on true vf at s_(k−1); buckets A correct / B false (terminal) / C timeout | `AP_EPISODE_CONTRACT_first_stop_v1.json` (SHA `7bb926…caa2d`), STEP68/69 |
+| pool | `stage0b/k1_mixed`, K = 1 ray-band leaf [0.20, 0.90), strata 0.15/0.15/0.70, static right arm at REST + COMP, executor (o) | `run_stage0b_mixed.sh`, STEP65 |
+| comparator rows (E0) | circle 149/384, random 131/384; reference D4 178, oracle 170 | STEP69, STEP74 A5, PHASE_B §1.1 |
+| A/A band on k1_mixed | ±2.914 pp per 128-scene pair, 0 discordant on 6 pairs, flip prob ≤ 2.31 % | STEP74 A2 |
+| observation | `RL_AP_OBS_SPEC_V1`, 17 dims, same-row alignment, FRAME_STACK 4 (O1) | `scripts/rsl_rl/rl_ap_obs_spec_v1.py`, STEP73/74 |
+| statistic | paired per-scene Tango score interval + Nam one-sided; `phasea_score_cells.py pair`; repeats never pooled | STEP71, `ap_paired_stats.py` |
+| tangent frame | TRUE target direction (privileged-pointing caveat stays); student frame REJECTED (A4) | STEP74 §2 |
+| executor | **E0** = the (o) OSC/CBF with NO inter-arm term; the benchmark's sphere penetration (2–7 envs/cell) is recorded, reported per policy, flagged at 2× the circle's | PHASE_B §3, STEP75 |
+| reward grid | w_dense {0, 1, 5} × w_time {0, 1/300}; false-stop pinned NEUTRAL; no action cost; 3 seeds → 18 policies | PHASE_B §5.1 |
+| training length | **I = 2000 iterations** (F3: 5.30 s/iter at N = 128 → 2.94 h per policy-seed; grid ≈ 53 h) | PHASE_B §8, STEP76 |
+| seeds | benchmark 12345–7; validation 22345–7; training `30000 + 7·seed` (per-env streams advance at every reset); disjointness asserted by `test_ap_scene_disjoint.py` | PHASE_B §1.2 + §8 |
+| PPO | `DualPiperV5SStandardPPORunnerCfg` verbatim except name/iterations; `clip_actions` INERT on this path (recorded) | PHASE_B §4 + §8 am. 1 |
+| action mapping | normalise-raw: unit a/‖a‖, ‖a‖ ≤ 0.05 keeps the previous direction, non-finite raises; ONE function `ap_rl_action.direction_from_action` for training, evaluation and the path check | PHASE_B §8 am. 1, STEP78 |
+| terminals | A, B, C all true terminals for PPO (`time_outs` all-False, no γ·V bootstrap on the budget) | PHASE_B §8 am. 2, STEP78 |
+| training-run hygiene | `seed_policy_init(training_seed)` right before the runner; exhausted reset retries ABORT; `trace=False`; finite obs assert; non-empty outdir refused | PHASE_B §8 am. 3–5, STEP78 |
+
+## 3. Timeline of the AP line (one line per step; the handoff is the evidence)
+
+- **STEP45–51 (09-05/06)** AP-0 leaf occluders; student retrained with leaves; AP-1 tangential primitive; AP-1c OSC RECOVER
+  (B3 fails, latch controller-independent); AP-2 drivers (oracle 0.384 / memory 0.342 / circle 0.278 at K = 3 in 150 steps —
+  the budget bounds success). `(o)+(n)` committed `c4195b7ae`.
+- **STEP52–61 (09-06/07)** AP-3: measure before training. Stop fixes, the 1.036 upper gate, deployable D4, footprint model (k = 0.9963),
+  K = 6 characterisation. **AP3_CLOSEOUT (09-08): Stage 1 NO-GO** — deployable planner − D4 inside the A/A band at K = 3 and 6.
+- **STEP62–65 (09-09)** live replay of the stack; no-op gate; Stage-0 k1_direct baselines; Stage-0b: the driver verdict not robust,
+  sampler gets walls (k1_mixed), false stops are a boundary effect, creep bounded but unseparated.
+- **STEP66–69 (09-09/10)** prompt review; assessment re-check; the `first_stop_v1` contract; audit found tests weaker than code, closed.
+- **STEP70–72 (09-10/12)** demo inventory; **paired statistics repaired** (Tango/Nam replace the conditional CI; the pooled A/A was a
+  3× inflation); literature extraction (P1–P8; random-direction row added; 3 seeds is the floor). Committed `3781c0232`.
+- **STEP73 (09-12/13)** Phase A on CPU: obs V1 (V0's alignment defect fixed), F1 (D4 loses CLEAR episodes to the stop's sensitivity,
+  not time), F2 (origins within 6–11 cm → escalate), F5 (localisation ≤ 20 mm at 0.986 in the fired band), A4/A5 coded.
+- **STEP74 (09-13)** the nine Phase A GPU cells: A4 student frame FAIL (p95 12–36°, −2.87 pp); A2 band ±2.91 pp; A5 random −4.7 pp
+  below circle. Trap: "driving row" = `amp > 0` or the A4 verdict flips.
+- **STEP75 (09-13)** F2b from the real OSCBF sphere model: **sphere penetration on 1.3–2.5 % of drive rows (L6 wrist vs R2), and the
+  right-arm creep IS that contact** (creep begins after first penetration 15/15). G1 corrected. Phase B drafted.
+- **STEP76 (09-13)** Phase B FROZEN under E0. Phase C built: `ap_osc.py` (executor extracted, no-op gate PASS), `ap_rl_episode.py`
+  (online rule == frozen scorer 384/384), `ap_rl_env.py` (VecEnv, async resets, adapter state snapshot/restore), `train_ap.py`,
+  `ap1_osc.py --driver policy`, disjointness/equivalence/path-check tests all PASS; F3 measured; the grid NOT launched.
+- **STEP77 (09-13)** the Phase C env rendered: `phasec_scene_gallery.py` (two inert TiledCameras per env; `--live` = Isaac viewer +
+  wrist window on $DISPLAY), `p3_results/phaseC/scene_gallery_seed22345/`.
+- **STEP78 (09-13)** the fork's `PHASE_C_ENV_DESIGN_AUDIT_2026-09-13.md` verified and acted on: five PHASE_B §8 amendments (normalise-raw
+  shared action mapper; C a true terminal; seed ownership; abort on exhausted resets; diagnostics), recorded BEFORE the checks; confirmation
+  chain `run_phasec_confirm.sh` ALL PASS on validation seeds (`test_ap_rl_action.py` 34/34, `ap_rl_isolation_smoke.py` 15/15 with EXACT
+  partial-reset isolation, no-op gate, path check 3.3e-6, obs equivalence, RL-env smoke 128/128 scenes / 102/128 first-episode agreement).
+  Retracted: STEP76's `time_outs = bucket C`; the smoke's first FAIL (NaN-unaware `torch.equal`). Grid still NOT launched.
+- **STEP79 (09-13)** the fork's `REVIEW_STEP78_*` closed: the seed regression reseeded twice (fixed; a no-op helper now FAILS the suite,
+  verified by mutation), A/B/C exercised at decision 300 through the real step/reset path (`ap_rl_boundary_check.py`, live 19/19 on
+  seed 22346, terminal rewards bit-exact, no bootstrap), STEP78's "58 vs 52 inside the band" corrected to +4.69 pp OUTSIDE (still not a
+  result). **Grid launcher built** (`/mnt/data/oscbf-piper-fork/tools/ap_phase_d_grid.py`, 6 tests; validation commands token-identical
+  to the chain's; scorer == `phasea_score_cells.py` on the validation circles 52/57/52) and the **127-stage plan PREPARED at
+  `p3_results/phaseD/grid_e0/` — NOT run** (≈ 54–55 h sequential).
+  **Incident 14:41–14:54:** the operator launched the grid; I deleted its root at 14:44 while carrying out a 5 → 3 dense-grid amendment
+  (un-gated `rm -rf`), the run crashed at iteration 95 of `wd0_wt0_seed0`; the amendment was then WITHDRAWN by the operator and fully
+  reverted (PHASE_B unchanged, grid {0, 1, 5}); plan re-prepared 14:55, NOT run. ≈ 9 min GPU lost, nothing else. STEP79 §3b/§3c.
+
+## 4. Standing rules (the ones that bit us)
+
+1. Pre-registration before cells; ONE axis per comparison; every comparison paired per scene with Tango; A/A control measured, never
+   assumed; repeats never pooled (STEP71). Read every k1_mixed difference against ±2.91 pp.
+2. One Isaac process at a time (15 GB RAM / 8 GB VRAM); launch with `setsid nohup`, poll in the foreground; kill by PID with a
+   bracketed pattern; the no-op gate (`stage0_noop_gate.py` vs `ap31/radial/bitid_default_seed12345`) after EVERY `ap1_osc.py` edit —
+   it covers the sweep path only; AP2 cells are not bit-reproducible.
+3. Score the stop at s_(k−1); "driving row" = `amp > 0`; a stop at decision 300 is eligible; STALL is dropped (v0 could not fire).
+4. Every pre-confirmatory evaluation uses the VALIDATION scenes (22345–7); the benchmark is seen once, by the winner's seeds.
+5. Handoff doc at the end of every task (numbered `HANDOFF_STEPnn_*`), retractions recorded explicitly; don't commit unless asked;
+   don't launch GPU/Isaac runs unasked — except the cells a frozen pre-registration already lists.
+6. Traps: the harness resets TWICE before the strata redraw (match it or scenes differ); the adapter term is stateful for all envs on
+   every observation compute; `run_phasea_cells.sh` SKIP keys on `ap1_osc.json` (a killed cell leaves only log.txt — rm and relaunch);
+   jax/OSCBF only in the `oscbf` conda env; the 2× reset trap and the F2b script live in STEP76/STEP75; **`torch.equal` is NaN-unaware
+   (the adapter keeps NaN in `_last_range`/`last_vf_hat`); direct calls into the env's internals must be inside `torch.inference_mode()`;
+   after ANY env edit re-run `run_phasec_confirm.sh` + `test_ap_rl_action.py` (validation seeds only)** (STEP78).
+
+## 5. Open items, by owner
+
+**Operator:** confirm the grid budget (60 h proposed; else §5.3's reduction order: drop w_time first, then w_dense = 5; seeds never
+below 3). Whether to run memory/random/oracle on the validation pool (only circle exists there). Phase E (coupled executor) deferred.
+**Next action (operator):** `ap_phase_d_grid.py run --root p3_results/phaseD/grid_e0 --execute` (the launch line is in STEP79 §2) once the
+budget is confirmed — the plan is the FULL grid (≈ 54–55 h); §5.3's reduction order is not encoded, a reduced grid is a fresh `prepare`
+with the launcher edited. Any edit to a pinned file invalidates the plan (delete the root, re-`prepare`). **Not built:** the winner's
+benchmark run + the policy A/A on 12345 (`select` stops at `selection.json`); memory/random rows on the validation pool.
+**Known residuals:** 5 unexplained creep envs (8, 91, 127); the start sampler admits penetrating starts (3 envs/cell); no
+proprioception in the actor (post-Phase-D ablation candidate); a support gate on the student's direction (A4 follow-up, not opened).
+
+## 6. Reload checklist
+
+Read, in this order: this file → `PHASE_B_PREREG_2026-09-13.md` (with §8 amendments, now 1–5 of the audit) → `HANDOFF_STEP79_*` → `HANDOFF_STEP78_*` →
+`HANDOFF_STEP76_*` → `HANDOFF_STEP74_*` §0 → `AP_PLAN_SHARPENED_2026-09-12.md` §1–2; the audit itself is
+`/mnt/data/oscbf-piper-fork/PHASE_C_ENV_DESIGN_AUDIT_2026-09-13.md`. Then `git -C /mnt/data status --short | grep isaac_so_arm101/scripts/rsl_rl` to see what is
+still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory index at
+`/home/guerbej/.claude/projects/-mnt-data/memory/MEMORY.md` carries the cross-session traps.

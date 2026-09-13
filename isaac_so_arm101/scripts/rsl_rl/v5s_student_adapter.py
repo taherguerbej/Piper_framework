@@ -739,6 +739,9 @@ class StudentAdapter(ManagerTermBase):
         b_out = torch.where(live[:, None], b_live, torch.where(bridge[:, None], b_bridge, b_prior))
         r_out = torch.where(live, r_live, torch.where(bridge, r_bridge, torch.where(have_r, self._last_range, r_prior)))
         self.output_range_norm = (r_out[:, None] / RANGE_NORM_M).clamp(0.0, 1.0)
+        # Phase A (A1/A4): the quantities the loop reads at the top of the NEXT decision, as attributes.
+        # Pure stores -- nothing downstream reads them in the legacy path (no-op gate unaffected).
+        self.last_b_out = b_out; self.last_r_out = r_out; self.last_src = src; self.last_c_hat = pr["c_hat"]
 
         # state carried: a LIVE step (re)stores the point and restarts the hold clock
         self._point_w = torch.where(live[:, None], lift(opt_pos, opt_quat, b_live * r_live[:, None]), self._point_w)

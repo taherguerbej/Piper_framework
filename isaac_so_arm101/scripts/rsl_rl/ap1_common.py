@@ -256,6 +256,21 @@ def wall_project(Jv, Jw, rt, up, q, lo, hi, v_tan, rho, lam, wall_margin, ncols)
     return v_tan, into, G
 
 
+RANDOM_DRIVER_TAG = 5151   #: SeedSequence tag of the random-direction driver (A5); adapter leaf tags are 4243/4244
+
+
+def random_heading_table(seed, N, T, tag=RANDOM_DRIVER_TAG):
+    """(T, N) float64 headings phi ~ U[0, 2 pi), one INDEPENDENT stream per env keyed by (seed, tag, env),
+    exactly the adapter's per-env SeedSequence precedent (v5s_student_adapter.py:94, 99). Column i is a
+    prefix-stable stream: more rows or more envs never change existing entries, so the row stays paired
+    with the scene by (scene_seed, env_id) and is bit-reproducible."""
+    out = np.empty((int(T), int(N)), dtype=np.float64)
+    for i in range(int(N)):
+        rng = np.random.default_rng(np.random.SeedSequence([int(seed), int(tag), int(i)]))
+        out[:, i] = rng.uniform(0.0, 2.0 * np.pi, int(T))
+    return out
+
+
 def tangent_basis(fh):
     """The OSC's local tangent basis at a unit ray `fh` (B,3): rt = fh x z (horizontal), up = rt x fh."""
     B = fh.shape[0]; dev = fh.device

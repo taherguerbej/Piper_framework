@@ -196,7 +196,10 @@ def check_loss_equivalence(n_draws=3):
 def check_nan_tripwire():
     """The pin, demonstrated: a NaN-uv HIDDEN row makes Phase B's loss NaN and D2d's finite."""
     nan_rows = np.nonzero((D.SPLIT == "train") & (D.REG == 2) & ~np.isfinite(D.UV).all(1))[0]
-    assert len(nan_rows) == 98, len(nan_rows)
+    # The COUNT is a property of the dataset, not of the pin (the LD-1 pilot has 98). What the
+    # tripwire demonstrates is the behaviour of the two losses on such a row, so the assert is on
+    # the row existing at all -- a set with none would make the demonstration vacuous, silently.
+    assert len(nan_rows) > 0, "no NaN-uv HIDDEN train row: the tripwire cannot be demonstrated"
     b = np.concatenate([D.where("train", regime=0)[:31], nan_rows[:1]])
     net = make_net_c(offset="ray").to(DEV)
     Kt = torch.tensor(D.K, dtype=torch.float32, device=DEV)
@@ -210,7 +213,7 @@ def check_nan_tripwire():
     c, _ = loss_geom_conf(o, pc, uv, wg, vf, Kt)           # D2d: row-indexed
     assert not np.isfinite(float(a)), float(a)
     assert np.isfinite(float(c)), float(c)
-    print(f"[check] NaN tripwire: 98 train HIDDEN rows carry NaN uv_star; weight-multiplied "
+    print(f"[check] NaN tripwire: {len(nan_rows)} train HIDDEN rows carry NaN uv_star; weight-multiplied "
           f"loss = {float(a)} (NaN, as pinned), D2d row-indexed loss = {float(c):.4f} (finite)")
 
 
@@ -460,9 +463,12 @@ def phase_step0(args, out):
 
 # ---------------------------------------------------------------- phase: c / control
 def _run_training(args, out, *, train_conf):
-    idx = D.where("train")                                  # D2d: ALL 3,590 train frames
+    idx = D.where("train")                                  # D2d: ALL train frames (the LD-1 pilot's 3,590)
     val_idx = D.where("val")                                # all val frames: c_hat needs HIDDEN too
-    assert len(idx) == 3590 and len(val_idx) == 440, (len(idx), len(val_idx))
+    # D2d's point is that NO frame is dropped: train == every train row of the loaded set, val ==
+    # every val row. The pilot's counts (3,590 / 440) are a property of that set, not of the pin.
+    assert len(idx) == int((D.SPLIT == "train").sum()) and len(val_idx) == int((D.SPLIT == "val").sum()), (len(idx), len(val_idx))
+    assert len(idx) > 0 and len(val_idx) > 0, (len(idx), len(val_idx))
     n_hidden = int((D.REG[idx] == 2).sum())
     label = "PHASE C (L_conf TRAINED)" if train_conf else "CONTROL (HIDDEN frames, L_conf NOT trained)"
     print(f"\n{label} -- seed {args.seed}: {len(idx)} train frames "

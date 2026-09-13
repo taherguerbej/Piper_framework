@@ -56,6 +56,10 @@ parser.add_argument("--live-episodes", type=int, default=0, help="stop after thi
 parser.add_argument("--target-x", type=float, nargs=2, default=None, metavar=("X0", "X1"), help="override the target command box x-range (root frame, m). Default = v5-R's trained box (0.25, 0.40); larger x = farther from both arms and the camera")
 parser.add_argument("--target-y", type=float, nargs=2, default=None, metavar=("Y0", "Y1"), help="override the target box y-range (trained: -0.30, -0.05)")
 parser.add_argument("--target-z", type=float, nargs=2, default=None, metavar=("Z0", "Z1"), help="override the target box z-range (trained: 0.25, 0.45)")
+parser.add_argument("--occluder", choices=["none", "leaf", "sphere"], default="none",
+                    help="AP-0 (dev/hw-mainset, 2026-09-05): occluders placed at every reset around the episode's target, fixed in the world -- "
+                         "leaf = K thin green discs (occluders.sample_leaf_discs), sphere = the pilot's sphere on the reset camera's ray. none = the frozen sim-v1 scene")
+parser.add_argument("--leaf-k", type=int, default=6, help="leaves per target for --occluder leaf (3 / 6 / 10)")
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
 if args_cli.live:
@@ -170,7 +174,7 @@ def build_cfg():
         def __post_init__(self): self.enable_corruption = True; self.concatenate_terms = True
     cfg.observations.estimate = EstimateCfg()
     cfg.observations.reacher = ReacherCfg()
-    sa.add_render_scene(cfg, env_spacing=args_cli.env_spacing)
+    sa.add_render_scene(cfg, env_spacing=args_cli.env_spacing, occluder=None if args_cli.occluder == "none" else args_cli.occluder, leaf_k=args_cli.leaf_k)
     # STEP41 fix: the transition (400 steps) + the rollout must fit in ONE episode. STEP40 ran 400 + 1050
     # inside a 36 s (1080-step) episode and every env RESET at step 680 (new target, latch cleared) --
     # its end-of-rollout numbers are contaminated. 60 s covers 1800 steps; the target stays once/episode.
