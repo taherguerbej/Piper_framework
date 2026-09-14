@@ -106,24 +106,48 @@ ELEM_BUDGET = int(__import__("os").environ.get("AP1_ELEM_BUDGET", 700_000))
 #: only costs time. Override with AP1_ELEM_BUDGET for a retry.
 
 
+def _window_bounds(c_cam, cam):
+    """Integer raster window per pose, (iu0, iu1, iv0, iv1) inclusive, and its side.
+
+    The window is the projected bounding box of the target's bounding cube (a convex polytope in
+    front of the camera projects to the convex hull of its projected vertices, which contains the
+    sphere's silhouette), padded by one pixel, then CLIPPED to the label's grid `[-pad, W+pad) x
+    [-pad, H+pad)` -- the grid `synthetic._footprint_px` counts on. Nothing outside that grid is ever
+    counted by either evaluator (`in_fp` / `in_img` lie inside it), so clipping changes no count; it
+    bounds the side by `2*pad + max(W, H)`, so the cap below never truncates a window again.
+    STEP84 (2026-09-14): before the clip, the window started at the projected corner minimum and was
+    truncated to the cap from there; a target a few cm from the lens and off-axis projects a corner
+    thousands of px out, the truncated window missed the label's grid, and the counts (never the
+    silhouette rule) fell below the reference -- `ap_rl_env._validate_vf_evaluator` caught it on scene
+    seed 30014 (`vf evaluator mismatch 0.0 26706`). Poses whose window was not truncated are bit-identical.
+    """
+    fx, fy, cx, cy, Wc, Hc, pad = cam
+    dev = c_cam.device
+    cube = _CUBE.get(dev)
+    if cube is None:
+        cube = torch.tensor([[sx, sy, sz] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)],
+                            dtype=torch.float64, device=dev)
+        _CUBE[dev] = cube
+    z = c_cam[:, 2]
+    corners = c_cam[:, None, :] + R_T * cube[None, :, :]
+    cz = corners[..., 2].clamp(min=1e-6)
+    cu = corners[..., 0] / cz * fx + cx; cv = corners[..., 1] / cz * fy + cy
+    ok_ = z > R_T
+    zero = torch.zeros_like(z)
+    iu0 = torch.where(ok_, torch.floor(cu.min(1).values) - 1, zero).clamp(min=-pad).long()
+    iu1 = torch.where(ok_, torch.ceil(cu.max(1).values) + 1, zero).clamp(max=Wc + pad - 1).long()
+    iv0 = torch.where(ok_, torch.floor(cv.min(1).values) - 1, zero).clamp(min=-pad).long()
+    iv1 = torch.where(ok_, torch.ceil(cv.max(1).values) + 1, zero).clamp(max=Hc + pad - 1).long()
+    side = torch.maximum(iu1 - iu0, iv1 - iv0).clamp(min=0) + 1
+    return iu0, iu1, iv0, iv1, side
+
+
 def vf_perenv(c_cam, dc, dn, dr, cam, dtype=torch.float32):
     """Batch wrapper: the raster window is per-pose, so a near target can blow the budget on its
     own. Poses are sorted by window side and processed in chunks sized to `ELEM_BUDGET`; the
     per-chunk result is identical to the unchunked one (the rule is per-pose)."""
     fx, fy, cx, cy, Wc, Hc, pad = cam
-    z = c_cam[:, 2]
-    cube = _CUBE.get(c_cam.device)
-    if cube is None:
-        cube = torch.tensor([[sx, sy, sz] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)],
-                            dtype=torch.float64, device=c_cam.device)
-        _CUBE[c_cam.device] = cube
-    corners = c_cam[:, None, :] + R_T * cube[None, :, :]
-    cz = corners[..., 2].clamp(min=1e-6)
-    cu = corners[..., 0] / cz * fx + cx; cv = corners[..., 1] / cz * fy + cy
-    ok_ = z > R_T
-    su = torch.ceil(cu.max(1).values) - torch.floor(cu.min(1).values) + 3
-    sv = torch.ceil(cv.max(1).values) - torch.floor(cv.min(1).values) + 3
-    side = torch.where(ok_, torch.maximum(su, sv), torch.ones_like(su)).clamp(max=2 * pad + max(Wc, Hc))
+    _, _, _, _, side = _window_bounds(c_cam, cam)          # clipped: side <= 2*pad + max(W, H), so a tile grid over it is complete
     order = torch.argsort(side)
     B = c_cam.shape[0]
     vf = torch.zeros(B, dtype=torch.float64, device=c_cam.device)
@@ -165,29 +189,16 @@ def _vf_core(c_cam, dc, dn, dr, cam, dtype=torch.float32, tile=None):
     `synthetic.visible_fraction_from_depth`; `cam` may be supersampled.
     """
     dev = c_cam.device
-    cube = _CUBE.get(dev)
-    if cube is None:
-        cube = torch.tensor([[sx, sy, sz] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)],
-                            dtype=torch.float64, device=dev)
-        _CUBE[dev] = cube
     fx, fy, cx, cy, Wc, Hc, pad = cam
     z = c_cam[:, 2]
-    corners = c_cam[:, None, :] + R_T * cube[None, :, :]
-    cz = corners[..., 2].clamp(min=1e-6)
-    cu = corners[..., 0] / cz * fx + cx; cv = corners[..., 1] / cz * fy + cy
-    ok_ = z > R_T
-    zero = torch.zeros_like(z)
-    iu0 = torch.where(ok_, torch.floor(cu.min(1).values) - 1, zero).long()
-    iu1 = torch.where(ok_, torch.ceil(cu.max(1).values) + 1, zero).long()
-    iv0 = torch.where(ok_, torch.floor(cv.min(1).values) - 1, zero).long()
-    iv1 = torch.where(ok_, torch.ceil(cv.max(1).values) + 1, zero).long()
+    iu0, iu1, iv0, iv1, side = _window_bounds(c_cam, cam)   # clipped to the label's grid (STEP84)
     zr = (z - R_T).clamp(min=1e-6)
     ru = fx * R_T / zr; rv = fy * R_T / zr
     u0 = c_cam[:, 0] / z.clamp(min=1e-9) * fx + cx; v0 = c_cam[:, 1] / z.clamp(min=1e-9) * fy + cy
     fu_lo = torch.floor(torch.clamp(u0 - ru - 2, max=0.0)).clamp(min=-pad); fu_hi = torch.ceil(torch.clamp(u0 + ru + 2, min=float(Wc))).clamp(max=Wc + pad)
     fv_lo = torch.floor(torch.clamp(v0 - rv - 2, max=0.0)).clamp(min=-pad); fv_hi = torch.ceil(torch.clamp(v0 + rv + 2, min=float(Hc))).clamp(max=Hc + pad)
-    S = int(max(int((iu1 - iu0).max().item()) + 1, int((iv1 - iv0).max().item()) + 1, 1))
-    S = min(S, 2 * pad + max(Wc, Hc))
+    S = int(side.max().item())
+    assert S <= 2 * pad + max(Wc, Hc), S                    # the clip guarantees it; the old cap truncated here
     # The window is bounded by the chunker's element budget, not by a fixed cap: in the full 0.9
     # command envelope the OSC can bring the camera to 8 cm of a 25 mm target, where the 4x window
     # is ~800 px. That is a real configuration, so it is RECORDED (module counter) rather than
