@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "proposed_by": "STEP92 (Claude session, 2026-09-15); promote by copying over evaluator_comparator_confirmation.json after reading HANDOFF_STEP92",
+  "question": "Are the stored pre-fix cells that enter V-HALT / the benchmark rows bit-compatible with the corrected vf evaluator (62c772abd)?",
+  "method": "Offline, exhaustive over every stored pose (ap2.npz p_cam, x4 camera as the harness): the fix changed _vf_core only for poses whose un-clipped raster window exceeded the cap 2*pad+max(W,H)=4992 px (fix docstring + test_ap1_vf_window.py: all other poses bit-identical). Validation circle 22345-7: 0 of 138240 poses over the cap (max 1388 px). Benchmark k1_mixed x9: 82 of 414720 poses over the cap, all env 83 of scene seed 12345, target 17-19 cm away but 2.5-3.7 cm in front of the lens plane (~80 deg off-axis); the bare-target footprint under the FIXED evaluator has no pixel inside the label grid (vf 0), so both evaluators return 0 and the stored 0 is exact.",
+  "result": {
+    "validation_circle_poses_over_cap": 0,
+    "k1_mixed_poses_over_cap": 82,
+    "k1_mixed_over_cap_envs": [
+      83
+    ],
+    "k1_mixed_over_cap_scene_seeds": [
+      12345
+    ],
+    "over_cap_stored_vf_max": 0.0,
+    "over_cap_fixed_bare_target_vf_max": 0.0
+  },
+  "not_covered": "cells produced AFTER the fix (random support, policy validation) need no compatibility check; no live run was made",
+  "source_sha256": {
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/ap1_common.py": "7dee301b811d1b4e1fa6c5b1c0d9156704d411613739bb050c2f7dcc74c87c99",
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/test_ap1_vf_window.py": "3466caba07fa8a33b0c53eee10e30533aeafca6b911cb0be389688e136482a5b",
+    "/mnt/data/oscbf-piper-fork/artifacts/session5_seed1_2026-09-15/evaluator_compat/vf_window_truncation_check.py": "71d9ce78860ad7b1f60288e082dd5782c03453b955d24e8c6d6a814d01b8b85e",
+    "/mnt/data/oscbf-piper-fork/artifacts/session5_seed1_2026-09-15/evaluator_compat/vf_overcap_poses.py": "3b15f338b775c2d5f54621e7fa4df1ca60d719aa5c53434394781fb477680a88",
+    "/mnt/data/oscbf-piper-fork/artifacts/session5_seed1_2026-09-15/evaluator_compat/check_accepted_starts.py": "022646d790af6c896ea19143135045ad92bf5b84dcdba3303b831c4afd626510"
+  },
+  "evidence": {
+    "/mnt/data/oscbf-piper-fork/artifacts/session5_seed1_2026-09-15/evaluator_compat/vfwin_validation_circle.json": "ab2b90455fba4e1c7ad4c8323b5d461fecd2ed9f05edaec92846cee265b815ba",
+    "/mnt/data/oscbf-piper-fork/artifacts/session5_seed1_2026-09-15/evaluator_compat/vfwin_k1_mixed.json": "c0a7a39f21b0940ec2d94db1ff9077abf6625a361406992e0d239ae2cfa2be6c",
+    "/mnt/data/oscbf-piper-fork/artifacts/session5_seed1_2026-09-15/evaluator_compat/vfwin_overcap_rows.json": "2a33ac9ddc07782e32b897bb4f0b79d87b944eeb8ca94f4d759934ac038960d4",
+    "/mnt/data/oscbf-piper-fork/artifacts/session5_seed1_2026-09-15/evaluator_compat/accepted_starts.json": "c0e2372b1b33929412a874f63c79c5b60856d36afa268ec88c91060883c2e8d6",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseC/validation/circle_seed22345/ap2.npz": "05e08ac3cae3ed621cf649d0b545a50330c9b49fb0540e5c753180f3b82536f2",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseC/validation/circle_seed22345/start_state.npz": "83cb2bf6a4e1c604c3557f22e6b9a7357ef253cfeca873c65859cdeac987f205",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseC/validation/circle_seed22346/ap2.npz": "346dd02d28b76309126c4024cbf64ca3c7c1d5ced457a4df3c611ca997832d4b",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseC/validation/circle_seed22346/start_state.npz": "d8fe22e5086453cbc117e01e5ac7accc42b56fc89906702fb2e54886ca4f2b3c",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseC/validation/circle_seed22347/ap2.npz": "de039520f6ac2a285d2df85512393fb42b45b002aeba4f11580c17dbc5d74933",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseC/validation/circle_seed22347/start_state.npz": "52d6dec1099954b0ce03c752b3f441d46112b1411ba9c091491f5df8dd52d557",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12345/ap2.npz": "6411365b384ccfdba42d74f08ee41d78ad5669714ed70e58d552abea76dc14bf",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12345/start_state.npz": "7b9fde8fb3833687c1ca662fde25048df6ec210e46dc56eaf4f873e7b18f01ae",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12346/ap2.npz": "56104435bc8ab746ddeb4230ee1d5bfcb73c17e50363a89a2a88d5a3083f4ed6",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12346/start_state.npz": "4b73cf4fb716d445bd9c9f791f35f740f6bececeb2ee5f6bfe6313eaf8d93e09",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12347/ap2.npz": "aedd5831450e76f0ace34e0ad52d4de738d7ef204557b9d17b6db7a69eb7688d",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12347/start_state.npz": "d1f127f066d55c0cc61ebc4cc1af7cc8bbce1b098b3a2714e25c4d5465d0d489",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12345/ap2.npz": "ae05aea010de1eb048dd718b1dd75d10f504b9848ea9cb1aab336a9b2089320f",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12345/start_state.npz": "7b9fde8fb3833687c1ca662fde25048df6ec210e46dc56eaf4f873e7b18f01ae",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12346/ap2.npz": "b8e2251d6ad56d9315fcaa4b9c369f0439a1af41f0e2e15f82a30876e30d0941",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12346/start_state.npz": "4b73cf4fb716d445bd9c9f791f35f740f6bececeb2ee5f6bfe6313eaf8d93e09",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12347/ap2.npz": "59056c6c0b30459884391167d73b5843af96ee6619ecce1a7bae2d9255d36abf",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/memory_seed12347/start_state.npz": "d1f127f066d55c0cc61ebc4cc1af7cc8bbce1b098b3a2714e25c4d5465d0d489",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12345/ap2.npz": "3c1e3400e9326db75d8e797ff1b15b4315709511fe16518167d27a4134457245",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12345/start_state.npz": "7b9fde8fb3833687c1ca662fde25048df6ec210e46dc56eaf4f873e7b18f01ae",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12346/ap2.npz": "98b6cd8a1db9ac5cd117c4f53c4fa20824ef4b9adcaf57190351911c16b569f1",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12346/start_state.npz": "4b73cf4fb716d445bd9c9f791f35f740f6bececeb2ee5f6bfe6313eaf8d93e09",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12347/ap2.npz": "32228062019265209e3ec8188f5fbf3e9babd261050e95fd60efe30857c26ae1",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/oracle_seed12347/start_state.npz": "d1f127f066d55c0cc61ebc4cc1af7cc8bbce1b098b3a2714e25c4d5465d0d489"
+  },
+  "written_at": "2026-09-15T19:50:26.237271+00:00",
+  "reviewed_at": "2026-09-15T20:45:46.241141+00:00",
+  "review": "Accepted for the existing comparator cells after source/hash review and accepted-start supplement. No live rerun; no general waiver for modified diagnostic harness. Initial FK sanity tolerance 2um rejected a 2.89um float32 discrepancy; 10um sanity check passed; all accepted windows <=411px vs 4992px cap."
+}

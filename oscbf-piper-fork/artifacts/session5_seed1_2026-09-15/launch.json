@@ -1,0 +1,10 @@
+{
+  "pid": 20044,
+  "started_at": "2026-09-15T19:24:05.978020+00:00",
+  "policy": "wd1_wt0_seed1",
+  "root": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914",
+  "plan_sha256": "5651d9c324c1f32587914137bf1228c25ecb2d19f84504ac73c662cb466c9f5c",
+  "source_commit": "62c772abd44c8133ad556d31461ec7ed14f6b63e",
+  "supervisor_sha256": "47ea3e84f9f11fa6ebe7e30d89c20cda00fd2b7565a2ac0f1f41a95faed29421",
+  "scope": "One training seed, scene-disjointness and CPU health only; no validation or next seed."
+}

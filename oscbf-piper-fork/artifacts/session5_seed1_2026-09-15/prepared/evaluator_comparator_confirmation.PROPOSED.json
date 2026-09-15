@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "proposed_by": "STEP92 (Claude session, 2026-09-15); promote by copying over evaluator_comparator_confirmation.json after reading HANDOFF_STEP92",
+  "question": "Are the stored pre-fix cells that enter V-HALT / the benchmark rows bit-compatible with the corrected vf evaluator (62c772abd)?",
+  "method": "Offline, exhaustive over every stored pose (ap2.npz p_cam, x4 camera as the harness): the fix changed _vf_core only for poses whose un-clipped raster window exceeded the cap 2*pad+max(W,H)=4992 px (fix docstring + test_ap1_vf_window.py: all other poses bit-identical). Validation circle 22345-7: 0 of 138240 poses over the cap (max 1388 px). Benchmark k1_mixed x9: 82 of 414720 poses over the cap, all env 83 of scene seed 12345, target 17-19 cm away but 2.5-3.7 cm in front of the lens plane (~80 deg off-axis); the bare-target footprint under the FIXED evaluator has no pixel inside the label grid (vf 0), so both evaluators return 0 and the stored 0 is exact.",
+  "result": {
+    "validation_circle_poses_over_cap": 0,
+    "k1_mixed_poses_over_cap": 82,
+    "k1_mixed_over_cap_envs": [
+      83
+    ],
+    "k1_mixed_over_cap_scene_seeds": [
+      12345
+    ],
+    "over_cap_stored_vf_max": 0.0,
+    "over_cap_fixed_bare_target_vf_max": 0.0
+  },
+  "not_covered": "cells produced AFTER the fix (random support, policy validation) need no compatibility check; no live run was made",
+  "source_sha256": {
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/ap1_common.py": "7dee301b811d1b4e1fa6c5b1c0d9156704d411613739bb050c2f7dcc74c87c99",
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/test_ap1_vf_window.py": "3466caba07fa8a33b0c53eee10e30533aeafca6b911cb0be389688e136482a5b",
+    "/mnt/data/oscbf-piper-fork/artifacts/session5_seed1_2026-09-15/evaluator_compat/vf_window_truncation_check.py": "71d9ce78860ad7b1f60288e082dd5782c03453b955d24e8c6d6a814d01b8b85e",
+    "/mnt/data/oscbf-piper-fork/artifacts/session5_seed1_2026-09-15/evaluator_compat/vf_overcap_poses.py": "3b15f338b775c2d5f54621e7fa4df1ca60d719aa5c53434394781fb477680a88"
+  },
+  "evidence": {
+    "/mnt/data/oscbf-piper-fork/artifacts/session5_seed1_2026-09-15/evaluator_compat/vfwin_validation_circle.json": "ab2b90455fba4e1c7ad4c8323b5d461fecd2ed9f05edaec92846cee265b815ba",
+    "/mnt/data/oscbf-piper-fork/artifacts/session5_seed1_2026-09-15/evaluator_compat/vfwin_k1_mixed.json": "c0a7a39f21b0940ec2d94db1ff9077abf6625a361406992e0d239ae2cfa2be6c",
+    "/mnt/data/oscbf-piper-fork/artifacts/session5_seed1_2026-09-15/evaluator_compat/vfwin_overcap_rows.json": "2a33ac9ddc07782e32b897bb4f0b79d87b944eeb8ca94f4d759934ac038960d4"
+  },
+  "written_at": "2026-09-15T19:50:26.237271+00:00"
+}

@@ -1,0 +1,6 @@
+{
+  "status": "PENDING",
+  "source_sha256": {},
+  "evidence": {},
+  "required": "Resolve corrected evaluator/comparator compatibility with confirmation evidence before policy validation."
+}

@@ -1,0 +1,41 @@
+{
+ "cap_px": 4992,
+ "camera": [
+  342.02653962452007,
+  342.02653962452007,
+  448.0,
+  252.0,
+  896,
+  504,
+  2048
+ ],
+ "cells": {
+  "p3_results/phaseC/validation/circle_seed22345": {
+   "poses": 46080,
+   "behind_or_inside_target": 0,
+   "prefix_side_max_px": 1388.0,
+   "fixed_side_max_px": 1388,
+   "poses_over_cap": 0,
+   "min_range_m": 0.15004570500487246,
+   "stored_vf_window_max_px": 4992
+  },
+  "p3_results/phaseC/validation/circle_seed22346": {
+   "poses": 46080,
+   "behind_or_inside_target": 0,
+   "prefix_side_max_px": 461.0,
+   "fixed_side_max_px": 461,
+   "poses_over_cap": 0,
+   "min_range_m": 0.14812301734868097,
+   "stored_vf_window_max_px": 2932
+  },
+  "p3_results/phaseC/validation/circle_seed22347": {
+   "poses": 46080,
+   "behind_or_inside_target": 0,
+   "prefix_side_max_px": 1133.0,
+   "fixed_side_max_px": 1133,
+   "poses_over_cap": 0,
+   "min_range_m": 0.15532223736444356,
+   "stored_vf_window_max_px": 4992
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "frozen_at": "2026-09-15T19:50:26.237271+00:00",
+  "frozen_by": "STEP92, during wd1_wt0_seed1 training, before any random-support or policy validation cell exists",
+  "training_plan": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/plan.json",
+  "training_plan_sha256": "5651d9c324c1f32587914137bf1228c25ecb2d19f84504ac73c662cb466c9f5c",
+  "decision_rule": "/mnt/data/oscbf-piper-fork/AP_VHALT_AMENDMENT_2026-09-15.md",
+  "dry_run": "summarize/compare/shifts on stored validation-circle and k1_mixed cells reproduced 161/384 and memory-circle +0.0755 [0.037,0.117]; cross-pool pairing refused",
+  "source_sha256": {
+    "/mnt/data/oscbf-piper-fork/tools/ap_phase_d_readout.py": "4aab8eecc55cce674019117ea5d3fe67cacbcffe6978ed517467d240d64511af",
+    "/mnt/data/oscbf-piper-fork/tools/ap_phase_d_grid.py": "18d5fb9757cec6ade0580d2337d91e78a5ee45d10c4e69fea1e6418733643d3f",
+    "/mnt/data/oscbf-piper-fork/tools/ap_phase_d_health.py": "c76a6866bc86f82e83d8d6f9d255cdac12216cb8a85bb94859c8a6d8d3fbde27",
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/phasea_common.py": "4a204f3db4be4ca347b6706a3a796a8aa0979fa409371feede20e365e6ed22fc",
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/report_ap_paired_stats.py": "f2674a70bc97155b2059a5d256df1ba7e9133fb764f26d7cad814bd59109c817",
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/ap_paired_stats.py": "8e2c4fa530e4b965d7c2206196528496b5b433cdf298adfc269d4c25f94d8e91",
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/phasea_f5_localisation.py": "0f1267be58474612fa8edf3486ab2a69c4c231f30828f86f99ddfb5e5b8264bb",
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/rl_ap_obs_spec_v0.py": "164f7217b4333e871d3a706298c4988405964bce8850397d9b5c17533a0723d2",
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/rl_ap_obs_spec_v1.py": "9839ec8aad9db2dc1642852409973a54ed92a337cad002e4aa069b09163cdbab",
+    "/mnt/data/isaac_so_arm101/AP_EPISODE_CONTRACT_first_stop_v1.json": "7bb92613a15b73555a8260faaf3498d20c249a73ecf306220469d61b3a8caa2d",
+    "/mnt/data/oscbf-piper-fork/AP_VHALT_AMENDMENT_2026-09-15.md": "0b0a27cb8eb02431ac3e98f65cb91ddb23f740e3ca50350f489ed1c87b07a137",
+    "/mnt/data/oscbf-piper-fork/AP_READOUT_SPEC_2026-09-15.md": "333be436628169a4d641cf4439472996bca510755ba4f4778a297b5d0b4a104b"
+  }
+}

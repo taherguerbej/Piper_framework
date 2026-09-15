@@ -1,0 +1,60 @@
+{
+  "pool": "validation",
+  "training_root": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914",
+  "configuration": "wd1_wt0",
+  "analysis_freeze": "/mnt/data/oscbf-piper-fork/artifacts/session5_seed1_2026-09-15/analysis_freeze.json",
+  "comparators": {
+    "circle": [
+      "/mnt/data/isaac_so_arm101/p3_results/phaseC/validation/circle_seed22345",
+      "/mnt/data/isaac_so_arm101/p3_results/phaseC/validation/circle_seed22346",
+      "/mnt/data/isaac_so_arm101/p3_results/phaseC/validation/circle_seed22347"
+    ],
+    "random": [
+      "/mnt/data/isaac_so_arm101/p3_results/phaseD/validation_random_support_20260915/random_seed22345",
+      "/mnt/data/isaac_so_arm101/p3_results/phaseD/validation_random_support_20260915/random_seed22346",
+      "/mnt/data/isaac_so_arm101/p3_results/phaseD/validation_random_support_20260915/random_seed22347"
+    ]
+  },
+  "policies": {
+    "0": {
+      "cells": [
+        "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed0/validation_seed22345",
+        "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed0/validation_seed22346",
+        "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed0/validation_seed22347"
+      ],
+      "geometry": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed0/geometry.json",
+      "checkpoint": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed0/train/model_2000.pt",
+      "complete": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed0/COMPLETE.json",
+      "health": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/health_seed0.json"
+    },
+    "1": {
+      "cells": [
+        "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed1/validation_seed22345",
+        "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed1/validation_seed22346",
+        "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed1/validation_seed22347"
+      ],
+      "geometry": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed1/geometry.json",
+      "checkpoint": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed1/train/model_2000.pt",
+      "complete": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed1/COMPLETE.json",
+      "health": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/health_seed1.json"
+    },
+    "2": {
+      "cells": [
+        "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed2/validation_seed22345",
+        "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed2/validation_seed22346",
+        "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed2/validation_seed22347"
+      ],
+      "geometry": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed2/geometry.json",
+      "checkpoint": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed2/train/model_2000.pt",
+      "complete": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed2/COMPLETE.json",
+      "health": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/health_seed2.json"
+    }
+  },
+  "observation_reference": [
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12345",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12346",
+    "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12347"
+  ],
+  "circle_geometry": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/circle_geometry.json",
+  "confirmation": "/mnt/data/oscbf-piper-fork/artifacts/session5_seed1_2026-09-15/prepared/evaluator_comparator_confirmation.json"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "UNAPPLIED_CPU_PREPARATION",
+  "base_harness_sha256": "dae4caf902d858f865d30dcd7498f2b13897200350f593f291b8c4339224a044",
+  "patch_sha256": "6912675ccc37fbe9df8187ab2e510bb35648c6b36f0d7a464dfed1ddfdc28f63",
+  "required_before_use": [
+    "isolated source checkout/root",
+    "legacy no-op and hat-mode live smoke",
+    "final source freeze",
+    "no concurrent Isaac process"
+  ]
+}

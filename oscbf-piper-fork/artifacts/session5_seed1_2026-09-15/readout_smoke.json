@@ -1,0 +1,95 @@
+{
+  "scope": "Existing validation CIRCLE ONLY; no policy validation read",
+  "counts": [
+    {
+      "seed": 22345,
+      "correct_stop_at_300": 52,
+      "n": 128
+    },
+    {
+      "seed": 22346,
+      "correct_stop_at_300": 57,
+      "n": 128
+    },
+    {
+      "seed": 22347,
+      "correct_stop_at_300": 52,
+      "n": 128
+    }
+  ],
+  "self_pair": {
+    "correct_stop_at_300": {
+      "a": 161,
+      "b": 0,
+      "c": 0,
+      "d": 223,
+      "n": 384,
+      "n_discordant": 0,
+      "delta_hat": 0.0,
+      "net_envs": 0,
+      "tango95": [
+        -0.009904714241677033,
+        0.009904714241677033
+      ],
+      "exact_mcnemar_p": 1.0,
+      "nam_superiority_p": null,
+      "lower_gt_zero": false
+    },
+    "true_clear_at_300": {
+      "a": 207,
+      "b": 0,
+      "c": 0,
+      "d": 177,
+      "n": 384,
+      "n_discordant": 0,
+      "delta_hat": 0.0,
+      "net_envs": 0,
+      "tango95": [
+        -0.009904714241677033,
+        0.009904714241677033
+      ],
+      "exact_mcnemar_p": 1.0,
+      "nam_superiority_p": null,
+      "lower_gt_zero": false
+    },
+    "correct_stop_at_150": {
+      "a": 115,
+      "b": 0,
+      "c": 0,
+      "d": 269,
+      "n": 384,
+      "n_discordant": 0,
+      "delta_hat": 0.0,
+      "net_envs": 0,
+      "tango95": [
+        -0.009904714241677033,
+        0.009904714241677033
+      ],
+      "exact_mcnemar_p": 1.0,
+      "nam_superiority_p": null,
+      "lower_gt_zero": false
+    }
+  },
+  "schema_fields": [
+    "n",
+    "by_scene_seed",
+    "correct_stop_at_150",
+    "correct_stop_at_300",
+    "true_clear_at_150",
+    "true_clear_at_300",
+    "buckets",
+    "stall_diagnostic",
+    "localisation_at_first_stop_mm",
+    "localisation_fired_window_mm",
+    "localisation_fired_window_by_vfhat_band_mm",
+    "missing_s0_stop_estimates",
+    "wall_pass_ratio",
+    "cbf_activity_fraction",
+    "measured_camera_speed_mps",
+    "right_drift",
+    "evaluation_wall_clock_s",
+    "observations",
+    "input_sha256",
+    "per_scene"
+  ]
+}
