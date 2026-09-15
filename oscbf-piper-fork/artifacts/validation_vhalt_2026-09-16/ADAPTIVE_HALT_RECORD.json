@@ -1,0 +1,106 @@
+{
+  "record": "ADAPTIVE HALT of the Phase D reward grid under AP_VHALT_AMENDMENT_2026-09-15.md",
+  "V_HALT": "FAIL",
+  "decided_at": "2026-09-15T23:36:03.845277+00:00",
+  "configuration_validated": "wd1_wt0 (training seeds 0, 1, 2; corrected evaluator root grid_e0_vfwindow_20260914)",
+  "policies_NOT_RUN": [
+    "wd0_wt0_seed0",
+    "wd0_wt0_seed1",
+    "wd0_wt0_seed2",
+    "wd5_wt0_seed0",
+    "wd5_wt0_seed1",
+    "wd5_wt0_seed2",
+    "wd1_wt1_seed0",
+    "wd1_wt1_seed1",
+    "wd1_wt1_seed2",
+    "wd0_wt1_seed0",
+    "wd0_wt1_seed1",
+    "wd0_wt1_seed2",
+    "wd5_wt1_seed0",
+    "wd5_wt1_seed1",
+    "wd5_wt1_seed2"
+  ],
+  "reason": "six paired Tango 95% lower bounds on correct_stop_at_300 (validation pool 22345-7, 384 scenes per policy) are all <= 0; the amendment halts the remaining five configurations",
+  "correct_stop_at_300": {
+    "circle": 161,
+    "random": 148,
+    "policy_seed0": 156,
+    "policy_seed1": 161,
+    "policy_seed2": 153
+  },
+  "comparisons": {
+    "0": {
+      "circle": {
+        "delta_hat": -0.013020833333333334,
+        "tango95": [
+          -0.052631156149607436,
+          0.026153314167840273
+        ],
+        "lower_gt_zero": false,
+        "b": 26,
+        "c": 31
+      },
+      "random": {
+        "delta_hat": 0.020833333333333332,
+        "tango95": [
+          -0.01644911885971141,
+          0.0589348996351679
+        ],
+        "lower_gt_zero": false,
+        "b": 30,
+        "c": 22
+      }
+    },
+    "1": {
+      "circle": {
+        "delta_hat": 0.0,
+        "tango95": [
+          -0.04223286171660483,
+          0.04223286171660483
+        ],
+        "lower_gt_zero": false,
+        "b": 33,
+        "c": 33
+      },
+      "random": {
+        "delta_hat": 0.033854166666666664,
+        "tango95": [
+          -0.007471324084053576,
+          0.07607502003995575
+        ],
+        "lower_gt_zero": false,
+        "b": 39,
+        "c": 26
+      }
+    },
+    "2": {
+      "circle": {
+        "delta_hat": -0.020833333333333332,
+        "tango95": [
+          -0.06207747296743187,
+          0.019811169890435666
+        ],
+        "lower_gt_zero": false,
+        "b": 27,
+        "c": 35
+      },
+      "random": {
+        "delta_hat": 0.013020833333333334,
+        "tango95": [
+          -0.024111399258402135,
+          0.05067950411036135
+        ],
+        "lower_gt_zero": false,
+        "b": 28,
+        "c": 23
+      }
+    }
+  },
+  "what_this_is_not": "not G1 (benchmark-only, untested); not evidence of inferiority; not evidence about the cause; the reward-weight question is unanswered",
+  "launcher_note": "tools/ap_phase_d_grid.py is pinned and does NOT enforce this halt: `next` would train wd0_wt0_seed0. Do not invoke `next` on this root.",
+  "next": "registered diagnostics: Tier 1 (AP_DIAGNOSTICS_PREREG_2026-09-15.md; runner artifacts/tier1_memory_hat_2026-09-16/run_tier1.sh, not launched), then Tier 2",
+  "readout_sha256": "215e08fe76a6e6ee4821824e561e44d12fd76b19576aa4e55a0bfa5907f87d7d",
+  "decision_sha256": "c1a875f67b17ae1b946c5c5d9b3c1e99333370937eff18ec358e49a6fb35da42",
+  "written_at": "2026-09-15T23:40:34.581228+00:00",
+  "written_by": "STEP94"
+}

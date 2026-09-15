@@ -1,0 +1,17 @@
+Running circle_geometry
+Running wd1_wt0_seed0_val22345
+Running wd1_wt0_seed0_val22346
+Running wd1_wt0_seed0_val22347
+Running wd1_wt0_seed0_score
+Running wd1_wt0_seed0_geometry
+Running wd1_wt0_seed1_val22345
+Running wd1_wt0_seed1_val22346
+Running wd1_wt0_seed1_val22347
+Running wd1_wt0_seed1_score
+Running wd1_wt0_seed1_geometry
+Running wd1_wt0_seed2_val22345
+Running wd1_wt0_seed2_val22346
+Running wd1_wt0_seed2_val22347
+Running wd1_wt0_seed2_score
+Running wd1_wt0_seed2_geometry
+VALIDATED wd1_wt0: correct-stop@300 per seed [156, 161, 153] / 384, median 156 (interim, descriptive)

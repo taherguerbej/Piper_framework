@@ -3,8 +3,8 @@
 **Purpose of this file.** The operator's "reload memory" entry point. It says where the AP work stands, what is frozen, what
 was retracted, what is next, and which document is authoritative for each thing. It is a map, not a copy: every number here has
 a handoff behind it. Update this file at the end of every session (it sits next to the `HANDOFF_STEP*.md` files; the handoffs
-stay the evidence). Branch `dev/hw-mainset`, git root `/mnt/data`, **last commit `951ff45a8` (STEP73–79 + launcher v2; results/logs stay untracked)**.
-Updated at the close of 2026-09-13 (STEP80).
+stay the evidence). Branch `dev/hw-mainset`, git root `/mnt/data`, **last commit `31879e43c` (STEP81; the plan pins stay at `951ff45a8`; results/logs untracked)**.
+Updated 2026-09-15 (STEP89).
 
 ---
 
@@ -98,6 +98,76 @@ Updated at the close of 2026-09-13 (STEP80).
   different pools — first thing to read in the like-for-like validation). D2 candidates recorded, not applied: occluder cue in the obs,
   exploration floor. Retracted: lr "collapsed" (rounding), Copilot-index leak theory. Handoff HANDOFF_STEP81.
 
+- **STEP82 (09-13, evening)** the levers sized OFFLINE on the registered circle/memory/oracle rows: driving is bounded at +7.6 pp over
+  circle; 26–37 % of scenes never reach a clear view in the 10 s / 14 cm window (budget); 15 % reach one and the stop never fires
+  (student claims on only 30–40 % of clear decisions, the 1.036 upper gate rejects 22–30 %); false stops are boundary cases (true vf
+  0.88 vs the 0.90 bar). Recommendation: finish `wd1_wt0` (2 sessions) + validate, decide on the `wd0_wt0` core; open AP-4 contract-v2
+  sizing (claim/upper-gate sweep offline, amplitude/window cells on the VALIDATION pool). Live demo of seed 0 run for the operator
+  (`p3_results/phaseD/live_demo/`, 3/8 correct stops, descriptive). Rev 2 after REVIEW_STEP82: the "+7.6 pp ceiling", "driver-independent 15 %", and "critic EV 0.98" claims RETRACTED; the upper-gate finding sharpened (well-localised true-clear rejects, p95 < 10 mm on every population; needs a DEPLOYABLE discriminator, true CLEAR is privileged). HANDOFF_STEP82 rev 2.
+- **STEP83 (09-14 00:20)** Session 2 COMPLETE: `wd1_wt0_seed1` 3.54 h, disjointness PASS, health clean (A 0.376 / B 0.084 / C 0.540 whole
+  run, last quarter A 0.369; std final 0.23/0.07; |μ|/σ 13.6) — seed 0's plateau REPLICATED in shape (reward flat 0.46–0.50 from it 200,
+  outcome unchanged while std closes). Descriptive only. **Next = Session 3 (`next` → wd1_wt0_seed2)**, then `validate wd1_wt0` once the
+  §6.1 readout is committed. HANDOFF_STEP83.
+- **STEP84 (09-14 15:50)** Session 3 DID NOT RUN: the operator's `next` at 10:16 crashed 22 s in, in `ap_rl_env._validate_vf_evaluator`
+  (`vf evaluator mismatch 0.0 26706`). NOTHING changed (337 pins re-hashed 0 changed, no newer source, log headers differ only in the seed
+  30007 → 30014). Cause verified on CPU: the torch `_vf_core` window is anchored on the projected cube corner and capped at 1248 px, the numpy
+  reference is anchored on the image ±512; with the target ≲ 3 cm from the lens and off-axis the truncated window misses the reference box and
+  UNDER-counts (repro: target (−0.08, 0.03, 0.03) m → torch nv 0 / nf 19923 vs numpy 9 / 103632; fractions agree). Latent, not new: the registered
+  k1_mixed rows record `vf_window_max_px 4992` (the cap). `restart` reproduces it; any fix touches a pinned file → re-pin, new root, seeds 0/1
+  carry-over is the operator's call. Recommended: clip the window to the numpy grid (bit-identical where not truncated), re-score the registered
+  rows. Grid: `wd1_wt0 seed2 INCOMPLETE`, `next` blocked. HANDOFF_STEP84.
+
+- **STEP85 (09-14 evening)** Session 3 relaunched 16:18 in `grid_e0_vfwindow_20260914` (route-1 `_vf_core` fix `62c772abd`; seeds 0/1 NOT
+  carried over, order seed2 → 0 → 1); survived an accidental Claude-session close (the run is not owned by the session); it 1440/2000 at 18:49,
+  0 tracebacks, curve flat (CORRECT_STOP 0.377 first 2000 eps → 0.358 last 2000). **Plateau diagnosed on the stored comparator cells
+  (CPU, `phased_vfhat_gradient_readability.py`): the actor's observation carries no readable direction — per-step vf_hat noise 7.4× the
+  true-vf signal, lag-4 sign agreement 0.68 / corr 0.05, the memory driver's 30-step gradient on vf_hat within 45° of the truth on 0.27
+  (random = 90° median).** So the confidence-keyed rule of STEP81 is the optimum of the contract; the reward grid cannot change it.
+  `occ_sector` (STEP52 (g), deployable, excluded in STEP53 "revisit if direction-starved") is the candidate cue. Literature (Cheng 2018 CoRL,
+  Radmard 2018 T-RO, Observe-Then-Act, AAWR, APPLE, GAC): every working learned viewpoint policy observes the occluder or starts from
+  demonstrations. Recommendation: finish seed 2 + `validate wd1_wt0`, then HALT the grid (adaptive, recorded; optional `wd0_wt0` control),
+  run two scripted controls on the validation pool (gated `occmap` driver; memory driver on vf_hat), and only then pre-register Phase D′.
+  HANDOFF_STEP85.
+
+- **STEP86 (09-14 20:40)** Session 3 COMPLETE: `wd1_wt0_seed2` 3.60 h, disjoint PASS, health no flags (last quarter A 0.373 / B 0.087 /
+  C 0.541); lr at the 1e-5 floor from it 95 for 19.5 % of iterations, σ = (0.72, 0.003) (one-dim collapse, σ₀ still rising), reward up in
+  the last quarter with A flat (dense term). **Three seeds = three different heading rules (claimed: +5° / +72° / +40°), same outcome
+  0.367 / 0.369 / 0.373, bearing lock 0.07–0.22** — the outcome is insensitive to the policy under this observation (STEP85 §1a in
+  empirical form). Launcher: next = `wd1_wt0_seed0` (retrain in this root), then seed1, then `validate`. HANDOFF_STEP86.
+
+- **Session 4 LAUNCHED 2026-09-14 20:47 at the operator's explicit request** ("launch the next session"): `next` → `wd1_wt0_seed0` (retrain in the
+  vfwindow root), STEP80 §4 line, launcher PID 61479 / train_ap PID 61481, session log `p3_results/phaseD/session_20260914-2047.log`, stage log
+  `grid_e0_vfwindow_20260914/stages/wd1_wt0_seed0_train.log`; pre-flight: no Isaac process, MemAvailable 8.6 GB, GPU 0.8 GB. Expected end
+  ≈ 00:20–00:30 (3.5–3.6 h at the observed 6.5–7 s/it). Then `ap_phase_d_health.py grid_e0_vfwindow_20260914/wd1_wt0_seed0` (the plain
+  launcher does NOT auto-run it — only Session 3's wrapper did), then `next` → seed1, then `validate` after the §6.1 readout commit.
+
+- **STEP87 (09-15 00:50)** Session 4 COMPLETE: `wd1_wt0_seed0` retrained in the vfwindow root, 3.46 h, disjoint PASS, health no flags,
+  last-quarter A 0.354 / B 0.082 / C 0.564. Old-root vs new-root seed 0: identical episodes 0–12, diverge at episode 13 (the window fix
+  moves a reset, RNG streams part) — never pool them. **Four trained policies = four heading rules (claimed: +5° / +72° / +40° / +150°),
+  outcomes 0.354–0.373, all inside one A/A band; bearing lock ≤ 0.30.** Launcher: next = `wd1_wt0_seed1`, then `validate`. HANDOFF_STEP87.
+
+- **STEP88 (09-15)** state reload (machine idle, `next` = `wd1_wt0_seed1`, `run.lock` is a flock file, not a block) and the answer to
+  "can the STEP85 research help": YES, structurally — every working learned viewpoint policy observes the occluder or starts from
+  demonstrations; a visibility reward on a blind observation did not help in Cheng 2018 (= our grid). Realised in tiers: **Tier 1** two
+  scripted drivers on the validation pool (`occmap` on `occ_sector`; memory on `vf_hat`) — both are NEW branches in `ap1_osc.py` (no
+  `occmap` driver exists; memory reads TRUE vf), no-op gate after; **Tier 2** privileged-actor ablation (one 3.5 h session, diagnostic);
+  **Tier 3** Phase D′ only if Tier 1 (i) passes (occ_sector in obs, ≥ 1 s memory, heading-native action); **Tier 4** AAWR-style AWR.
+  Not fixed by any of it: the budget ceiling and the stop layer. Correction: exploration collapse is NOT a cause of the plateau (fork
+  review's probe). Nothing run, nothing committed. HANDOFF_STEP88.
+
+- **STEP89 (09-15)** **the whole-situation handoff — read it SECOND after this file.** Adds what STEP88 lacked: PHASE_B §8 forbids halting
+  on a RESULT ("all 18 policies remain mandatory"), so the proposed halt is a post-freeze AMENDMENT resting on the STEP85 readability
+  measurement (made before any validation number), not on the validation; the decision rule is pre-stated in BOTH directions (G1 fails →
+  amend + halt + Tiers 1–2; G1 passes → the inference is falsified, grid continues); the validation tests the outcome, the privileged
+  actor tests the mechanism — read Tier 2 first; the random-direction row does NOT exist on the validation pool (needed for a full G1
+  read); `validate` runs `circle_geometry` first automatically. Nothing run, nothing committed. HANDOFF_STEP89.
+  **17:40 amendment (verified against code after the fork's `REVIEW_AP_results_and_next_experiments_2026-09-15.md`):** the STEP85 LSQ
+  figure 0.27 is WITHDRAWN pending a repaired audit (off-by-one dop/vf pairing + 3-D fit instead of the driver's tangent-plane fit);
+  the 7.4× noise/signal and the lag-4/30 sign-agreement figures stand (they don't use dop); the "ceiling / bounded below 0.65"
+  wording is withdrawn again (STEP82 rev 2 already retracted it). Web research lives in `LITERATURE_AP.md` + `literature_ap.bib`
+  (STEP72, P1–P10), HANDOFF_STEP85 §3, the two fork REVIEW_AP_* files (links), and `literature/cheng2018.{pdf,txt}` (copied from a
+  scratchpad 09-15 so it survives).
+
 ## 4. Standing rules (the ones that bit us)
 
 1. Pre-registration before cells; ONE axis per comparison; every comparison paired per scene with Tango; A/A control measured, never
@@ -119,7 +189,7 @@ Updated at the close of 2026-09-13 (STEP80).
 
 **Operator:** confirm the grid budget (60 h proposed; else §5.3's reduction order: drop w_time first, then w_dense = 5; seeds never
 below 3). Whether to run memory/random/oracle on the validation pool (only circle exists there). Phase E (coupled executor) deferred.
-**Next action (operator): Session 1** = `ap_phase_d_grid.py next --root p3_results/phaseD/grid_e0 --execute` (protocol in STEP80 §4), then
+**STEP94 (09-16 02:00): V-HALT = FAIL — `wd1_wt0` seeds 0/1/2 = 156/161/153 vs circle 161, random 148 on the validation pool; all six Tango lower bounds ≤ 0 (`oscbf-piper-fork/artifacts/validation_vhalt_2026-09-16/readout.json`). GRID HALTED (adaptive; `ADAPTIVE_HALT_2026-09-16.json` in the grid root; the pinned launcher does NOT enforce it — never run `next` on that root). Deterministic policies score ABOVE their training fractions: training buckets were never comparable. Tier 1 built in the isolated worktree `/mnt/data/oscbf-piper-fork.worktrees/tier1_memory_hat` (patch applied, tests pass); runner `artifacts/tier1_memory_hat_2026-09-16/run_tier1.sh` (no-op gate → smoke → 6 cells → readout), NOT launched — hand-back line in HANDOFF_STEP94 §4. HEAD `283f41e1a`.** **STEP92 (09-15 ~22:00, LIVE): `wd1_wt0_seed1` is TRAINING under the other session's supervisor (`oscbf-piper-fork/artifacts/session5_seed1_2026-09-15/`, PID 20048, launched 21:24, ETA ~00:30–01:00; it stops after `health_seed1.json`). The stored validation-circle and k1_mixed cells are PROVEN bit-compatible with the corrected evaluator (0 over-cap poses on the validation pool; the 82 on seed 12345 are env 83 with the target ~80° off-axis, vf 0 under both) → do NOT re-run the pinned validation circle; promote `prepared/evaluator_comparator_confirmation.PROPOSED.json`. §6.1 analysis FROZEN in `analysis_freeze.json` (readout dry-run reproduced 161/384 and memory−circle +0.0755 [0.037,0.117]). V-HALT amendment + diagnostics prereg + BEST/return draft are the other session's files in the fork root. After seed 1: random support ×3 → `validate wd1_wt0` → readout → V-HALT → Tier 1 (W=3 vs W=30 on vf_hat, patch unapplied) → Tier 2. Trap: CPU analysis beside training doubles its iteration time (swap full). HANDOFF_STEP92.** **STEP90 (09-15 evening, read it before acting on STEP85/89's diagnosis): the fork review's point 3 verified — STEP85's "0.27 within 45°" was a 3-D-fit artefact; the driver's 2-D tangent rule reads the vf_hat gradient at 0.49 vs 0.25 chance over 1 s (`phased_vfhat_gradient_readability_v2.py`). "No readable direction" is RETRACTED; the bottleneck is the actor's 100 ms window. Recommendation change: Tier 1 (ii) memory-on-vf_hat first after seed 1 (prediction re-registered: recovers a real fraction of +7.6 pp), Phase D′ lever #1 = memory ≥ 1 s, occ_sector second and separate; GPU line unchanged.** **Next action (operator, after STEP88): unchanged GPU line — `next` → `wd1_wt0_seed1` (≈ 3.5 h, hand-back line in HANDOFF_STEP88 §5), health readout by hand, commit the §6.1 readout, `validate wd1_wt0`. DECISION OPEN: halt the grid after validation (STEP85/STEP88 recommend it) and run Tier 1 (two scripted drivers) + Tier 2 (privileged actor) before any Phase D′. CPU work I can do on request while seed 1 trains: the two driver branches + no-op gate, the Tier 1 pre-registration, the §6.1 readout. Previous (STEP87): GPU free. `next` → `wd1_wt0_seed1` (≈ 3.5 h; hand-back line in HANDOFF_STEP87 §5; the plain launcher does not auto-run the health readout), then commit the §6.1 readout, then `validate wd1_wt0`; the STEP85 halt/Phase D′ decision stays open. Previous: Session 3 is done and the GPU is free. Either continue the frozen order (`next` → `wd1_wt0_seed0`, then seed1, then `validate wd1_wt0`; hand-back line in HANDOFF_STEP86 §4) or take the STEP85 route (halt after the configuration is validated; scripted `occmap` / vf_hat-memory controls; Phase D′ pre-registration). Previous text: let Session 3 finish (`session_result.json` appears in `grid_e0_vfwindow_20260914/`), read the auto-run health readout, commit the §6.1 readout, `validate wd1_wt0`; then DECIDE on the grid halt per HANDOFF_STEP85 §4 (recommended: halt, adaptive, recorded) and whether to run the two scripted controls before any Phase D′.** Superseded text kept for the record: decide the STEP84 route (fix the `_vf_core` window anchoring, recommended, or relax the check) and how `wd1_wt0` seeds 0/1 carry over into a re-pinned plan; then `restart wd1_wt0_seed2` in the NEW root** (a plain `restart` today reproduces the crash); then commit the §6.1 readout; then `validate wd1_wt0`; then decide on the wd0_wt0 core per HANDOFF_STEP82 §6 (any halt recorded as adaptive) = `ap_phase_d_grid.py next --root p3_results/phaseD/grid_e0 --execute` (protocol in STEP80 §4), then
 `ap_phase_d_health.py` on `wd1_wt0_seed0`; Sessions 2–3 = seeds 1, 2; then (after the readout commit) `validate wd1_wt0`; continue in the
 frozen order regardless of the interim number. Any edit to a pinned file invalidates the plan (it is refused, not silently used).
 **Mine, CPU, during Sessions 1–3:** the §6.1 readout, committed BEFORE the first `validate`. **Not built:** the winner's benchmark run +
@@ -129,8 +199,11 @@ proprioception in the actor (post-Phase-D ablation candidate); a support gate on
 
 ## 6. Reload checklist
 
-Read, in this order: this file → `PHASE_B_PREREG_2026-09-13.md` (§8: the audit amendments + "Phase D EXECUTION") → `HANDOFF_STEP81_*` → `HANDOFF_STEP80_*` → `HANDOFF_STEP79_*` → `HANDOFF_STEP78_*` →
+Read, in this order: this file → **`HANDOFF_STEP89_whole_situation_AP_line_2026-09-15.md` (the standalone situation handoff) → `HANDOFF_STEP90_*` (its §4b retraction) → `HANDOFF_STEP94_*` (V-HALT FAIL, halt, Tier 1 hand-back) → `HANDOFF_STEP92_*`** → `PHASE_B_PREREG_2026-09-13.md` (§8: the audit amendments + "Phase D EXECUTION") → `HANDOFF_STEP81_*` → `HANDOFF_STEP80_*` → `HANDOFF_STEP79_*` → `HANDOFF_STEP78_*` →
 `HANDOFF_STEP76_*` → `HANDOFF_STEP74_*` §0 → `AP_PLAN_SHARPENED_2026-09-12.md` §1–2; the audit itself is
 `/mnt/data/oscbf-piper-fork/PHASE_C_ENV_DESIGN_AUDIT_2026-09-13.md`. Then `git -C /mnt/data status --short | grep isaac_so_arm101/scripts/rsl_rl` to see what is
 still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory index at
 `/home/guerbej/.claude/projects/-mnt-data/memory/MEMORY.md` carries the cross-session traps.
+
+
+- **STEP93 (2026-09-15, Codex):** CPU preparation committed as `283f41e1a`; seed1 still running under PID 20044 supervisor. V-HALT supplement/readout frozen before validation; STEP92 offline compatibility accepted with all-1536-s0 supplement, confirmation PASS. Original training pins unchanged. Full detail in HANDOFF_STEP93 and fork HANDOFF_AP_session5_preparation_frozen_2026-09-15.md. Next = completion + automatic health, then random support and one-time validation. No extra GPU session launched.

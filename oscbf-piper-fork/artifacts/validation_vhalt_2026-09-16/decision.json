@@ -1,0 +1,9 @@
+{
+  "V_HALT": "FAIL",
+  "decided_at": "2026-09-15T23:36:03.845277+00:00",
+  "readout_sha256": "215e08fe76a6e6ee4821824e561e44d12fd76b19576aa4e55a0bfa5907f87d7d",
+  "analysis_freeze_sha256": "d8c510e05d5168b9732f63e2472d2a6ba9fc084d0c1b1bc0d74fe5c519524c05",
+  "meaning": "Adaptive halt: remaining 15 policies NOT RUN; enter registered diagnostics",
+  "G1": "NOT_TESTED \u2014 benchmark-only",
+  "next_gpu_launched": false
+}
