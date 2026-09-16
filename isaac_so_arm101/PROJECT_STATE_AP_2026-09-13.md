@@ -193,6 +193,10 @@ Updated 2026-09-15 (STEP89).
    (the adapter keeps NaN in `_last_range`/`last_vf_hat`); direct calls into the env's internals must be inside `torch.inference_mode()`;
    after ANY env edit re-run `run_phasec_confirm.sh` + `test_ap_rl_action.py` (validation seeds only)** (STEP78).
 
+9. **FREEZE d2-2-v1 (09-16 22:55):** the seven vel15-line roots (`d2_1c_vel15`, `d2_1d_stopmask`, `vel15_comparators`, `d2_2_reach`,
+   `d2_2a_reach600`, `d2_2b_confirm_62345`, `d2_2_live`) are read-only and manifested (`FREEZE_D2_2_2026-09-16_manifest.json`); code tag
+   `pipeline-closed-vel15-2026-09-16`, branch `freeze/d2-2-v1`. Same rule as 8: never re-run, re-score in place, or delete; new cells to new roots.
+
 ## 5. Open items, by owner
 
 **CURRENT (STEP109, 09-16 22:45) — the pipeline "find → remember → return → verify → reach" is CLOSED on the vel15 plant (D2-2b, promotion
@@ -200,7 +204,8 @@ pool: 290/384 vs 193, +97 [+0.212, +0.298], reach-given-latch 0.973; HANDOFF_STE
 order): (1) the 25 % — 86/384 never-latched scenes: the store rule (single-claim peaks) and the FK-mask over-refusal, both measured, both
 unrun, each pre-registered first; (2) parked: right-arm velocity limit 0.15 → 1.5 (own prereg; before the hardware plan's caps are final),
 U-stop confirmation under vel15, V-HALT replication. `HARDWARE_PLAN_AP_PIPELINE_DRAFT_2026-09-16.md` v0 is the next document (operator edits).
-The D2-2 roots are kept as run and NOT frozen yet (tag + manifest + read-only is the operator's call, as for `d2-v1`). Frozen 0.15 line: tag
+**FROZEN (22:55): tag `pipeline-closed-vel15-2026-09-16` = `c0d95e80b`, branch `freeze/d2-2-v1`, `FREEZE_D2_2_2026-09-16.md` + manifest (1,879
+files), the seven vel15-line result roots read-only — never re-run, re-score or delete them; new work → new roots.** Frozen 0.15 line: tag
 `d2-usable-view-v2-closed-2026-09-16`, standing rule 8. Everything below this paragraph is the Phase-D-era text.**
 
 **Operator:** confirm the grid budget (60 h proposed; else §5.3's reduction order: drop w_time first, then w_dense = 5; seeds never
