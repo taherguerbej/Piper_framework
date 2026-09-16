@@ -1,0 +1,13 @@
+vel15_comparators_2026-09-16/circle_seed22345: agree 46080/46080  disagreements 0 | d_link < 0.04: 4378  < 0.02: 791  < 0.005: 109
+vel15_comparators_2026-09-16/circle_seed22346: agree 46080/46080  disagreements 0 | d_link < 0.04: 4268  < 0.02: 1176  < 0.005: 85
+vel15_comparators_2026-09-16/circle_seed22347: agree 46080/46080  disagreements 0 | d_link < 0.04: 3862  < 0.02: 1183  < 0.005: 147
+vel15_comparators_2026-09-16/random_seed22345: agree 46080/46080  disagreements 0 | d_link < 0.04: 4015  < 0.02: 840  < 0.005: 49
+vel15_comparators_2026-09-16/random_seed22346: agree 46080/46080  disagreements 0 | d_link < 0.04: 4413  < 0.02: 1053  < 0.005: 108
+vel15_comparators_2026-09-16/random_seed22347: agree 46080/46080  disagreements 0 | d_link < 0.04: 3296  < 0.02: 1118  < 0.005: 148
+vel15_aa_2026-09-16/circle_seed22345: agree 46080/46080  disagreements 0 | d_link < 0.04: 4378  < 0.02: 794  < 0.005: 107
+vel15_aa_2026-09-16/circle_seed22346: agree 46080/46080  disagreements 0 | d_link < 0.04: 4269  < 0.02: 1175  < 0.005: 86
+vel15_aa_2026-09-16/circle_seed22347: agree 46080/46080  disagreements 0 | d_link < 0.04: 3863  < 0.02: 1188  < 0.005: 143
+vel15_aa_2026-09-16/random_seed22345: agree 46080/46080  disagreements 0 | d_link < 0.04: 4014  < 0.02: 840  < 0.005: 46
+vel15_aa_2026-09-16/random_seed22346: agree 46080/46080  disagreements 0 | d_link < 0.04: 4416  < 0.02: 1055  < 0.005: 108
+vel15_aa_2026-09-16/random_seed22347: agree 46080/46080  disagreements 0 | d_link < 0.04: 3290  < 0.02: 1113  < 0.005: 147
+RECONSTRUCTION BIT-EXACT on all 12 cells

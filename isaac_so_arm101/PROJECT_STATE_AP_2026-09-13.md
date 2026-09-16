@@ -203,8 +203,8 @@ Updated 2026-09-15 (STEP89).
 
 **CURRENT (STEP109, 09-16 22:45) — the pipeline "find → remember → return → verify → reach" is CLOSED on the vel15 plant (D2-2b, promotion
 pool: 290/384 vs 193, +97 [+0.212, +0.298], reach-given-latch 0.973; HANDOFF_STEP109). Contracts govern the reach handover. NEXT (agreed
-order): (1) the 25 % — 86/384 never-latched scenes: the store rule (single-claim peaks) and the FK-mask over-refusal, both measured, both
-unrun, each pre-registered first; (2) parked: right-arm velocity limit 0.15 → 1.5 (own prereg; before the hardware plan's caps are final),
+order): (1) the 25 % — 86/384 never-latched scenes: the store rule (single-claim peaks; D2 component, offline-sizeable) — the FK mask is
+CLOSED as a non-lever (STEP111, mask stays 0.04); the border margin is the other geometric lever; (2) parked: right-arm velocity limit 0.15 → 1.5 (own prereg; before the hardware plan's caps are final),
 U-stop confirmation under vel15, V-HALT replication. `HARDWARE_PLAN_AP_PIPELINE_DRAFT_2026-09-16.md` v0 is the next document (operator edits).
 **FROZEN (22:55): tag `pipeline-closed-vel15-2026-09-16` = `c0d95e80b`, branch `freeze/d2-2-v1`, `FREEZE_D2_2_2026-09-16.md` + manifest (1,879
 files), the seven vel15-line result roots read-only — never re-run, re-score or delete them; new work → new roots.** Frozen 0.15 line: tag
@@ -375,5 +375,12 @@ still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory
   flips in 768 scene-pairs, band ±0.50 pp pooled / ±0.99 pp per driver, single-cell floor 0 / 128** — while the perception path churned
   (`vf_hat` differs on ~10 % of frames, 8 stop-timing shifts of 1–7 decisions). On the faithful plant the stop is not marginal at the gate.
   These are the numbers every vel15 criterion cites. HANDOFF_STEP110.
+
+- **STEP111 (09-17 00:30)** **FK-mask sweep on vel15 — NO CANDIDATE** (prereg `537ead341` + amendment 1 `e27b500ab`; offline-exact on 12
+  cells, reconstruction bit-exact, control replay == live, vetoes pass everywhere): every radius < 0.04 gains **+1 circle** (inside the band)
+  and converts timeouts into **false stops (B 30 → 36)**; random +1…+4, interval includes 0. **Mask correctly sized at 0.04 (§6).** The
+  re-admitted failure class carries estimates up to 1,078 mm and would enter the BEST store — the mask protects D2 too. STEP99's "FK
+  over-refusal = next lever" closed as a non-lever at the episode level. Comparators stay 168 / 140. Next: store rule (D2), border margin.
+  HANDOFF_STEP111.
 
 - **STEP93 (2026-09-15, Codex):** CPU preparation committed as `283f41e1a`; seed1 still running under PID 20044 supervisor. V-HALT supplement/readout frozen before validation; STEP92 offline compatibility accepted with all-1536-s0 supplement, confirmation PASS. Original training pins unchanged. Full detail in HANDOFF_STEP93 and fork HANDOFF_AP_session5_preparation_frozen_2026-09-15.md. Next = completion + automatic health, then random support and one-time validation. No extra GPU session launched.

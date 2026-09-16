@@ -1,0 +1,39 @@
+=== control replay (r = 0.04) vs the live stops ===
+  circle-orig : unexplained mismatches 0  reset-edge residuals 1
+  random-orig : unexplained mismatches 0  reset-edge residuals 1
+  circle-rep  : unexplained mismatches 0  reset-edge residuals 1
+  random-rep  : unexplained mismatches 0  reset-edge residuals 1
+
+=== sweep: A (correct stop @300) per row, pooled over 3 seeds; ΔA vs control; B; vetoes ===
+     r |            circle-orig |            random-orig |             circle-rep |             random-rep | circle-orig Tango95 vs ctl | false-stop e_lat max (n>30) | failure class: claimable (max e_lat) / STOPs (their max e_lat) | verdict
+ 0.040 |  A 168 ΔA  +0 B  30 v0 |  A 140 ΔA  +0 B  27 v0 |  A 168 ΔA  +0 B  30 v0 |  A 140 ΔA  +0 B  27 v0 | [-0.0099,+0.0099] |    8.4 mm (0) | 0/4706 claimable (max e_lat 0 mm), 0 STOPs (max e_lat 0.0 mm) | CONTROL
+ 0.035 |  A 169 ΔA  +1 B  33 v0 |  A 141 ΔA  +1 B  29 v0 |  A 169 ΔA  +1 B  33 v0 |  A 141 ΔA  +1 B  29 v0 | [-0.0098,+0.0165] |   14.7 mm (0) | 1211/4706 claimable (max e_lat 870 mm), 10 STOPs (max e_lat 14.7 mm) | fails
+ 0.030 |  A 169 ΔA  +1 B  34 v0 |  A 143 ΔA  +3 B  29 v0 |  A 169 ΔA  +1 B  34 v0 |  A 143 ΔA  +3 B  29 v0 | [-0.0098,+0.0165] |   14.7 mm (0) | 2184/4706 claimable (max e_lat 870 mm), 12 STOPs (max e_lat 14.7 mm) | fails
+ 0.025 |  A 169 ΔA  +1 B  35 v0 |  A 144 ΔA  +4 B  29 v0 |  A 168 ΔA  +0 B  35 v0 |  A 144 ΔA  +4 B  29 v0 | [-0.0119,+0.0181] |   14.7 mm (0) | 3257/4706 claimable (max e_lat 1078 mm), 14 STOPs (max e_lat 14.7 mm) | fails
+ 0.020 |  A 168 ΔA  +0 B  36 v0 |  A 144 ΔA  +4 B  29 v0 |  A 167 ΔA  -1 B  36 v0 |  A 144 ΔA  +4 B  29 v0 | [-0.0159,+0.0159] |   14.7 mm (0) | 4154/4706 claimable (max e_lat 1078 mm), 16 STOPs (max e_lat 14.7 mm) | fails
+ 0.015 |  A 169 ΔA  +1 B  36 v0 |  A 144 ΔA  +4 B  29 v0 |  A 169 ΔA  +1 B  36 v0 |  A 144 ΔA  +4 B  29 v0 | [-0.0136,+0.0196] |   14.7 mm (0) | 4564/4706 claimable (max e_lat 1078 mm), 16 STOPs (max e_lat 14.7 mm) | fails
+ 0.010 |  A 169 ΔA  +1 B  36 v0 |  A 144 ΔA  +4 B  29 v0 |  A 169 ΔA  +1 B  36 v0 |  A 144 ΔA  +4 B  29 v0 | [-0.0136,+0.0196] |   14.7 mm (0) | 4704/4706 claimable (max e_lat 1078 mm), 16 STOPs (max e_lat 14.7 mm) | fails
+ 0.000 |  A 169 ΔA  +1 B  36 v0 |  A 144 ΔA  +4 B  29 v0 |  A 169 ΔA  +1 B  36 v0 |  A 144 ΔA  +4 B  29 v0 | [-0.0136,+0.0196] |   14.7 mm (0) | 4706/4706 claimable (max e_lat 1078 mm), 16 STOPs (max e_lat 14.7 mm) | fails
+
+NO CANDIDATE: no radius satisfies the every-row criterion -> the mask is correctly sized at 0.04 on this evidence (§6)
+
+=== split (i): recovered true-clear decisions (refused at 0.04, admitted at r) by d_link regime: n, e_lat p50/p95/max mm; border<20 share ===
+r=0.035: total  1661 | margin-only [0.03,0.04): n  1661 e_lat   3.2/   8.4/   11.1 | near [0.02,0.03): n     0 e_lat   nan/   nan/    nan | grazing [0.005,0.02): n     0 e_lat   nan/   nan/    nan | through-link <0.005: n     0 e_lat   nan/   nan/    nan
+r=0.030: total  2749 | margin-only [0.03,0.04): n  2749 e_lat   3.3/   7.7/   11.1 | near [0.02,0.03): n     0 e_lat   nan/   nan/    nan | grazing [0.005,0.02): n     0 e_lat   nan/   nan/    nan | through-link <0.005: n     0 e_lat   nan/   nan/    nan
+r=0.025: total  3702 | margin-only [0.03,0.04): n  2749 e_lat   3.3/   7.7/   11.1 | near [0.02,0.03): n   953 e_lat   3.5/  11.7/   16.2 | grazing [0.005,0.02): n     0 e_lat   nan/   nan/    nan | through-link <0.005: n     0 e_lat   nan/   nan/    nan
+r=0.020: total  4896 | margin-only [0.03,0.04): n  2749 e_lat   3.3/   7.7/   11.1 | near [0.02,0.03): n  2147 e_lat   3.9/  12.7/   24.5 | grazing [0.005,0.02): n     0 e_lat   nan/   nan/    nan | through-link <0.005: n     0 e_lat   nan/   nan/    nan
+r=0.015: total  5469 | margin-only [0.03,0.04): n  2749 e_lat   3.3/   7.7/   11.1 | near [0.02,0.03): n  2147 e_lat   3.9/  12.7/   24.5 | grazing [0.005,0.02): n   573 e_lat   4.4/  14.0/   20.2 | through-link <0.005: n     0 e_lat   nan/   nan/    nan
+r=0.010: total  5580 | margin-only [0.03,0.04): n  2749 e_lat   3.3/   7.7/   11.1 | near [0.02,0.03): n  2147 e_lat   3.9/  12.7/   24.5 | grazing [0.005,0.02): n   684 e_lat   4.8/  14.5/   20.7 | through-link <0.005: n     0 e_lat   nan/   nan/    nan
+
+=== why the recovered decisions do not convert (mask OFF, r = 0; control-TIMEOUT envs only; real driving rows) ===
+circle : control timeouts 186 | ever true-clear 33 | with >=1 FK-only-refused true-clear decision 8 (median 21 such decisions) | ...of which >=1 also in-band vf_hat 7 | forming a 10-run under mask OFF 7
+random : control timeouts 217 | ever true-clear 23 | with >=1 FK-only-refused true-clear decision 9 (median 37 such decisions) | ...of which >=1 also in-band vf_hat 8 | forming a 10-run under mask OFF 6
+Reading (corrected): of 186 circle timeouts only 33 are ever true-clear and 8 hold FK-only-refused true-clear frames; 7 form a 10-run with the mask off
+and STOP -- but B rises 30 -> 36, i.e. 6 of those 7 stops land on a row where the true view is NOT clear (the run mixes clear and through-arm frames);
++1 correct. The mask is refusing views that do not stay clear through the hold, which is what a false-stop guard is for.
+
+=== secondary: random-orig paired Tango vs control (not the primary; reported) ===
+r=0.035: random ΔA +1  Tango95 [-0.0098,+0.0165]  (+6/384 floor = +0.0156)
+r=0.030: random ΔA +3  Tango95 [-0.0052,+0.0242]  (+6/384 floor = +0.0156)
+r=0.025: random ΔA +4  Tango95 [-0.0029,+0.0278]  (+6/384 floor = +0.0156)
+r=0.000: random ΔA +4  Tango95 [-0.0029,+0.0278]  (+6/384 floor = +0.0156)
