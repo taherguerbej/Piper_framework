@@ -1,0 +1,36 @@
+=== 1. no-op gate (default task, sweep)  20:46:20
+=== /mnt/data/isaac_so_arm101/p3_results/d2_2a_reach600_2026-09-16/noop_check  20:46:20
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_2a_reach600_2026-09-16/noop_check  73 s
+     PASS -- every array and scalar the reference contains is identical
+=== 2. smoke: N=8, D2 on + reach, short schedule  20:47:41
+=== /mnt/data/isaac_so_arm101/p3_results/d2_2a_reach600_2026-09-16/smoke_seed22346  20:47:41
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_2a_reach600_2026-09-16/smoke_seed22346  11 s
+   smoke OK: rows 170 | latched 2 of 8 | v5-R active rows 120 | right arm max |dq| in the reach window: latched [0.259, 0.259] not-latched [0.0045, 0.0045, 0.0045, 0.0045, 0.0045, 0.0045] | reached 0
+=== 3. gate 6.1: reach flag on, D2 off, reach-steps 0, seed 22345 -> compare vs D2-1c  20:48:00
+=== /mnt/data/isaac_so_arm101/p3_results/d2_2a_reach600_2026-09-16/gate61_seed22345  20:48:00
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_2a_reach600_2026-09-16/gate61_seed22345  97 s
+search stops: 22 envs differ (perception floor expects ~2-5 timing shifts)
+LEFT arm over the common pre-stop rows: max |dq| 8.02e-02 rad on 2 envs (must be 0 on all but the timing-shifted envs)
+RIGHT arm over search rows 30..300, per joint max |dq|: [0.0041, 0.1198, 0.1017, 0.0044, 0.0064, 0.0001]  | joint 5 in the gate cell: 0.761 (clipped 0.70), in D2-1c: 0.766
+GATE 6.1 PASS (left ok, right: joints 1/4/6 <= 0.02, joints 2-3 <= 0.15 (bridge sag): ok)
+=== 4. six cells  20:49:45
+=== /mnt/data/isaac_so_arm101/p3_results/d2_2a_reach600_2026-09-16/d2_seed22345  20:49:45
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_2a_reach600_2026-09-16/d2_seed22345  262 s
+=== /mnt/data/isaac_so_arm101/p3_results/d2_2a_reach600_2026-09-16/off_seed22345  20:54:16
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_2a_reach600_2026-09-16/off_seed22345  167 s
+=== /mnt/data/isaac_so_arm101/p3_results/d2_2a_reach600_2026-09-16/d2_seed22346  20:57:12
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_2a_reach600_2026-09-16/d2_seed22346  141 s
+=== /mnt/data/isaac_so_arm101/p3_results/d2_2a_reach600_2026-09-16/off_seed22346  20:59:42
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_2a_reach600_2026-09-16/off_seed22346  142 s
+=== /mnt/data/isaac_so_arm101/p3_results/d2_2a_reach600_2026-09-16/d2_seed22347  21:02:12
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_2a_reach600_2026-09-16/d2_seed22347  191 s
+=== /mnt/data/isaac_so_arm101/p3_results/d2_2a_reach600_2026-09-16/off_seed22347  21:05:32
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_2a_reach600_2026-09-16/off_seed22347  188 s
+=== 5. score  21:08:49
+D2   latched 293/384 (timeouts 186, of which latched 95) | reach_success 288/384 | given latch 288/293 = 0.983 | err_at_reached p50/p95/max 10.8/17.3/27.3 mm | end err (latched) p50 5.0 max 273 mm | latched but end > 100 mm: 4 | inter_arm_min < 0.05 during reach: 0, < 0.02: 0 | latch est err p50/max 2.7/17.2 mm | t_reach p50 317
+OFF  latched 199/384 (timeouts 185, of which latched 0) | reach_success 197/384 | given latch 197/199 = 0.990 | err_at_reached p50/p95/max 10.2/16.7/18.6 mm | end err (latched) p50 4.2 max 273 mm | latched but end > 100 mm: 1 | inter_arm_min < 0.05 during reach: 0, < 0.02: 0 | latch est err p50/max 2.2/16.4 mm | t_reach p50 317
+
+PRIMARY reach_success paired D2 - OFF on 384 scenes: 288 vs 197  Δ +0.2370 (+91)  Tango95 [+0.1963,+0.2825]  discordant 93
+reach-given-latch: D2 0.983  OFF 0.990  (premise falsifier: OFF < 0.90) | vetoes: VETOED
+DECISION (§4): NOT closed — veto
+=== done  21:08:49

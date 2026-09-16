@@ -162,6 +162,12 @@ parser.add_argument("--best-return", choices=["off", "best", "inplace"], default
                          "Schedule replaces --ap2-post: return 90 -> settle 30 -> verify 60 decisions; the hold counter resets at verify start.")
 parser.add_argument("--d2-return-steps", type=int, default=90); parser.add_argument("--d2-settle-steps", type=int, default=30)
 parser.add_argument("--d2-verify-steps", type=int, default=60)
+parser.add_argument("--d2-reach", default="", metavar="V5R_CKPT",
+                    help="D2-2 (D2_2_REACH_PREREG_2026-09-16): install v5-R's right-arm action term + reacher observation + LatchedEstimator "
+                         "(all verbatim from v5s_phase1b.py); the right arm holds REST (joint 5 clipped at 0.70 by the term) until the D2 "
+                         "acceptance (search stop / verify fire) writes the adapter's latch fields, then v5-R reaches for --d2-reach-steps "
+                         "decisions appended after the D2 schedule. Empty = off (byte-identical path).")
+parser.add_argument("--d2-reach-steps", type=int, default=300)
 parser.add_argument("--record-third", action="store_true",
                     help="headless video: add a third-person TiledCamera per env (phasec_scene_gallery's 'third' view) and dump its RGB "
                          "beside every wrist frame dump (frames/third_env###_k####.png). Nothing in the loop reads it; off by default.")
@@ -457,6 +463,80 @@ def main() -> int:
                         leaf_place=args_cli.leaf_place, leaf_band=RAY_BAND,
                         start_pose="pool" if args_cli.reset_mode == "direct" else "cfg",
                         start_range=tuple(args_cli.start_range_m))
+    if args_cli.d2_reach:
+        from isaaclab.managers import ManagerTermBase, ObservationGroupCfg as ObsGroup, ObservationTermCfg as ObsTerm, SceneEntityCfg
+        from isaaclab.utils import configclass
+        from isaaclab.utils.noise import AdditiveUniformNoiseCfg as Unoise
+        import isaac_so_arm101.tasks.reach.mdp as reach_mdp
+        from isaac_so_arm101.training.mdp.dual_piper_j5_clipped_action import J5ClippedNormalisedJointPositionActionCfg
+        # D2-2: the RIGHT arm is v5-R's, not exogenous -- its standard (j5-clipped) D1/D2 term, verbatim from v5s_phase1b.py
+        cfg.actions.right_arm_action = J5ClippedNormalisedJointPositionActionCfg(
+            asset_name="robot", joint_names=["right_joint.*"], integrate_from="command", clip_action=1.0,
+            clipped_joint_name="right_joint5", clipped_joint_limit=0.7)
+
+        class LatchedEstimator(ManagerTermBase):
+            """v5s_phase1b.LatchedEstimator, verbatim, plus the D2 mask (amendment 1): the estimator goes live only once the D2
+            acceptance (search stop / verify fire) has written the adapter's latch fields; the adapter's own latch does not feed v5-R."""
+            STALENESS_CAP = 30.0
+
+            def __init__(self, cfg, env):
+                super().__init__(cfg, env)
+                N, dev = self.num_envs, self.device
+                r = env.cfg.commands.right_ee_pose.ranges
+                centre_b = torch.tensor([0.5 * (r.pos_x[0] + r.pos_x[1]), 0.5 * (r.pos_y[0] + r.pos_y[1]), 0.5 * (r.pos_z[0] + r.pos_z[1])], device=dev)
+                self.box_center_w = env.scene.env_origins + centre_b
+                self._acquired = torch.zeros(N, dtype=torch.bool, device=dev)
+                self._last_estimate = self.box_center_w.clone()
+                self._staleness = torch.full((N,), self.STALENESS_CAP, device=dev)
+                self._delayed_estimate = self.box_center_w.clone(); self._delayed_staleness = torch.full((N,), self.STALENESS_CAP, device=dev)
+                self.output_estimate = self.box_center_w.clone(); self.output_staleness = torch.full((N,), self.STALENESS_CAP, device=dev)
+                env.dp_target_estimator = self
+                env.d2_latch_ok = torch.zeros(N, dtype=torch.bool, device=dev)          # the D2 mask
+
+            def reset(self, env_ids=None):
+                idx = slice(None) if env_ids is None else env_ids
+                self._acquired[idx] = False; self._last_estimate[idx] = self.box_center_w[idx]
+                self._staleness[idx] = self.STALENESS_CAP; self._delayed_estimate[idx] = self.box_center_w[idx]; self._delayed_staleness[idx] = self.STALENESS_CAP
+                return {}
+
+            def __call__(self, env):
+                ad = env.v5s_student_adapter
+                visible = ad.latched.clone() & env.d2_latch_ok
+                latched_w = ad.latched_point_root + env.scene.env_origins
+                out = self._delayed_estimate.clone(); out_s = self._delayed_staleness.clone()
+                self._acquired = self._acquired | visible
+                estimate = torch.where(visible[:, None], latched_w, torch.where(self._acquired[:, None], self._last_estimate, self.box_center_w))
+                self._staleness = torch.where(visible, torch.zeros_like(self._staleness),
+                                              torch.where(self._acquired, self._staleness + 1.0, torch.full_like(self._staleness, self.STALENESS_CAP)))
+                self._last_estimate = estimate; self._delayed_estimate = estimate; self._delayed_staleness = self._staleness.clone()
+                self.output_estimate = out; self.output_staleness = out_s
+                return out
+
+        @configclass
+        class EstimateCfg(ObsGroup):
+            estimated_target_position = ObsTerm(func=LatchedEstimator)
+            def __post_init__(self): self.enable_corruption = False; self.concatenate_terms = True
+
+        @configclass
+        class ReacherCfg(ObsGroup):
+            right_q_norm = ObsTerm(func=mdp.right_q_norm, noise=Unoise(n_min=-0.01, n_max=0.01), params={"asset_cfg": SceneEntityCfg("robot", joint_names=["right_joint.*"])})
+            right_qdot_norm = ObsTerm(func=mdp.right_qdot_norm, noise=Unoise(n_min=-0.01, n_max=0.01), params={"asset_cfg": SceneEntityCfg("robot", joint_names=["right_joint.*"])})
+            right_last_action = ObsTerm(func=reach_mdp.last_action, params={"action_name": "right_arm_action"})
+            target_pos_rightbase = ObsTerm(func=mdp.target_pos_rightbase)
+            ee_to_target = ObsTerm(func=mdp.ee_to_target_rightbase)
+            staleness = ObsTerm(func=mdp.estimate_staleness)
+            confidence = ObsTerm(func=mdp.target_confidence)
+            # D2-2 amendment 2: NO corruption here. The Unoise terms draw from the GLOBAL torch RNG, which is also the target-sampling
+            # stream -- with them on, every scene of a seed changed (gate 6.1 caught it: start poses 3.6 rad apart). v5-R is evaluated on
+            # noise-free proprioception (the +-0.01 noise was a zero-mean training-time corruption; in-distribution without it).
+            def __post_init__(self): self.enable_corruption = False; self.concatenate_terms = True
+        cfg.observations.estimate = EstimateCfg()
+        cfg.observations.reacher = ReacherCfg()
+        # STEP41's trap: the schedule (300 + 400 + 30 + 60 + 300 = 1090 rows) must fit in ONE episode; the v5S cfg's 36 s = 1080 steps
+        # would reset the env (new target, latch cleared) 10 decisions before the reach window ends. Phase 1b's fix, verbatim: 60 s and
+        # target resampling pushed past the episode.
+        cfg.episode_length_s = 60.0
+        cfg.commands.right_ee_pose.resampling_time_range = (61.0, 61.0)
     if args_cli.record_third:
         # phasec_scene_gallery's 'third' view, inlined (that module launches its own Kit app at import time)
         import isaaclab.sim as sim_utils
@@ -478,10 +558,29 @@ def main() -> int:
                                              offset=_TCC.OffsetCfg(pos=_v["eye"], rot=_laq(_v["eye"], _v["lookat"]), convention="world")))
     env_w = sa.RenderEnv(cfg=cfg)
     agent_cfg = DualPiperV5SPPORunnerCfg()
-    wrapped = RslRlVecEnvWrapper(env_w, clip_actions=agent_cfg.clip_actions)
-    runner = OnPolicyRunner(wrapped, agent_cfg.to_dict(), log_dir=None, device=args_cli.device)
-    runner.load(args_cli.checkpoint)
-    policy = runner.get_inference_policy(device=args_cli.device)
+    if args_cli.d2_reach:
+        # D2-2: the action space is 12-dim (v5-R's right term + v5-S's left term); the rsl_rl runner would size its ActorCritic from the env
+        # and refuse the 6-action v5-S checkpoint. Load BOTH policies here, the way v5s_phase1b.py does (policy_loader) -- and HERE, before
+        # torch.manual_seed below: building an ActorCritic draws random init weights from the global torch RNG, and that RNG is the
+        # target-sampling stream; loading after the seed shifted every scene (gate 6.1 caught it twice). Obs dims from the observation
+        # manager, no reset needed.
+        import policy_loader as _pl
+        import isaac_so_arm101.training.agents.rsl_rl_ppo_cfg as _rc
+        _dims = env_w.unwrapped.observation_manager.group_obs_dim
+        _v5s = _pl.load_actor(args_cli.checkpoint, int(_dims["policy"][0]), int(_dims["critic"][0]), 6, _rc.DualPiperV5SPPORunnerCfg(), device=args_cli.device)
+        _v5r = _pl.load_actor(args_cli.d2_reach, int(_dims["reacher"][0]), 13, 6, _rc.DualPiperV5RJ5ClipPPORunnerCfg(), device=args_cli.device)
+        policy = lambda o: _pl.act(_v5s, o["policy"])
+        print(f"[d2-reach] v5-S (policy {int(_dims['policy'][0])}, critic {int(_dims['critic'][0])}) and v5-R (reacher {int(_dims['reacher'][0])}) loaded via policy_loader BEFORE the seed")
+        wrapped = runner = None
+        # RslRlVecEnvWrapper.__init__ calls env.reset() once (vecenv_wrapper.py:67). The render env's per-env numpy streams (pool pose,
+        # leaf, target) advance per reset and are NOT re-seeded by torch.manual_seed, so the reset COUNT before the scene draw must match
+        # the non-reach path ("the harness resets TWICE before the strata redraw -- match it or scenes differ"). Gate 6.1 caught the miss.
+        env_w.reset()
+    else:
+        wrapped = RslRlVecEnvWrapper(env_w, clip_actions=agent_cfg.clip_actions)
+        runner = OnPolicyRunner(wrapped, agent_cfg.to_dict(), log_dir=None, device=args_cli.device)
+        runner.load(args_cli.checkpoint)
+        policy = runner.get_inference_policy(device=args_cli.device)
     env = env_w.unwrapped
     right = env.action_manager.get_term("right_arm_action")
     left = env.action_manager.get_term("left_arm_action")
@@ -532,8 +631,20 @@ def main() -> int:
     else:
         print(f"[range] barrier law (today's): |r - r0| <= {args_cli.range_barrier} r0, alpha {args_cli.barrier_alpha}")
 
-    right.set_motion(False); right.reseed(args_cli.seed); torch.manual_seed(args_cli.seed)
+    if args_cli.d2_reach:
+        torch.manual_seed(args_cli.seed)               # v5-R's term has no exogenous motion to disable / reseed
+    else:
+        right.set_motion(False); right.reseed(args_cli.seed); torch.manual_seed(args_cli.seed)
     obs, _ = env.reset()
+    if args_cli.d2_reach:
+        _rids = [robot.joint_names.index(f"right_joint{i}") for i in range(1, 7)]
+        _REST = torch.tensor(args_cli.right_anchor_q, dtype=torch.float32, device=env.device)[None].expand(env.num_envs, 6).contiguous()
+        def _park_right():
+            """D2-2: the exogenous term wrote REST as the right arm's joint STATE at reset; v5-R's term does not, and its reset() holds
+            'where you are' (the URDF zero). Write REST as state (zero velocity) and re-sync the term's command so the hold starts AT REST."""
+            robot.write_joint_state_to_sim(_REST, torch.zeros_like(_REST), joint_ids=_rids)
+            right.reset()
+        _park_right()
     RIGHT_CAL = None
     if RIGHT_CMD_AUTO:
         # STAGE-0 item 2 calibration: settle under the plain anchor (left arm held at zero action), read the
@@ -543,7 +654,7 @@ def main() -> int:
         REST_T = torch.as_tensor(args_cli.right_anchor_q, dtype=torch.float32, device=env.device)
         qs = []
         for _ in range(150):
-            obs, _, _, _, _ = env.step(torch.zeros(env.num_envs, 6, device=env.device))
+            obs, _, _, _, _ = env.step(torch.cat([a_right_hold, torch.zeros(env.num_envs, 6, device=env.device)], -1) if args_cli.d2_reach else torch.zeros(env.num_envs, 6, device=env.device))
             qs.append(robot.data.joint_pos[:, right_dof].clone())
         q_settled = torch.stack(qs[-30:]).mean(0).mean(0)
         comp = 2.0 * REST_T - q_settled
@@ -554,7 +665,27 @@ def main() -> int:
               f"holding --right-anchor-cmd {' '.join(f'{v:.4f}' for v in right.cfg.fixed_anchor_cmd)}  (pin this)", flush=True)
         torch.manual_seed(args_cli.seed)                       # the TARGET draw of the restart matches a plain cell
         obs, _ = env.reset()                                    # the LEAF draw is now per-env draw 3, documented
+        if args_cli.d2_reach:
+            _park_right()
     ada = getattr(env, "v5s_student_adapter", None)
+    if args_cli.d2_reach:
+        import policy_loader
+        from isaaclab.utils.math import combine_frame_transforms as _cft
+        v5r = _v5r                                                                   # loaded before the seed (see the runner site)
+        right_dof_r = [robot.joint_names.index(f"right_joint{i}") for i in range(1, 7)]
+        ee_id = robot.body_names.index("right_link6")
+        # the hold command through v5-R's term = COMP (the compensated anchor command every D2 cell held), so the arm settles at REST as
+        # before; joint 5 is clipped at 0.70 by the term (amendment 1). float32 like phase1b's q_norm(joint_pos) call.
+        _comp = args_cli.right_anchor_cmd if isinstance(args_cli.right_anchor_cmd, (list, tuple)) and len(args_cli.right_anchor_cmd) == 6 else args_cli.right_anchor_q
+        COMP_R = torch.tensor([float(v) for v in _comp], dtype=torch.float32, device=env.device)[None].expand(env.num_envs, 6).contiguous()
+        a_right_hold = right.q_norm(COMP_R).clamp(-1.0, 1.0).to(torch.float32)
+        assert env.action_manager.total_action_dim == 12, env.action_manager.total_action_dim
+        print(f"[d2-reach] action dim 12 (right 6 | left 6); right hold command {a_right_hold[0].cpu().numpy().round(3).tolist()}")
+        def true_target_w():
+            return _cft(robot.data.root_pos_w, robot.data.root_quat_w, env.command_manager.get_command("right_ee_pose")[:, :3])[0]
+        def reach_step_action(a_left, use_v5r):
+            a_r = torch.where(use_v5r[:, None], policy_loader.act(v5r, obs["reacher"]).to(torch.float32) if bool(use_v5r.any()) else a_right_hold, a_right_hold)
+            return torch.cat([a_r, a_left], -1)
     N = env.num_envs
     kmax = max(1, max(len(d) for d in env.ap0_discs_w))
     dcw = torch.zeros((N, kmax, 3), dtype=torch.float64, device=dev)
@@ -612,7 +743,7 @@ def main() -> int:
     total = args_cli.steps if args_cli.mode == "sweep" else min(args_cli.steps, ret_end + args_cli.post_steps)
     if args_cli.mode == "latch":
         total = min(args_cli.steps, ctrl_start + args_cli.latch_window)
-    AP2 = args_cli.mode == "ap2"; D2 = False
+    AP2 = args_cli.mode == "ap2"; D2 = False; REACH = False
     OBSV1 = None; FRAMELOG = None                         # Phase A holders; set inside the AP2 block when flagged
     if args_cli.target_source == "student" and not AP2:
         raise SystemExit("ABORT: --target-source student is defined for --mode ap2 only (the adapter must be installed)")
@@ -620,9 +751,14 @@ def main() -> int:
         drive_end = ctrl_start + args_cli.ap2_steps
         total = drive_end + args_cli.ap2_post
         D2 = args_cli.best_return != "off"
-        if D2:
+        REACH = bool(args_cli.d2_reach)
+        if REACH and not AP2: raise SystemExit("ABORT: --d2-reach is defined for --mode ap2 only")
+        if D2 or REACH:
             D2_RET, D2_SET, D2_VER = args_cli.d2_return_steps, args_cli.d2_settle_steps, args_cli.d2_verify_steps
-            total = drive_end + D2_RET + D2_SET + D2_VER
+            total = drive_end + D2_RET + D2_SET + D2_VER + (args_cli.d2_reach_steps if REACH else 0)
+            REACH_START = drive_end + D2_RET + D2_SET + D2_VER
+            if REACH:
+                print(f"[d2-reach] v5-R {args_cli.d2_reach}: reach window {args_cli.d2_reach_steps} decisions from k={REACH_START - ctrl_start} (D2 {'on' if D2 else 'OFF (comparator)'})")
             print(f"[d2] --best-return {args_cli.best_return}: TIMEOUT envs return {D2_RET} -> settle {D2_SET} -> verify {D2_VER} decisions "
                   f"(total rows {total - ctrl_start}); stopped envs hold as today")
         assert total <= args_cli.steps, (total, args_cli.steps)
@@ -664,6 +800,19 @@ def main() -> int:
                                   "rdot_cmd", "rdot_exec", "r_star")}
         if D2:
             AP2LOG["hold_run"] = []; AP2LOG["verify_fire"] = []; AP2LOG["returning"] = []
+        if REACH:
+            AP2LOG["reach_err"] = []; AP2LOG["reach_active"] = []
+            reach_hold = torch.zeros(N, dtype=torch.long, device=dev); reached_at = torch.full((N,), -1, dtype=torch.long, device=dev)
+            err_at_reached = torch.full((N,), float("nan"), dtype=torch.float64, device=dev); latch_k = torch.full((N,), -1, dtype=torch.long, device=dev)
+            latch_est_root = torch.full((N, 3), float("nan"), dtype=torch.float64, device=dev)
+            def d2_latch(ids, k):
+                """the D2 acceptance -> the adapter's latch fields (what LatchedEstimator reads) + the mask; delivered estimate = mean of the
+                last 10 pushed p_est_root rows (the same window the offline scorer uses)"""
+                if ids.numel() == 0: return
+                P10 = np.stack(ada._acc["p_est_root"][-10:]).astype(np.float64)          # (10, N, 3), root frame; _push stores numpy
+                est = torch.as_tensor(P10.mean(0), device=dev)[ids]
+                ada.latched[ids] = True; ada.latched_point_root[ids] = est.to(ada.latched_point_root.dtype)
+                env.d2_latch_ok[ids] = True; latch_k[ids] = k; latch_est_root[ids] = est
         print(f"[ap2] driver {args_cli.driver}  drive {ctrl_start}->{drive_end}, hold ->{total}; exit vf >= {args_cli.exit_vf}; "
               f"detector = {args_cli.exit_claims} consecutive claims; K = {args_cli.leaf_k} ({args_cli.leaf_place}{_BANDSTR})")
 
@@ -1026,12 +1175,18 @@ def main() -> int:
                         # STEP103 §4 / STEP106: RETURNING envs never take the search STOP (it fired mid-return on claim views passed
                         # on the way back, setting exited/q_hold and resetting the adapter's latch clock); their verify is `verify_fire`.
                         new_exit = new_exit & ~returning
+                    if REACH:
+                        # D2-2 amendment 4: no NEW search stop after the drive budget in either arm -- a late stop is outside the contract's
+                        # budget and must not feed v5-R (the OFF arm's 'timeouts' were latching this way: 27/186 in the as-registered run).
+                        new_exit = new_exit & (k < args_cli.ap2_steps)
                     if bool(new_exit.any()):
                         ids = torch.nonzero(new_exit).flatten()
                         exit_step[ids] = k; exited[ids] = True
                         q_hold[ids] = q_meas[ids]                                  # item 3: freeze the stop configuration
                         if k > 0:
                             ada.reset(env_ids=ids)                                 # the latch clock restarts at the exit
+                        if REACH:
+                            d2_latch(ids, k)                                       # D2-2: the search stop IS the latch v5-R reads
                     if D2:
                         if 1 <= k < args_cli.ap2_steps and ada.last_c_hat is not None:
                             # (q_meas, ada.last_*) is the consistent (pose, perception) pair for adapter row k-1
@@ -1063,6 +1218,8 @@ def main() -> int:
                         if k > args_cli.ap2_steps + D2_RET + D2_SET:
                             nf = returning & ~verify_fire & (vfh_run >= args_cli.stop_hold)
                             verify_fire = verify_fire | nf; verify_fire_k = torch.where(nf, torch.full_like(verify_fire_k, k), verify_fire_k)
+                            if REACH and bool(nf.any()):
+                                d2_latch(torch.nonzero(nf).flatten(), k)           # D2-2: the verify fire IS the latch v5-R reads
                     zw = torch.tensor([0.0, 0.0, 1.0], dtype=torch.float64, device=dev)
                     rt_w = torch.cross(fh_w, zw.expand(N, 3), dim=-1); rt_w = rt_w / rt_w.norm(dim=-1, keepdim=True).clamp(min=1e-12)
                     up_w = torch.cross(rt_w, fh_w, dim=-1); up_w = up_w / up_w.norm(dim=-1, keepdim=True).clamp(min=1e-12)
@@ -1135,7 +1292,17 @@ def main() -> int:
                         AP2LOG["hold_run"].append(vfh_run.clone().cpu()); AP2LOG["verify_fire"].append(verify_fire.clone().cpu()); AP2LOG["returning"].append(returning.clone().cpu())
                     AP2LOG["rdot_cmd"].append(info["rdot_cmd"].cpu()); AP2LOG["rdot_exec"].append(info["rdot_exec"].cpu())
                     AP2LOG["r_star"].append(info["r_star"].cpu())
-            obs, _, _, _, _ = env.step(a.clamp(-1.0, 1.0))
+            if REACH:
+                kk = t - ctrl_start; use_v5r = env.d2_latch_ok & (kk >= REACH_START - ctrl_start)
+                obs, _, _, _, _ = env.step(reach_step_action(a.clamp(-1.0, 1.0), use_v5r).clamp(-1.0, 1.0))
+                r_err = (robot.data.body_pos_w[:, ee_id] - true_target_w()).norm(dim=-1).to(torch.float64)
+                within = use_v5r & (r_err < 0.03)
+                reach_hold = torch.where(within, reach_hold + 1, torch.zeros_like(reach_hold))
+                newly = (reached_at < 0) & (reach_hold >= 30)
+                reached_at = torch.where(newly, torch.full_like(reached_at, kk), reached_at); err_at_reached = torch.where(newly, r_err, err_at_reached)
+                AP2LOG["reach_err"].append(r_err.cpu()); AP2LOG["reach_active"].append(use_v5r.cpu())
+            else:
+                obs, _, _, _, _ = env.step(a.clamp(-1.0, 1.0))
             p_cam, cos_a, th = mdp.camera_target_geometry(env, **CAM)
             op, Rm = cam_frames()
             LOG["theta"].append(torch.rad2deg(th).cpu()); LOG["in_view"].append((cos_a > COS_FOV).cpu())
@@ -1470,6 +1637,10 @@ def main() -> int:
             "inter_arm_min_partial": float(st["inter"][ctrl_start:ctrl_start + Tc][:, part].min()) if part.any() else float("nan"),
             "turns_per_env_med": g(drv.n_turn.cpu().numpy()[part]), "oracle_replans": int(drv.n_replan),
         }
+        if REACH:
+            L2.update(reach_latched=env.d2_latch_ok.cpu().numpy(), reach_latch_k=latch_k.cpu().numpy(), reach_latch_est_root=latch_est_root.cpu().numpy(),
+                      reach_reached_at=reached_at.cpu().numpy(), reach_err_at_reached=err_at_reached.cpu().numpy(), reach_start_k=np.array(REACH_START - ctrl_start),
+                      reach_steps=np.array(args_cli.d2_reach_steps), reach_ckpt=np.array(args_cli.d2_reach))
         if D2:
             L2.update(d2_q_best=q_best.cpu().numpy(), d2_best_k=best_k.cpu().numpy(), d2_best_c_hat=best_c.cpu().numpy(), d2_best_fallback=best_fallback.cpu().numpy(),
                       d2_return_reached=return_reached.cpu().numpy(), d2_verify_fire_k=verify_fire_k.cpu().numpy(), d2_store_excluded=store_excluded.cpu().numpy(),

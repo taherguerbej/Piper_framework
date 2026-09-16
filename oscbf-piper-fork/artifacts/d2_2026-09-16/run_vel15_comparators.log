@@ -1,0 +1,33 @@
+=== 1. no-op gate (default task)  19:51:00
+=== /mnt/data/isaac_so_arm101/p3_results/vel15_comparators_2026-09-16/noop_check  19:51:00
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/vel15_comparators_2026-09-16/noop_check  75 s
+     PASS -- every array and scalar the reference contains is identical
+=== 2. comparators under vel15  19:52:25
+=== /mnt/data/isaac_so_arm101/p3_results/vel15_comparators_2026-09-16/circle_seed22345  19:52:25
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/vel15_comparators_2026-09-16/circle_seed22345  55 s
+=== /mnt/data/isaac_so_arm101/p3_results/vel15_comparators_2026-09-16/circle_seed22346  19:53:29
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/vel15_comparators_2026-09-16/circle_seed22346  48 s
+=== /mnt/data/isaac_so_arm101/p3_results/vel15_comparators_2026-09-16/circle_seed22347  19:54:25
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/vel15_comparators_2026-09-16/circle_seed22347  61 s
+=== /mnt/data/isaac_so_arm101/p3_results/vel15_comparators_2026-09-16/random_seed22345  19:55:34
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/vel15_comparators_2026-09-16/random_seed22345  53 s
+=== /mnt/data/isaac_so_arm101/p3_results/vel15_comparators_2026-09-16/random_seed22346  19:56:35
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/vel15_comparators_2026-09-16/random_seed22346  46 s
+=== /mnt/data/isaac_so_arm101/p3_results/vel15_comparators_2026-09-16/random_seed22347  19:57:28
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/vel15_comparators_2026-09-16/random_seed22347  62 s
+=== 3. score (acceptance_v2 = the search stop of the new line) + pair vs the frozen 0.15 rows  19:58:38
+row      plant     A    B    C clear | A under acceptance_v2 (replay) | live rule in the cell
+circle   0.15    161   32  191   224 |  161                          | first_stop_v1 (1.036)
+circle   vel15   168   30  186   216 |  168                          | acceptance_v2 (1.2)
+random   0.15    148   30  206   200 |  148                          | first_stop_v1 (1.036)
+random   vel15   140   27  217   174 |  140                          | acceptance_v2 (1.2)
+
+=== paired, same scenes: vel15 vs 0.15, both read under acceptance_v2 (1.2) ===
+circle   A_v2 161 -> 168  Δ +0.0182 (+7)  Tango95 [-0.0324,+0.0690]  | ever-clear 224 -> 216
+random   A_v2 148 -> 140  Δ -0.0208 (-8)  Tango95 [-0.0656,+0.0235]  | ever-clear 200 -> 174
+
+=== the NEW LINE's registered comparator rows (vel15, acceptance_v2): ===
+  circle   correct_stop_at_300 = 168/384   (B 30, C 186, ever-clear 216)
+  random   correct_stop_at_300 = 140/384   (B 27, C 217, ever-clear 174)
+  circle - random under vel15: Δ +0.0729 Tango95 [+0.0345,+0.1137]  (0.15 line: circle 161 vs random 148 under v1)
+=== done  19:58:38
