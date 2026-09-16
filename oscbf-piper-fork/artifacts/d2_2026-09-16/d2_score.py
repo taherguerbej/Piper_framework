@@ -5,7 +5,7 @@ import sys, json, numpy as np
 from pathlib import Path
 sys.path.insert(0, '/mnt/data/oscbf-piper-fork/tools'); from ap_phase_d_readout import paired
 import os
-I = Path(os.environ.get('D2_ROOT', '/mnt/data/isaac_so_arm101/p3_results/d2_2026-09-16')); SEEDS = [22345, 22346, 22347]; B = 300; LO, HI, HOLD = 0.90, 1.2, 10
+I = Path(os.environ.get('D2_ROOT', '/mnt/data/isaac_so_arm101/p3_results/d2_2026-09-16')); SEEDS = [int(x) for x in os.environ.get('D2_SEEDS', '22345,22346,22347').split(',')]; B = 300; LO, HI, HOLD = 0.90, 1.2, 10
 def count10(x):
     c = np.cumsum(x.astype(np.int32), 0); o = np.full(x.shape, -1, np.int32); o[9:] = c[9:] - np.concatenate([np.zeros((1,)+x.shape[1:], np.int32), c[:-10]], 0); return o
 def load(d):

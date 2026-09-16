@@ -302,4 +302,10 @@ still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory
   on 30/128 envs DURING SEARCH** (ramp = no change; amendment 3 falsified). Next = U-verify confirmation on 62345/62346/62348 (6 cells ≈ 15 min,
   operator), U-stop offline sizing (CPU), joint-4 plant fix. HANDOFF_STEP101.
 
+- **STEP102 (09-16 17:27)** **`usable_view_v2` CONFIRMED on the fresh pool 62345/62346/62348** (disjoint ×3): BEST 83 vs in-place 35 accurate
+  ≤ 20 mm of 181 timeouts, **0 inaccurate in 118 fires, max 18.9 mm, Δ +48, Tango [+0.186, +0.345]** — replicates the dev sizing (79/29, lb
+  +0.205). `acceptance_v2` on the same cells 12 vs 8 (n.s.). **ADOPTED for the D2 VERIFY step** (`AP_EPISODE_CONTRACT_usable_view_v2.json`,
+  committed alone); search keeps `acceptance_v2` until U-stop is sized + confirmed. Reached BEST 113/181 (joint-4 cap). Next: U-stop offline
+  sizing (CPU), D2-2 reach from verified views, joint-4 plant fix. HANDOFF_STEP102.
+
 - **STEP93 (2026-09-15, Codex):** CPU preparation committed as `283f41e1a`; seed1 still running under PID 20044 supervisor. V-HALT supplement/readout frozen before validation; STEP92 offline compatibility accepted with all-1536-s0 supplement, confirmation PASS. Original training pins unchanged. Full detail in HANDOFF_STEP93 and fork HANDOFF_AP_session5_preparation_frozen_2026-09-15.md. Next = completion + automatic health, then random support and one-time validation. No extra GPU session launched.

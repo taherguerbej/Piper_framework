@@ -4,7 +4,7 @@ Paired BEST - INPLACE on the 175 common contract timeouts, Tango 95 %. Also the 
 import os, sys, numpy as np
 from pathlib import Path
 sys.path.insert(0, '/mnt/data/oscbf-piper-fork/tools'); from ap_phase_d_readout import paired
-I = Path(os.environ.get('D2_ROOT', '/mnt/data/isaac_so_arm101/p3_results/d2_1b_2026-09-16')); SEEDS = [22345, 22346, 22347]; B = 300
+I = Path(os.environ.get('D2_ROOT', '/mnt/data/isaac_so_arm101/p3_results/d2_1b_2026-09-16')); SEEDS = [int(x) for x in os.environ.get('D2_SEEDS', '22345,22346,22347').split(',')]; B = 300
 def count10(x):
     c = np.cumsum(x.astype(np.int32), 0); o = np.full(x.shape, -1, np.int32); o[9:] = c[9:] - np.concatenate([np.zeros((1,)+x.shape[1:], np.int32), c[:-10]], 0); return o
 RULES = {'acceptance_v2 (registered D2 verify)': lambda cl, vh: cl & np.isfinite(vh) & (vh >= 0.9) & (vh <= 1.2),

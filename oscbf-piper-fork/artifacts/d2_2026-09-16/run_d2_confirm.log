@@ -1,0 +1,57 @@
+=== 1. no-op gate (sweep path, edited ap1_osc.py)  17:11:26
+=== /mnt/data/isaac_so_arm101/p3_results/d2_confirm_62345/noop_check  17:11:26
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_confirm_62345/noop_check  80 s
+     PASS -- every array and scalar the reference contains is identical
+=== 2. smoke: N=8, best, short schedule  17:12:55
+=== /mnt/data/isaac_so_arm101/p3_results/d2_confirm_62345/smoke_best_seed62346  17:12:55
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_confirm_62345/smoke_best_seed62346  11 s
+   smoke OK: rows 110 | returning envs 5 | fallback 1 | return reached 0 | verify fires 0
+=== 3. six cells  17:13:15
+=== /mnt/data/isaac_so_arm101/p3_results/d2_confirm_62345/best_seed62345  17:13:15
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_confirm_62345/best_seed62345  169 s
+=== /mnt/data/isaac_so_arm101/p3_results/d2_confirm_62345/best_seed62346  17:16:14
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_confirm_62345/best_seed62346  97 s
+=== /mnt/data/isaac_so_arm101/p3_results/d2_confirm_62345/best_seed62348  17:18:01
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_confirm_62345/best_seed62348  110 s
+=== /mnt/data/isaac_so_arm101/p3_results/d2_confirm_62345/inplace_seed62345  17:20:00
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_confirm_62345/inplace_seed62345  184 s
+=== /mnt/data/isaac_so_arm101/p3_results/d2_confirm_62345/inplace_seed62346  17:23:13
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_confirm_62345/inplace_seed62346  104 s
+=== /mnt/data/isaac_so_arm101/p3_results/d2_confirm_62345/inplace_seed62348  17:25:06
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_confirm_62345/inplace_seed62348  88 s
+=== 3b. disjointness: fresh pool vs benchmark, vs dev pool 22345-7, vs 42345-7  17:26:43
+DISJOINT PASS
+DISJOINT PASS
+DISJOINT PASS
+=== 3c. best vs inplace share scenes? (start states must match per seed)
+   seed 62345 same scenes: True
+   seed 62346 same scenes: True
+   seed 62348 same scenes: True
+=== 4. offline scoring: registered d2_score (acceptance_v2) then the CONFIRMATION uverify_score  17:26:44
+=== GATES ===
+best     §6.2 search-phase rule check: non-reset-edge mismatches 0 (reset-edge 4) -> PASS;  §6.3 counter reset at verify start: PASS
+inplace  §6.2 search-phase rule check: non-reset-edge mismatches 0 (reset-edge 4) -> PASS;  §6.3 counter reset at verify start: PASS
+
+=== D2-1 ENDPOINTS (TIMEOUT envs) ===
+arm         n timeouts fallback reached fires VER&ACC false | e_ver p50    p95     max | e_false med | has-claim acc/n  fb acc/n | vf@ver p50 regret p50 inter_min p05
+best      384      181       80     113    12      12     0 |       2.5    7.7       9 |         nan |     11/101        1/80    |      0.951      0.050         0.270
+inplace   384      181       80     144     8       8     0 |       2.3    3.8       4 |         nan |      6/101        2/80    |      0.925      0.050         0.289
+
+=== RETURN MECHANICS (descriptive): residual max|q - q_best| at return end, and camera displacement vs the BEST frame ===
+best     |dq| p50 0.0001 p95 1.5673 rad (frozen criterion 0.02: 0.624 pass) | camera displacement p50 0.0 p95 121.5 mm
+inplace  |dq| p50 0.0000 p95 0.5108 rad (frozen criterion 0.02: 0.796 pass) | camera displacement p50 63.6 p95 160.8 mm
+
+=== PRIMARY, paired on 181 common-timeout scenes: verified_and_accurate BEST 12 vs INPLACE 8; Δ +0.0221 (+4 scenes) Tango95 [-0.0234,+0.0706] discordant 16
+VETO (best false verifies 0 <= inplace 0 + 3): OK
+SUPPORT (Tango lb > 0 AND Δ >= +6 scenes AND veto): NOT SUPPORTED
+premise falsifier (§5): BEST arm verify fires on 12/181 timeouts = 6.6 %; on has-claim timeouts 11/101 accurate; CONDITIONAL on reaching BEST: fires 7/113 = 6.2 % (< 25 % would falsify the store rule); store frames excluded as out-of-envelope on 38 timeout envs
+=== acceptance_v2 (registered D2 verify) ===
+  best     fires  12 | accurate<=20  12  <=30  12 | inaccurate>30  0 | e_ver p50   2.5 p95   7.7 max   8.8 | accurate by true-vf band <0.5/0.5-0.7/0.7-0.9/>=0.9: [0, 0, 5, 7]
+  inplace  fires   8 | accurate<=20   8  <=30   8 | inaccurate>30  0 | e_ver p50   2.3 p95   3.8 max   4.2 | accurate by true-vf band <0.5/0.5-0.7/0.7-0.9/>=0.9: [0, 0, 3, 5]
+  PRIMARY (accurate <= 20 mm) paired on 181 common timeouts: BEST 12 vs INPLACE 8  Δ +0.0221 (+4)  Tango95 [-0.0234,+0.0706]  discordant 16 | veto (max<=30, n>30=0): OK
+=== usable_view_v2 (this prereg) ===
+  best     fires  83 | accurate<=20  83  <=30  83 | inaccurate>30  0 | e_ver p50   5.9 p95  15.0 max  18.9 | accurate by true-vf band <0.5/0.5-0.7/0.7-0.9/>=0.9: [12, 25, 37, 9]
+  inplace  fires  35 | accurate<=20  35  <=30  35 | inaccurate>30  0 | e_ver p50   5.5 p95  14.0 max  15.4 | accurate by true-vf band <0.5/0.5-0.7/0.7-0.9/>=0.9: [7, 10, 13, 5]
+  PRIMARY (accurate <= 20 mm) paired on 181 common timeouts: BEST 83 vs INPLACE 35  Δ +0.2652 (+48)  Tango95 [+0.1858,+0.3449]  discordant 66 | veto (max<=30, n>30=0): OK
+  U-VERIFY on the dev pool (sizing, not confirmation): WINS (Tango lb > 0 AND Δ >= +6 AND veto)
+=== done  17:26:49
