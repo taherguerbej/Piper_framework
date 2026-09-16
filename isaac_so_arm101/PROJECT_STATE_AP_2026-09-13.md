@@ -179,6 +179,11 @@ Updated 2026-09-15 (STEP89).
 4. Every pre-confirmatory evaluation uses the VALIDATION scenes (22345–7); the benchmark is seen once, by the winner's seeds.
 5. Handoff doc at the end of every task (numbered `HANDOFF_STEPnn_*`), retractions recorded explicitly; don't commit unless asked;
    don't launch GPU/Isaac runs unasked — except the cells a frozen pre-registration already lists.
+7. **Perception-path noise floor (STEP100):** on identical physics (joint trajectories and true vf bit-identical across runs) the
+   render → student path is NOT bit-reproducible on this GPU — 2–5 stop shifts per 128 scenes, net ≈ **±1 correct stop per 128
+   scenes**. Any single-run live comparison needs a pre-stated minimum effect (≥ 2× the floor, i.e. ≥ +6/384 pooled) besides its
+   Tango bound, or paired repeats; and a live cell is checked against an offline replay **on its own arrays**, never against a
+   different run of the same scenes.
 6. Traps: the harness resets TWICE before the strata redraw (match it or scenes differ); the adapter term is stateful for all envs on
    every observation compute; `run_phasea_cells.sh` SKIP keys on `ap1_osc.json` (a killed cell leaves only log.txt — rm and relaunch);
    jax/OSCBF only in the `oscbf` conda env; the 2× reset trap and the F2b script live in STEP76/STEP75; **`torch.equal` is NaN-unaware
