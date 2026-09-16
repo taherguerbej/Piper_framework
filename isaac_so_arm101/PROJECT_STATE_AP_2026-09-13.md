@@ -193,6 +193,8 @@ Updated 2026-09-15 (STEP89).
    (the adapter keeps NaN in `_last_range`/`last_vf_hat`); direct calls into the env's internals must be inside `torch.inference_mode()`;
    after ANY env edit re-run `run_phasec_confirm.sh` + `test_ap_rl_action.py` (validation seeds only)** (STEP78).
 
+   **vel15 annotation (STEP110):** on the vel15 line the floor is 0 flips / 768 scene-pairs (band ±0.50 pp pooled, ±0.99 pp per driver,
+   single-cell 0 / 128) despite the same perception-path churn; the ±1 / 128 above is a 0.15-line figure.
 9. **FREEZE d2-2-v1 (09-16 22:55):** the seven vel15-line roots (`d2_1c_vel15`, `d2_1d_stopmask`, `vel15_comparators`, `d2_2_reach`,
    `d2_2a_reach600`, `d2_2b_confirm_62345`, `d2_2_live`) are read-only and manifested (`FREEZE_D2_2_2026-09-16_manifest.json`); code tag
    `pipeline-closed-vel15-2026-09-16`, branch `freeze/d2-2-v1`. Same rule as 8: never re-run, re-score in place, or delete; new cells to new roots.
@@ -368,5 +370,10 @@ still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory
   0.970 vs stop-latched 0.975 (the number that justifies D2); wrong-estimate 0, reacher failures 6 ≤ 11.3, clearance/contact 0, late fires 0.**
   Contracts' `governs` extended to the reach handover (`7792627f4`). Of the 94 non-completing scenes, 86 never latched and 8 latched without
   reaching — the loss is upstream. Hardware plan v0 drafted (event-driven schedule; sim clock was an experimental control). HANDOFF_STEP109.
+
+- **STEP110 (09-16 23:27)** **vel15 A/A floor** (`VEL15_AA_PREREG` `bc5fa50c7`; six exact repeats of the comparator cells): **0 correct-stop
+  flips in 768 scene-pairs, band ±0.50 pp pooled / ±0.99 pp per driver, single-cell floor 0 / 128** — while the perception path churned
+  (`vf_hat` differs on ~10 % of frames, 8 stop-timing shifts of 1–7 decisions). On the faithful plant the stop is not marginal at the gate.
+  These are the numbers every vel15 criterion cites. HANDOFF_STEP110.
 
 - **STEP93 (2026-09-15, Codex):** CPU preparation committed as `283f41e1a`; seed1 still running under PID 20044 supervisor. V-HALT supplement/readout frozen before validation; STEP92 offline compatibility accepted with all-1536-s0 supplement, confirmation PASS. Original training pins unchanged. Full detail in HANDOFF_STEP93 and fork HANDOFF_AP_session5_preparation_frozen_2026-09-15.md. Next = completion + automatic health, then random support and one-time validation. No extra GPU session launched.
