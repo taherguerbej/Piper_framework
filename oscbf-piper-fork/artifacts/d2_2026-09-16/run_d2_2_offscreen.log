@@ -1,0 +1,20 @@
+=== 1. no-op gate  21:58:05
+   exit 0
+     PASS -- every array and scalar the reference contains is identical
+=== 2. headless replay with frame dumps  21:59:25
+   exit 0  tracebacks 0
+[d2] --best-return best: TIMEOUT envs return 400 -> settle 30 -> verify 60 decisions (total rows 1390); stopped envs hol
+[d2] k=300: 1 TIMEOUT envs return (0 fallback, no claim frame); best row p50 46
+[d2] return window over: reached (max|dq| <= 0.02 rad) 1/1
+[d2] verify window starts at k=730; hold counter reset on 1 envs
+   recorded run: stop_k=-1 timeout=True verify_k=740 latched=True reached_at=345 end_err=5.8 mm
+=== 3. stitch: third-person (640x480) | wrist (672x378 -> 640x360), 15 fps  22:00:47
+   frames: wrist 695 third 695
+total 5800
+drwxrwxr-x 2 guerbej guerbej    4096 Sep 16 22:00 .
+drwxrwxr-x 4 guerbej guerbej    4096 Sep 16 21:58 ..
+-rw-rw-r-- 1 guerbej guerbej 2005978 Sep 16 22:00 d2_2_reach_seed22347_third_and_wrist.mp4
+-rw-rw-r-- 1 guerbej guerbej 1227450 Sep 16 22:00 d2_2_reach_seed22347_wrist.mp4
+-rw-rw-r-- 1 guerbej guerbej 1534225 Sep 16 17:58 d2_seed22349_third_and_wrist.mp4
+-rw-rw-r-- 1 guerbej guerbej 1158137 Sep 16 17:58 d2_seed22349_wrist.mp4
+=== done  22:00:50

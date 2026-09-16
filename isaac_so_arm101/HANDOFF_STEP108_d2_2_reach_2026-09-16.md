@@ -62,3 +62,11 @@ contracts' `governs` extend to the reach handover and the next document is the h
 - Code: `scripts/rsl_rl/ap1_osc.py` — `--d2-reach / --d2-reach-steps`, `_park_right`, `d2_latch`, the reach scoring, amendment-4 mask (as run).
 - Artifacts (`oscbf-piper-fork/artifacts/d2_2026-09-16/`): `run_d2_2_reach.sh`, `run_d2_2a_reach600.sh`, `run_d2_2b_confirm.sh`,
   `reach_gate61.py`, `reach_score.py`, `reach_score_a5.py`, `run_vel15_comparators.sh`, `vel15_comparators_score.py`, logs.
+
+## 6. Live demo + recording (22:00)
+`run_d2_2_live.sh` scanned seeds headless at N=1 and picked **22347** (timeout → BEST row 46, c_hat 1.00, true vf 0.88 → return reached →
+verify at k=740, estimate 4.2 mm → v5-R reached at +345, 5.8 mm). The live viewer replay of the same seed **stopped directly at k<300**
+(perception-path nondeterminism, standing rule 7) and reached from the stop latch; the offscreen recording (`run_d2_2_offscreen.sh`, frame
+dumps every 2 decisions, nothing on the display) reproduced the scan's full chain: **`video/d2_2_reach_seed22347_third_and_wrist.mp4`**
+(1280×480, 46 s, 15 fps; third-person | annotated wrist) and `..._wrist.mp4`. Root `p3_results/d2_2_live_2026-09-16/`. N=1 draws easy scenes;
+this is a demo, not a number.
