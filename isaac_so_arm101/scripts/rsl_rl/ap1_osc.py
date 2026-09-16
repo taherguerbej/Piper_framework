@@ -1022,6 +1022,10 @@ def main() -> int:
                                 print("[obs_v1] WARNING: this run's stop flags differ from the frozen (p) constants; stop_hot/stop_run_norm "
                                       "describe the FROZEN predicate, not this run's stop, and the cross-check is NOT performed")
                     new_exit = (~exited) & stop_sig
+                    if D2:
+                        # STEP103 §4 / STEP106: RETURNING envs never take the search STOP (it fired mid-return on claim views passed
+                        # on the way back, setting exited/q_hold and resetting the adapter's latch clock); their verify is `verify_fire`.
+                        new_exit = new_exit & ~returning
                     if bool(new_exit.any()):
                         ids = torch.nonzero(new_exit).flatten()
                         exit_step[ids] = k; exited[ids] = True

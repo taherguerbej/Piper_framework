@@ -1,0 +1,14 @@
+=== 1. no-op gate (sweep path, edited ap1_osc.py)  19:41:37
+=== /mnt/data/isaac_so_arm101/p3_results/d2_1d_stopmask_2026-09-16/noop_check  19:41:37
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_1d_stopmask_2026-09-16/noop_check  82 s
+     PASS -- every array and scalar the reference contains is identical
+=== 2. smoke: N=8, best, short schedule  19:43:07
+=== /mnt/data/isaac_so_arm101/p3_results/d2_1d_stopmask_2026-09-16/smoke_best_seed22346  19:43:07
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_1d_stopmask_2026-09-16/smoke_best_seed22346  10 s
+   smoke OK: rows 110 | returning envs 6 | fallback 4 | return reached 2 | verify fires 0
+=== 3. six cells  19:43:26
+=== /mnt/data/isaac_so_arm101/p3_results/d2_1d_stopmask_2026-09-16/best_seed22345  19:43:26
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_1d_stopmask_2026-09-16/best_seed22345  116 s
+=== 4. offline scoring  19:45:32
+   (registered scorer skipped on a one-cell check; see stopmask_compare.py)
+=== done  19:45:32

@@ -331,4 +331,8 @@ still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory
   not the return.** Everything under 0.15 stays frozen as the Phase-D-era line; the new line needs circle+random comparators under vel15 (6
   cells) before any claim; `--task Isaac-Dual-Piper-Search-v5S-vel15` is the D2 default from here. HANDOFF_STEP105.
 
+- **STEP106 (09-16 19:46)** **Stop mask for returning envs** (`new_exit &= ~returning`, 4 lines, no-op gate PASS): one-cell check on vel15 vs
+  D2-1c — spurious mid-return `exited` **13/58 → 0/58**, reached/verify/best_k/q_best identical, the only differences are 4 stop-timing shifts
+  on stopped envs from the perception floor (`c_hat` Δ 0.033 with `q_left` bit-identical). Every D2 cell from here runs masked. HANDOFF_STEP106.
+
 - **STEP93 (2026-09-15, Codex):** CPU preparation committed as `283f41e1a`; seed1 still running under PID 20044 supervisor. V-HALT supplement/readout frozen before validation; STEP92 offline compatibility accepted with all-1536-s0 supplement, confirmation PASS. Original training pins unchanged. Full detail in HANDOFF_STEP93 and fork HANDOFF_AP_session5_preparation_frozen_2026-09-15.md. Next = completion + automatic health, then random support and one-time validation. No extra GPU session launched.
