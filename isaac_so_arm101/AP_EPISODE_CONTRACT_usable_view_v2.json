@@ -1,9 +1,17 @@
 {
   "contract_id": "usable_view_v2",
-  "status": "ADOPTED 2026-09-16 for the D2 VERIFY step (SEARCH stop use pending U-stop sizing + confirmation, USABLE_VIEW_V2_PREREG §2/§4)",
+  "status": "ADOPTED 2026-09-16 for the D2 VERIFY step (SEARCH stop use pending U-stop sizing + confirmation, USABLE_VIEW_V2_PREREG \u00a72/\u00a74)",
   "date": "2026-09-16",
-  "pre_registration": {"file": "USABLE_VIEW_V2_PREREG_2026-09-16.md", "sha256": "ef43cff5b55eba0adcf3ee962e17303db1f4a6b67d8b222eb2121869cb0d3b67", "commit": "c63c200d8"},
-  "derived_from": {"contract_id": "acceptance_v2", "commit": "e0a2b9f13", "change": "the vf_hat >= 0.90 lower (visibility) bound is REMOVED; the upper bound 1.2 (physical plausibility) is kept"},
+  "pre_registration": {
+    "file": "USABLE_VIEW_V2_PREREG_2026-09-16.md",
+    "sha256": "ef43cff5b55eba0adcf3ee962e17303db1f4a6b67d8b222eb2121869cb0d3b67",
+    "commit": "c63c200d8"
+  },
+  "derived_from": {
+    "contract_id": "acceptance_v2",
+    "commit": "e0a2b9f13",
+    "change": "the vf_hat >= 0.90 lower (visibility) bound is REMOVED; the upper bound 1.2 (physical plausibility) is kept"
+  },
   "rule": {
     "accept": "claim AND isfinite(vf_hat) AND vf_hat <= 1.2, held 10 consecutive decisions",
     "claim": "c_hat >= 0.90 AND border_px >= 20 AND fk_clear (unchanged)",
@@ -13,11 +21,63 @@
   },
   "endpoint": "accurate stop: the rule fires within the window AND ||P_hat - target|| <= 20 mm (30 mm reported beside); veto: max <= 30 mm and n(> 30 mm) = 0",
   "evidence": {
-    "sizing_dev_pool_22345_7 (D2-1b held windows, 175 contract timeouts per arm)": {"best_accurate": 79, "inplace_accurate": 29, "inaccurate_gt_30mm": 0, "max_mm": 18.7, "delta_scenes": 50, "tango95": [0.2048, 0.3667]},
-    "CONFIRMATION_fresh_pool_62345_62346_62348 (181 contract timeouts per arm; disjoint vs benchmark, dev pool, 42345-7)": {"best_accurate": 83, "inplace_accurate": 35, "inaccurate_gt_30mm": 0, "max_mm": {"best": 18.9, "inplace": 15.4}, "delta_scenes": 48, "tango95": [0.1858, 0.3449], "discordant": 66, "accurate_by_true_vf_band_best": {"<0.5": 12, "0.5-0.7": 25, "0.7-0.9": 37, ">=0.9": 9}, "reached_best": "113/181", "gates": "6.2 PASS, 6.3 PASS"},
-    "reference_acceptance_v2_on_the_same_cells": {"dev": [13, 6], "fresh": [12, 8], "fresh_tango95": [-0.0234, 0.0706]},
+    "sizing_dev_pool_22345_7 (D2-1b held windows, 175 contract timeouts per arm)": {
+      "best_accurate": 79,
+      "inplace_accurate": 29,
+      "inaccurate_gt_30mm": 0,
+      "max_mm": 18.7,
+      "delta_scenes": 50,
+      "tango95": [
+        0.2048,
+        0.3667
+      ]
+    },
+    "CONFIRMATION_fresh_pool_62345_62346_62348 (181 contract timeouts per arm; disjoint vs benchmark, dev pool, 42345-7)": {
+      "best_accurate": 83,
+      "inplace_accurate": 35,
+      "inaccurate_gt_30mm": 0,
+      "max_mm": {
+        "best": 18.9,
+        "inplace": 15.4
+      },
+      "delta_scenes": 48,
+      "tango95": [
+        0.1858,
+        0.3449
+      ],
+      "discordant": 66,
+      "accurate_by_true_vf_band_best": {
+        "<0.5": 12,
+        "0.5-0.7": 25,
+        "0.7-0.9": 37,
+        ">=0.9": 9
+      },
+      "reached_best": "113/181",
+      "gates": "6.2 PASS, 6.3 PASS"
+    },
+    "reference_acceptance_v2_on_the_same_cells": {
+      "dev": [
+        13,
+        6
+      ],
+      "fresh": [
+        12,
+        8
+      ],
+      "fresh_tango95": [
+        -0.0234,
+        0.0706
+      ]
+    },
     "criterion": "Tango lower bound > 0 AND delta >= +6/384 AND veto -> SATISFIED on the confirmation pool"
   },
   "governs": "the D2 usable? / verify step (every D2 cell after this commit); D2-2 handover to v5-R uses the delivered estimate of this rule. NOT the search stop (acceptance_v2 stays), NOT any registered first_stop_v1 / acceptance_v2 result.",
-  "known_limits": "the return reaches BEST on ~60 % of timeouts (left joint 4 under-actuated in the plant, HANDOFF_STEP101 §3); the rule admits partial views by design — the claim gate, not visibility, carries the accuracy (Item 0 rev 3)"
+  "known_limits": "the return reaches BEST on ~60 % of timeouts (left joint 4 under-actuated in the plant, HANDOFF_STEP101 \u00a73); the rule admits partial views by design \u2014 the claim gate, not visibility, carries the accuracy (Item 0 rev 3)",
+  "amendments": [
+    {
+      "date": "2026-09-16",
+      "id": "plant-vel15",
+      "text": "Evidence in this file was produced on the 0.15 rad/s left-arm velocity_limit_sim plant (Phase-D-era line, frozen tag d2-usable-view-v2-closed-2026-09-16). From 2026-09-16 18:40 the D2 plant is Isaac-Dual-Piper-Search-v5S-vel15 (velocity_limit_sim 1.5; D2_PLANT_VEL15_PREREG, HANDOFF_STEP105). New cells are a NEW line with their own comparators; nothing here is re-scored."
+    }
+  ]
 }

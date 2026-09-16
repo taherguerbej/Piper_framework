@@ -149,5 +149,12 @@
     "run_to_run_perception_noise (same scenes, confirmation run vs live run)": "start states identical; joint trajectories bit-identical (max|dq| = 0 rad); true vf bit-identical; student outputs differ (max|dc_hat| 0.10-0.26, max|dvf_hat| 3.7-19.5) -> 2-5 stop shifts per 128 scenes, 1 label flip (42347: 58 -> 57). The perception path (render -> student) is not bit-reproducible on this GPU; the physics is. This is the A/A floor for any single-run comparison: about +/-1 correct stop per 128 scenes.",
     "scripts": "artifacts/sprint1_2026-09-16/{run_live_v2_42345.sh, live_v2_compare.py (rule-vs-noise split), live_v2_diagnose.py}"
   },
-  "governs": "every cell run after this commit that scores a stop; the D2 SEARCH->BEST usable? box; Item 4 (Tier 2) correct-stop reporting. NOT: any first_stop_v1 row already registered (those may be RE-SCORED under v2 as a labelled robustness read only)."
+  "governs": "every cell run after this commit that scores a stop; the D2 SEARCH->BEST usable? box; Item 4 (Tier 2) correct-stop reporting. NOT: any first_stop_v1 row already registered (those may be RE-SCORED under v2 as a labelled robustness read only).",
+  "amendments": [
+    {
+      "date": "2026-09-16",
+      "id": "plant-vel15",
+      "text": "Evidence in this file was produced on the 0.15 rad/s left-arm velocity_limit_sim plant (Phase-D-era line, frozen tag d2-usable-view-v2-closed-2026-09-16). From 2026-09-16 18:40 the D2 plant is Isaac-Dual-Piper-Search-v5S-vel15 (velocity_limit_sim 1.5; D2_PLANT_VEL15_PREREG, HANDOFF_STEP105). New cells are a NEW line with their own comparators; nothing here is re-scored."
+    }
+  ]
 }

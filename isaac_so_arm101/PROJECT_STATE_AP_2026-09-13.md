@@ -324,4 +324,11 @@ still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory
   files (0.83 GB) with 0 mismatches after locking; nine `p3_results` roots + `validation_vhalt` read-only (touch → EACCES). Fixes go to new
   roots on `dev/hw-mainset`. `FREEZE_D2_2026-09-16.md`.
 
+- **STEP105 (09-16 18:40)** **PLANT: vel15 ADOPTED for the NEW line (operator's decision; the pre-registered rule said "not a drop-in").**
+  D2-1c (`d2_1c_vel15_2026-09-16`, paired vs frozen D2-1b): joint-4 excursions **84 → 0/384**, return reached **88 → 135** (+47, lb +0.27), 98 %
+  overall — the velocity clamp WAS the cause (STEP101 "gravity" retracted). But the search moved beyond the floor (A −4, B −7, timeouts +11) and
+  on the same scenes verification did NOT rise (64 → 59): **the next bottleneck is the STORE rule (single-claim peaks that don't repeat at rest),
+  not the return.** Everything under 0.15 stays frozen as the Phase-D-era line; the new line needs circle+random comparators under vel15 (6
+  cells) before any claim; `--task Isaac-Dual-Piper-Search-v5S-vel15` is the D2 default from here. HANDOFF_STEP105.
+
 - **STEP93 (2026-09-15, Codex):** CPU preparation committed as `283f41e1a`; seed1 still running under PID 20044 supervisor. V-HALT supplement/readout frozen before validation; STEP92 offline compatibility accepted with all-1536-s0 supplement, confirmation PASS. Original training pins unchanged. Full detail in HANDOFF_STEP93 and fork HANDOFF_AP_session5_preparation_frozen_2026-09-15.md. Next = completion + automatic health, then random support and one-time validation. No extra GPU session launched.
