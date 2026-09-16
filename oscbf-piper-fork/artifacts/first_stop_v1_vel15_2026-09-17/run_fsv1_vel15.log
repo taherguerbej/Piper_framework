@@ -1,0 +1,33 @@
+=== 1. no-op gate (default task)  00:53:16
+=== /mnt/data/isaac_so_arm101/p3_results/first_stop_v1_vel15_2026-09-17/noop_check  00:53:16
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/first_stop_v1_vel15_2026-09-17/noop_check  71 s
+     PASS -- every array and scalar the reference contains is identical
+=== 2. six cells: first_stop_v1 (1.036) under vel15  00:54:36
+=== /mnt/data/isaac_so_arm101/p3_results/first_stop_v1_vel15_2026-09-17/circle_seed22345  00:54:36
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/first_stop_v1_vel15_2026-09-17/circle_seed22345  54 s
+=== /mnt/data/isaac_so_arm101/p3_results/first_stop_v1_vel15_2026-09-17/circle_seed22346  00:55:40
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/first_stop_v1_vel15_2026-09-17/circle_seed22346  45 s
+=== /mnt/data/isaac_so_arm101/p3_results/first_stop_v1_vel15_2026-09-17/circle_seed22347  00:56:35
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/first_stop_v1_vel15_2026-09-17/circle_seed22347  61 s
+=== /mnt/data/isaac_so_arm101/p3_results/first_stop_v1_vel15_2026-09-17/random_seed22345  00:57:45
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/first_stop_v1_vel15_2026-09-17/random_seed22345  52 s
+=== /mnt/data/isaac_so_arm101/p3_results/first_stop_v1_vel15_2026-09-17/random_seed22346  00:58:46
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/first_stop_v1_vel15_2026-09-17/random_seed22346  45 s
+=== /mnt/data/isaac_so_arm101/p3_results/first_stop_v1_vel15_2026-09-17/random_seed22347  00:59:40
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/first_stop_v1_vel15_2026-09-17/random_seed22347  62 s
+=== 3. score under first_stop_v1 + pair vs the frozen 0.15 validation rows  01:00:51
+row      plant  rule      A    B    C clear
+circle   0.15   v1      161   32  191   224
+circle   vel15  v1      145   28  211   216
+random   0.15   v1      148   30  206   200
+random   vel15  v1      121   26  237   174
+
+=== paired, same scenes: vel15 - 0.15 under first_stop_v1 (plant axis, descriptive) ===
+circle   A 161 -> 145  Δ -0.0417 (-16)  Tango95 [-0.0936,+0.0100]  | ever-clear 224 -> 216  (vel15 A/A band ±0.99 pp per driver, measured under 1.2)
+random   A 148 -> 121  Δ -0.0703 (-27)  Tango95 [-0.1158,-0.0261]  | ever-clear 200 -> 174  (vel15 A/A band ±0.99 pp per driver, measured under 1.2)
+
+circle - random on vel15 under first_stop_v1: 145 vs 121  Δ +0.0625 Tango95 [+0.0237,+0.1033]   (0.15: 161 vs 148)
+
+=== the vel15 line's registered comparator rows (validation pool 22345-7, 384 scenes) ===
+  first_stop_v1 (1.036): circle 145 / random 121   |   acceptance_v2 (1.2): circle 168 / random 140   |   0.15 line under v1: circle 161 / random 148
+=== done  01:00:52

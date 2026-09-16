@@ -383,4 +383,10 @@ still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory
   over-refusal = next lever" closed as a non-lever at the episode level. Comparators stay 168 / 140. Next: store rule (D2), border margin.
   HANDOFF_STEP111.
 
+- **STEP112 (09-17 01:01)** **`first_stop_v1` comparators on vel15** (prereg `044d12e2f`, six cells): **circle 145 / random 121** (0.15: 161 /
+  148; paired Δ −16 [−0.094, +0.010] and −27 [−0.116, −0.026]); circle − random +6.25 pp [+0.024, +0.103]. The Phase-D rule scores LOWER
+  on the faithful plant (the 1.036 gate costs 23 circle stops on vel15 vs 11 on 0.15 at the same per-frame refusal rate 13.8 %). The
+  vel15 line now has four registered comparator rows: v1 145 / 121, v2 168 / 140. RL-prereg decision (v1 replication-pure vs v2 rule
+  change) in HANDOFF_STEP112. HANDOFF_STEP112.
+
 - **STEP93 (2026-09-15, Codex):** CPU preparation committed as `283f41e1a`; seed1 still running under PID 20044 supervisor. V-HALT supplement/readout frozen before validation; STEP92 offline compatibility accepted with all-1536-s0 supplement, confirmation PASS. Original training pins unchanged. Full detail in HANDOFF_STEP93 and fork HANDOFF_AP_session5_preparation_frozen_2026-09-15.md. Next = completion + automatic health, then random support and one-time validation. No extra GPU session launched.
