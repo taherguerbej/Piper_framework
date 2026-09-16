@@ -206,8 +206,8 @@ pool: 290/384 vs 193, +97 [+0.212, +0.298], reach-given-latch 0.973; HANDOFF_STE
 order): (1) the 25 % — 86/384 never-latched scenes: the store rule (single-claim peaks; D2 component, offline-sizeable) — the FK mask is
 CLOSED as a non-lever (STEP111, mask stays 0.04); the border margin is the other geometric lever; (2) parked: right-arm velocity limit 0.15 → 1.5 (own prereg; before the hardware plan's caps are final),
 U-stop confirmation under vel15, V-HALT replication. `HARDWARE_PLAN_AP_PIPELINE_DRAFT_2026-09-16.md` v0 is the next document (operator edits). **09-17: A/A floor, FK mask (closed), v1
-comparators (145 / 121) done; `VEL15_RL_PREREG_2026-09-17.md` committed, NOT launched — next action on the operator's word: build §5 gates,
-then seed 0 (~3.5 h, GPU exclusive).**
+comparators (145 / 121), `VEL15_RL_PREREG` + §5 build/gates done (STEP113); seed 0 NOT launched — hand-back line in HANDOFF_STEP113 §4
+(~3 h 50 min, GPU exclusive).**
 **FROZEN (22:55): tag `pipeline-closed-vel15-2026-09-16` = `c0d95e80b`, branch `freeze/d2-2-v1`, `FREEZE_D2_2_2026-09-16.md` + manifest (1,879
 files), the seven vel15-line result roots read-only — never re-run, re-score or delete them; new work → new roots.** Frozen 0.15 line: tag
 `d2-usable-view-v2-closed-2026-09-16`, standing rule 8. Everything below this paragraph is the Phase-D-era text.**
@@ -398,5 +398,12 @@ still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory
   does not → opens the rule-change item; plateau rule K=3 δ=0.015 floor 600 recorded on seed 0, enforced on 1–2 if forgone gain ≤ 0.03,
   "blind to +7.5 pp" in the readout template; a vel15 pass = plant-dependent conclusion, not a refutation of the 0.15 result. Build list §5
   (`--task` in train_ap.py, vel15 RL smoke, disjointness, dedicated runner) — nothing built yet.
+
+- **STEP113 (09-17 01:35)** **§5 built and gated, seed 0 NOT launched.** `--task` on the RL training path (no-op on the default: starts
+  128/128, first episodes 106/128 vs the Phase-C 102); vel15 smoke: starts 128/128, first episodes 101/128 (all 27 disagreements = the
+  perception-floor class), vf trace max 0.010; DISJOINT PASS for scene seed 30000 vs the pool (three circle cells; passing several roots
+  or circle+random trips the within-set uniqueness clause — not an overlap). Runner `run_vel15_rl_seed0.sh` (not the Phase-D launcher):
+  gates → train → full disjointness + health → no-op → 6 validation cells → readout. Gate-(b) numeric bar 96/128 was set AFTER seeing 101 —
+  stated for the operator. Provenance fact: every Phase-D policy trained on 0.15 by construction (no task arg existed). HANDOFF_STEP113.
 
 - **STEP93 (2026-09-15, Codex):** CPU preparation committed as `283f41e1a`; seed1 still running under PID 20044 supervisor. V-HALT supplement/readout frozen before validation; STEP92 offline compatibility accepted with all-1536-s0 supplement, confirmation PASS. Original training pins unchanged. Full detail in HANDOFF_STEP93 and fork HANDOFF_AP_session5_preparation_frozen_2026-09-15.md. Next = completion + automatic health, then random support and one-time validation. No extra GPU session launched.
