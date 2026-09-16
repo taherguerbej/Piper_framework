@@ -40,9 +40,18 @@ run $OUT/smoke_hat_W30_seed22346 $BASE $AP2 --num-envs 8 --ap2-steps 40 --ap2-ho
 $PY - <<PYEOF || { echo "SMOKE FAILED — stop"; exit 5; }
 import numpy as np, json
 z = np.load("$OUT/smoke_hat_W30_seed22346/estimated_memory.npz"); r = json.load(open("$OUT/smoke_hat_W30_seed22346/ap1_osc.json"))
-assert r["estimated_memory"]["vf_source"] == "hat" and r["estimated_memory"]["window_transitions"] == 30, r["estimated_memory"]
-assert np.isfinite(z["gradient"]).all() and z["eligible"].shape[0] == 40, (z["gradient"].shape, z["eligible"].shape)
-print("   smoke OK: steps", z["eligible"].shape[0], "eligible rows", int(z["eligible"].sum()), "floor-pass rows", int(z["floor_pass"].sum()))
+em, ap2 = r["estimated_memory"], r["ap2"]
+W, D, P = em["window_transitions"], ap2["drive_steps"], ap2["post_steps"]
+assert em["vf_source"] == "hat" and W == 30, em
+# the ap2 loop runs drive_steps + post_steps rows (ap1_osc.py total = drive_end + ap2_post); 2026-09-16 correction,
+# the original gate asserted == 40 (drive only) and failed on a correct 50-row trace. Derived, not hardcoded.
+assert z["eligible"].shape[0] == D + P, (z["eligible"].shape, D, P)
+assert np.isfinite(z["gradient"]).all(), int((~np.isfinite(z["gradient"])).sum())
+assert not z["eligible"][D:].any(), "post-drive rows must be inert (driving mask k < ap2_steps)"
+assert not z["eligible"][:W].any(), "window must not report ready before W transitions"
+print("   smoke OK: rows", z["eligible"].shape[0], "= drive", D, "+ post", P,
+      "| eligible", int(z["eligible"].sum()), "floor-pass", int(z["floor_pass"].sum()),
+      "| first eligible row", int(z["eligible"].any(axis=1).argmax()))
 PYEOF
 echo "=== 3. six cells  $(date +%H:%M:%S)"
 for W in 3 30; do for S in 22345 22346 22347; do

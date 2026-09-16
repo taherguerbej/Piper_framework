@@ -206,4 +206,42 @@ still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory
 `/home/guerbej/.claude/projects/-mnt-data/memory/MEMORY.md` carries the cross-session traps.
 
 
+- **STEP95 (09-16 13:19)** **Tier 1 RUN (launched at the operator's request; 15 min, all gates PASS, 6 cells exit 0).** On the
+  validation pool: circle 161, hat-memory **W=3 148**, **W=30 162**. `long − short` **+3.65 pp [+0.27, +7.21] PASSES**;
+  `long − circle` **+0.26 pp [−3.74, +4.27] FAILS** → **`prereg_support: false`** = "no demonstrated gain", never "no information".
+  Mechanism is clean: W=3's gradient fit is effectively rank-1 (eig ratio 7e-4) and thrashes the heading 61°/decision; W=30
+  conditions it 50× better (0.037) and moves at 12°. Floor is inert (0.996 pass) as predicted; **both arms stall far more than
+  circle (103 / 72 vs 29) — the hat-memory driver commands into walls 2.5× more often**, echoing STEP51's oracle 13 % wall-block.
+  **My registered prediction is FALSIFIED** (STEP90/92: "long recovers a real fraction of +7.6 pp; short ≈ circle" — long is
+  +0.26 pp, short is −3.39 pp *below* circle; only the untested direction long > short held).
+  **TRAP AVOIDED, record it: the +7.55 pp true-vf memory figure is a k1_mixed (BENCHMARK) result, not validation** —
+  `analysis_freeze.json` says verbatim "reproduced 161/384 and memory−circle +0.0755 [0.037,0.117]; cross-pool pairing refused".
+  **No true-vf memory row exists on validation seeds** (pool holds only `circle_seed2234*` + `random_seed2234*`), so
+  "does the advantage survive estimation?" is **NOT answerable from existing data**; I nearly asserted it. Fix = 3 cells
+  `--driver memory --vf-source true --mem-window 30 --seed 2234{5,6,7}`, **≈ 3 min GPU**, highest value per second available.
+  Seven validation rows now span **148–162 stops (0.385–0.422)** across privileged RL, blind geometry, random and two hat-memory
+  drivers → **the contract/budget bounds the outcome far more than the driver does** (STEP51 on a second pool).
+  My two defects: the stage-2 smoke gate hardcoded 40 rows when the ap2 loop emits drive+post=50 and halted a correct run (gate
+  rewritten to derive the count and assert the wiring — stricter; no GPU re-spent); and a pre-flight `pgrep` self-matched my own
+  tool shell while joined with `;` not `&&`, so a relaunch proceeded past its own ABORT print (verified harmless: one runner).
+  Nothing committed. HANDOFF_STEP95.
+
+- **STEP96 (09-16, CPU)** **The clear→stop cross-tab ANSWERS "why we don't stop on a clear view": the ACCEPTANCE layer, not fixation.**
+  Self-checked first — A/B/C recomputed from raw arrays reproduces all seven frozen counts exactly; the `accept` predicate
+  (`claim ∧ 0.9 ≤ vf_hat ≤ 1.036`) validated separately, hits ≥10 at **95 % of real stops** (`ap2.claim_run` is NOT the stop counter, p50 1).
+  **Acceptance failures outnumber fixation 7–19× on every row** (37/25/32/38/37/33/34 vs 1/6/2/4/4/3/5). The acceptance episodes hold a clear
+  view **85–180 consecutive decisions** (hat_W30: 179 of 300) while the gate's best run is **median 1, max 9 — never 10**. Raising the dwell
+  requirement 10 → **80** moves fixation only to 8–13 → **HOLD would fix nothing, ruled out by data.** Which gate refuses (median frac of
+  true-clear decisions): **no claim 0.60–0.93 (dominant)**, **upper gate 1.036 0.07–0.41 (secondary)**, **vf_hat<0.9 = 0.000 on EVERY row
+  (T_range is not the lever)**, border/FK ≈ 0.000. The claim is **intermittent, not absent** (never-true on only 8–16 of the acceptance
+  episodes) = **claim flicker**; confirms STEP82 on a second pool, per scene. **Best-view retention: timeouts end at ~half the quality they
+  reached** (max p50 0.70–0.76, terminal p50 0.40–0.49) and the best view is seen EARLY (argmax p25 = **0** — a quarter's best view is the
+  START pose — p50 26–77 of 300) → the SEARCH→BEST reframing is data-supported, the endpoint is blind to it.
+  **DECISION NUMBER: fixing acceptance alone = +6.5 to +9.9 pp on every row, vs +3.65 pp for the best driver effect ever measured and 3.6 pp
+  for the ENTIRE seven-row spread — the acceptance layer holds 2–3× more headroom than the whole driver question.**
+  Consequences: **HOLD not needed; `occmap` cannot help (driving cue, driving is not what loses these); Tier 2 privileged actor would be
+  misleading as posed** (measured through a gate refusing 60–93 % of clear decisions). Next = offline claim-aggregation + upper-gate sweep
+  on the STORED cells (**no GPU**, all fields in adapter.npz/ap2.npz), D2 SEARCH→BEST milestone, the 3 true-vf cells still owed
+  (`run_truevf.sh` written, launch blocked by the tool-permission classifier, args byte-identical except `--vf-source`). HANDOFF_STEP96.
+
 - **STEP93 (2026-09-15, Codex):** CPU preparation committed as `283f41e1a`; seed1 still running under PID 20044 supervisor. V-HALT supplement/readout frozen before validation; STEP92 offline compatibility accepted with all-1536-s0 supplement, confirmation PASS. Original training pins unchanged. Full detail in HANDOFF_STEP93 and fork HANDOFF_AP_session5_preparation_frozen_2026-09-15.md. Next = completion + automatic health, then random support and one-time validation. No extra GPU session launched.

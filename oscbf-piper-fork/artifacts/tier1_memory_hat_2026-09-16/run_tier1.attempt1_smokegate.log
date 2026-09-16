@@ -1,0 +1,11 @@
+=== 1. no-op gate (legacy sweep path)  13:07:53
+=== /mnt/data/isaac_so_arm101/p3_results/tier1_memory_hat_2026-09-16/noop_check  13:07:53
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/tier1_memory_hat_2026-09-16/noop_check  92 s
+     PASS -- every array and scalar the reference contains is identical
+=== 2. hat-mode smoke (N=8, W=30, validation seed 22346, 40 steps)  13:09:36
+=== /mnt/data/isaac_so_arm101/p3_results/tier1_memory_hat_2026-09-16/smoke_hat_W30_seed22346  13:09:36
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/tier1_memory_hat_2026-09-16/smoke_hat_W30_seed22346  8 s
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+AssertionError: ((50, 8, 2), (50, 8))
+SMOKE FAILED — stop

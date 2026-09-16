@@ -1,0 +1,88 @@
+=== 1. WHERE EVERY EPISODE GOES (n=384 per row) ===
+row        converted never_cle false_sto  too_late  fixation acceptanc     other
+circle           161       160        24         1         1        37         0
+random           148       184        20         1         6        25         0
+rl_seed0         156       177        17         0         2        32         0
+rl_seed1         161       157        20         4         4        38         0
+rl_seed2         153       162        26         2         4        37         0
+hat_W3           148       177        21         1         3        33         1
+hat_W30          162       167        16         0         5        34         0
+
+=== 2. OF THOSE THAT REACHED A CLEAR VIEW: did they convert, and if not WHICH LAYER lost it ===
+row         clear   conv   rate |  fixation  accept  late  falseB
+circle        224    161  0.719 |         1      37     1      24
+random        200    148  0.740 |         6      25     1      20
+rl_seed0      207    156  0.754 |         2      32     0      17
+rl_seed1      227    161  0.709 |         4      38     4      20
+rl_seed2      222    153  0.689 |         4      37     2      26
+hat_W3        207    148  0.715 |         3      33     1      21
+hat_W30       217    162  0.747 |         5      34     0      16
+
+=== 3. INSIDE THE ACCEPTANCE FAILURES: which gate refused, over true-clear decisions ===
+row           n | no claim  vfhat<0.9  vfhat>1.036  border<20px   no FK  (median frac of clear steps)
+circle       37 |    0.600      0.000        0.140        0.000   0.000
+random       25 |    0.687      0.000        0.414        0.000   0.000
+rl_seed0     32 |    0.794      0.000        0.077        0.000   0.000
+rl_seed1     38 |    0.863      0.000        0.240        0.075   0.000
+rl_seed2     37 |    0.931      0.000        0.071        0.000   0.000
+hat_W3       33 |    0.765      0.000        0.387        0.000   0.000
+hat_W30      34 |    0.831      0.000        0.373        0.000   0.000
+
+=== 4. INSIDE THE FIXATION FAILURES: how close did the dwell get ===
+row           n | clear_run p50   p90 accept_run p50 clear steps p50 stall rows p50
+circle        1 |           5.0   5.0            1.0             5.0            0.0
+random        6 |           1.5   3.0            0.0             1.5            0.0
+rl_seed0      2 |           1.5   1.9            1.0             1.5            0.0
+rl_seed1      4 |           3.0   7.5            1.0             3.0            0.0
+rl_seed2      4 |           2.0   3.4            1.5             3.0            0.0
+hat_W3        3 |           2.0   3.6            0.0             2.0            0.0
+hat_W30       5 |           3.0   5.2            0.0             4.0            0.0
+
+=== 5. BEST-VIEW RETENTION — what first_stop_v1 is blind to ===
+row        maxvf p50 maxvf>=0.9  >=0.95 | among TIMEOUTS:    n maxvf p50 maxvf>=.9 termvf p50 lost best
+circle         0.964        224     197 |                  199     0.729        39      0.439        16
+random         0.916        200     176 |                  216     0.712        32      0.401        14
+rl_seed0       0.941        207     189 |                  211     0.726        34      0.479         8
+rl_seed1       0.973        227     209 |                  203     0.764        46      0.474        21
+rl_seed2       0.952        222     192 |                  205     0.753        43      0.491        13
+hat_W3         0.936        207     183 |                  215     0.704        38      0.430        10
+hat_W30        0.948        217     189 |                  206     0.711        39      0.453        15
+
+=== 6. WHEN the best view was seen (timeouts only; step of max true vf, budget 300) ===
+circle     argmax p25/p50/p75 =     0    77   234   steps within 0.05 of best p50 =    32
+random     argmax p25/p50/p75 =     0    26   156   steps within 0.05 of best p50 =    30
+rl_seed0   argmax p25/p50/p75 =     0    36   219   steps within 0.05 of best p50 =    26
+rl_seed1   argmax p25/p50/p75 =     0    40   260   steps within 0.05 of best p50 =    28
+rl_seed2   argmax p25/p50/p75 =     1    64   269   steps within 0.05 of best p50 =    26
+hat_W3     argmax p25/p50/p75 =     0    39   212   steps within 0.05 of best p50 =    32
+hat_W30    argmax p25/p50/p75 =     0    30   216   steps within 0.05 of best p50 =    24
+=== A. How long did the ACCEPTANCE-failure episodes actually hold a clear view? ===
+row           n | clear_run p10/p50/p90 | how close the gate got: accept_while_clear p50/max | clear steps p50
+circle       37 |     20    92   277      |               1.0     9           |     94
+random       25 |     24   106   290      |               1.0     8           |    128
+rl_seed0     32 |     31   100   243      |               0.5     9           |    100
+rl_seed1     38 |     28    86   280      |               1.5     9           |     88
+rl_seed2     37 |     21    85   264      |               0.0     9           |     85
+hat_W3       33 |     33    93   285      |               1.0     8           |    131
+hat_W30      34 |     32   179   295      |               1.0     9           |    180
+
+=== B. Is the fixation/acceptance split sensitive to the HOLD threshold? (fixation count at each hold) ===
+row        h=5   h=10  h=20  h=40  h=80 
+circle     0     1     3     7     9    
+random     6     6     7     10    13   
+rl_seed0   2     2     4     6     10   
+rl_seed1   3     4     6     9     13   
+rl_seed2   4     4     7     11    13   
+hat_W3     3     3     4     6     8    
+hat_W30    4     5     7     8     11   
+(if fixation stays near zero even at hold=80, the camera is NOT losing views by moving away)
+
+=== C. Acceptance failures: the two refusing gates, co-occurrence ===
+row           n | claim never true claim sometimes | upper gate >0.5 of clear
+circle       37 |               10              27 |                       13
+random       25 |                8              17 |                       12
+rl_seed0     32 |               12              20 |                       11
+rl_seed1     38 |               14              24 |                       14
+rl_seed2     37 |               16              21 |                       11
+hat_W3       33 |               12              21 |                       13
+hat_W30      34 |               11              23 |                       13
