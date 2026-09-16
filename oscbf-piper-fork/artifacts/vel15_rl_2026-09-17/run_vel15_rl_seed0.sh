@@ -22,11 +22,11 @@ for g in smoke_default_22345 smoke_vel15_22345; do [ -f $ROOT/gates/$g/summary.j
 $PY - <<'PYEOF' || { echo "gate (b) below the Phase-C bar -- refusing"; exit 4; }
 import json; r = json.load(open("/mnt/data/isaac_so_arm101/p3_results/vel15_rl_2026-09-17/gates/smoke_vel15_22345/summary.json"))
 assert r["start_vf_identical_envs"] == 128 and r["start_left_q_identical_envs"] == 128, r
-# first-episode agreement bar: the same statistic on the DEFAULT path read 102/128 (Phase-C confirm) and 106/128 (gate a); its disagreements are
-# stop-timing shifts under perception churn (SE ~ 4.4 at 22-27 disagreements). Bar = 96/128 (~1.4 SE below 102). SET AFTER observing 101/128 on
-# the vel15 smoke (HANDOFF_STEP113 says so); the hard parts of the gate are the exact starts (128/128) and the vf trace at the Phase-C level.
-a, n = map(int, r["first_episode_stop_and_bucket_agree"].split("/")); assert a >= 96, r["first_episode_stop_and_bucket_agree"]
+# Gate (b) = the HARD clauses only (operator, 09-17 01:45): exact scene draw 128/128 and the first-episode TRUE-vf trace at the Phase-C level
+# (physics-determined; it is what would move if --task did anything but change the plant). The first-episode agreement count is downstream of
+# the perception churn (its disagreements are stop-timing shifts) and is REPORTED as a diagnostic with its decomposition, never gated on.
 assert r["vf_trace_max_abs_diff_median_over_envs"] < 1e-6 and r["vf_trace_max_abs_diff_p90"] < 1e-3, r
+print("   diagnostic (not a gate): first episodes agree", r["first_episode_stop_and_bucket_agree"], "(default path 106/128, Phase-C confirm 102/128; vel15 disagreements = 19 same-bucket shifts <= 15, 4 larger, 3 stop/timeout boundaries, 1 CORRECT/FALSE flip)")
 print("   gates OK:", r["first_episode_stop_and_bucket_agree"], "first episodes agree; starts 128/128")
 PYEOF
 sha256sum scripts/rsl_rl/train_ap.py scripts/rsl_rl/ap_rl_env.py scripts/rsl_rl/ap_rl_episode.py scripts/rsl_rl/ap_rl_action.py scripts/rsl_rl/ap_osc.py scripts/rsl_rl/ap1_osc.py > $ROOT/source_sha256_seed0.txt
