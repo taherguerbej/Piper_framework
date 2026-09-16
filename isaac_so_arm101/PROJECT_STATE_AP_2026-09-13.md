@@ -179,6 +179,9 @@ Updated 2026-09-15 (STEP89).
 4. Every pre-confirmatory evaluation uses the VALIDATION scenes (22345–7); the benchmark is seen once, by the winner's seeds.
 5. Handoff doc at the end of every task (numbered `HANDOFF_STEPnn_*`), retractions recorded explicitly; don't commit unless asked;
    don't launch GPU/Isaac runs unasked — except the cells a frozen pre-registration already lists.
+8. **FREEZE d2-v1 (2026-09-16, operator's instruction):** tag `d2-usable-view-v2-closed-2026-09-16` = `36b9d7917`, branch `freeze/d2-v1`
+   never committed to; `FREEZE_D2_2026-09-16_manifest.json` = sha256 of 1,787 result/artifact files; the nine result roots of the day are
+   `chmod -R a-w`. **Never re-run, re-score in place, or delete a manifest root; every fix writes to a NEW root on `dev/hw-mainset`.**
 7. **Perception-path noise floor (STEP100):** on identical physics (joint trajectories and true vf bit-identical across runs) the
    render → student path is NOT bit-reproducible on this GPU — 2–5 stop shifts per 128 scenes, net ≈ **±1 correct stop per 128
    scenes**. Any single-run live comparison needs a pre-stated minimum effect (≥ 2× the floor, i.e. ≥ +6/384 pooled) besides its
@@ -316,5 +319,9 @@ still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory
   view). **Incident: an x11grab screen capture recorded the operator's desktop (a chat window) — deleted, never staged; no display capture
   again without the operator's setup; recordings come from frame dumps.** Open: mask the search-stop logic for returning envs (`STOP at k=559`
   during the return, harmless to registered numbers). HANDOFF_STEP103.
+
+- **STEP104 (09-16 18:05)** **FREEZE.** Tag `d2-usable-view-v2-closed-2026-09-16` (= `36b9d7917`), branch `freeze/d2-v1`; manifest of 1,787
+  files (0.83 GB) with 0 mismatches after locking; nine `p3_results` roots + `validation_vhalt` read-only (touch → EACCES). Fixes go to new
+  roots on `dev/hw-mainset`. `FREEZE_D2_2026-09-16.md`.
 
 - **STEP93 (2026-09-15, Codex):** CPU preparation committed as `283f41e1a`; seed1 still running under PID 20044 supervisor. V-HALT supplement/readout frozen before validation; STEP92 offline compatibility accepted with all-1536-s0 supplement, confirmation PASS. Original training pins unchanged. Full detail in HANDOFF_STEP93 and fork HANDOFF_AP_session5_preparation_frozen_2026-09-15.md. Next = completion + automatic health, then random support and one-time validation. No extra GPU session launched.
