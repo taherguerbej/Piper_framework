@@ -205,7 +205,9 @@ Updated 2026-09-15 (STEP89).
 pool: 290/384 vs 193, +97 [+0.212, +0.298], reach-given-latch 0.973; HANDOFF_STEP109). Contracts govern the reach handover. NEXT (agreed
 order): (1) the 25 % — 86/384 never-latched scenes: the store rule (single-claim peaks; D2 component, offline-sizeable) — the FK mask is
 CLOSED as a non-lever (STEP111, mask stays 0.04); the border margin is the other geometric lever; (2) parked: right-arm velocity limit 0.15 → 1.5 (own prereg; before the hardware plan's caps are final),
-U-stop confirmation under vel15, V-HALT replication. `HARDWARE_PLAN_AP_PIPELINE_DRAFT_2026-09-16.md` v0 is the next document (operator edits).
+U-stop confirmation under vel15, V-HALT replication. `HARDWARE_PLAN_AP_PIPELINE_DRAFT_2026-09-16.md` v0 is the next document (operator edits). **09-17: A/A floor, FK mask (closed), v1
+comparators (145 / 121) done; `VEL15_RL_PREREG_2026-09-17.md` committed, NOT launched — next action on the operator's word: build §5 gates,
+then seed 0 (~3.5 h, GPU exclusive).**
 **FROZEN (22:55): tag `pipeline-closed-vel15-2026-09-16` = `c0d95e80b`, branch `freeze/d2-2-v1`, `FREEZE_D2_2_2026-09-16.md` + manifest (1,879
 files), the seven vel15-line result roots read-only — never re-run, re-score or delete them; new work → new roots.** Frozen 0.15 line: tag
 `d2-usable-view-v2-closed-2026-09-16`, standing rule 8. Everything below this paragraph is the Phase-D-era text.**
@@ -388,5 +390,13 @@ still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory
   on the faithful plant (the 1.036 gate costs 23 circle stops on vel15 vs 11 on 0.15 at the same per-frame refusal rate 13.8 %). The
   vel15 line now has four registered comparator rows: v1 145 / 121, v2 168 / 140. RL-prereg decision (v1 replication-pure vs v2 rule
   change) in HANDOFF_STEP112. HANDOFF_STEP112.
+
+- **STEP112b (09-17 01:25)** **`VEL15_RL_PREREG_2026-09-17.md` committed alone (`422f0e85b`, sha `2a4d2a51…`), NOT launched.** Operator's
+  design: (v1) train `wd1_wt0` under the pinned 1.036 rule on vel15; PRIMARY read vs circle 145 / random 121, SECONDARY (more informative,
+  stated as such) vs 168 / 140 under `acceptance_v2`; |Δ| ≥ 4 clears the ±0.99 pp band, minimum effect +6/384; seed-0 halt = lb vs 145 ≤ 0;
+  three-way reading with "beats random only" = not a pass; claim needs every seed; v1/v2 DISAGREE iff one clears its circle lb and the other
+  does not → opens the rule-change item; plateau rule K=3 δ=0.015 floor 600 recorded on seed 0, enforced on 1–2 if forgone gain ≤ 0.03,
+  "blind to +7.5 pp" in the readout template; a vel15 pass = plant-dependent conclusion, not a refutation of the 0.15 result. Build list §5
+  (`--task` in train_ap.py, vel15 RL smoke, disjointness, dedicated runner) — nothing built yet.
 
 - **STEP93 (2026-09-15, Codex):** CPU preparation committed as `283f41e1a`; seed1 still running under PID 20044 supervisor. V-HALT supplement/readout frozen before validation; STEP92 offline compatibility accepted with all-1536-s0 supplement, confirmation PASS. Original training pins unchanged. Full detail in HANDOFF_STEP93 and fork HANDOFF_AP_session5_preparation_frozen_2026-09-15.md. Next = completion + automatic health, then random support and one-time validation. No extra GPU session launched.
