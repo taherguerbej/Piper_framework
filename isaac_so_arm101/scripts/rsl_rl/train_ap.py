@@ -27,6 +27,7 @@ parser.add_argument("--outdir", required=True)
 parser.add_argument("--save-interval", type=int, default=100)
 parser.add_argument("--scene-seed", type=int, default=None, help="override the namespace rule (diagnostics only)")
 parser.add_argument("--overwrite", action="store_true", help="wipe a non-empty --outdir instead of refusing it")
+parser.add_argument("--task", default="Isaac-Dual-Piper-Search-v5S", help="Isaac task id = the PLANT (VEL15_RL_PREREG §5.1; every Phase-D policy trained on the default)")
 AppLauncher.add_app_launcher_args(parser)
 args = parser.parse_args(); args.headless = True; args.enable_cameras = True
 app = AppLauncher(args).app
@@ -53,7 +54,7 @@ assert scene_seed not in (12345, 12346, 12347, 22345, 22346, 22347)
 torch.manual_seed(args.training_seed); np.random.seed(args.training_seed)
 t0 = time.perf_counter()
 env = APRecoverVecEnv(num_envs=args.num_envs, device=args.device, scene_seed=scene_seed, w_dense=args.w_dense, w_time=args.w_time,
-                      log_episodes=out / "episodes.csv")
+                      task=args.task, log_episodes=out / "episodes.csv")
 t_build = time.perf_counter() - t0
 seed_policy_init(args.training_seed)        # the actor init belongs to training_seed, not to the scene seed / reset workload
 cfg = DualPiperV5SStandardPPORunnerCfg()
@@ -63,13 +64,13 @@ cfg_d = cfg.to_dict()
 (out / "runner_cfg.json").write_text(json.dumps(cfg_d, indent=1, default=str))
 (out / "env_cfg.json").write_text(json.dumps(env.cfg, indent=1, default=str))
 runner = OnPolicyRunner(env, cfg_d, log_dir=str(out), device=args.device)
-print(f"[train_ap] env built {t_build:.0f} s; scene_seed {scene_seed} training_seed {args.training_seed} iters {args.iters} "
+print(f"[train_ap] env built {t_build:.0f} s; task {args.task}; scene_seed {scene_seed} training_seed {args.training_seed} iters {args.iters} "
       f"w_dense {args.w_dense} w_time {args.w_time}; actor obs {env.get_observations()['policy'].shape[1]}", flush=True)
 t1 = time.perf_counter()
 runner.learn(num_learning_iterations=args.iters, init_at_random_ep_len=False)
 t_learn = time.perf_counter() - t1
 runner.save(str(out / f"model_{args.iters}.pt"))
-summ = {"iters": args.iters, "num_envs": args.num_envs, "scene_seed": scene_seed, "training_seed": args.training_seed, "w_dense": args.w_dense,
+summ = {"iters": args.iters, "task": args.task, "num_envs": args.num_envs, "scene_seed": scene_seed, "training_seed": args.training_seed, "w_dense": args.w_dense,
         "w_time": args.w_time, "wall_build_s": t_build, "wall_learn_s": t_learn, "s_per_iter": t_learn / args.iters,
         "env_steps": env.total_steps, "env_steps_per_s": env.total_steps / t_learn, "vram_peak_gb": torch.cuda.max_memory_allocated() / 2**30,
         "resets": env.n_resets, "reset_attempts": env.n_reset_attempts, "reset_tries_max": int(env.reset_tries.max()), "reject_hist": env.reject_hist,

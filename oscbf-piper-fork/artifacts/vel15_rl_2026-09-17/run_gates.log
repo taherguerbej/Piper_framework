@@ -1,0 +1,20 @@
+=== (a) RL-env no-op gate: DEFAULT task, scene 22345 vs phaseC/validation/circle_seed22345 (Phase-C confirm bar: 128/128 starts, 102/128 agree)
+=== /mnt/data/isaac_so_arm101/p3_results/vel15_rl_2026-09-17/gates/smoke_default_22345  01:16:24
+   exit 0  tracebacks 0
+    {'task': 'Isaac-Dual-Piper-Search-v5S', 'scene_seed': 22345, 'start_vf_identical_envs': 128, 'start_left_q_identical_envs': 128, 'first_episode_stop_and_bucket_agree': '106/128', 'vf_trace_max_abs_diff_median_over_envs': 2.9437011161981275e-08, 'vf_trace_max_abs_diff_p90': 0.0004052080262092361, 'vf_trace_max_abs_diff_max': 0.9841359773371104, 'steps_per_s': 3.1961505995409905, 'n_done': 128}
+=== (b) vel15 smoke: scene 22345 vs first_stop_v1_vel15_2026-09-17/circle_seed22345 (same rule 1.036, same plant)
+=== /mnt/data/isaac_so_arm101/p3_results/vel15_rl_2026-09-17/gates/smoke_vel15_22345  01:18:43
+   exit 0  tracebacks 0
+    {'task': 'Isaac-Dual-Piper-Search-v5S-vel15', 'scene_seed': 22345, 'start_vf_identical_envs': 128, 'start_left_q_identical_envs': 128, 'first_episode_stop_and_bucket_agree': '101/128', 'vf_trace_max_abs_diff_median_over_envs': 2.9390691491659737e-08, 'vf_trace_max_abs_diff_p90': 0.0004897634550889928, 'vf_trace_max_abs_diff_max': 0.010235733910412104, 'steps_per_s': 4.266631200167455, 'n_done': 128}
+=== (c) vel15 env on scene seed 30000 (training seed 0): initial starts -> disjointness
+=== /mnt/data/isaac_so_arm101/p3_results/vel15_rl_2026-09-17/gates/starts_vel15_30000  01:20:14
+   exit 0  tracebacks 0
+    {'task': 'Isaac-Dual-Piper-Search-v5S-vel15', 'scene_seed': 30000, 'start_vf_identical_envs': None, 'start_left_q_identical_envs': None, 'first_episode_stop_and_bucket_agree': None, 'vf_trace_max_abs_diff_median_over_envs': None, 'vf_trace_max_abs_diff_p90': None, 'vf_trace_max_abs_diff_max': None, 'steps_per_s': 4.863532441039602, 'n_done': 0}
+benchmark: 384 scenes, 384 unique
+validation: 1536 scenes, 384 unique
+train: 128 scenes, 128 unique
+benchmark ∩ validation: 0
+benchmark ∩ train: 0
+validation ∩ train: 0
+DISJOINT FAIL
+=== done  01:20:34

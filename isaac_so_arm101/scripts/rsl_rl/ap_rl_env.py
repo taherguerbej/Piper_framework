@@ -72,7 +72,7 @@ class APRecoverVecEnv(VecEnv):
         self.num_envs = int(num_envs); self.num_actions = 2; self.device = torch.device(device)
         self.max_episode_length = E.BUDGET + 1
         self.scene_seed = int(scene_seed)
-        self.cfg = {"task": "AP-RECOVER-v1 (PHASE_B_PREREG_2026-09-13 §4, E0)", "scene_seed": self.scene_seed, "num_envs": self.num_envs,
+        self.cfg = {"task": "AP-RECOVER-v1 (PHASE_B_PREREG_2026-09-13 §4, E0)", "isaac_task": task, "scene_seed": self.scene_seed, "num_envs": self.num_envs,
                     "w_dense": self.w_dense, "w_time": self.w_time, "student_spec": STUDENT_SPEC, "leaf_k": LEAF_K,
                     "start_strata": START_STRATA, "amplitude": AMPLITUDE, "frame_stack": FRAME_STACK, "obs_dim": OBS_DIM}
         # ---- env cfg, exactly as ap1_osc.py builds it for an ap2 direct cell

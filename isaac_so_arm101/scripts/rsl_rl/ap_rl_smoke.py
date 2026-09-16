@@ -27,6 +27,7 @@ parser.add_argument("--obs-ref-cell", default="")
 parser.add_argument("--outdir", required=True)
 parser.add_argument("--w-dense", type=float, default=1.0)
 parser.add_argument("--w-time", type=float, default=0.0)
+parser.add_argument("--task", default="Isaac-Dual-Piper-Search-v5S", help="Isaac task id = the plant (default = Phase C/D)")
 AppLauncher.add_app_launcher_args(parser)
 args = parser.parse_args(); args.headless = True; args.enable_cameras = True
 app = AppLauncher(args).app
@@ -43,7 +44,7 @@ from rl_ap_obs_spec_v1 import FIELDS, IDX, OBS_DIM  # noqa: E402
 out = ROOT / args.outdir; out.mkdir(parents=True, exist_ok=True)
 t0 = time.perf_counter()
 env = APRecoverVecEnv(num_envs=args.num_envs, device=args.device, scene_seed=args.scene_seed, w_dense=args.w_dense, w_time=args.w_time,
-                      log_episodes=out / "episodes.csv")
+                      task=args.task, log_episodes=out / "episodes.csv")
 N = env.num_envs
 print(f"[smoke] env built in {time.perf_counter() - t0:.0f} s; start vf med {float(env.start_vf.median()):.3f}; reset attempts {env.n_reset_attempts} "
       f"for {env.n_resets} resets; rejects {env.reject_hist}", flush=True)
@@ -81,7 +82,7 @@ print(f"[smoke] {args.steps} steps in {wall:.0f} s = {args.steps / wall:.2f} ste
       f"episodes finished {n_done}; resets {env.n_resets} attempts {env.n_reset_attempts}", flush=True)
 # ---- compare the first episodes with the reference cell
 ep = np.genfromtxt(out / "episodes.csv", delimiter=",", dtype=None, encoding=None, names=["step", "env", "bucket", "k", "start_vf", "vf_end"]) if (out / "episodes.csv").stat().st_size else None
-res = {"steps_per_s": args.steps / wall, "vram_gb": torch.cuda.max_memory_allocated() / 2**30, "n_done": int(n_done), "resets": env.n_resets,
+res = {"task": args.task, "scene_seed": args.scene_seed, "steps_per_s": args.steps / wall, "vram_gb": torch.cuda.max_memory_allocated() / 2**30, "n_done": int(n_done), "resets": env.n_resets,
        "reset_attempts": env.n_reset_attempts, "reject_hist": env.reject_hist}
 ref = ROOT / args.ref_cell
 if (ref / "ap2.npz").exists() and args.policy == "circle":
