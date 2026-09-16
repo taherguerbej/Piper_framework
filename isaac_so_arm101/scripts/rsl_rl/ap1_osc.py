@@ -155,6 +155,17 @@ parser.add_argument("--ap2-horizon", type=int, default=150,
                     help="ap2: the pinned success horizon (steps); the drive may continue past it (--ap2-steps) so the "
                          "later exits are reported as information, the table is scored at the horizon")
 parser.add_argument("--ap2-post", type=int, default=60, help="ap2: hold window after the drive budget, for the latch")
+parser.add_argument("--best-return", choices=["off", "best", "inplace"], default="off",
+                    help="D2 (D2_PREREG_2026-09-16): after the drive budget, TIMEOUT envs return to a stored pose and re-verify with fresh "
+                         "perception. off = today's harness (byte-identical path). best = the most recent of the top-3 c_hat CLAIM frames "
+                         "(fallback: top-3 over all frames, flagged). inplace = the pose at the last drive decision (the control arm). "
+                         "Schedule replaces --ap2-post: return 90 -> settle 30 -> verify 60 decisions; the hold counter resets at verify start.")
+parser.add_argument("--d2-return-steps", type=int, default=90); parser.add_argument("--d2-settle-steps", type=int, default=30)
+parser.add_argument("--d2-verify-steps", type=int, default=60)
+parser.add_argument("--d2-ramp-rad", type=float, default=0.0,
+                    help="D2 amendment 3: if > 0, the return command RAMPS from the pose at the last drive decision toward q_best by at most "
+                         "this many rad per joint per decision (a step target saturates the wrist actuator on large moves; the arm falls to "
+                         "its physical stop). 0 = the amendment-2 step command.")
 parser.add_argument("--exit-vf", type=float, default=0.90, help="ap2: the TRUE exit = analytic vf >= this (CLEAR)")
 parser.add_argument("--exit-claims", type=int, default=3, help="ap2: the deployment detector = this many consecutive claims")
 # ---- STEP52 (b): the STOP is the one axis. What halts the drive and starts the latch clock.
@@ -575,13 +586,19 @@ def main() -> int:
     total = args_cli.steps if args_cli.mode == "sweep" else min(args_cli.steps, ret_end + args_cli.post_steps)
     if args_cli.mode == "latch":
         total = min(args_cli.steps, ctrl_start + args_cli.latch_window)
-    AP2 = args_cli.mode == "ap2"
+    AP2 = args_cli.mode == "ap2"; D2 = False
     OBSV1 = None; FRAMELOG = None                         # Phase A holders; set inside the AP2 block when flagged
     if args_cli.target_source == "student" and not AP2:
         raise SystemExit("ABORT: --target-source student is defined for --mode ap2 only (the adapter must be installed)")
     if AP2:
         drive_end = ctrl_start + args_cli.ap2_steps
         total = drive_end + args_cli.ap2_post
+        D2 = args_cli.best_return != "off"
+        if D2:
+            D2_RET, D2_SET, D2_VER = args_cli.d2_return_steps, args_cli.d2_settle_steps, args_cli.d2_verify_steps
+            total = drive_end + D2_RET + D2_SET + D2_VER
+            print(f"[d2] --best-return {args_cli.best_return}: TIMEOUT envs return {D2_RET} -> settle {D2_SET} -> verify {D2_VER} decisions "
+                  f"(total rows {total - ctrl_start}); stopped envs hold as today")
         assert total <= args_cli.steps, (total, args_cli.steps)
         drv = Driver(args_cli.driver, N, dev, dt, A * V_MAX, seed=args_cli.seed, T=total - ctrl_start)
         if args_cli.driver == "random":
@@ -593,6 +610,23 @@ def main() -> int:
             FRAMELOG = {k: [] for k in ("dir_true_w", "dir_student_w", "src")}
         exited = torch.zeros(N, dtype=torch.bool, device=dev)
         q_hold = torch.zeros(N, 6, dtype=torch.float64, device=dev)       # item 3: the frozen stop configuration
+        if D2:
+            # D2 BEST store: 3 slots per env, (c_hat, adapter row, q); claim-gated store + all-frames fallback store
+            NEG = torch.full((N, 3), -1.0, dtype=torch.float64, device=dev)
+            bs_c, bs_k, bs_q = NEG.clone(), torch.full((N, 3), -1, dtype=torch.long, device=dev), torch.zeros(N, 3, 6, dtype=torch.float64, device=dev)
+            fs_c, fs_k, fs_q = NEG.clone(), torch.full((N, 3), -1, dtype=torch.long, device=dev), torch.zeros(N, 3, 6, dtype=torch.float64, device=dev)
+            returning = torch.zeros(N, dtype=torch.bool, device=dev); q_best = torch.zeros(N, 6, dtype=torch.float64, device=dev)
+            best_k = torch.full((N,), -1, dtype=torch.long, device=dev); best_c = torch.full((N,), float("nan"), dtype=torch.float64, device=dev)
+            best_fallback = torch.zeros(N, dtype=torch.bool, device=dev); return_reached = torch.zeros(N, dtype=torch.bool, device=dev)
+            verify_fire = torch.zeros(N, dtype=torch.bool, device=dev); verify_fire_k = torch.full((N,), -1, dtype=torch.long, device=dev)
+            store_excluded = torch.zeros(N, dtype=torch.long, device=dev)      # amendment 2: qualifying claim frames refused for being outside the envelope
+            q_ret_cmd = torch.zeros(N, 6, dtype=torch.float64, device=dev)     # amendment 3: the ramped return command
+            def _store_insert(sc, sk, sq, m, c, kk, q):
+                """insert (c, kk, q) for envs m into the 3-slot store where c >= the slot minimum (ties -> later frame wins)"""
+                jmin = sc.argmin(dim=1); cmin = sc.gather(1, jmin[:, None]).squeeze(1)
+                ins = m & (c >= cmin); ids = torch.nonzero(ins).flatten()
+                if ids.numel():
+                    sc[ids, jmin[ids]] = c[ids]; sk[ids, jmin[ids]] = kk; sq[ids, jmin[ids]] = q[ids]
         reenter_run = torch.zeros(N, dtype=torch.long, device=dev); n_reenter = 0; reenter_steps = []
         exit_step = torch.full((N,), -1, dtype=torch.long, device=dev)
         # the TRUE exit is recorded whatever stops the drive, so the rows stay comparable (STEP52 (b))
@@ -602,6 +636,8 @@ def main() -> int:
         start_vf = None; last_dop = torch.zeros(N, 3, dtype=torch.float64, device=dev)
         AP2LOG = {k: [] for k in ("p_cam", "claim_run", "latched", "v_cmd", "v_exec", "dirs", "amp", "dop", "exited",
                                   "rdot_cmd", "rdot_exec", "r_star")}
+        if D2:
+            AP2LOG["hold_run"] = []; AP2LOG["verify_fire"] = []; AP2LOG["returning"] = []
         print(f"[ap2] driver {args_cli.driver}  drive {ctrl_start}->{drive_end}, hold ->{total}; exit vf >= {args_cli.exit_vf}; "
               f"detector = {args_cli.exit_claims} consecutive claims; K = {args_cli.leaf_k} ({args_cli.leaf_place}{_BANDSTR})")
 
@@ -948,6 +984,37 @@ def main() -> int:
                         q_hold[ids] = q_meas[ids]                                  # item 3: freeze the stop configuration
                         if k > 0:
                             ada.reset(env_ids=ids)                                 # the latch clock restarts at the exit
+                    if D2:
+                        if 1 <= k < args_cli.ap2_steps and ada.last_c_hat is not None:
+                            # (q_meas, ada.last_*) is the consistent (pose, perception) pair for adapter row k-1
+                            cval = ada.last_c_hat.double(); live_m = ~exited & torch.isfinite(cval)
+                            # amendment 2: only frames whose joint vector is COMMANDABLE through the action envelope may enter a store
+                            in_env = (((q_meas - osc.c) / osc.s).abs() <= 1.0).all(dim=1)
+                            store_excluded += (live_m & ada.last_claim & ~in_env).long()
+                            _store_insert(bs_c, bs_k, bs_q, live_m & ada.last_claim & in_env, cval, k - 1, q_meas)
+                            _store_insert(fs_c, fs_k, fs_q, live_m & in_env, cval, k - 1, q_meas)
+                        if k == args_cli.ap2_steps:
+                            returning = ~exited                                    # TIMEOUT envs only; stopped envs untouched
+                            has_claim = (bs_k >= 0).any(dim=1)
+                            jb = torch.where(has_claim[:, None], bs_k, fs_k).argmax(dim=1)          # most recent of the top-3
+                            src_q = torch.where(has_claim[:, None, None], bs_q, fs_q); src_c = torch.where(has_claim[:, None], bs_c, fs_c); src_k = torch.where(has_claim[:, None], bs_k, fs_k)
+                            qb = src_q.gather(1, jb[:, None, None].expand(N, 1, 6)).squeeze(1)
+                            if args_cli.best_return == "inplace":
+                                qb = q_meas.clone()
+                            q_best = torch.where(returning[:, None], qb, q_best); best_fallback = returning & ~has_claim
+                            q_ret_cmd = torch.where(returning[:, None], q_meas, q_ret_cmd)   # the ramp starts from where the arm is
+                            best_k = torch.where(returning, src_k.gather(1, jb[:, None]).squeeze(1), best_k); best_c = torch.where(returning, src_c.gather(1, jb[:, None]).squeeze(1), best_c)
+                            print(f"[d2] k={k}: {int(returning.sum())} TIMEOUT envs return ({int(best_fallback.sum())} fallback, no claim frame); "
+                                  f"best row p50 {float(best_k[returning].double().median()) if returning.any() else float('nan'):.0f}")
+                        if k == args_cli.ap2_steps + D2_RET:
+                            return_reached = returning & ((q_meas - q_best).abs().max(dim=1).values <= 0.02)
+                            print(f"[d2] return window over: reached (max|dq| <= 0.02 rad) {int(return_reached.sum())}/{int(returning.sum())}")
+                        if k == args_cli.ap2_steps + D2_RET + D2_SET:
+                            vfh_run = torch.where(returning, torch.zeros_like(vfh_run), vfh_run)   # the verify window starts with a clean counter
+                            print(f"[d2] verify window starts at k={k}; hold counter reset on {int(returning.sum())} envs")
+                        if k > args_cli.ap2_steps + D2_RET + D2_SET:
+                            nf = returning & ~verify_fire & (vfh_run >= args_cli.stop_hold)
+                            verify_fire = verify_fire | nf; verify_fire_k = torch.where(nf, torch.full_like(verify_fire_k, k), verify_fire_k)
                     zw = torch.tensor([0.0, 0.0, 1.0], dtype=torch.float64, device=dev)
                     rt_w = torch.cross(fh_w, zw.expand(N, 3), dim=-1); rt_w = rt_w / rt_w.norm(dim=-1, keepdim=True).clamp(min=1e-12)
                     up_w = torch.cross(rt_w, fh_w, dim=-1); up_w = up_w / up_w.norm(dim=-1, keepdim=True).clamp(min=1e-12)
@@ -1001,6 +1068,14 @@ def main() -> int:
                     # next inverse starts from the commanded pose. Its logged rdot/v are the would-be solve.
                     osc.q_cmd = torch.where(exited[:, None], q_hold, osc.q_cmd)
                     a = torch.where(exited[:, None], (q_hold - osc.c) / osc.s, a)
+                if AP2 and D2 and bool(returning.any()):
+                    if args_cli.d2_ramp_rad > 0.0:
+                        step_ = (q_best - q_ret_cmd).clamp(-args_cli.d2_ramp_rad, args_cli.d2_ramp_rad)
+                        q_ret_cmd = torch.where(returning[:, None], q_ret_cmd + step_, q_ret_cmd); q_tgt = q_ret_cmd
+                    else:
+                        q_tgt = q_best
+                    osc.q_cmd = torch.where(returning[:, None], q_tgt, osc.q_cmd)
+                    a = torch.where(returning[:, None], (q_tgt - osc.c) / osc.s, a)
                 a = a.to(torch.float32)
                 LOG["frac_cbf"].append(info["frac_cbf"])
                 RD["cmd"].append(info["rdot_cmd"].cpu()); RD["exec"].append(info["rdot_exec"].cpu())
@@ -1008,6 +1083,8 @@ def main() -> int:
                 if AP2:
                     AP2LOG["v_cmd"].append(info["v_tan_raw"].norm(dim=-1).cpu()); AP2LOG["v_exec"].append(info["v_tan_cmd"].norm(dim=-1).cpu())
                     AP2LOG["dirs"].append(dirs.cpu()); AP2LOG["amp"].append(amp_vec.cpu()); AP2LOG["exited"].append(exited.cpu())
+                    if D2:
+                        AP2LOG["hold_run"].append(vfh_run.clone().cpu()); AP2LOG["verify_fire"].append(verify_fire.clone().cpu()); AP2LOG["returning"].append(returning.clone().cpu())
                     AP2LOG["rdot_cmd"].append(info["rdot_cmd"].cpu()); AP2LOG["rdot_exec"].append(info["rdot_exec"].cpu())
                     AP2LOG["r_star"].append(info["r_star"].cpu())
             obs, _, _, _, _ = env.step(a.clamp(-1.0, 1.0))
@@ -1345,6 +1422,10 @@ def main() -> int:
             "inter_arm_min_partial": float(st["inter"][ctrl_start:ctrl_start + Tc][:, part].min()) if part.any() else float("nan"),
             "turns_per_env_med": g(drv.n_turn.cpu().numpy()[part]), "oracle_replans": int(drv.n_replan),
         }
+        if D2:
+            L2.update(d2_q_best=q_best.cpu().numpy(), d2_best_k=best_k.cpu().numpy(), d2_best_c_hat=best_c.cpu().numpy(), d2_best_fallback=best_fallback.cpu().numpy(),
+                      d2_return_reached=return_reached.cpu().numpy(), d2_verify_fire_k=verify_fire_k.cpu().numpy(), d2_store_excluded=store_excluded.cpu().numpy(),
+                      d2_schedule=np.array([args_cli.ap2_steps, D2_RET, D2_SET, D2_VER]), d2_arm=np.array(args_cli.best_return))
         np.savez_compressed(out / "ap2.npz", **L2, exit_step=ex, start_vf=sv, vf=VF, path_to_exit=path, ratio_env=ratio_env,
                             true_exit_step=true_exit_step.cpu().numpy(), stop_rule=np.array(args_cli.stop_rule),
                             false_exit_step=fe_step, vf_at_false_exit=vf_at_fe, latch_delay=latch_delay, live=live,

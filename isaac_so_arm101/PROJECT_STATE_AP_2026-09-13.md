@@ -292,4 +292,14 @@ still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory
   is the single-run A/A floor.** first_stop_v1 results untouched; Q1 does not transfer. Next: FK mask `fk_mask_r` (pre-register, live),
   border margin (live), D2 recency-weighted top-3 store, Item 0 on distinct scenes, true-vf cells. HANDOFF_STEP100.
 
+- **STEP101 (09-16 16:10–16:55)** **D2 SEARCH→BEST→RETURN→VERIFY built (`ap1_osc.py --best-return`, no-op gate PASS ×3) and run three times on
+  the dev pool.** Registered primary (`acceptance_v2` verify, ≤ 30 mm): BEST 13 vs in-place 6 of 175 timeouts, [−0.007, +0.092] → NOT
+  supported; **0 false verifies in every run**. **Cause: the BEST frame is a claim frame but not accept-eligible — `vf_hat` below the 0.90 lower
+  bound on a fair view the student claims all window long.** Pre-registered `USABLE_VIEW_V2_PREREG` (`c63c200d8`, sha `ef43cff5…`) =
+  `claim ∧ vf_hat ≤ 1.2`, 10 consecutive, endpoint accurate-stop ≤ 20 mm, max veto; **sized on D2-1b: BEST 79 vs in-place 29 accurate ≤ 20 mm,
+  0 inaccurate, max 18.7 mm, Δ +50 [+0.205, +0.367] → WINS on the dev pool; 66/79 at views the 0.90 convention calls failures.** Return capped
+  at 104/175 by the PLANT: **left joint 4 (wrist pitch) under-actuated — ~0.002 rad/step, falls to ±2.6 rad beyond ~1.6 rad; leaves the envelope
+  on 30/128 envs DURING SEARCH** (ramp = no change; amendment 3 falsified). Next = U-verify confirmation on 62345/62346/62348 (6 cells ≈ 15 min,
+  operator), U-stop offline sizing (CPU), joint-4 plant fix. HANDOFF_STEP101.
+
 - **STEP93 (2026-09-15, Codex):** CPU preparation committed as `283f41e1a`; seed1 still running under PID 20044 supervisor. V-HALT supplement/readout frozen before validation; STEP92 offline compatibility accepted with all-1536-s0 supplement, confirmation PASS. Original training pins unchanged. Full detail in HANDOFF_STEP93 and fork HANDOFF_AP_session5_preparation_frozen_2026-09-15.md. Next = completion + automatic health, then random support and one-time validation. No extra GPU session launched.

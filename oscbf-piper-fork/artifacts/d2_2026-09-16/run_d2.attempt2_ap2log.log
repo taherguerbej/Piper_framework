@@ -1,0 +1,14 @@
+=== 1. no-op gate (sweep path, edited ap1_osc.py)  16:12:06
+=== /mnt/data/isaac_so_arm101/p3_results/d2_2026-09-16/noop_check  16:12:06
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_2026-09-16/noop_check  70 s
+     PASS -- every array and scalar the reference contains is identical
+=== 2. smoke: N=8, best, short schedule  16:13:25
+=== /mnt/data/isaac_so_arm101/p3_results/d2_2026-09-16/smoke_best_seed22346  16:13:25
+   exit 1  tracebacks 1  UnboundLocalError: cannot access local variable 'AP2LOG' where it is not associated with a value
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+  File "/mnt/data/isaac_so_arm101/.venv/lib/python3.11/site-packages/numpy/lib/npyio.py", line 427, in load
+    fid = stack.enter_context(open(os_fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/isaac_so_arm101/p3_results/d2_2026-09-16/smoke_best_seed22346/ap2.npz'
+SMOKE FAILED — stop
