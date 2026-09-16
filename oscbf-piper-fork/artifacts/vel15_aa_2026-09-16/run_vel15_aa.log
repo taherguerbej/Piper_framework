@@ -1,0 +1,25 @@
+=== 1. no-op gate (default task)  23:19:47
+=== /mnt/data/isaac_so_arm101/p3_results/vel15_aa_2026-09-16/noop_check  23:19:47
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/vel15_aa_2026-09-16/noop_check  71 s
+     PASS -- every array and scalar the reference contains is identical
+=== 2. six repeat cells under vel15  23:21:06
+=== /mnt/data/isaac_so_arm101/p3_results/vel15_aa_2026-09-16/circle_seed22345  23:21:06
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/vel15_aa_2026-09-16/circle_seed22345  54 s
+=== /mnt/data/isaac_so_arm101/p3_results/vel15_aa_2026-09-16/circle_seed22346  23:22:09
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/vel15_aa_2026-09-16/circle_seed22346  45 s
+=== /mnt/data/isaac_so_arm101/p3_results/vel15_aa_2026-09-16/circle_seed22347  23:23:04
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/vel15_aa_2026-09-16/circle_seed22347  60 s
+=== /mnt/data/isaac_so_arm101/p3_results/vel15_aa_2026-09-16/random_seed22345  23:24:14
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/vel15_aa_2026-09-16/random_seed22345  52 s
+=== /mnt/data/isaac_so_arm101/p3_results/vel15_aa_2026-09-16/random_seed22346  23:25:14
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/vel15_aa_2026-09-16/random_seed22346  45 s
+=== /mnt/data/isaac_so_arm101/p3_results/vel15_aa_2026-09-16/random_seed22347  23:26:07
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/vel15_aa_2026-09-16/random_seed22347  61 s
+=== 3. A/A readout: repeat vs original, paired on 384 scenes per driver  23:27:17
+driver  orig A  rep A   dA  Tango95           band(pp)  discordant  k1-shifts  per-cell dA
+circle     168    168   +0  [-0.0099,+0.0099]  ±0.99       0           6      [0, 0, 0]
+random     140    140   +0  [-0.0099,+0.0099]  ±0.99       0           2      [0, 0, 0]
+
+pooled (12 cell-pairs, 768 scene-pairs): dA +0  Tango95 [-0.0050,+0.0050]  -> vel15 A/A band ±0.50 pp
+single-cell floor = max |dA| per 128 over the six cells: 0  (per cell [0, 0, 0, 0, 0, 0]; 0.15 line: ~1)
+=== done  23:27:17
