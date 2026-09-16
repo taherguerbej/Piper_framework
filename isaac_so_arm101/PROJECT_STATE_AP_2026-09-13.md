@@ -187,14 +187,14 @@ Updated 2026-09-15 (STEP89).
    scenes**. Any single-run live comparison needs a pre-stated minimum effect (≥ 2× the floor, i.e. ≥ +6/384 pooled) besides its
    Tango bound, or paired repeats; and a live cell is checked against an offline replay **on its own arrays**, never against a
    different run of the same scenes.
+   **vel15 annotation (STEP110):** on the vel15 line the floor is 0 flips / 768 scene-pairs (band ±0.50 pp pooled, ±0.99 pp per driver,
+   single-cell 0 / 128) despite the same perception-path churn; the ±1 / 128 above is a 0.15-line figure.
 6. Traps: the harness resets TWICE before the strata redraw (match it or scenes differ); the adapter term is stateful for all envs on
    every observation compute; `run_phasea_cells.sh` SKIP keys on `ap1_osc.json` (a killed cell leaves only log.txt — rm and relaunch);
    jax/OSCBF only in the `oscbf` conda env; the 2× reset trap and the F2b script live in STEP76/STEP75; **`torch.equal` is NaN-unaware
    (the adapter keeps NaN in `_last_range`/`last_vf_hat`); direct calls into the env's internals must be inside `torch.inference_mode()`;
    after ANY env edit re-run `run_phasec_confirm.sh` + `test_ap_rl_action.py` (validation seeds only)** (STEP78).
 
-   **vel15 annotation (STEP110):** on the vel15 line the floor is 0 flips / 768 scene-pairs (band ±0.50 pp pooled, ±0.99 pp per driver,
-   single-cell 0 / 128) despite the same perception-path churn; the ±1 / 128 above is a 0.15-line figure.
 9. **FREEZE d2-2-v1 (09-16 22:55):** the seven vel15-line roots (`d2_1c_vel15`, `d2_1d_stopmask`, `vel15_comparators`, `d2_2_reach`,
    `d2_2a_reach600`, `d2_2b_confirm_62345`, `d2_2_live`) are read-only and manifested (`FREEZE_D2_2_2026-09-16_manifest.json`); code tag
    `pipeline-closed-vel15-2026-09-16`, branch `freeze/d2-2-v1`. Same rule as 8: never re-run, re-score in place, or delete; new cells to new roots.
