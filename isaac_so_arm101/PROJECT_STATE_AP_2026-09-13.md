@@ -195,14 +195,13 @@ Updated 2026-09-15 (STEP89).
 
 ## 5. Open items, by owner
 
-**CURRENT (STEP108, 09-16 21:30) — the pipeline "find → remember → return → verify → reach" runs end to end on the vel15 plant:
-288/384 scenes reached (D2) vs 197 (OFF), +91 [+0.196, +0.283], reach-given-latch 0.983. Registered decision: NOT closed — veto on its letter
-(4 latched envs > 100 mm, none a wrong estimate). OPERATOR DECISION: approve/edit `D2_2_REACH_PREREG_AMENDMENT_5_DRAFT_2026-09-16.md`
-(wrong-estimate veto + v5-R failure budget + verify-fire bound), then the confirmation `run_d2_2b_confirm.sh` on 62345/62346/62348 (~25 min,
-hand-back line in HANDOFF_STEP108 §4). If it closes: extend the two contracts' `governs` to the reach handover; next document = hardware
-plan. Parked, ready: U-stop offline sizing (needs a one-paragraph amendment: sized on the 0.15 dev rows, confirmed under vel15); the three
-true-vf memory cells; the FK-mask sweep (prereg committed, paused); the store rule (single-claim peaks) as the next verify lever. Frozen
-line: tag `d2-usable-view-v2-closed-2026-09-16`, roots read-only (standing rule 8). Everything below this paragraph is the Phase-D-era text.**
+**CURRENT (STEP109, 09-16 22:45) — the pipeline "find → remember → return → verify → reach" is CLOSED on the vel15 plant (D2-2b, promotion
+pool: 290/384 vs 193, +97 [+0.212, +0.298], reach-given-latch 0.973; HANDOFF_STEP109). Contracts govern the reach handover. NEXT (agreed
+order): (1) the 25 % — 86/384 never-latched scenes: the store rule (single-claim peaks) and the FK-mask over-refusal, both measured, both
+unrun, each pre-registered first; (2) parked: right-arm velocity limit 0.15 → 1.5 (own prereg; before the hardware plan's caps are final),
+U-stop confirmation under vel15, V-HALT replication. `HARDWARE_PLAN_AP_PIPELINE_DRAFT_2026-09-16.md` v0 is the next document (operator edits).
+The D2-2 roots are kept as run and NOT frozen yet (tag + manifest + read-only is the operator's call, as for `d2-v1`). Frozen 0.15 line: tag
+`d2-usable-view-v2-closed-2026-09-16`, standing rule 8. Everything below this paragraph is the Phase-D-era text.**
 
 **Operator:** confirm the grid budget (60 h proposed; else §5.3's reduction order: drop w_time first, then w_dense = 5; seeds never
 below 3). Whether to run memory/random/oracle on the validation pool (only circle exists there). Phase E (coupled executor) deferred.
@@ -216,7 +215,7 @@ proprioception in the actor (post-Phase-D ablation candidate); a support gate on
 
 ## 6. Reload checklist
 
-Read, in this order: this file → **`HANDOFF_STEP108_*` (D2-2 reach, the current decision) → `HANDOFF_STEP105_*` (where we stand + the freeze) → `HANDOFF_STEP101_*` (D2 + usable_view_v2) → `HANDOFF_STEP96..99` (Sprint 1, acceptance_v2)** → then the Phase-D-era order: **`HANDOFF_STEP89_whole_situation_AP_line_2026-09-15.md` (the standalone situation handoff) → `HANDOFF_STEP90_*` (its §4b retraction) → `HANDOFF_STEP94_*` (V-HALT FAIL, halt, Tier 1 hand-back) → `HANDOFF_STEP92_*`** → `PHASE_B_PREREG_2026-09-13.md` (§8: the audit amendments + "Phase D EXECUTION") → `HANDOFF_STEP81_*` → `HANDOFF_STEP80_*` → `HANDOFF_STEP79_*` → `HANDOFF_STEP78_*` →
+Read, in this order: this file → **`HANDOFF_STEP109_*` (pipeline closed) → `HANDOFF_STEP108_*` (D2-2 reach, amendments 3–5) → `HANDOFF_STEP105_*` (where we stand + the freeze) → `HANDOFF_STEP101_*` (D2 + usable_view_v2) → `HANDOFF_STEP96..99` (Sprint 1, acceptance_v2)** → then the Phase-D-era order: **`HANDOFF_STEP89_whole_situation_AP_line_2026-09-15.md` (the standalone situation handoff) → `HANDOFF_STEP90_*` (its §4b retraction) → `HANDOFF_STEP94_*` (V-HALT FAIL, halt, Tier 1 hand-back) → `HANDOFF_STEP92_*`** → `PHASE_B_PREREG_2026-09-13.md` (§8: the audit amendments + "Phase D EXECUTION") → `HANDOFF_STEP81_*` → `HANDOFF_STEP80_*` → `HANDOFF_STEP79_*` → `HANDOFF_STEP78_*` →
 `HANDOFF_STEP76_*` → `HANDOFF_STEP74_*` §0 → `AP_PLAN_SHARPENED_2026-09-12.md` §1–2; the audit itself is
 `/mnt/data/oscbf-piper-fork/PHASE_C_ENV_DESIGN_AUDIT_2026-09-13.md`. Then `git -C /mnt/data status --short | grep isaac_so_arm101/scripts/rsl_rl` to see what is
 still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory index at
@@ -357,5 +356,12 @@ still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory
   verify-fire schedule leak into the reach window + 3 v5-R joint-2 failures, 1.0 % vs its own 3.8 %). §4 (iii) → stopped. Draft amendment 5
   (wrong-estimate veto + reacher-failure budget + fire bound) and the confirmation runner on 62345/62346/62348 are ready, NOT launched.
   HANDOFF_STEP108.
+
+- **STEP109 (09-16 22:38)** **PIPELINE CLOSED on the vel15 plant.** Amendment 5 approved (22:10, clause (d): no reacher failure with contact or
+  clearance < 0.05 m; budget provenance = v5-R's 0.9621) and the verify-fire bound committed BEFORE the launch. Confirmation on the promotion
+  pool 62345/62346/62348: **reach_success D2 290/384 vs OFF 193/384, +97 [+0.212, +0.298]; reach-given-latch 0.973 — verify-latched 98/101 =
+  0.970 vs stop-latched 0.975 (the number that justifies D2); wrong-estimate 0, reacher failures 6 ≤ 11.3, clearance/contact 0, late fires 0.**
+  Contracts' `governs` extended to the reach handover (`7792627f4`). Of the 94 non-completing scenes, 86 never latched and 8 latched without
+  reaching — the loss is upstream. Hardware plan v0 drafted (event-driven schedule; sim clock was an experimental control). HANDOFF_STEP109.
 
 - **STEP93 (2026-09-15, Codex):** CPU preparation committed as `283f41e1a`; seed1 still running under PID 20044 supervisor. V-HALT supplement/readout frozen before validation; STEP92 offline compatibility accepted with all-1536-s0 supplement, confirmation PASS. Original training pins unchanged. Full detail in HANDOFF_STEP93 and fork HANDOFF_AP_session5_preparation_frozen_2026-09-15.md. Next = completion + automatic health, then random support and one-time validation. No extra GPU session launched.
