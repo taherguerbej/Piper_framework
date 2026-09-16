@@ -1,0 +1,153 @@
+{
+  "contract_id": "acceptance_v2",
+  "status": "ADOPTED 2026-09-16 \u2014 supersedes first_stop_v1 for FUTURE work (the D2 usable? box, every later cell); first_stop_v1 results are untouched",
+  "date": "2026-09-16",
+  "derived_from": {
+    "contract_id": "first_stop_v1",
+    "sha256": "7bb92613a15b73555a8260faaf3498d20c249a73ecf306220469d61b3a8caa2d"
+  },
+  "pre_registration": {
+    "file": "SPRINT1_PREREG_2026-09-16.md",
+    "sha256": "24e69bc98a19c421274adbe5a360a8c8ddb7e32cc6729281c2a7f60973a9781c",
+    "commit": "10dbd0e5e",
+    "amendments": [
+      1,
+      2,
+      3
+    ]
+  },
+  "change_from_v1": {
+    "field": "frozen_stop.stop_vf_hat_max",
+    "v1": 1.036,
+    "registered_winner": "inf  (family (d), candidate d_hi-inf, chosen by the frozen \u00a71.6 tie-break: largest circle-row Tango lower bound)",
+    "alternative_for_operator": "1.2  (candidate d_hi1.2: within noise of the winner on both pools, keeps a guard against physically impossible vf_hat; POST-HOC recommendation, amendment 3 item 3)",
+    "everything_else": "identical to first_stop_v1: stop_rule vf_hat, stop_gate claim (c_hat >= 0.90 AND border_px >= 20 AND fk_clear), stop_vf_hat 0.90, stop_hold 10, budget 300, true_clear 0.90, truth mapping s_0 = start_state.vf / s_k = ap2.vf[k-1], first chronological exited",
+    "adopted_value": 1.2,
+    "operator_decision": "1.2 chosen over the registered tie-break's inf (2026-09-16); recorded as a post-hoc deviation per amendment 3 item 3: same gain within noise on both pools, keeps a guard against physically impossible vf_hat (dev-pool catastrophic false stops 804/907 mm occurred at vf_hat 6.3-9.7)"
+  },
+  "evidence": {
+    "dev_pool_22345_7 (DEMOTED, 38-candidate sweep)": {
+      "dA_per_row": {
+        "circle": 12,
+        "random": 10,
+        "rl_seed0": 12,
+        "rl_seed1": 15,
+        "rl_seed2": 12,
+        "hat_W3": 14,
+        "hat_W30": 13
+      },
+      "circle_tango95": [
+        0.0146,
+        0.0548
+      ],
+      "circle_delta": 0.0312,
+      "pooled_B": {
+        "v1": 207,
+        "d_hi_inf": 232
+      },
+      "pooled_C": {
+        "v1": 1392,
+        "d_hi_inf": 1279
+      },
+      "correct_v1_stops_converted_to_false": 11,
+      "false_stop_e_lat_mm": {
+        "p50": 2.7,
+        "p95": 7.6,
+        "max": 907,
+        "n_gt_30mm": 2
+      },
+      "d_hi1.2": {
+        "circle_tango95": [
+          0.0125,
+          0.0516
+        ],
+        "pooled_B": 230,
+        "false_stop_e_lat_max_mm": 13
+      }
+    },
+    "confirmation_42345_7 (registered, circle only, 3 cells, disjoint vs benchmark and vs the dev pool)": {
+      "v1_A": 162,
+      "d_hi_inf_A": 184,
+      "delta": 0.0573,
+      "tango95": [
+        0.0361,
+        0.086
+      ],
+      "discordant": 24,
+      "B": {
+        "v1": 26,
+        "d_hi_inf": 25
+      },
+      "false_stop_e_lat_mm": {
+        "p95": 8.4,
+        "max": 9
+      },
+      "replay_vs_actual_mismatches": 2,
+      "mismatch_cause": "reset-edge, labels equal",
+      "post_hoc_d_hi1.2": {
+        "A": 182,
+        "delta": 0.0521,
+        "tango95": [
+          0.0318,
+          0.0799
+        ],
+        "B": 25
+      },
+      "post_hoc_d_hi1.1": {
+        "A": 178,
+        "delta": 0.0417,
+        "tango95": [
+          0.0232,
+          0.0675
+        ],
+        "B": 25
+      }
+    }
+  },
+  "pinned_conventions": {
+    "truth_comparison_dtype": "float64 (harness: vf_prev.double(), ap1_osc.py:905)",
+    "decision_9_behaviour": "the live harness's hold counter also consumes the reset-frame observation; scenes hot from row 0 stop at decision 9 live and at 10 in any offline replay (dev pool 12 episodes over 7 rows, confirmation 2); labels equal on every observed case, not guaranteed",
+    "every_row_property_scope": "dA >= 0 on all seven driver rows was established on the DEV pool only; the confirmation is the circle row",
+    "veto_v2": "false-stop e_lat (latched, at the stop row) p95 <= 30 mm AND max reported AND n(> 30 mm) reported (amendment 3 item 3)"
+  },
+  "adoption_requires": [
+    "SATISFIED: operator chose 1.2 (15:33); live rule check REPRODUCED (15:40)"
+  ],
+  "not_licensed": "no retroactive change to any first_stop_v1 result; the Q1 claim does not transfer; v1 rows re-scored under v2 are a robustness read only",
+  "frozen_stop": {
+    "stop_rule": "vf_hat",
+    "stop_gate": "claim",
+    "stop_vf_hat": 0.9,
+    "stop_vf_hat_max": 1.2,
+    "stop_hold": 10
+  },
+  "live_harness_reproduction": {
+    "cells": "p3_results/sprint1_live_v2_42345/circle_hi1.2_seed{42345,42346,42347} (--stop-vf-hat-max 1.2, args otherwise identical to the confirmation cells)",
+    "rule_check": "live first-exited decision == offline replay of the 1.2 rule on the live cell's OWN adapter arrays: mismatches 1+2+1, ALL hot-from-row-0 (live 9, replay 10), 0 label flips -> REPRODUCED",
+    "live_A_B_C": {
+      "42345": [
+        62,
+        10,
+        56
+      ],
+      "42346": [
+        62,
+        7,
+        59
+      ],
+      "42347": [
+        57,
+        9,
+        62
+      ],
+      "total": [
+        181,
+        26,
+        177
+      ]
+    },
+    "run_to_run_perception_noise (same scenes, confirmation run vs live run)": "start states identical; joint trajectories bit-identical (max|dq| = 0 rad); true vf bit-identical; student outputs differ (max|dc_hat| 0.10-0.26, max|dvf_hat| 3.7-19.5) -> 2-5 stop shifts per 128 scenes, 1 label flip (42347: 58 -> 57). The perception path (render -> student) is not bit-reproducible on this GPU; the physics is. This is the A/A floor for any single-run comparison: about +/-1 correct stop per 128 scenes.",
+    "scripts": "artifacts/sprint1_2026-09-16/{run_live_v2_42345.sh, live_v2_compare.py (rule-vs-noise split), live_v2_diagnose.py}"
+  },
+  "governs": "every cell run after this commit that scores a stop; the D2 SEARCH->BEST usable? box; Item 4 (Tier 2) correct-stop reporting. NOT: any first_stop_v1 row already registered (those may be RE-SCORED under v2 as a labelled robustness read only)."
+}
