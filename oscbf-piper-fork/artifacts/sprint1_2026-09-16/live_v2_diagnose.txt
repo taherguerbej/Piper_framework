@@ -1,0 +1,11 @@
+################ variant 1.2
+  seed 42345 (i) RULE: live stops vs replay-on-live-arrays: mismatches 1 (hot-from-row-0 9-vs-10: 1; other: 0), label flips 0
+  seed 42345 (ii) RUN-TO-RUN (conf run vs live run, same rule 1.2 replayed on each): same start states True; over the common pre-stop rows: max|dq| 0.00e+00 rad (envs with any dq>1e-6: 0), max|d true vf| 0.00e+00, max|d c_hat| 0.197, max|d vf_hat| 19.457; stop mismatches between the two runs 2, label flips 0; A conf-replay 62 vs live-replay 62 vs live-actual 62
+  seed 42346 (i) RULE: live stops vs replay-on-live-arrays: mismatches 2 (hot-from-row-0 9-vs-10: 2; other: 0), label flips 0
+  seed 42346 (ii) RUN-TO-RUN (conf run vs live run, same rule 1.2 replayed on each): same start states True; over the common pre-stop rows: max|dq| 0.00e+00 rad (envs with any dq>1e-6: 0), max|d true vf| 0.00e+00, max|d c_hat| 0.101, max|d vf_hat| 6.806; stop mismatches between the two runs 5, label flips 0; A conf-replay 62 vs live-replay 62 vs live-actual 62
+  seed 42347 (i) RULE: live stops vs replay-on-live-arrays: mismatches 1 (hot-from-row-0 9-vs-10: 1; other: 0), label flips 0
+  seed 42347 (ii) RUN-TO-RUN (conf run vs live run, same rule 1.2 replayed on each): same start states True; over the common pre-stop rows: max|dq| 0.00e+00 rad (envs with any dq>1e-6: 0), max|d true vf| 0.00e+00, max|d c_hat| 0.255, max|d vf_hat| 3.741; stop mismatches between the two runs 5, label flips 1; A conf-replay 58 vs live-replay 57 vs live-actual 57
+################ variant 1e9
+  seed 42345: live cell missing
+  seed 42346: live cell missing
+  seed 42347: live cell missing

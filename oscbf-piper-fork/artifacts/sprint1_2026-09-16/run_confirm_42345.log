@@ -1,0 +1,19 @@
+=== 1. three circle cells, fresh pool  14:58:52
+=== /mnt/data/isaac_so_arm101/p3_results/sprint1_confirm_42345/circle_seed42345  14:58:52
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/sprint1_confirm_42345/circle_seed42345  53 s
+=== /mnt/data/isaac_so_arm101/p3_results/sprint1_confirm_42345/circle_seed42346  14:59:54
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/sprint1_confirm_42345/circle_seed42346  52 s
+=== /mnt/data/isaac_so_arm101/p3_results/sprint1_confirm_42345/circle_seed42347  15:00:55
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/sprint1_confirm_42345/circle_seed42347  56 s
+=== 2. disjointness: new pool vs benchmark, then new pool vs the OLD validation pool
+validation: 384 scenes, 384 unique
+benchmark ∩ validation: 0
+DISJOINT PASS
+validation: 384 scenes, 384 unique
+benchmark ∩ validation: 0
+DISJOINT PASS
+=== 3. offline scoring, v1 vs the winner d_hiinf, paired Tango  15:02:00
+fresh pool 42345-7: v1 actual A = 162/384, v1 replay A = 162/384 (replay-vs-actual stop mismatches 2, expected = reset-edge only)
+winner d_hiinf A = 184/384   Δ +0.0573  Tango95 [+0.0361, +0.0860]  discordant 24
+CONFIRMATION: PASS (lower bound > 0)
+=== done  15:02:01

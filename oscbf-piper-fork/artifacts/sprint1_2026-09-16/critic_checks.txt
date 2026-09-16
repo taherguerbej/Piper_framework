@@ -1,0 +1,11 @@
+(A) far-range (r>=0.40) pre-stop rows with e_lat > 300 mm: 45012 rows from 71 distinct scenes; top-5 scenes hold 21 %: [((22347, 71), 2037), ((22345, 72), 1959), ((22346, 27), 1954), ((22346, 52), 1914), ((22345, 92), 1697)]
+    cell (>=0.95, 0.40-0.50): p95 all   23.6 (n 20838, distinct scenes 59) -> without the 3 worst tail scenes   23.6 (n 20813)
+    cell (>=0.95, 0.50-0.65): p95 all  475.3 (n 4009, distinct scenes 14) -> without the 3 worst tail scenes  475.3 (n 4009)
+    cell (0.90-0.95, 0.40-0.50): p95 all  337.4 (n 3189, distinct scenes 57) -> without the 3 worst tail scenes  315.0 (n 3171)
+    cell (0.90-0.95, 0.50-0.65): p95 all  515.2 (n 655, distinct scenes 12) -> without the 3 worst tail scenes  515.2 (n 655)
+(B) held-clear timeouts remaining under the winner: 129 pooled; would convert with perfect band too (always): 129; perfect both (band only): 66; perfect border+FK: 22; perfect c_hat: 47
+(A') TRUE-CLEAR far rows with e_lat > 300 mm: 1254 rows from 19 distinct scenes (of 70 clear far scenes); top-5 hold 75 %: [((22345, 127), 396), ((22345, 92), 244), ((22347, 36), 119), ((22346, 117), 106), ((22346, 37), 77)]
+    cell (>=0.95, 0.40-0.50): p95   23.6 P(<=20) 0.939 -> without the 3 worst CLEAR tail scenes p95   11.6 P(<=20) 0.972 (n 20838 -> 19458)
+    cell (>=0.95, 0.50-0.65): p95  475.3 P(<=20) 0.782 -> without the 3 worst CLEAR tail scenes p95  271.1 P(<=20) 0.885 (n 4009 -> 3316)
+    cell (0.90-0.95, 0.40-0.50): p95  337.4 P(<=20) 0.903 -> without the 3 worst CLEAR tail scenes p95  152.8 P(<=20) 0.923 (n 3189 -> 3039)
+    cell (0.90-0.95, 0.50-0.65): p95  515.2 P(<=20) 0.756 -> without the 3 worst CLEAR tail scenes p95  704.0 P(<=20) 0.785 (n 655 -> 479)

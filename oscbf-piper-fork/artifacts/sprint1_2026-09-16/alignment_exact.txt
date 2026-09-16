@@ -1,0 +1,10 @@
+row       (i) latched eq  (ii) |r_true-range_m| max lag0 / lag-1 / lag+1 (mm) moving rows (iii) vf eq max|d|
+circle              True         0.0000 /      3.60 /      3.60                         70901           0.00e+00  PASS
+random              True         0.0000 /      3.04 /      3.04                         61188           0.00e+00  PASS
+rl_seed0            True         0.0000 /      3.06 /      3.06                         64774           0.00e+00  PASS
+rl_seed1            True         0.0000 /      3.07 /      3.07                         69566           0.00e+00  PASS
+rl_seed2            True         0.0000 /      3.10 /      3.10                         69180           0.00e+00  PASS
+hat_W3              True         0.0000 /      3.09 /      3.09                         64185           0.00e+00  PASS
+hat_W30             True         0.0000 /      3.09 /      3.09                         65598           0.00e+00  PASS
+
+VERDICT: adapter row k <-> ap2.vf row k is EXACT same-row on all seven rows

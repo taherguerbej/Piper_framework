@@ -244,4 +244,47 @@ still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory
   on the STORED cells (**no GPU**, all fields in adapter.npz/ap2.npz), D2 SEARCH→BEST milestone, the 3 true-vf cells still owed
   (`run_truevf.sh` written, launch blocked by the tool-permission classifier, args byte-identical except `--vf-source`). HANDOFF_STEP96.
 
+- **STEP97 (09-16)** **Sprint 1 PRE-REGISTRATION written and committed ALONE: `SPRINT1_PREREG_2026-09-16.md`, commit
+  `10dbd0e5e`, sha256 `24e69bc98a19c421f0a3b706d8b86bd28ed0d7910063c8f6812cc9f80077f9f3`** (records commit `c05ff1171` first).
+  Five items: 0 minimum usable visibility (e_pos curve, latched PRIMARY, e_max 20/30 mm from v5-R, 7×4 bins, min-count
+  200 dec / 20 ep, pre-stop rows only); 1 acceptance-v2 (38 superset candidates on `c_hat`, veto = false-stop e_lat p95 ≤ 30 mm,
+  every-row criterion, **22345–7 DEMOTED to dev, confirmation on 42345–7** — 32345 is in the training family); 2 BEST signal
+  (regret, falsifier p90 > 0.20); 3 budget rule K=3 δ=0.015 floor 600 recorded-not-enforced on Item 4; 4 Tier 2 re-posed on
+  max true vf. **Verified: the student runs every decision, `point_err_mm` ≡ ‖p_est_root − target_root‖ on ALL pre-stop rows
+  (src irrelevant); latch = mean of last 10 p_est_root at claim_run ≥ 10 ∧ diameter < 10 mm.** Nothing it governs computed.
+  Next task = Item 0 + Item 2 + Item 1 dev sweep, CPU. HANDOFF_STEP97.
+
+- **STEP98 (09-16, CPU)** **Sprint 1 Items 0/1/2 COMPUTED under the frozen prereg (two dated amendments: exact alignment test; superset
+  assertion relative to v1's replay — 12 reset-frame residuals).** **Item 0: localisation is RANGE-limited** — within 0.40 m p95 e_lat ≤ 20 mm
+  down to true vf **0.60–0.70**; beyond 0.40 m p95 300–700 mm at EVERY vf incl. ≥ 0.95 (bimodal, 6–25 % catastrophic tail); OLS: every bin
+  range-dominated, no occlusion inflection; **both 0.11 branches fire, split by range → `usable_view_v2` must be a (vf, range) rule**;
+  **`vf_hat` is NOT a usable localisation proxy** (high-vf_hat bins INVERTED, p95 256–532 mm at close range); upper-gate rejects are a 50/50
+  mix (p95 492 mm overall, 10.5 mm on the true-clear half). **Item 1: winner `d_hi∞` = drop the 1.036 upper bound**, ΔA +10…+15 on every row,
+  circle +3.12 pp [+1.46, +5.48], false-stop e_lat p95 7.6 mm (veto 30 ✓), B +0.9 pp; all 7 winners are (d); **m-of-n HARMFUL, lowering the
+  c_hat threshold ≈ 0 → the claim flicker is DEEP (c_hat ≪ 0.70), unreachable by superset rules → retrain branch for the remainder.**
+  **Item 2: c_hat is the best BEST signal but single-argmax is FALSIFIED (p90 regret 0.224 > 0.20); top-3 store 0.159; vf_hat useless (0.595).**
+  Replay reproduces all seven frozen A counts and 2676/2688 stop decisions. **Hand-back: `run_confirm_42345.sh` (3 circle cells, 42345–7,
+  ≈ 3 min) → `confirm_score.py` Tango lb > 0 adopts `acceptance_v2`.** HANDOFF_STEP98.
+
+- **STEP99 (09-16)** **CONFIRMATION PASS on the fresh pool 42345–7: v1 162 → `d_hi∞` 184, +5.73 pp [+3.61, +8.60], 23 won / 1 lost, disjoint ×2;
+  post-hoc `d_hi1.2` 182 [+3.18, +7.99] (recommended: same gain, keeps a guard — dev-pool max false-stop e_lat 13 vs 907 mm).** An 11-agent
+  adversarial re-derivation reproduced EVERY STEP98 number; three CONCLUSIONS corrected: **(a) "deep flicker → retrain" FALLS** — 57 % of
+  refused true-clear frames have c_hat ≥ 0.90 and are refused by FK (42 %) / border (27 %); c_hat < 0.70 with gates passing is 7.5 %;
+  **the FK mask over-refuses 7,167 well-localised decisions (p95 7.3 mm) on 160 episodes → next lever = `fk_mask_r`, LIVE cells,
+  pre-register first**; (b) "range-limited" → under-sampled tail: 19 scenes hold the far failures, the 0.50–0.65 column has 12–14
+  DISTINCT scenes (my episode count double-counted scenes 7×) and is refused; near-range sub-0.90 cells stand; (c) Item 2 "falsified" →
+  "not supported as a single scalar" (bootstrap [0.185, 0.271]); "keep the last claim" beats c_hat-argmax on claim episodes (0.175 vs
+  0.224) → D2 store should be recency-weighted top-3. Under-reported: 11 correct v1 stops → false under the winner; 2/232 dev false stops
+  catastrophic (vf_hat 6–10, c_hat ≥ 0.995). **`acceptance_v2` drafted PROPOSED** (`AP_EPISODE_CONTRACT_acceptance_v2.PROPOSED.json`);
+  adoption needs the ∞-vs-1.2 decision + a live-harness reproduction (`run_live_v2_42345.sh`, 6 cells ≈ 6 min, NOT run). Amendment 3
+  (post-hoc, labelled): distinct-scene count unit, float64 truth, veto max clause, (b)/(c) mis-aim, border not offline-sizeable.
+  Nothing committed after `10dbd0e5e`. HANDOFF_STEP99.
+
+- **STEP100 (09-16 15:40)** **`acceptance_v2` ADOPTED** (`AP_EPISODE_CONTRACT_acceptance_v2.json`, committed alone): `stop_vf_hat_max` 1.036 → **1.2**
+  (operator's choice over the tie-break's ∞, post-hoc, recorded), everything else `first_stop_v1`, truth in float64. Live rule check on
+  42345–7 REPRODUCED (both 1.2 and ∞): live stops == replay on the live cell's own arrays except hot-from-row-0, 0 label flips; live A 181/384.
+  **Run-to-run noise localised: physics bit-identical (|Δq| = 0), student outputs not (|Δc_hat| ≤ 0.26) → ≈ ±1 correct stop per 128 scenes
+  is the single-run A/A floor.** first_stop_v1 results untouched; Q1 does not transfer. Next: FK mask `fk_mask_r` (pre-register, live),
+  border margin (live), D2 recency-weighted top-3 store, Item 0 on distinct scenes, true-vf cells. HANDOFF_STEP100.
+
 - **STEP93 (2026-09-15, Codex):** CPU preparation committed as `283f41e1a`; seed1 still running under PID 20044 supervisor. V-HALT supplement/readout frozen before validation; STEP92 offline compatibility accepted with all-1536-s0 supplement, confirmation PASS. Original training pins unchanged. Full detail in HANDOFF_STEP93 and fork HANDOFF_AP_session5_preparation_frozen_2026-09-15.md. Next = completion + automatic health, then random support and one-time validation. No extra GPU session launched.

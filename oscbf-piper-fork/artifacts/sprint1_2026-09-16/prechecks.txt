@@ -1,0 +1,31 @@
+=== (1) ALIGNMENT: corr(vf_hat[k], vf[k]) must beat corr with vf[k-1] and vf[k+1], pre-stop rows ===
+row          same   lag-1   lag+1  verdict
+circle     0.2607  0.2608  0.2605  FAIL  (n=50633)
+random     0.2197  0.2196  0.2197  FAIL  (n=52271)
+rl_seed0   0.2556  0.2556  0.2555  PASS  (n=52453)
+rl_seed1   0.2394  0.2395  0.2392  FAIL  (n=51567)
+rl_seed2   0.2292  0.2290  0.2293  FAIL  (n=50612)
+hat_W3     0.2096  0.2096  0.2095  FAIL  (n=50641)
+hat_W30    0.2897  0.2901  0.2893  FAIL  (n=48833)
+
+=== (2) LATCH RECONSTRUCTION: at the first k where latched flips True, win_stable[k] and claim[k-9..k] must all hold ===
+row       latched envs violations    e_lat@latch p50/p95 mm (reconstructed)
+circle             283          0      3.63 /  11.25
+random             278          0      3.98 /  11.84
+rl_seed0           286          0      3.95 /  11.55
+rl_seed1           290          0      3.71 /  11.07
+rl_seed2           283          0      4.14 /  11.26
+hat_W3             268          0      3.83 /  11.25
+hat_W30            269          0      4.10 /  12.22
+
+=== (3) BIN COVERAGE (diagnostic): pre-stop rows, pooled over seven rows ===
+  pre-stop rows total 557764; r_true p1/p50/p99 = 0.166/0.343/0.559 m; outside [0.20,0.65): 6.9 %; true vf < 0.5: 53.4 %
+  decisions per (vf bin x range bin):
+  vf \ r     0.20-0.30 0.30-0.40 0.40-0.50 0.50-0.65
+  0.50-0.60      14345     20801     10418      1762
+  0.60-0.70      14475     19092     10083      2172
+  0.70-0.80      16290     15488      9247      2924
+  0.80-0.85       6834      7647      3874      1173
+  0.85-0.90       5916      6463      3481       895
+  0.90-0.95       2524      5184      3305       662
+  0.95-1.00       6923     24670     20985      4009
