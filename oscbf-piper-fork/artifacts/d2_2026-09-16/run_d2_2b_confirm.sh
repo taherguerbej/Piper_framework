@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# D2-2b CONFIRMATION on the registered promotion pool 62345/62346/62348 (D2_2_REACH_PREREG §7; amendments 3, 4 and DRAFT 5 in force).
+# D2-2b CONFIRMATION on the registered promotion pool 62345/62346/62348 (D2_2_REACH_PREREG §7; amendments 3, 4 and 5 in force).
 # Identical to run_d2_2a_reach600.sh except the cell seeds and the root. Gate 6.1 stays on 22345 vs D2-1c (harness wiring, pool-independent).
-# NOT LAUNCHED by the agent (a veto fired on the dev pool; prereg §4 (iii) = stop and report). Hand-back line in HANDOFF_STEP108.
+# Launched by the agent on the operator's approval of amendment 5 (2026-09-16 22:10).
 set -u
 I=/mnt/data/isaac_so_arm101; cd $I || exit 2
 PY="env -u PYTHONPATH $I/.venv/bin/python"
@@ -52,6 +52,6 @@ for S in 62345 62346 62348; do
 done
 echo "=== 5. score  $(date +%H:%M:%S)"
 D2_ROOT=$OUT D2_SEEDS="62345 62346 62348" $PY $A/reach_score.py 2>&1 | grep -v Warning | tee $OUT/reach_score.txt
-echo "=== 5b. amendment-5 scorer (in force only if amendment 5 is approved before this launch)"
+echo "=== 5b. amendment-5 scorer (amendment 5 approved 22:10)"
 D2_ROOT=$OUT D2_SEEDS="62345 62346 62348" $PY $A/reach_score_a5.py 2>&1 | grep -v Warning | tee $OUT/reach_score_a5.txt
 echo "=== done  $(date +%H:%M:%S)"

@@ -1,4 +1,4 @@
-"""D2-2 DRAFT AMENDMENT 5 scorer (in force only if the amendment is approved): same primary, same premise, veto re-specified.
+"""D2-2 AMENDMENT 5 scorer (approved 2026-09-16 22:10, clauses a-d): same primary, same premise, veto re-specified.
 D2-2 §3/§4: reach_success over all 384 scenes, paired D2 - OFF; latched counts; reach-given-latch; errors; vetoes; decision."""
 import sys, os, numpy as np
 from pathlib import Path
@@ -29,8 +29,9 @@ gl = D['succ'][D['lat']].mean() if D['lat'].any() else 0.0; gl_off = O['succ'][O
 # (<= 20 mm) ending > 100 mm must not exceed v5-R's own in-env failure rate, 1 - 0.9621 = 3.79 % of the latched envs; (c) contact unchanged.
 far = D['lat'] & (D['end'] > 100); wrong = far & (D['lat_est_err'] > 20); rfail = far & (D['lat_est_err'] <= 20)
 budget = 0.0379 * D['lat'].sum()
-veto = int(wrong.sum()) == 0 and int(rfail.sum()) <= budget and int((D['inter'][D['lat']] < 0.02).sum()) == 0
-print(f"amendment 5 vetoes: wrong-estimate reaches {int(wrong.sum())} (must be 0) | reacher failures with an accurate estimate {int(rfail.sum())} (budget {budget:.1f} = 3.79 % of {D['lat'].sum()} latched) | contacts {int((D['inter'][D['lat']] < 0.02).sum())}")
+rfail_clear = rfail & (D['inter'] < 0.05)   # (d) operator's edit: a reacher failure with a clearance violation or contact is a veto regardless of the budget
+veto = int(wrong.sum()) == 0 and int(rfail.sum()) <= budget and int(rfail_clear.sum()) == 0 and int((D['inter'][D['lat']] < 0.02).sum()) == 0
+print(f"amendment 5 vetoes: wrong-estimate reaches {int(wrong.sum())} (must be 0) | reacher failures with an accurate estimate {int(rfail.sum())} (budget {budget:.1f} = 3.79 % of {D['lat'].sum()} latched) | reacher failures with clearance < 0.05 m {int(rfail_clear.sum())} (must be 0) | contacts {int((D['inter'][D['lat']] < 0.02).sum())}")
 print(f"\nPRIMARY reach_success paired D2 - OFF on 384 scenes: {D['succ'].sum()} vs {O['succ'].sum()}  Δ {p['delta_hat']:+.4f} ({dA:+d})  Tango95 [{p['tango95'][0]:+.4f},{p['tango95'][1]:+.4f}]  discordant {p.get('n_discordant','?')}")
 print(f"reach-given-latch: D2 {gl:.3f}  OFF {gl_off:.3f}  (premise falsifier: OFF < 0.90) | vetoes: {'OK' if veto else 'VETOED'}")
 closed = p['tango95'][0] > 0 and dA >= 6 and gl >= 0.90 and veto and gl_off >= 0.90

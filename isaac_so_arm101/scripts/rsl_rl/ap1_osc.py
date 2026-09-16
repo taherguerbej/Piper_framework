@@ -1217,6 +1217,10 @@ def main() -> int:
                             print(f"[d2] verify window starts at k={k}; hold counter reset on {int(returning.sum())} envs")
                         if k > args_cli.ap2_steps + D2_RET + D2_SET:
                             nf = returning & ~verify_fire & (vfh_run >= args_cli.stop_hold)
+                            if REACH:
+                                # D2-2 amendment 5: the verify fire is bounded to the verify window -- a fire inside the reach window (k=1169 on 22345 env 0
+                                # in D2-2a) latched late and gave v5-R 220 decisions. The frozen D2 cells had 790 rows, so this could not occur there.
+                                nf = nf & (k <= args_cli.ap2_steps + D2_RET + D2_SET + D2_VER)
                             verify_fire = verify_fire | nf; verify_fire_k = torch.where(nf, torch.full_like(verify_fire_k, k), verify_fire_k)
                             if REACH and bool(nf.any()):
                                 d2_latch(torch.nonzero(nf).flatten(), k)           # D2-2: the verify fire IS the latch v5-R reads
