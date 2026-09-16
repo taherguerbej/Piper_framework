@@ -308,4 +308,13 @@ still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory
   committed alone); search keeps `acceptance_v2` until U-stop is sized + confirmed. Reached BEST 113/181 (joint-4 cap). Next: U-stop offline
   sizing (CPU), D2-2 reach from verified views, joint-4 plant fix. HANDOFF_STEP102.
 
+- **STEP103 (09-16 17:31–17:58)** **D2 seen live and RECORDED.** One-env replay of seed 22349 (chosen by a headless N=1 scan): timeout → BEST row 7
+  (c_hat 1.00) → return reached 0.001 rad → **VERIFIED at the first eligible decision, 5.2 mm, on a PARTIAL view (vf 0.75)**. Video
+  `oscbf-piper-fork/artifacts/d2_2026-09-16/video/d2_seed22349_third_and_wrist.mp4` (third-person | wrist, 26 s), produced fully OFFSCREEN
+  via `--record-third` + frame dumps + ffmpeg (`run_d2_offscreen.sh`); committed (forced over `*.mp4`). Harness: `--d2-verify-vf-hat-lo`,
+  D2 wrist overlay, `--record-third` (no-op gate PASS ×3). 8-env live: env 6 verified at 1.3 mm WITHOUT reaching BEST (the verify judges the
+  view). **Incident: an x11grab screen capture recorded the operator's desktop (a chat window) — deleted, never staged; no display capture
+  again without the operator's setup; recordings come from frame dumps.** Open: mask the search-stop logic for returning envs (`STOP at k=559`
+  during the return, harmless to registered numbers). HANDOFF_STEP103.
+
 - **STEP93 (2026-09-15, Codex):** CPU preparation committed as `283f41e1a`; seed1 still running under PID 20044 supervisor. V-HALT supplement/readout frozen before validation; STEP92 offline compatibility accepted with all-1536-s0 supplement, confirmation PASS. Original training pins unchanged. Full detail in HANDOFF_STEP93 and fork HANDOFF_AP_session5_preparation_frozen_2026-09-15.md. Next = completion + automatic health, then random support and one-time validation. No extra GPU session launched.

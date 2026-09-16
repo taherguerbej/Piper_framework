@@ -1,0 +1,11 @@
+=== 1. no-op gate  17:32:17
+   exit 0
+     PASS -- every array and scalar the reference contains is identical
+=== 2. LIVE: 8 envs, viewer on env 3, real time x 2, seed 22345  17:33:39
+[d2] --best-return best: TIMEOUT envs return 400 -> settle 30 -> verify 60 decisions (total rows 790); stopped envs hold as today
+[viewer] on :0; 8 envs; wrist window on env 3 (switches to the first PARTIAL env at take-over if --viewer-env partial); real time x 2.0; ESC in the wrist window stops.
+[d2] k=300: 3 TIMEOUT envs return (2 fallback, no claim frame); best row p50 158
+[d2] return window over: reached (max|dq| <= 0.02 rad) 1/3
+[d2] verify window starts at k=730; hold counter reset on 3 envs
+[viewer] rollout done -- windows stay open; ESC in the wrist window closes
+=== done  17:35:18

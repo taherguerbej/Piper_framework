@@ -162,6 +162,13 @@ parser.add_argument("--best-return", choices=["off", "best", "inplace"], default
                          "Schedule replaces --ap2-post: return 90 -> settle 30 -> verify 60 decisions; the hold counter resets at verify start.")
 parser.add_argument("--d2-return-steps", type=int, default=90); parser.add_argument("--d2-settle-steps", type=int, default=30)
 parser.add_argument("--d2-verify-steps", type=int, default=60)
+parser.add_argument("--record-third", action="store_true",
+                    help="headless video: add a third-person TiledCamera per env (phasec_scene_gallery's 'third' view) and dump its RGB "
+                         "beside every wrist frame dump (frames/third_env###_k####.png). Nothing in the loop reads it; off by default.")
+parser.add_argument("--d2-verify-vf-hat-lo", type=float, default=-1.0,
+                    help="D2: the vf_hat LOWER bound used by the hold counter for RETURNING envs (return/settle/verify windows). -1 = the "
+                         "search's --stop-vf-hat (no-op). 0.0 = usable_view_v2 (AP_EPISODE_CONTRACT_usable_view_v2.json): claim AND "
+                         "vf_hat <= max, no visibility lower bound. The search phase is untouched (returning is False before decision 300).")
 parser.add_argument("--d2-ramp-rad", type=float, default=0.0,
                     help="D2 amendment 3: if > 0, the return command RAMPS from the pose at the last drive decision toward q_best by at most "
                          "this many rad per joint per decision (a step target saturates the wrist actuator on large moves; the arm falls to "
@@ -450,6 +457,25 @@ def main() -> int:
                         leaf_place=args_cli.leaf_place, leaf_band=RAY_BAND,
                         start_pose="pool" if args_cli.reset_mode == "direct" else "cfg",
                         start_range=tuple(args_cli.start_range_m))
+    if args_cli.record_third:
+        # phasec_scene_gallery's 'third' view, inlined (that module launches its own Kit app at import time)
+        import isaaclab.sim as sim_utils
+        from isaaclab.sensors import TiledCameraCfg as _TCC
+        _v = dict(eye=(0.80, -0.62, 0.55), lookat=(0.20, -0.12, 0.28), focal=18.0); _TW, _TH = 640, 480
+        def _laq(eye, lookat):
+            f = np.asarray(lookat, np.float64) - np.asarray(eye, np.float64); f /= np.linalg.norm(f)
+            l = np.cross([0.0, 0.0, 1.0], f); l /= np.linalg.norm(l); u = np.cross(f, l); R = np.stack([f, l, u], axis=1); t = np.trace(R)
+            if t > 0:
+                sq = math.sqrt(t + 1.0) * 2; w = 0.25 * sq; x = (R[2, 1] - R[1, 2]) / sq; y = (R[0, 2] - R[2, 0]) / sq; z = (R[1, 0] - R[0, 1]) / sq
+            else:
+                i = int(np.argmax(np.diag(R)))
+                if i == 0: sq = math.sqrt(1.0 + R[0, 0] - R[1, 1] - R[2, 2]) * 2; w = (R[2, 1] - R[1, 2]) / sq; x = 0.25 * sq; y = (R[0, 1] + R[1, 0]) / sq; z = (R[0, 2] + R[2, 0]) / sq
+                elif i == 1: sq = math.sqrt(1.0 + R[1, 1] - R[0, 0] - R[2, 2]) * 2; w = (R[0, 2] - R[2, 0]) / sq; x = (R[0, 1] + R[1, 0]) / sq; y = 0.25 * sq; z = (R[1, 2] + R[2, 1]) / sq
+                else: sq = math.sqrt(1.0 + R[2, 2] - R[0, 0] - R[1, 1]) * 2; w = (R[1, 0] - R[0, 1]) / sq; x = (R[0, 2] + R[2, 0]) / sq; y = (R[1, 2] + R[2, 1]) / sq; z = 0.25 * sq
+            q = np.array([w, x, y, z]); q /= np.linalg.norm(q); return tuple(float(v) for v in q)
+        setattr(cfg.scene, "third_cam", _TCC(prim_path="{ENV_REGEX_NS}/third_cam", update_period=0.0, width=_TW, height=_TH, data_types=["rgb"],
+                                             spawn=sim_utils.PinholeCameraCfg(focal_length=_v["focal"], horizontal_aperture=20.955, clipping_range=(0.05, 20.0)),
+                                             offset=_TCC.OffsetCfg(pos=_v["eye"], rot=_laq(_v["eye"], _v["lookat"]), convention="world")))
     env_w = sa.RenderEnv(cfg=cfg)
     agent_cfg = DualPiperV5SPPORunnerCfg()
     wrapped = RslRlVecEnvWrapper(env_w, clip_actions=agent_cfg.clip_actions)
@@ -720,6 +746,17 @@ def main() -> int:
                          (f"cmd {head:.0f}deg  exec/cmd={ratio:.2f}{'  BLOCKED' if ratio < 0.01 else ''}" if k >= 0 and not ex_ else
                           (f"STOP at k={es} ({args_cli.stop_rule}), holding" if ex_ else "v5-S settle (pre take-over)")),
                          f"radial cmd {rc:+.1f} / exec {re_:+.1f} mm/s"]
+                if D2 and k >= 0:
+                    if k < args_cli.ap2_steps:
+                        nb = int((bs_k[n] >= 0).sum()); lines.append(f"D2 SEARCH  best-store {nb}/3 claim frames" + (f"  top c_hat {float(bs_c[n].max()):.2f} @row {int(bs_k[n][bs_c[n].argmax()])}" if nb else ""))
+                    elif bool(returning[n]):
+                        ph_ = ("RETURN" if k < args_cli.ap2_steps + D2_RET else ("SETTLE" if k < args_cli.ap2_steps + D2_RET + D2_SET else "VERIFY"))
+                        dqn = float((q_meas[n] - q_best[n]).abs().max()); vr = int(vfh_run[n])
+                        lines.append(f"D2 {ph_}  to BEST row {int(best_k[n])} (c_hat {float(best_c[n]):.2f}{', FALLBACK' if bool(best_fallback[n]) else ''})  |dq| {dqn:.3f} rad")
+                        if ph_ == "VERIFY":
+                            lines.append(f"verify hold {vr}/{args_cli.stop_hold}  rule: claim & vf_hat in [{max(args_cli.d2_verify_vf_hat_lo, 0.0) if args_cli.d2_verify_vf_hat_lo >= 0 else args_cli.stop_vf_hat:.2f}, {args_cli.stop_vf_hat_max}]" + ("  ** VERIFIED **" if bool(verify_fire[n]) else ""))
+                    elif bool(exited[n]):
+                        lines.append("D2: stopped during search (no return needed)")
                 y = 2
                 for s_ in lines:
                     d.text((3, y), s_, fill=(0, 0, 0)); d.text((2, y - 1), s_, fill=(255, 255, 255)); y += 12
@@ -737,6 +774,8 @@ def main() -> int:
             for n in dump_set:
                 p = out / "frames" / f"env{n:03d}_k{k + 1:04d}.png"
                 annotate(n, k, *fi).save(p); dumped.setdefault(n, []).append((k, p))
+                if args_cli.record_third:
+                    Image.fromarray(env.scene["third_cam"].data.output["rgb"][n, ..., :3].cpu().numpy()).save(out / "frames" / f"third_env{n:03d}_k{k + 1:04d}.png")
 
         if args_cli.viewer:
             import matplotlib; matplotlib.use("TkAgg", force=True)
@@ -967,6 +1006,11 @@ def main() -> int:
                         hot_ = torch.isfinite(vfh) & (vfh >= args_cli.stop_vf_hat) & (vfh <= args_cli.stop_vf_hat_max)
                         if args_cli.stop_gate == "claim":
                             hot_ = hot_ & ada.last_claim                            # AP-3.2 (c)
+                        if D2 and args_cli.d2_verify_vf_hat_lo >= 0.0 and bool(returning.any()):
+                            hot_v = torch.isfinite(vfh) & (vfh >= args_cli.d2_verify_vf_hat_lo) & (vfh <= args_cli.stop_vf_hat_max)
+                            if args_cli.stop_gate == "claim":
+                                hot_v = hot_v & ada.last_claim
+                            hot_ = torch.where(returning, hot_v, hot_)           # returning envs count under the VERIFY rule
                         vfh_run = torch.where(hot_, vfh_run + 1, torch.zeros_like(vfh_run))
                         stop_sig = vfh_run >= args_cli.stop_hold
                         if OBSV1 is not None:

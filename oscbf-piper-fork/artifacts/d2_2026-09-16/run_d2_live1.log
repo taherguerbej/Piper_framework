@@ -1,0 +1,14 @@
+=== 1. headless N=1 seed scan  17:38:03
+   seed 22345: no   timeout=True stop_k=-1 best_row=245 c_hat=0.00 fallback=True reached=True |dq|=0.000 verify_k=-1 e_ver=nan true_vf@best=0.13
+   seed 22346: no   timeout=False stop_k=247 best_row=-1 c_hat=nan fallback=False reached=False |dq|=nan verify_k=-1 e_ver=nan true_vf@best=nan
+   seed 22347: no   timeout=False stop_k=88 best_row=-1 c_hat=nan fallback=False reached=False |dq|=nan verify_k=-1 e_ver=nan true_vf@best=nan
+   seed 22348: no   timeout=False stop_k=181 best_row=-1 c_hat=nan fallback=False reached=False |dq|=nan verify_k=-1 e_ver=nan true_vf@best=nan
+   seed 22349: PICK timeout=True stop_k=-1 best_row=7 c_hat=1.00 fallback=False reached=True |dq|=0.001 verify_k=740 e_ver=5.2 true_vf@best=0.75
+=== 2. LIVE: seed 22349, 1 env, real time x 2  17:41:14
+[d2] --best-return best: TIMEOUT envs return 400 -> settle 30 -> verify 60 decisions (total rows 790); stopped envs hold as today
+[viewer] on :0; 1 envs; wrist window on env 0 (switches to the first PARTIAL env at take-over if --viewer-env partial); real time x 2.0; ESC in the wrist window stops.
+[d2] k=300: 1 TIMEOUT envs return (0 fallback, no claim frame); best row p50 7
+[d2] return window over: reached (max|dq| <= 0.02 rad) 1/1
+[d2] verify window starts at k=730; hold counter reset on 1 envs
+[viewer] rollout done -- windows stay open; ESC in the wrist window closes
+=== done  17:44:34
