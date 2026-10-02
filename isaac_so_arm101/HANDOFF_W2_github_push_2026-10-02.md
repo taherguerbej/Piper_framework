@@ -24,4 +24,26 @@ After a fetch, all six branches equal their `origin/` counterparts; `push --tags
 
 ## 4. Still open (unchanged)
 W1 (vel15-RL seed 0) never ran; the planned tags `wrapup-manifest-2026-09-30` / `vel15-rl-seed0-*` / `project-wrapup-*` were not made.
-`.git` still 19.8 GB of unreachable packs — `git gc` is safe now that everything is on GitHub (operator call).
+`.git` still 19.8 GB of unreachable packs. **RETRACTED (same day): "`git gc` is safe now" was wrong.** Unreachable objects are the only
+copy of anything committed and later discarded. Hold `gc` until (1) a fresh clone is verified [done, §5], (2) the Windows backup is
+re-checked against its sha256 manifest [NOT done: the partition was not mounted on 10-02], (3) the wrap-up tags exist [1 of 3, §5].
+
+## 5. Follow-up the same day (external review of this push)
+- **Visibility: PRIVATE.** Anonymous `api.github.com/repos/taherguerbej/Piper_framework` and the web page both return 404 (pushes succeed).
+  `gh` is not installed on this machine.
+- **Fresh clone verified.** `git clone --mirror` from GitHub into the session scratchpad: 6 branches + 3 tags, every ref equal to the local
+  one, `git fsck --full` clean.
+- **Secret scan of the whole history: clean.** Official gitleaks v8.30.1 (release tarball, checksum verified; the `gitleaks-py` pip package
+  in the review was NOT used) over `--all`: 110 commits, ~657 MB, **no leaks found**. A pattern scan of every text object (keys, tokens,
+  password assignments, sshpass) found 0, after a planted canary confirmed it fires. Personal data present, none of it a credential:
+  the Jetson `frlagx@10.42.0.63` (private address) in `Dual_arm_deployment/HANDOFF_sim2real_deployment.md`, the author's school email in
+  commit metadata, `/home/guerbej` and `C:\Users\guerb` in a few handoffs, third-party authors' emails in upstream files.
+- **`START_HERE.md` at the git root** (`df57ff10d`): one page, links to CONTRIBUTIONS / LIMITATIONS / RESULTS_REGISTER / PROJECT_STATE_FINAL,
+  folder map, frozen tags, the four checkpoints with full sha256 (recomputed 10-02, all match) and the two datasets, open items.
+  It lives on `dev/hw-mainset`; **GitHub's default branch is still `main` (07-31)**, so a visitor does not see it until the default
+  branch is switched (Settings → General → Default branch) or `main` is fast-forwarded (it is an ancestor; 108 commits behind).
+- **Tag `wrapup-manifest-2026-09-30`** (annotated) → `128408bc2` (commit A), pushed; message carries the manifest sha256, the dependency
+  hashes and all 68 roots. The manifest's own `git_tag` field says `project-wrapup-2026-09-30 (pending)`; the W2 plan reserves that
+  name for the W5 final commit, and the tag message says so. `vel15-rl-seed0-*` and `project-wrapup-*` not made (W1 not run, W5 not done).
+- **Not done, operator's:** add the supervisor as a read-only collaborator (needs their GitHub username; Settings → Collaborators);
+  choose a private Release of the checkpoints vs the note already in START_HERE; re-verify the Windows backup; decide on W1.
