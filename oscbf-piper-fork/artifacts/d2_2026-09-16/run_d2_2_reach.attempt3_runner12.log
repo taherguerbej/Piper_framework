@@ -1,0 +1,14 @@
+=== 1. no-op gate (default task, sweep)  20:01:54
+=== /mnt/data/isaac_so_arm101/p3_results/d2_2_reach_2026-09-16/noop_check  20:01:54
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_2_reach_2026-09-16/noop_check  72 s
+     PASS -- every array and scalar the reference contains is identical
+=== 2. smoke: N=8, D2 on + reach, short schedule  20:03:14
+=== /mnt/data/isaac_so_arm101/p3_results/d2_2_reach_2026-09-16/smoke_seed22346  20:03:14
+   exit 1  tracebacks 1  	size mismatch for actor.4.bias: copying a param with shape torch.Size([6]) from checkpoint, the shape in curr
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+  File "/mnt/data/isaac_so_arm101/.venv/lib/python3.11/site-packages/numpy/lib/npyio.py", line 427, in load
+    fid = stack.enter_context(open(os_fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/isaac_so_arm101/p3_results/d2_2_reach_2026-09-16/smoke_seed22346/ap2.npz'
+SMOKE FAILED — stop

@@ -1,0 +1,11 @@
+=== 1. no-op gate (default task, sweep)  20:06:34
+=== /mnt/data/isaac_so_arm101/p3_results/d2_2_reach_2026-09-16/noop_check EXISTS — evidence preserved, not re-run
+     PASS -- every array and scalar the reference contains is identical
+=== 2. smoke: N=8, D2 on + reach, short schedule  20:06:34
+=== /mnt/data/isaac_so_arm101/p3_results/d2_2_reach_2026-09-16/smoke_seed22346  20:06:34
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_2_reach_2026-09-16/smoke_seed22346  12 s
+   smoke OK: rows 170 | latched 4 of 8 | v5-R active rows 203 | right arm max |dq| in the reach window: latched [0.306, 0.306, 0.305, 0.305] not-latched [0.3047, 0.3047, 0.3047, 0.3047] | reached 0
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+AssertionError: a NOT-latched env's right arm moved
+SMOKE FAILED — stop

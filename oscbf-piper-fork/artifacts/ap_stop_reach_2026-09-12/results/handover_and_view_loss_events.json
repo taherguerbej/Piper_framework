@@ -1,0 +1,542 @@
+[
+  {
+    "tick": 0,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 1,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 2,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 3,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 4,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 5,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 6,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 7,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 8,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 9,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 10,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 11,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 12,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 13,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 14,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 15,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 16,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 17,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 18,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 19,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 20,
+    "phase": "partial",
+    "sources": [
+      "partial",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 21,
+    "phase": "partial",
+    "sources": [
+      "partial",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 22,
+    "phase": "partial",
+    "sources": [
+      "partial",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 23,
+    "phase": "partial",
+    "sources": [
+      "partial",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 24,
+    "phase": "partial",
+    "sources": [
+      "partial",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 25,
+    "phase": "partial",
+    "sources": [
+      "partial",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 26,
+    "phase": "partial",
+    "sources": [
+      "partial",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 27,
+    "phase": "partial",
+    "sources": [
+      "partial",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 28,
+    "phase": "partial",
+    "sources": [
+      "partial",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 29,
+    "phase": "partial",
+    "sources": [
+      "partial",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 30,
+    "phase": "partial",
+    "sources": [
+      "partial",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 31,
+    "phase": "partial",
+    "sources": [
+      "partial",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 32,
+    "phase": "partial",
+    "sources": [
+      "partial",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 33,
+    "phase": "partial",
+    "sources": [
+      "partial",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 34,
+    "phase": "partial",
+    "sources": [
+      "partial",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 35,
+    "phase": "partial",
+    "sources": [
+      "partial",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 36,
+    "phase": "partial",
+    "sources": [
+      "partial",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 37,
+    "phase": "partial",
+    "sources": [
+      "partial",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 38,
+    "phase": "partial",
+    "sources": [
+      "partial",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 39,
+    "phase": "partial",
+    "sources": [
+      "partial",
+      "HOLD"
+    ],
+    "active": []
+  },
+  {
+    "tick": 40,
+    "phase": "reach",
+    "sources": [
+      "HOLD",
+      "v5-R"
+    ],
+    "active": []
+  },
+  {
+    "tick": 41,
+    "phase": "reach",
+    "sources": [
+      "HOLD",
+      "v5-R"
+    ],
+    "active": []
+  },
+  {
+    "tick": 42,
+    "phase": "reach",
+    "sources": [
+      "HOLD",
+      "v5-R"
+    ],
+    "active": []
+  },
+  {
+    "tick": 43,
+    "phase": "reach",
+    "sources": [
+      "HOLD",
+      "v5-R"
+    ],
+    "active": []
+  },
+  {
+    "tick": 44,
+    "phase": "reach",
+    "sources": [
+      "HOLD",
+      "v5-R"
+    ],
+    "active": []
+  },
+  {
+    "tick": 45,
+    "phase": "reach",
+    "sources": [
+      "HOLD",
+      "v5-R"
+    ],
+    "active": []
+  },
+  {
+    "tick": 46,
+    "phase": "reach",
+    "sources": [
+      "HOLD",
+      "v5-R"
+    ],
+    "active": []
+  },
+  {
+    "tick": 47,
+    "phase": "reach",
+    "sources": [
+      "HOLD",
+      "v5-R"
+    ],
+    "active": []
+  },
+  {
+    "tick": 48,
+    "phase": "reach",
+    "sources": [
+      "HOLD",
+      "v5-R"
+    ],
+    "active": []
+  },
+  {
+    "tick": 49,
+    "phase": "reach",
+    "sources": [
+      "HOLD",
+      "v5-R"
+    ],
+    "active": []
+  },
+  {
+    "tick": 50,
+    "phase": "reach",
+    "sources": [
+      "HOLD",
+      "v5-R"
+    ],
+    "active": []
+  },
+  {
+    "tick": 51,
+    "phase": "reach",
+    "sources": [
+      "HOLD",
+      "v5-R"
+    ],
+    "active": []
+  },
+  {
+    "tick": 52,
+    "phase": "reach",
+    "sources": [
+      "HOLD",
+      "v5-R"
+    ],
+    "active": []
+  },
+  {
+    "tick": 53,
+    "phase": "reach",
+    "sources": [
+      "HOLD",
+      "v5-R"
+    ],
+    "active": []
+  },
+  {
+    "tick": 54,
+    "phase": "reach",
+    "sources": [
+      "HOLD",
+      "v5-R"
+    ],
+    "active": []
+  },
+  {
+    "tick": 55,
+    "phase": "reach",
+    "sources": [
+      "HOLD",
+      "v5-R"
+    ],
+    "active": []
+  },
+  {
+    "tick": 56,
+    "phase": "reach",
+    "sources": [
+      "HOLD",
+      "v5-R"
+    ],
+    "active": []
+  },
+  {
+    "tick": 57,
+    "phase": "reach",
+    "sources": [
+      "HOLD",
+      "v5-R"
+    ],
+    "active": []
+  },
+  {
+    "tick": 58,
+    "phase": "reach",
+    "sources": [
+      "HOLD",
+      "v5-R"
+    ],
+    "active": []
+  },
+  {
+    "tick": 59,
+    "phase": "reach",
+    "sources": [
+      "HOLD",
+      "v5-R"
+    ],
+    "active": []
+  }
+]

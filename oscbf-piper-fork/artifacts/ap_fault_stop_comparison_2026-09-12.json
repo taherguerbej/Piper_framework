@@ -1,0 +1,24 @@
+[
+  {
+    "fixture": "handover_and_view_loss",
+    "main_ticks": 60,
+    "stop_ticks": 20,
+    "min_stop_barrier": 0.02032733288263451,
+    "final_max_joint_speed": 1.688028581636747e-05,
+    "max_joint_displacement_after_stop": 0.00033012139275367947,
+    "normal_trajectory_difference": 0.0,
+    "expected_fault": "FilterFailure: Stale/future/non-monotonic state/tick",
+    "source": "artifacts/ap_stop_reach_2026-09-12_v2"
+  },
+  {
+    "fixture": "right_limited",
+    "main_ticks": 90,
+    "stop_ticks": 20,
+    "min_stop_barrier": 0.0002193425270925059,
+    "final_max_joint_speed": 8.585032292951489e-06,
+    "max_joint_displacement_after_stop": 5.32160668604148e-05,
+    "normal_trajectory_difference": 0.0,
+    "expected_fault": "FilterFailure: Stale/future/non-monotonic state/tick",
+    "source": "artifacts/ap_stop_interarm_2026-09-12_v2"
+  }
+]

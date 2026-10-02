@@ -1,0 +1,62 @@
+[
+  {
+    "name": "free",
+    "weights": [
+      1,
+      1
+    ],
+    "ticks": 0,
+    "fault": "FilterFailure: QP rejected: converged=False, max_residual=-0.07999999999999963",
+    "plant_fk_max_error": 3.991396473278405e-08
+  },
+  {
+    "name": "inter_arm_equal",
+    "weights": [
+      1,
+      1
+    ],
+    "ticks": 0,
+    "fault": "FilterFailure: QP rejected: converged=False, max_residual=-0.02859852320854202",
+    "plant_fk_max_error": 2.728833914078823e-08
+  },
+  {
+    "name": "inter_arm_left10",
+    "weights": [
+      10,
+      1
+    ],
+    "ticks": 0,
+    "fault": "FilterFailure: QP rejected: converged=False, max_residual=-0.02859852320854202",
+    "plant_fk_max_error": 2.728833914078823e-08
+  },
+  {
+    "name": "right_limited",
+    "weights": [
+      10,
+      1
+    ],
+    "ticks": 0,
+    "fault": "FilterFailure: QP rejected: converged=False, max_residual=-0.001",
+    "plant_fk_max_error": 2.728833914078823e-08
+  },
+  {
+    "name": "joint_wall",
+    "weights": [
+      10,
+      1
+    ],
+    "ticks": 0,
+    "fault": "FilterFailure: QP rejected: converged=False, max_residual=0.0",
+    "plant_fk_max_error": 2.3904929755823273e-08
+  },
+  {
+    "name": "handover_and_view_loss",
+    "weights": [
+      10,
+      1
+    ],
+    "ticks": 0,
+    "fault": "FilterFailure: QP rejected: converged=False, max_residual=-0.07999999999999963",
+    "plant_fk_max_error": 3.991396473278405e-08
+  }
+]

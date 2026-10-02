@@ -1,0 +1,98 @@
+1. direction_from_action
+  [PASS] output is float64 (B, 2)
+  [PASS] saturated [2, 1] -> heading atan2(raw) = 26.565 deg (NOT the clipped 45 deg)  26.565051 deg
+  [PASS] mapped rows are unit
+  [PASS] zero keeps previous
+  [PASS] ||a|| = 0.042 < dead keeps previous
+  [PASS] ||a|| == dead exactly keeps previous (strict >)
+  [PASS] ||a|| = dead + 1e-6 maps (prev was [0, 1], output [1, 0])
+  [PASS] float32 input is accepted and mapped
+  [PASS] [-0.5, 0] -> [-1, 0]
+  [PASS] NaN raises ValueError naming the env  non-finite action on envs [0]
+  [PASS] inf raises ValueError naming the env  non-finite action on envs [0]
+  [PASS] -inf raises ValueError naming the env  non-finite action on envs [0]
+  [PASS] wrong shape raises
+  [PASS] [1e6, 1e6] -> 45 deg unit
+  [PASS] [1e-3, 0] (below dead) keeps previous
+  [PASS] ap_rl_env.step calls direction_from_action
+  [PASS] ap_rl_env has no private normalisation left
+  [PASS] ap1_osc --driver policy calls the shared mapper
+  [PASS] ap1_osc has no private atan2-with-dead-zone left
+  [PASS] phasec_policy_path_check uses the shared mapper
+2. PPO stored reward at a finite-budget terminal (installed rsl_rl)
+Actor MLP: MLP(
+  (0): Linear(in_features=8, out_features=16, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=16, out_features=2, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=10, out_features=16, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=16, out_features=1, bias=True)
+)
+  [PASS] time_outs=False: stored reward == raw reward (0)  [0.0, 0.0, 0.0, 0.0]
+  [PASS] time_outs=True would store gamma*V (the mechanism the env no longer triggers)  V [-0.019096583127975464, 0.39926186203956604] -> [-0.01890561729669571, 0.3952692449092865]
+  [PASS] ap_rl_env.step assigns time_outs = torch.zeros(..., bool) (C is a true terminal)  time_outs = torch.zeros(N, dtype=torch.bool, device=dev)
+  [PASS] ap_rl_env.step no longer derives time_outs from bucket C
+3. training_seed owns the actor initialisation
+Actor MLP: MLP(
+  (0): Linear(in_features=8, out_features=16, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=16, out_features=2, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=10, out_features=16, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=16, out_features=1, bias=True)
+)
+Actor MLP: MLP(
+  (0): Linear(in_features=8, out_features=16, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=16, out_features=2, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=10, out_features=16, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=16, out_features=1, bias=True)
+)
+Actor MLP: MLP(
+  (0): Linear(in_features=8, out_features=16, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=16, out_features=2, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=10, out_features=16, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=16, out_features=1, bias=True)
+)
+Actor MLP: MLP(
+  (0): Linear(in_features=8, out_features=16, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=16, out_features=2, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=10, out_features=16, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=16, out_features=1, bias=True)
+)
+Actor MLP: MLP(
+  (0): Linear(in_features=8, out_features=16, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=16, out_features=2, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=10, out_features=16, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=16, out_features=1, bias=True)
+)
+  [PASS] same training seed, different scene seed / workload -> identical weights
+  [PASS] different training seeds -> different weights
+  [PASS] train_ap.py calls seed_policy_init AFTER the env and BEFORE the runner
+  [PASS] train_ap.py refuses a non-empty outdir
+4. diagnostics
+  [PASS] ap_osc.OSC has a trace flag guarding the wall lists
+  [PASS] ap_rl_env builds the OSC with trace=False
+  [PASS] ap_rl_env aborts on an exhausted reset-retry budget
+  [PASS] ap_rl_env asserts finite observation rows on the training path
+
+ALL PASS

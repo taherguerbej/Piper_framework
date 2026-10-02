@@ -1,0 +1,60 @@
+{
+  "candidate_seed": 20260910,
+  "candidates": 8192,
+  "static_safe_candidates": 2791,
+  "origin_axis_differences": [],
+  "barrier_gradient_max_errors": [
+    2.2317608872057804e-10,
+    1.8760987208210622e-10,
+    2.2553298117955478e-10
+  ],
+  "base_offsets": [
+    [
+      0.0,
+      0.15,
+      0.0
+    ],
+    [
+      0.0,
+      -0.15,
+      0.0
+    ]
+  ],
+  "optical_transform_link6": [
+    [
+      0.7071080798594735,
+      0.707105482506466,
+      -2.597343467173155e-06,
+      -0.08374014653823719
+    ],
+    [
+      -0.7071054825112362,
+      0.7071080798547033,
+      -2.597353007505188e-06,
+      0.001112625646528996
+    ],
+    [
+      2.220446049235333e-16,
+      3.6732051034715774e-06,
+      0.9999999999932536,
+      0.03499994122878581
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "dense_spheres_per_arm": 17,
+  "inter_arm_pairs": 289,
+  "fixture_initial_min_barriers": {
+    "free": 0.02032807227160907,
+    "inter_arm_equal": 0.0020421448278687415,
+    "inter_arm_left10": 0.0020421448278687415,
+    "right_limited": 0.0020421448278687415,
+    "joint_wall": 0.000500000000000167,
+    "handover_and_view_loss": 0.02032807227160907
+  },
+  "coverage": "Hand-fit sphere proxy; Isaac camera is present only on left, proxy includes camera on both. No carried-object coverage; no full mesh enclosure proof."
+}

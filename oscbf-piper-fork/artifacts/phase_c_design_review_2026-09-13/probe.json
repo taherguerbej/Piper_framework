@@ -1,0 +1,37 @@
+{
+  "action_raw": [
+    [
+      2.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "current_direction": [
+    [
+      0.8944271909999159,
+      0.4472135954999579
+    ],
+    [
+      1.0,
+      0.0
+    ]
+  ],
+  "registered_clip_then_normalize_direction": [
+    0.7071067811865475,
+    0.7071067811865475
+  ],
+  "angle_difference_degrees": 18.43494882292201,
+  "timeout_raw_reward": 0,
+  "pretransition_value": 10,
+  "gamma": 0.99,
+  "timeout_stored_reward": 9.899999618530273,
+  "finite_terminal_stored_reward": 0.0,
+  "source_sha256": {
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/ap_rl_env.py": "85d6d58e06bd591a1d9aa2c8ed643ab2222198002c486e8d5c1db0fe91b2d56e",
+    "/mnt/data/isaac_so_arm101/.venv/lib/python3.11/site-packages/rsl_rl/algorithms/ppo.py": "deafc8c947eba4df3e91b393869426cdab8d7b71e05974c3734125d2331d7d1c"
+  },
+  "scope": "Actual source fragments with CPU doubles; no live environment/renderer coverage"
+}

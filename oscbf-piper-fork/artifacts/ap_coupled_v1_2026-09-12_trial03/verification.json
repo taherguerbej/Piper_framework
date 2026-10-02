@@ -1,0 +1,12 @@
+{
+  "head": "ebc642330feb1d9cd8e56b21153e2ff6821cdcd0",
+  "cpu_tests_passed": 86,
+  "physics_ticks": 663,
+  "fixture_completions": 3,
+  "fixture_failures": 3,
+  "full_milestone_passed": false,
+  "test_source_hashes_after_simulation": {
+    "oscbf/dual_arm/tests/test_ap_isaac_bridge.py": "0fa5fe3fe2c73e7fa866acef2da323ff4a6f132c350ada73f23bf37f89198f68",
+    "oscbf/dual_arm/tests/test_ap_coupled.py": "e18a8efe97a64b29cb87fd164efed26965af011822a5c4850e2500024cbb5e6b"
+  }
+}

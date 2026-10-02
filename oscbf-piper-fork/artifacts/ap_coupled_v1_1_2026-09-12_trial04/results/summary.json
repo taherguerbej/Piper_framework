@@ -1,0 +1,277 @@
+[
+  {
+    "name": "free",
+    "weights": [
+      1,
+      1
+    ],
+    "ticks": 120,
+    "fault": null,
+    "plant_fk_max_error": 3.991396473278405e-08,
+    "min_barrier": 0.02032770016208922,
+    "min_inter_clearance": 0.20065941737517443,
+    "min_surface_distance": 0.19293181403429133,
+    "max_qp_residual": -0.07902570810291318,
+    "max_applied_residual": -0.07902570810291318,
+    "min_target_barrier": 0.02032807227160907,
+    "max_solver_rows": 0,
+    "max_tracking_error": 0.0009727264373655675,
+    "max_measured_velocity": 0.02500034615839703,
+    "mean_left_velocity_error": 0.0,
+    "mean_right_correction": 0.0,
+    "mean_camera_velocity_error": 5.011682946274451e-18,
+    "first_left_error": 0.0,
+    "first_right_correction": 0.0,
+    "first_active": [],
+    "inter_active_ticks": 0,
+    "right_displacement": 9.609279073510461e-06,
+    "range_min": 0.4000005401124692,
+    "range_max": 0.400175109138138,
+    "solver_latency_first": 0.0015470770003958023,
+    "solver_latency_median": 0.0004780889994435711,
+    "callback_latency_median": 0.0011807420005425229,
+    "callback_latency_p99": 0.0032277161494948838,
+    "source_transitions": [
+      [
+        0,
+        [
+          "acquisition",
+          "HOLD"
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "inter_arm_equal",
+    "weights": [
+      1,
+      1
+    ],
+    "ticks": 120,
+    "fault": null,
+    "plant_fk_max_error": 2.728833914078823e-08,
+    "min_barrier": 2.151537639702439e-05,
+    "min_inter_clearance": 2.151537639702439e-05,
+    "min_surface_distance": 0.08638812008634725,
+    "max_qp_residual": -2.6879011256336627e-10,
+    "max_applied_residual": -2.687899217437839e-10,
+    "min_target_barrier": 1.7616584889745823e-05,
+    "max_solver_rows": 32,
+    "max_tracking_error": 0.0032554290657313967,
+    "max_measured_velocity": 0.08347420766252259,
+    "mean_left_velocity_error": 0.06468536638986977,
+    "mean_right_correction": 0.0006858230851189747,
+    "mean_camera_velocity_error": 0.03527556233060496,
+    "first_left_error": 0.0,
+    "first_right_correction": 0.0,
+    "first_active": [],
+    "inter_active_ticks": 0,
+    "right_displacement": 0.0012355948525322065,
+    "range_min": 0.3813047846868364,
+    "range_max": 0.39976291646819007,
+    "solver_latency_first": 0.0009313520004070597,
+    "solver_latency_median": 0.0009041570001500077,
+    "callback_latency_median": 0.0016731899995647836,
+    "callback_latency_p99": 0.0073731504296665725,
+    "source_transitions": [
+      [
+        0,
+        [
+          "acquisition",
+          "HOLD"
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "inter_arm_left10",
+    "weights": [
+      10,
+      1
+    ],
+    "ticks": 120,
+    "fault": null,
+    "plant_fk_max_error": 2.728833914078823e-08,
+    "min_barrier": 2.1516177818731164e-05,
+    "min_inter_clearance": 2.1516177818731164e-05,
+    "min_surface_distance": 0.08638544535877052,
+    "max_qp_residual": -6.009671753293144e-11,
+    "max_applied_residual": -6.009698121089979e-11,
+    "min_target_barrier": 1.7617724747245878e-05,
+    "max_solver_rows": 32,
+    "max_tracking_error": 0.0032554344546846803,
+    "max_measured_velocity": 0.08347434597535328,
+    "mean_left_velocity_error": 0.06468474019017571,
+    "mean_right_correction": 0.0006868583136970634,
+    "mean_camera_velocity_error": 0.035274035558399294,
+    "first_left_error": 0.0,
+    "first_right_correction": 0.0,
+    "first_active": [],
+    "inter_active_ticks": 0,
+    "right_displacement": 0.0012374230810473128,
+    "range_min": 0.3813044792725126,
+    "range_max": 0.39976291646819007,
+    "solver_latency_first": 0.0016164250000656466,
+    "solver_latency_median": 0.0008742339996388182,
+    "callback_latency_median": 0.0016837650000525173,
+    "callback_latency_p99": 0.005073596359798103,
+    "source_transitions": [
+      [
+        0,
+        [
+          "acquisition",
+          "HOLD"
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "right_limited",
+    "weights": [
+      10,
+      1
+    ],
+    "ticks": 120,
+    "fault": null,
+    "plant_fk_max_error": 2.728833914078823e-08,
+    "min_barrier": 2.1291107155166356e-05,
+    "min_inter_clearance": 2.1291107155166356e-05,
+    "min_surface_distance": 0.08700457511142747,
+    "max_qp_residual": -1.6552986737382314e-12,
+    "max_applied_residual": -1.655540830293456e-12,
+    "min_target_barrier": 1.7316964022767722e-05,
+    "max_solver_rows": 64,
+    "max_tracking_error": 0.0032554347629547564,
+    "max_measured_velocity": 0.08347435391950017,
+    "mean_left_velocity_error": 0.06642164748735932,
+    "mean_right_correction": 0.0005862938613885683,
+    "mean_camera_velocity_error": 0.035826169698639526,
+    "first_left_error": 0.0,
+    "first_right_correction": 0.0,
+    "first_active": [],
+    "inter_active_ticks": 0,
+    "right_displacement": 0.0010651501040756504,
+    "range_min": 0.3813847113580543,
+    "range_max": 0.39976291646819007,
+    "solver_latency_first": 0.0031775679999554995,
+    "solver_latency_median": 0.0013874080004825373,
+    "callback_latency_median": 0.002233003000583267,
+    "callback_latency_p99": 0.01602080353998646,
+    "source_transitions": [
+      [
+        0,
+        [
+          "acquisition",
+          "HOLD"
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "joint_wall",
+    "weights": [
+      10,
+      1
+    ],
+    "ticks": 120,
+    "fault": null,
+    "plant_fk_max_error": 2.3904929755823273e-08,
+    "min_barrier": 1.2164160789751577e-08,
+    "min_inter_clearance": 0.10427182946527472,
+    "min_surface_distance": 0.12310230644675349,
+    "max_qp_residual": 4.852123429527737e-08,
+    "max_applied_residual": 4.8521233697584876e-08,
+    "min_target_barrier": 0.00021744283047109292,
+    "max_solver_rows": 32,
+    "max_tracking_error": 0.002961219999971565,
+    "max_measured_velocity": 0.045770416592770785,
+    "mean_left_velocity_error": 0.07985872300795083,
+    "mean_right_correction": 4.15848357100222e-13,
+    "mean_camera_velocity_error": 0.03670788108950972,
+    "first_left_error": 0.07750004118129715,
+    "first_right_correction": 4.726470244091546e-23,
+    "first_active": [
+      "bridge_bound"
+    ],
+    "inter_active_ticks": 0,
+    "right_displacement": 2.5716992626380737e-08,
+    "range_min": 0.40020093196344525,
+    "range_max": 0.4007717045385782,
+    "solver_latency_first": 0.0040393239996774355,
+    "solver_latency_median": 0.0010814659999596188,
+    "callback_latency_median": 0.001902824999888253,
+    "callback_latency_p99": 0.010549442440105859,
+    "source_transitions": [
+      [
+        0,
+        [
+          "acquisition",
+          "HOLD"
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "handover_and_view_loss",
+    "weights": [
+      10,
+      1
+    ],
+    "ticks": 120,
+    "fault": null,
+    "plant_fk_max_error": 3.991396473278405e-08,
+    "min_barrier": 0.020327698738538777,
+    "min_inter_clearance": 0.20052491439460604,
+    "min_surface_distance": 0.1932957169379144,
+    "max_qp_residual": 0.0,
+    "max_applied_residual": 0.0,
+    "min_target_barrier": 0.020328070329093548,
+    "max_solver_rows": 0,
+    "max_tracking_error": 0.00618751662971484,
+    "max_measured_velocity": 0.15060172482380602,
+    "mean_left_velocity_error": 0.0,
+    "mean_right_correction": 0.0,
+    "mean_camera_velocity_error": 7.959232154814266e-17,
+    "first_left_error": 0.0,
+    "first_right_correction": 0.0,
+    "first_active": [],
+    "inter_active_ticks": 0,
+    "right_displacement": 0.22620048843477597,
+    "range_min": 0.4000005401124692,
+    "range_max": 0.40002311482849573,
+    "solver_latency_first": 0.0014778479999222327,
+    "solver_latency_median": 0.00047529400035273284,
+    "callback_latency_median": 0.001246481000634958,
+    "callback_latency_p99": 0.09725390384062862,
+    "source_transitions": [
+      [
+        0,
+        [
+          "acquisition",
+          "HOLD"
+        ]
+      ],
+      [
+        20,
+        [
+          "partial",
+          "HOLD"
+        ]
+      ],
+      [
+        40,
+        [
+          "HOLD",
+          "v5-R"
+        ]
+      ],
+      [
+        80,
+        [
+          "HOLD",
+          "HOLD"
+        ]
+      ]
+    ]
+  }
+]

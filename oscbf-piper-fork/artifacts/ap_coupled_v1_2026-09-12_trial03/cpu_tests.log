@@ -1,0 +1,9 @@
+........................................................................ [ 83%]
+..............                                                           [100%]
+=============================== warnings summary ===============================
+oscbf/dual_arm/tests/test_ap_isaac_bridge.py::test_frozen_v5r_inference_and_policy_cadence
+  /mnt/data/miniconda3/envs/oscbf/lib/python3.11/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+86 passed, 1 warning in 9.29s

@@ -1,0 +1,34 @@
+{
+  "training_launched": false,
+  "existing_seed2_status": "INCOMPLETE: earlier startup failure",
+  "existing_evaluator_patch": "Pre-existing working-tree change, not edited by this review",
+  "source_sha256": {
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/ap1_common.py": "7dee301b811d1b4e1fa6c5b1c0d9156704d411613739bb050c2f7dcc74c87c99",
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/test_ap1_vf_window.py": "3466caba07fa8a33b0c53eee10e30533aeafca6b911cb0be389688e136482a5b"
+  },
+  "cpu_regression": {
+    "exit_code": 0,
+    "passed": [
+      "test_step84_repro_and_table",
+      "test_random_poses_with_leaves",
+      "test_tiling_path_equals_unchunked",
+      "test_window_never_exceeds_cap"
+    ]
+  },
+  "live_diagnostic": {
+    "all_pass": true,
+    "n_checks": 19,
+    "scene_seed": 30014,
+    "num_envs": 128,
+    "wall_s": 21.31085298800008
+  },
+  "remaining": [
+    "Full Phase C confirmation and old/new comparator impact audit before repinning",
+    "Explicit experiment amendment deciding treatment of completed seeds 0 and 1",
+    "New pinned plan before resuming official training"
+  ],
+  "unchanged": [
+    "Original grid and completed checkpoints",
+    "Existing source patch and regression test"
+  ]
+}

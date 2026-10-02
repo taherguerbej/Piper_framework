@@ -1,0 +1,1385 @@
+[
+  {
+    "tick": 0,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 1,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 2,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 3,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 4,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 5,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 6,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 7,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 8,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 9,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 10,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 11,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 12,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 13,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 14,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 15,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 16,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 17,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 18,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 19,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 20,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 21,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 22,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 23,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 24,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 25,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 26,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 27,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 28,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 29,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 30,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 31,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 32,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 33,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 34,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 35,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 36,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 37,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 38,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 39,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 40,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 41,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 42,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 43,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 44,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 45,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 46,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 47,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 48,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 49,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 50,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 51,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 52,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 53,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 54,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 55,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 56,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 57,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 58,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 59,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 60,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 61,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 62,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 63,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 64,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 65,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 66,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 67,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 68,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 69,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 70,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 71,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 72,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 73,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 74,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 75,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 76,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 77,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 78,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 79,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 80,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 81,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 82,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 83,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 84,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 85,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 86,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 87,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 88,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 89,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 90,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 91,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 92,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 93,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 94,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 95,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 96,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 97,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 98,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 99,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 100,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 101,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 102,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 103,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 104,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 105,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 106,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 107,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 108,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 109,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 110,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 111,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 112,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 113,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 114,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 115,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 116,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 117,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 118,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  },
+  {
+    "tick": 119,
+    "phase": "acquisition",
+    "sources": [
+      "acquisition",
+      "HOLD"
+    ],
+    "active": [
+      "joint_limit_left",
+      "bridge_bound"
+    ]
+  }
+]

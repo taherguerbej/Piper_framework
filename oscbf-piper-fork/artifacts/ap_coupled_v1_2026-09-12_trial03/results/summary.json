@@ -1,0 +1,253 @@
+[
+  {
+    "name": "free",
+    "weights": [
+      1,
+      1
+    ],
+    "ticks": 120,
+    "fault": null,
+    "plant_fk_max_error": 3.991396473278405e-08,
+    "min_barrier": 0.02032770016208922,
+    "min_inter_clearance": 0.20065941737517443,
+    "min_surface_distance": 0.19293181403429133,
+    "max_qp_residual": -0.0791390759777029,
+    "max_applied_residual": -0.0791390759777029,
+    "max_tracking_error": 0.0009727264373655675,
+    "max_measured_velocity": 0.02500034615839703,
+    "mean_left_velocity_error": 0.0,
+    "mean_right_correction": 0.0,
+    "mean_camera_velocity_error": 5.011682946274451e-18,
+    "first_left_error": 0.0,
+    "first_right_correction": 0.0,
+    "first_active": [],
+    "inter_active_ticks": 0,
+    "right_displacement": 9.609279073510461e-06,
+    "range_min": 0.4000005401124692,
+    "range_max": 0.400175109138138,
+    "solver_latency_first": 0.8173839420001059,
+    "solver_latency_median": 0.0003091940002377669,
+    "source_transitions": [
+      [
+        0,
+        [
+          "acquisition",
+          "HOLD"
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "inter_arm_equal",
+    "weights": [
+      1,
+      1
+    ],
+    "ticks": 101,
+    "fault": "RuntimeError: Measured plant left modeled admissible set",
+    "plant_fk_max_error": 2.728833914078823e-08,
+    "min_barrier": -1.589293584208784e-06,
+    "min_inter_clearance": -1.589293584208784e-06,
+    "min_surface_distance": 0.08784442925054257,
+    "max_qp_residual": -1.014127462561909e-10,
+    "max_applied_residual": -1.0141281911457689e-10,
+    "max_tracking_error": 0.004638576433558139,
+    "max_measured_velocity": 0.11882128973524754,
+    "mean_left_velocity_error": 0.06080962819682755,
+    "mean_right_correction": 0.00010754799914001728,
+    "mean_camera_velocity_error": 0.03328065790855368,
+    "first_left_error": 0.0,
+    "first_right_correction": 0.0,
+    "first_active": [],
+    "inter_active_ticks": 5,
+    "right_displacement": 9.449000875164601e-05,
+    "range_min": 0.38003278697422616,
+    "range_max": 0.39976291646819007,
+    "solver_latency_first": 0.002575023000190413,
+    "solver_latency_median": 0.04176168300000427,
+    "source_transitions": [
+      [
+        0,
+        [
+          "acquisition",
+          "HOLD"
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "inter_arm_left10",
+    "weights": [
+      10,
+      1
+    ],
+    "ticks": 101,
+    "fault": "RuntimeError: Measured plant left modeled admissible set",
+    "plant_fk_max_error": 2.728833914078823e-08,
+    "min_barrier": -1.5874216511557737e-06,
+    "min_inter_clearance": -1.5874216511557737e-06,
+    "min_surface_distance": 0.08784415648964887,
+    "max_qp_residual": -9.59956766855008e-12,
+    "max_applied_residual": -9.599637057489119e-12,
+    "max_tracking_error": 0.004638576433558139,
+    "max_measured_velocity": 0.11882128973524754,
+    "mean_left_velocity_error": 0.060809567446061065,
+    "mean_right_correction": 0.0001080365512058274,
+    "mean_camera_velocity_error": 0.033280405542205446,
+    "first_left_error": 0.0,
+    "first_right_correction": 0.0,
+    "first_active": [],
+    "inter_active_ticks": 5,
+    "right_displacement": 9.470019451817309e-05,
+    "range_min": 0.3800327554908342,
+    "range_max": 0.39976291646819007,
+    "solver_latency_first": 0.9115215969995916,
+    "solver_latency_median": 0.040866720999929385,
+    "source_transitions": [
+      [
+        0,
+        [
+          "acquisition",
+          "HOLD"
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "right_limited",
+    "weights": [
+      10,
+      1
+    ],
+    "ticks": 101,
+    "fault": "RuntimeError: Measured plant left modeled admissible set",
+    "plant_fk_max_error": 2.728833914078823e-08,
+    "min_barrier": -1.699541438526797e-06,
+    "min_inter_clearance": -1.699541438526797e-06,
+    "min_surface_distance": 0.08787333640529377,
+    "max_qp_residual": -5.1173197623821665e-12,
+    "max_applied_residual": -5.1173128234882626e-12,
+    "max_tracking_error": 0.004638576433558139,
+    "max_measured_velocity": 0.11882128973524754,
+    "mean_left_velocity_error": 0.06100057182146304,
+    "mean_right_correction": 9.674626123390144e-05,
+    "mean_camera_velocity_error": 0.03334036871997743,
+    "first_left_error": 0.0,
+    "first_right_correction": 0.0,
+    "first_active": [],
+    "inter_active_ticks": 5,
+    "right_displacement": 8.809144924312277e-05,
+    "range_min": 0.3800340084701555,
+    "range_max": 0.39976291646819007,
+    "solver_latency_first": 0.00049215200033359,
+    "solver_latency_median": 0.04784159849987191,
+    "source_transitions": [
+      [
+        0,
+        [
+          "acquisition",
+          "HOLD"
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "joint_wall",
+    "weights": [
+      10,
+      1
+    ],
+    "ticks": 120,
+    "fault": null,
+    "plant_fk_max_error": 2.3904929755823273e-08,
+    "min_barrier": 1.444962105523473e-08,
+    "min_inter_clearance": 0.10427182957010381,
+    "min_surface_distance": 0.12310230649986642,
+    "max_qp_residual": 4.652789760034715e-08,
+    "max_applied_residual": 4.6527897090697934e-08,
+    "max_tracking_error": 0.002961219996765019,
+    "max_measured_velocity": 0.04577041519556019,
+    "mean_left_velocity_error": 0.07985872463405545,
+    "mean_right_correction": 2.9207122786103816e-07,
+    "mean_camera_velocity_error": 0.03670788045789242,
+    "first_left_error": 0.07750004311474001,
+    "first_right_correction": 3.279097244032832e-07,
+    "first_active": [
+      "bridge_bound"
+    ],
+    "inter_active_ticks": 0,
+    "right_displacement": 2.810152230893664e-07,
+    "range_min": 0.40020093199327605,
+    "range_max": 0.40077169791371037,
+    "solver_latency_first": 0.25852949999989505,
+    "solver_latency_median": 0.05114260700020168,
+    "source_transitions": [
+      [
+        0,
+        [
+          "acquisition",
+          "HOLD"
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "handover_and_view_loss",
+    "weights": [
+      10,
+      1
+    ],
+    "ticks": 120,
+    "fault": null,
+    "plant_fk_max_error": 3.991396473278405e-08,
+    "min_barrier": 0.020327698738538777,
+    "min_inter_clearance": 0.20052491439460604,
+    "min_surface_distance": 0.1932957169379144,
+    "max_qp_residual": 0.0,
+    "max_applied_residual": 0.0,
+    "max_tracking_error": 0.00618751662971484,
+    "max_measured_velocity": 0.15060172482380602,
+    "mean_left_velocity_error": 0.0,
+    "mean_right_correction": 0.0,
+    "mean_camera_velocity_error": 7.959232154814266e-17,
+    "first_left_error": 0.0,
+    "first_right_correction": 0.0,
+    "first_active": [],
+    "inter_active_ticks": 0,
+    "right_displacement": 0.22620048843477597,
+    "range_min": 0.4000005401124692,
+    "range_max": 0.40002311482849573,
+    "solver_latency_first": 0.0005408720003288181,
+    "solver_latency_median": 0.00044583099997907993,
+    "source_transitions": [
+      [
+        0,
+        [
+          "acquisition",
+          "HOLD"
+        ]
+      ],
+      [
+        20,
+        [
+          "partial",
+          "HOLD"
+        ]
+      ],
+      [
+        40,
+        [
+          "HOLD",
+          "v5-R"
+        ]
+      ],
+      [
+        80,
+        [
+          "HOLD",
+          "HOLD"
+        ]
+      ]
+    ]
+  }
+]

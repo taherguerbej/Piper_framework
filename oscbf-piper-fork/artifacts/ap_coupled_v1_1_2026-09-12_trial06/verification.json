@@ -1,0 +1,70 @@
+{
+  "cpu_tests_passed": 88,
+  "fixture_passes": 6,
+  "physics_ticks": 720,
+  "identical_trial03_fixtures": true,
+  "actual_isaac_validated": false,
+  "real_time_guarantee": false,
+  "checks": [
+    {
+      "name": "free",
+      "ticks": 120,
+      "margin_violations": 0,
+      "max_callback_ms": 3.625740000643418,
+      "deadline_exceedances": 0,
+      "first_callback_ms": 2.459379000356421,
+      "full_matrix_max_residual": -0.07902570810291318,
+      "inter_active_ticks": 0
+    },
+    {
+      "name": "inter_arm_equal",
+      "ticks": 120,
+      "margin_violations": 0,
+      "max_callback_ms": 15.754509999169386,
+      "deadline_exceedances": 0,
+      "first_callback_ms": 3.9073010002539377,
+      "full_matrix_max_residual": -2.6879011256336627e-10,
+      "inter_active_ticks": 31
+    },
+    {
+      "name": "inter_arm_left10",
+      "ticks": 120,
+      "margin_violations": 0,
+      "max_callback_ms": 6.759799000064959,
+      "deadline_exceedances": 0,
+      "first_callback_ms": 2.358605000154057,
+      "full_matrix_max_residual": -6.009671753293144e-11,
+      "inter_active_ticks": 31
+    },
+    {
+      "name": "right_limited",
+      "ticks": 120,
+      "margin_violations": 0,
+      "max_callback_ms": 6.636183000409801,
+      "deadline_exceedances": 0,
+      "first_callback_ms": 2.8248079997865716,
+      "full_matrix_max_residual": -1.6552986737382314e-12,
+      "inter_active_ticks": 31
+    },
+    {
+      "name": "joint_wall",
+      "ticks": 120,
+      "margin_violations": 0,
+      "max_callback_ms": 10.18876000034652,
+      "deadline_exceedances": 0,
+      "first_callback_ms": 3.784165000070061,
+      "full_matrix_max_residual": 4.852123429527737e-08,
+      "inter_active_ticks": 0
+    },
+    {
+      "name": "handover_and_view_loss",
+      "ticks": 120,
+      "margin_violations": 0,
+      "max_callback_ms": 23.676690000684175,
+      "deadline_exceedances": 4,
+      "first_callback_ms": 6.140194999716186,
+      "full_matrix_max_residual": 0.0,
+      "inter_active_ticks": 0
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "checked": "2026-09-12",
+  "isaac_python": "/mnt/data/isaac_so_arm101/.venv/bin/python",
+  "torch": "2.7.0+cu128",
+  "cuda_available": false,
+  "cuda_devices": 0,
+  "jax_available": false,
+  "cbfpy_available": false,
+  "actual_isaac_run": false
+}

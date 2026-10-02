@@ -1,0 +1,8 @@
+{
+  "selected_fixtures": [
+    "handover_and_view_loss"
+  ],
+  "torch_intraop_threads": 1,
+  "torch_interop_threads": 20,
+  "physics_dt": 0.016666666666666666
+}

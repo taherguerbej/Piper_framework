@@ -1,0 +1,11 @@
+{
+  "passed": 88,
+  "warnings": 1,
+  "duration_seconds": 5.42,
+  "command": "env -u PYTHONPATH PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 JAX_PLATFORMS=cpu JAX_ENABLE_X64=1 /mnt/data/miniconda3/envs/oscbf/bin/python -m pytest oscbf/dual_arm/tests /mnt/data/isaac_so_arm101/src/isaac_so_arm101/bridge/tests -q --tb=short",
+  "test_hashes": {
+    "oscbf/dual_arm/tests/test_ap_isaac_bridge.py": "201559c47b0085088c68a42b7d7d8bcfd79156ac990e15c2c49a4bdee5b174ce",
+    "oscbf/dual_arm/tests/test_ap_coupled.py": "fe02aa2da095bf3e5bb681e1e9775fdebb569e658e9b98bd7687581890fad2b0"
+  },
+  "same_fixture_bytes_as_trial03": true
+}

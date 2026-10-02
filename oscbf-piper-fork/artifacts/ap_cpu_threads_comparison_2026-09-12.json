@@ -1,0 +1,24 @@
+{
+  "runs": [
+    {
+      "threads": 20,
+      "median_ms": 1.22831050066452,
+      "p99_ms": 3.0284463709540437,
+      "max_ms": 3.5407979994488414,
+      "overruns": 0,
+      "ticks": 120,
+      "fault": null
+    },
+    {
+      "threads": 1,
+      "median_ms": 1.285017999180127,
+      "p99_ms": 3.72541125987482,
+      "max_ms": 4.1493499993521255,
+      "overruns": 0,
+      "ticks": 120,
+      "fault": null
+    }
+  ],
+  "max_target_difference": 0.0,
+  "max_measured_difference": 0.0
+}

@@ -1,0 +1,5 @@
+=== 1. no-op gate (default task, sweep)  20:00:51
+=== /mnt/data/isaac_so_arm101/p3_results/d2_2_reach_2026-09-16/noop_check  20:00:51
+   exit 1  tracebacks 1  UnboundLocalError: cannot access local variable 'REACH' where it is not associated with a value
+   
+NO-OP GATE FAILED

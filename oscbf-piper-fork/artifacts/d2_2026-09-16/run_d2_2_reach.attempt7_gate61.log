@@ -1,0 +1,15 @@
+=== 1. no-op gate (default task, sweep)  20:08:47
+=== /mnt/data/isaac_so_arm101/p3_results/d2_2_reach_2026-09-16/noop_check EXISTS — evidence preserved, not re-run
+     PASS -- every array and scalar the reference contains is identical
+=== 2. smoke: N=8, D2 on + reach, short schedule  20:08:47
+=== /mnt/data/isaac_so_arm101/p3_results/d2_2_reach_2026-09-16/smoke_seed22346  20:08:47
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_2_reach_2026-09-16/smoke_seed22346  11 s
+   smoke OK: rows 170 | latched 4 of 8 | v5-R active rows 204 | right arm max |dq| in the reach window: latched [0.259, 0.259, 0.259, 0.078] not-latched [0.0045, 0.0045, 0.0045, 0.0045] | reached 0
+=== 3. gate 6.1: reach flag on, D2 off, reach-steps 0, seed 22345 -> compare vs D2-1c  20:09:06
+=== /mnt/data/isaac_so_arm101/p3_results/d2_2_reach_2026-09-16/gate61_seed22345  20:09:06
+   exit 0  tracebacks 0    wrote /mnt/data/isaac_so_arm101/p3_results/d2_2_reach_2026-09-16/gate61_seed22345  108 s
+search stops: 91 envs differ (perception floor expects ~2-5 timing shifts)
+LEFT arm over the common pre-stop rows: max |dq| 3.64e+00 rad on 128 envs (must be 0 on all but the timing-shifted envs)
+RIGHT arm over search rows 30..300, per joint max |dq|: [0.0203, 0.1188, 0.1017, 0.0044, 0.0066, 0.0001]  | joint 5 in the gate cell: 0.761 (clipped 0.70), in D2-1c: 0.766
+GATE 6.1 FAIL (left FAIL, right joints 1-4,6 FAIL)
+GATE 6.1 FAILED — stop

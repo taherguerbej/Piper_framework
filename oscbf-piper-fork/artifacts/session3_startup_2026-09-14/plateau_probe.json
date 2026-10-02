@@ -1,0 +1,236 @@
+{
+  "population": "/mnt/data/isaac_so_arm101/p3_results/phaseC/confirm_2026-09-13/policy_f3_val22345",
+  "pre_terminal_rows_available": 24647,
+  "sampled_rows": 1024,
+  "caveat": "Fixed observations from another policy, not on-policy training states. Sensitivity perturbations are network probes, not physically consistent counterfactual scenes.",
+  "checkpoints": [
+    {
+      "seed": 0,
+      "checkpoint": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0/wd1_wt0_seed0/train/model_0.pt",
+      "sha256": "d0949d16adb689027a83f9e387a6d75c2294b4301bcd805a0d22456c338af199",
+      "raw_std": [
+        0.9927598834037781,
+        0.9922221899032593
+      ],
+      "mean_norm": {
+        "p10": 0.16761056780815128,
+        "p50": 0.33560435473918915,
+        "p90": 0.4470904439687729
+      },
+      "per_state_p90_angular_deviation_deg": {
+        "p10": 143.14919663455296,
+        "p50": 151.7206934740463,
+        "p90": 159.2885555045862
+      },
+      "fraction_draws_over_15deg": 0.8777809143066406,
+      "fraction_draws_in_dead_zone": 0.00131988525390625,
+      "heading_sensitivity_deg": {
+        "bearing_rotation_1deg_x": {
+          "p10": 0.04002154514860478,
+          "p50": 0.18798707845611196,
+          "p90": 0.640144849277726
+        },
+        "bearing_rotation_1deg_y": {
+          "p10": 0.02698631496935311,
+          "p50": 0.18476717526566933,
+          "p90": 0.5428748373073949
+        },
+        "replace_history_with_current": {
+          "p10": 1.5259485979129872,
+          "p50": 11.833164489526048,
+          "p90": 30.05169104421007
+        }
+      }
+    },
+    {
+      "seed": 0,
+      "checkpoint": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0/wd1_wt0_seed0/train/model_2000.pt",
+      "sha256": "db572ff84a618bd8ec3f563720960cdf5c3aeaa0a79a759b6953a429fc639075",
+      "raw_std": [
+        0.2403191328048706,
+        0.03867439180612564
+      ],
+      "mean_norm": {
+        "p10": 1.3454655170440675,
+        "p50": 2.8326945304870605,
+        "p90": 4.812446260452271
+      },
+      "per_state_p90_angular_deviation_deg": {
+        "p10": 1.0078599842000815,
+        "p50": 4.261590875940977,
+        "p90": 13.532474851269349
+      },
+      "fraction_draws_over_15deg": 0.025928497314453125,
+      "fraction_draws_in_dead_zone": 4.9591064453125e-05,
+      "heading_sensitivity_deg": {
+        "bearing_rotation_1deg_x": {
+          "p10": 0.021631283491593652,
+          "p50": 0.13591592978478415,
+          "p90": 0.5701215521411457
+        },
+        "bearing_rotation_1deg_y": {
+          "p10": 0.01646939442565028,
+          "p50": 0.12759555653438795,
+          "p90": 0.6827807225179845
+        },
+        "replace_history_with_current": {
+          "p10": 0.9838244831872534,
+          "p50": 16.43603124761293,
+          "p90": 78.1210096411479
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "checkpoint": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0/wd1_wt0_seed1/train/model_0.pt",
+      "sha256": "2bb9b959fb94d63dfb2a33e9061cec9d34323cc69073cd3fa4bdcd31e1715a13",
+      "raw_std": [
+        0.9973669052124023,
+        0.997109055519104
+      ],
+      "mean_norm": {
+        "p10": 0.05133436247706413,
+        "p50": 0.15155423432588577,
+        "p90": 0.25452618598937987
+      },
+      "per_state_p90_angular_deviation_deg": {
+        "p10": 151.01367318625356,
+        "p50": 157.87054337250822,
+        "p90": 163.01025658243387
+      },
+      "fraction_draws_over_15deg": 0.8991432189941406,
+      "fraction_draws_in_dead_zone": 0.001247406005859375,
+      "heading_sensitivity_deg": {
+        "bearing_rotation_1deg_x": {
+          "p10": 0.0065101698100082485,
+          "p50": 0.09881828790470738,
+          "p90": 0.3615805337183284
+        },
+        "bearing_rotation_1deg_y": {
+          "p10": 0.004081590238473944,
+          "p50": 0.2253896653366907,
+          "p90": 1.1485343655566032
+        },
+        "replace_history_with_current": {
+          "p10": 1.380771725620692,
+          "p50": 19.202797608423527,
+          "p90": 94.90842283236086
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "checkpoint": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0/wd1_wt0_seed1/train/model_2000.pt",
+      "sha256": "b0be669998b1eaaea595edade38d1d92179c73f9ac1eac8c0055b1ff1b545584",
+      "raw_std": [
+        0.23051024973392487,
+        0.06724075227975845
+      ],
+      "mean_norm": {
+        "p10": 0.9267560839653016,
+        "p50": 2.4693180322647095,
+        "p90": 5.374590110778809
+      },
+      "per_state_p90_angular_deviation_deg": {
+        "p10": 2.5726617853675586,
+        "p50": 6.226686867015777,
+        "p90": 17.714320604675468
+      },
+      "fraction_draws_over_15deg": 0.05263519287109375,
+      "fraction_draws_in_dead_zone": 0.000476837158203125,
+      "heading_sensitivity_deg": {
+        "bearing_rotation_1deg_x": {
+          "p10": 0.13170732561313095,
+          "p50": 0.6089741622745183,
+          "p90": 2.217607487032338
+        },
+        "bearing_rotation_1deg_y": {
+          "p10": 0.0724567059982104,
+          "p50": 0.46652627919010536,
+          "p90": 1.550540380688626
+        },
+        "replace_history_with_current": {
+          "p10": 2.43129958095151,
+          "p50": 21.649820922110145,
+          "p90": 90.82469312838391
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "checkpoint": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed2/train/model_0.pt",
+      "sha256": "61b2bb12551c3fb40183d12f48e672310c5bf5e2eac236815fab6a37052901c7",
+      "raw_std": [
+        1.002385139465332,
+        1.0102953910827637
+      ],
+      "mean_norm": {
+        "p10": 0.07735710889101029,
+        "p50": 0.18989606946706772,
+        "p90": 0.3052190482616425
+      },
+      "per_state_p90_angular_deviation_deg": {
+        "p10": 149.25467725325802,
+        "p50": 156.63507319411843,
+        "p90": 162.07734609941627
+      },
+      "fraction_draws_over_15deg": 0.89501953125,
+      "fraction_draws_in_dead_zone": 0.001140594482421875,
+      "heading_sensitivity_deg": {
+        "bearing_rotation_1deg_x": {
+          "p10": 0.03278766421345977,
+          "p50": 0.40918249073597923,
+          "p90": 1.8589443598719517
+        },
+        "bearing_rotation_1deg_y": {
+          "p10": 0.022868348523912053,
+          "p50": 0.1734148635551654,
+          "p90": 0.4583638783255406
+        },
+        "replace_history_with_current": {
+          "p10": 1.3035565929924378,
+          "p50": 14.242819679624759,
+          "p90": 65.7154891513712
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "checkpoint": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed2/train/model_1600.pt",
+      "sha256": "70bc3971858934e567fb5d41b6039aa8761af182d334c85fceaa282bc25938b4",
+      "raw_std": [
+        0.708001434803009,
+        0.00669812923297286
+      ],
+      "mean_norm": {
+        "p10": 0.6501078426837921,
+        "p50": 1.74192214012146,
+        "p90": 2.896893858909607
+      },
+      "per_state_p90_angular_deviation_deg": {
+        "p10": 5.099490047941028,
+        "p50": 24.478699748147044,
+        "p90": 91.8102179726707
+      },
+      "fraction_draws_over_15deg": 0.2756195068359375,
+      "fraction_draws_in_dead_zone": 0.000736236572265625,
+      "heading_sensitivity_deg": {
+        "bearing_rotation_1deg_x": {
+          "p10": 0.14873922559465788,
+          "p50": 0.5292091460034577,
+          "p90": 1.5368485483450838
+        },
+        "bearing_rotation_1deg_y": {
+          "p10": 0.0641831712543176,
+          "p50": 0.35694547966390755,
+          "p90": 1.18747837739651
+        },
+        "replace_history_with_current": {
+          "p10": 2.026990037203337,
+          "p50": 17.39064492192437,
+          "p90": 67.86971448344497
+        }
+      }
+    }
+  ]
+}

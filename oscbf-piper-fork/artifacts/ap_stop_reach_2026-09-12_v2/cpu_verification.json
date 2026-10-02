@@ -1,0 +1,9 @@
+{
+  "tests_passed": 91,
+  "warnings": 1,
+  "duration_seconds": 5.29,
+  "test_hashes": {
+    "oscbf/dual_arm/tests/test_ap_isaac_bridge.py": "77c06cb8e95c6195a6164d0ec21027589ec51c8d307d04c569a407094e6732aa",
+    "oscbf/dual_arm/tests/test_ap_coupled.py": "016e9ccf7d839e13420299274c4e61a564eaa302c2c7a8cefd0c7181771efc96"
+  }
+}

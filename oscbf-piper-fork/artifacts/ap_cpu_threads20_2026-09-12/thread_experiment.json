@@ -1,0 +1,7 @@
+{
+  "torch_intraop_threads": 20,
+  "selected_fixture": "handover_and_view_loss",
+  "max_ticks": 120,
+  "protocol": "AP_CPU_THREAD_EXPERIMENT_2026-09-12.md",
+  "static_preparation_shared_with": "artifacts/ap_cpu_threads20_2026-09-12"
+}

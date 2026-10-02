@@ -1,0 +1,6 @@
+{
+  "fixture": "right_limited",
+  "injected_stale_state_tick": 90,
+  "maximum_observation_ticks": 20,
+  "protocol": "AP_FAULT_STOP_EXPERIMENT_2026-09-12.md"
+}

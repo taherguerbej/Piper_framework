@@ -1,0 +1,4 @@
+=== 0. gates  16:10:10
+   diagnostic (not a gate): first episodes agree 101/128 (default path 106/128, Phase-C confirm 102/128; vel15 disagreements = 19 same-bucket shifts <= 15, 4 larger, 3 stop/timeout boundaries, 1 CORRECT/FALSE flip)
+   gates OK: 101/128 first episodes agree; starts 128/128
+=== 1. train seed 0  16:10:11
