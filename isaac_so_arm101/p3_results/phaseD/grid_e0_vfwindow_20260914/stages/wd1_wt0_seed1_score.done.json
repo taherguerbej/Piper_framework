@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/mnt/data/isaac_so_arm101/.venv/bin/python",
+    "/mnt/data/oscbf-piper-fork/tools/ap_phase_d_grid.py",
+    "score",
+    "--out",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed1/score.json",
+    "--cells",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed1/validation_seed22345",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed1/validation_seed22346",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed1/validation_seed22347"
+  ],
+  "sha256": {
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed1/score.json": "0b7650827550e0cc8c2da7dd7f46cc958ef4fe0e83114b4a6ce080abf7507bd1"
+  },
+  "wall_s": 0.5503013670022483
+}

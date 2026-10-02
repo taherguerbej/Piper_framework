@@ -1,0 +1,17 @@
+=== GATES ===
+best     §6.2 search-phase rule check: non-reset-edge mismatches 1 (reset-edge 5) -> FAIL;  §6.3 counter reset at verify start: PASS
+inplace  §6.2 search-phase rule check: non-reset-edge mismatches 1 (reset-edge 5) -> FAIL;  §6.3 counter reset at verify start: PASS
+
+=== D2-1 ENDPOINTS (TIMEOUT envs) ===
+arm         n timeouts fallback reached fires VER&ACC false | e_ver p50    p95     max | e_false med | has-claim acc/n  fb acc/n | vf@ver p50 regret p50 inter_min p05
+best      384      175       77      27    14      14     0 |       2.9    6.3       6 |         nan |     12/98         2/77    |      0.965      0.043         0.253
+inplace   384      175       77     107     8       8     0 |       3.1    6.0       7 |         nan |      8/98         0/77    |      0.918      0.043         0.271
+
+=== RETURN MECHANICS (descriptive): residual max|q - q_best| at return end, and camera displacement vs the BEST frame ===
+best     |dq| p50 0.5055 p95 1.7018 rad (frozen criterion 0.02: 0.154 pass) | camera displacement p50 45.4 p95 136.1 mm
+inplace  |dq| p50 0.0069 p95 0.4730 rad (frozen criterion 0.02: 0.611 pass) | camera displacement p50 68.0 p95 137.3 mm
+
+=== PRIMARY, paired on 175 common-timeout scenes: verified_and_accurate BEST 14 vs INPLACE 8; Δ +0.0343 (+6 scenes) Tango95 [-0.0086,+0.0826] discordant 14
+VETO (best false verifies 0 <= inplace 0 + 3): OK
+SUPPORT (Tango lb > 0 AND Δ >= +6 scenes AND veto): NOT SUPPORTED
+premise falsifier (§5): BEST arm verify fires on 14/175 timeouts = 8.0 % (< 25 % of has-claim timeouts would falsify the store rule)

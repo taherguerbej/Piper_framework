@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/mnt/data/miniconda3/envs/oscbf/bin/python",
+    "/mnt/data/oscbf-piper-fork/tools/ap_phase_d_grid.py",
+    "geometry",
+    "--out",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed0/geometry.json",
+    "--cells",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed0/validation_seed22345",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed0/validation_seed22346",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed0/validation_seed22347"
+  ],
+  "sha256": {
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed0/geometry.json": "157b3b976b2140095ab43e417a8837ab84ab853700d31ed626a1df7b7e5bc565"
+  },
+  "wall_s": 2.6375411940025515
+}

@@ -1,0 +1,136 @@
+{
+ "steps_per_s": 3.286919699792863,
+ "vram_gb": 0.942389965057373,
+ "n_done": 128,
+ "resets": 285,
+ "reset_attempts": 446,
+ "flagged": 0,
+ "reject_hist": {
+  "vf_out_of_band": 92,
+  "no_ray_plan": 87,
+  "target_out_of_fov": 89,
+  "range_out_of_band": 15,
+  "wrong_stratum": 85,
+  "inter_arm_clearance": 1
+ },
+ "start_left_q_identical_envs": 128,
+ "ref_cell": "/mnt/data/isaac_so_arm101/p3_results/stage0b/k1_mixed/circle_seed12345",
+ "start_vf_identical_envs": 128,
+ "start_vf_max_abs_diff": 2.972469870243799e-08,
+ "first_episode_stop_and_bucket_agree": "110/128",
+ "disagreements": [
+  [
+   13,
+   [
+    256,
+    "CORRECT_STOP"
+   ],
+   [
+    222,
+    "CORRECT_STOP"
+   ]
+  ],
+  [
+   36,
+   [
+    80,
+    "FALSE_STOP"
+   ],
+   [
+    78,
+    "FALSE_STOP"
+   ]
+  ],
+  [
+   37,
+   [
+    214,
+    "CORRECT_STOP"
+   ],
+   [
+    296,
+    "CORRECT_STOP"
+   ]
+  ],
+  [
+   43,
+   [
+    12,
+    "FALSE_STOP"
+   ],
+   [
+    11,
+    "FALSE_STOP"
+   ]
+  ],
+  [
+   52,
+   [
+    186,
+    "CORRECT_STOP"
+   ],
+   [
+    186,
+    "FALSE_STOP"
+   ]
+  ],
+  [
+   57,
+   [
+    26,
+    "CORRECT_STOP"
+   ],
+   [
+    19,
+    "CORRECT_STOP"
+   ]
+  ],
+  [
+   66,
+   [
+    151,
+    "CORRECT_STOP"
+   ],
+   [
+    150,
+    "CORRECT_STOP"
+   ]
+  ],
+  [
+   67,
+   [
+    23,
+    "CORRECT_STOP"
+   ],
+   [
+    22,
+    "CORRECT_STOP"
+   ]
+  ],
+  [
+   77,
+   [
+    149,
+    "CORRECT_STOP"
+   ],
+   [
+    152,
+    "CORRECT_STOP"
+   ]
+  ],
+  [
+   84,
+   [
+    25,
+    "CORRECT_STOP"
+   ],
+   [
+    24,
+    "CORRECT_STOP"
+   ]
+  ]
+ ],
+ "vf_trace_max_abs_diff_median_over_envs": 2.957599287700674e-08,
+ "vf_trace_max_abs_diff_p90": 0.00043019760547818305,
+ "vf_trace_max_abs_diff_max": 0.2586589038344661
+}

@@ -1,0 +1,54 @@
+{
+  "rows": {
+    "(f) planner, stop = true_vf": {
+      "n_cells": 3,
+      "n_partial": 72,
+      "success_150": 0.4166666666666667,
+      "n_success_150": 30,
+      "success_300": 0.5972222222222222,
+      "n_success_300": 43,
+      "exec_over_cmd_mean": 0.7938659473078816,
+      "frac_fully_blocked": 0.035645081536231644,
+      "in_view": 1.0,
+      "inter_arm_min": 0.40022093057632446
+    },
+    "D5 greedy oracle (STEP51)": {
+      "n_cells": 3,
+      "n_partial": 73,
+      "success_150": 0.3835616438356164,
+      "n_success_150": 28,
+      "success_300": 0.5753424657534246,
+      "n_success_300": 42,
+      "exec_over_cmd_mean": 0.7600725738870614,
+      "frac_fully_blocked": 0.07148429765860549,
+      "in_view": 1.0,
+      "inter_arm_min": 0.3999929130077362
+    },
+    "D4 memory ascent (STEP51)": {
+      "n_cells": 3,
+      "n_partial": 73,
+      "success_150": 0.3424657534246575,
+      "n_success_150": 25,
+      "success_300": 0.5616438356164384,
+      "n_success_300": 41,
+      "exec_over_cmd_mean": 0.8036591420912383,
+      "frac_fully_blocked": 0.026022543020362592,
+      "in_view": 1.0,
+      "inter_arm_min": 0.3992224335670471
+    },
+    "D1 circle (STEP51)": {
+      "n_cells": 3,
+      "n_partial": 72,
+      "success_150": 0.2777777777777778,
+      "n_success_150": 20,
+      "success_300": 0.4166666666666667,
+      "n_success_300": 30,
+      "exec_over_cmd_mean": 0.8214670283501663,
+      "frac_fully_blocked": 0.0016668135266413398,
+      "in_view": 1.0,
+      "inter_arm_min": 0.4009067714214325
+    }
+  },
+  "residual_7cm": 0.3931034482758621,
+  "residual_14cm": 0.13793103448275867
+}

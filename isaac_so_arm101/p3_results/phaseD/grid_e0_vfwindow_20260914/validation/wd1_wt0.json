@@ -1,0 +1,102 @@
+{
+  "config": "wd1_wt0",
+  "dense": 1,
+  "time_cost": 0,
+  "commit": "62c772abd44c8133ad556d31461ec7ed14f6b63e",
+  "validated_at": "2026-09-16T01:35:17",
+  "policies": [
+    {
+      "policy": "wd1_wt0_seed0",
+      "training_seed": 0,
+      "correct": 156,
+      "rows": [
+        {
+          "seed": 22345,
+          "n": 128,
+          "correct": 50,
+          "false_stop": 14,
+          "timeout": 64
+        },
+        {
+          "seed": 22346,
+          "n": 128,
+          "correct": 55,
+          "false_stop": 6,
+          "timeout": 67
+        },
+        {
+          "seed": 22347,
+          "n": 128,
+          "correct": 51,
+          "false_stop": 8,
+          "timeout": 69
+        }
+      ],
+      "penetration_rows": 1859,
+      "creep_envs": 4
+    },
+    {
+      "policy": "wd1_wt0_seed1",
+      "training_seed": 1,
+      "correct": 161,
+      "rows": [
+        {
+          "seed": 22345,
+          "n": 128,
+          "correct": 54,
+          "false_stop": 15,
+          "timeout": 59
+        },
+        {
+          "seed": 22346,
+          "n": 128,
+          "correct": 55,
+          "false_stop": 6,
+          "timeout": 67
+        },
+        {
+          "seed": 22347,
+          "n": 128,
+          "correct": 52,
+          "false_stop": 7,
+          "timeout": 69
+        }
+      ],
+      "penetration_rows": 1241,
+      "creep_envs": 3
+    },
+    {
+      "policy": "wd1_wt0_seed2",
+      "training_seed": 2,
+      "correct": 153,
+      "rows": [
+        {
+          "seed": 22345,
+          "n": 128,
+          "correct": 58,
+          "false_stop": 9,
+          "timeout": 61
+        },
+        {
+          "seed": 22346,
+          "n": 128,
+          "correct": 51,
+          "false_stop": 14,
+          "timeout": 63
+        },
+        {
+          "seed": 22347,
+          "n": 128,
+          "correct": 44,
+          "false_stop": 11,
+          "timeout": 73
+        }
+      ],
+      "penetration_rows": 2587,
+      "creep_envs": 7
+    }
+  ],
+  "median_correct": 156,
+  "n": 384,
+  "note": "INTERIM, DESCRIPTIVE ONLY (PHASE_B \u00a78 Phase D EXECUTION item 4): cannot change the order, rewards, PPO, seeds, I, the stop, the scorer, or whether remaining cells run. These cells are the registered one-time \u00a75.4 validation."
+}

@@ -1,0 +1,64 @@
+{
+ "rep": {
+  "best": {
+   "n": 384,
+   "timeouts": 181,
+   "fallback": 80,
+   "reached": 113,
+   "fires": 12,
+   "acc": 12,
+   "false": 0,
+   "e_ver": 12,
+   "e_false": 0,
+   "vf_ver": 12,
+   "regret": 181,
+   "inter_min": 181,
+   "rule_mis": 0,
+   "rule_h0": 4,
+   "reset_ok": true,
+   "has_claim_to": 101,
+   "has_claim_acc": 11,
+   "fb_acc": 1,
+   "dq_end": 181,
+   "dcam_mm": 180,
+   "store_excluded_envs": 38,
+   "reached_fire": 7
+  },
+  "inplace": {
+   "n": 384,
+   "timeouts": 181,
+   "fallback": 80,
+   "reached": 144,
+   "fires": 8,
+   "acc": 8,
+   "false": 0,
+   "e_ver": 8,
+   "e_false": 0,
+   "vf_ver": 8,
+   "regret": 181,
+   "inter_min": 181,
+   "rule_mis": 0,
+   "rule_h0": 4,
+   "reset_ok": true,
+   "has_claim_to": 101,
+   "has_claim_acc": 6,
+   "fb_acc": 2,
+   "dq_end": 181,
+   "dcam_mm": 180,
+   "store_excluded_envs": 38,
+   "reached_fire": 4
+  }
+ },
+ "primary": {
+  "best": 12,
+  "inplace": 8,
+  "delta": 0.022099447513812154,
+  "tango95": [
+   -0.023436365860291544,
+   0.07057907735252894
+  ],
+  "n_common": 181,
+  "supported": false,
+  "veto_ok": true
+ }
+}

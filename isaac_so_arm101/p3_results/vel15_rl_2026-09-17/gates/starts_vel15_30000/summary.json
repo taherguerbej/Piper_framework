@@ -1,0 +1,16 @@
+{
+ "task": "Isaac-Dual-Piper-Search-v5S-vel15",
+ "scene_seed": 30000,
+ "steps_per_s": 4.863532441039602,
+ "vram_gb": 0.942389965057373,
+ "n_done": 0,
+ "resets": 128,
+ "reset_attempts": 192,
+ "reject_hist": {
+  "wrong_stratum": 30,
+  "vf_out_of_band": 42,
+  "no_ray_plan": 39,
+  "target_out_of_fov": 40,
+  "range_out_of_band": 9
+ }
+}

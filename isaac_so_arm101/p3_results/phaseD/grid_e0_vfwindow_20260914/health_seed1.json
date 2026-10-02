@@ -1,0 +1,113 @@
+{
+ "policy": "wd1_wt0_seed1",
+ "iters": 2000,
+ "s_per_iter": 6.3645962083039995,
+ "env_steps_per_s": 3.770859802336994,
+ "vram_peak_gb": 0.942389965057373,
+ "resets": 29212,
+ "reset_attempts": 43550,
+ "reset_tries_max": 6,
+ "flagged_starts": 0,
+ "reject_hist": {
+  "wrong_stratum": 7414,
+  "vf_out_of_band": 8271,
+  "no_ray_plan": 7882,
+  "target_out_of_fov": 7900,
+  "range_out_of_band": 1244,
+  "inter_arm_clearance": 45
+ },
+ "episodes_all": {
+  "n": 29084,
+  "A": 0.387463897675698,
+  "B": 0.09053087608306973,
+  "C": 0.5220052262412322,
+  "len_mean": 210.5590358960253,
+  "len_median": 300.0,
+  "end_vf_mean": 0.6813057247971392
+ },
+ "episodes_last_quarter": {
+  "n": 7267,
+  "A": 0.3935599284436494,
+  "B": 0.08394110361910004,
+  "C": 0.5224989679372506,
+  "len_mean": 211.27934498417503,
+  "len_median": 300.0,
+  "end_vf_mean": 0.6847547130865556
+ },
+ "tensorboard": {
+  "Policy/noise_std_dim0": {
+   "first": 0.9973229765892029,
+   "last": 0.08184852451086044,
+   "min": 0.06657199561595917,
+   "max": 1.0769699811935425,
+   "n": 2000,
+   "finite": true,
+   "last_quarter_slope_per_100it": 0.002262525730355475
+  },
+  "Policy/noise_std_dim1": {
+   "first": 0.9971376061439514,
+   "last": 0.49516910314559937,
+   "min": 0.4826555848121643,
+   "max": 1.0970888137817383,
+   "n": 2000,
+   "finite": true,
+   "last_quarter_slope_per_100it": -0.018183675528204886
+  },
+  "Policy/mean_noise_std": {
+   "first": 0.9972302913665771,
+   "last": 0.2885088324546814,
+   "min": 0.285291850566864,
+   "max": 1.0772138833999634,
+   "n": 2000,
+   "finite": true,
+   "last_quarter_slope_per_100it": -0.007960574876948387
+  },
+  "Train/mean_reward": {
+   "first": 1.0876665115356445,
+   "last": 0.6546072959899902,
+   "min": 0.07780560106039047,
+   "max": 1.2250324487686157,
+   "n": 2000,
+   "finite": true,
+   "last_quarter_slope_per_100it": -0.00571144982367212
+  },
+  "Loss/entropy": {
+   "first": 2.834710121154785,
+   "last": -0.36582833528518677,
+   "min": -0.43151944875717163,
+   "max": 2.9830195903778076,
+   "n": 2000,
+   "finite": true,
+   "last_quarter_slope_per_100it": -0.006901321261819001
+  },
+  "Loss/learning_rate": {
+   "first": 0.0005000000237487257,
+   "last": 0.00011390625149942935,
+   "min": 9.999999747378752e-06,
+   "max": 0.009999999776482582,
+   "n": 2000,
+   "finite": true,
+   "last_quarter_slope_per_100it": 2.1070792427858657e-06
+  }
+ },
+ "actor_on_validation_obs": {
+  "rows": 46208,
+  "mu_norm_p50": 6.111039161682129,
+  "mu_norm_p05": 3.4843332529067994,
+  "mu_norm_p95": 8.200676679611206,
+  "mu_norm_max": 12.100115776062012,
+  "frac_below_dead": 0.0,
+  "mu_absmax_per_dim": [
+   6.827101707458496,
+   11.346329689025879
+  ],
+  "std": [
+   0.08184852451086044,
+   0.49516910314559937
+  ],
+  "ratio_p50": 12.341317176818848,
+  "finite": true
+ },
+ "implementation_flags": [],
+ "note": "Flags are IMPLEMENTATION health (may halt for repair, recorded as an amendment). Bucket fractions, episode lengths and rewards are RESULTS: they change nothing (PHASE_B \u00a78 Phase D EXECUTION item 5)."
+}

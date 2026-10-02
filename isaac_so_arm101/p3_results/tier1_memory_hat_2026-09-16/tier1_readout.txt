@@ -1,0 +1,4 @@
+circle 161/384
+W=3  correct 148/384 [58, 51, 39] A/B/C {'A': 148, 'B': 30, 'C': 206}  vs circle Δ -0.0339 [-0.0737,+0.0048]  clear@300 192  stall envs 103  eligible 0.62  floor-pass 1.00
+W=30 correct 162/384 [65, 50, 47] A/B/C {'A': 162, 'B': 25, 'C': 197}  vs circle Δ +0.0026 [-0.0374,+0.0427]  clear@300 202  stall envs 72  eligible 0.47  floor-pass 1.00
+long − short Δ +0.0365 [+0.0027,+0.0721]   PREREG SUPPORT: False

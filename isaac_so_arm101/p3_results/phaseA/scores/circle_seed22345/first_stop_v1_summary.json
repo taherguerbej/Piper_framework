@@ -1,0 +1,9 @@
+{
+ "cell": "p3_results/phaseC/validation/circle_seed22345",
+ "n": 128,
+ "correct_stop_at_300": 52,
+ "true_clear_at_300": 69,
+ "false_stop": 16,
+ "timeout": 60,
+ "correct_stop_at_150": 45
+}

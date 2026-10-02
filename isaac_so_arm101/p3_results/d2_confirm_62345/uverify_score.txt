@@ -1,0 +1,9 @@
+=== acceptance_v2 (registered D2 verify) ===
+  best     fires  12 | accurate<=20  12  <=30  12 | inaccurate>30  0 | e_ver p50   2.5 p95   7.7 max   8.8 | accurate by true-vf band <0.5/0.5-0.7/0.7-0.9/>=0.9: [0, 0, 5, 7]
+  inplace  fires   8 | accurate<=20   8  <=30   8 | inaccurate>30  0 | e_ver p50   2.3 p95   3.8 max   4.2 | accurate by true-vf band <0.5/0.5-0.7/0.7-0.9/>=0.9: [0, 0, 3, 5]
+  PRIMARY (accurate <= 20 mm) paired on 181 common timeouts: BEST 12 vs INPLACE 8  Δ +0.0221 (+4)  Tango95 [-0.0234,+0.0706]  discordant 16 | veto (max<=30, n>30=0): OK
+=== usable_view_v2 (this prereg) ===
+  best     fires  83 | accurate<=20  83  <=30  83 | inaccurate>30  0 | e_ver p50   5.9 p95  15.0 max  18.9 | accurate by true-vf band <0.5/0.5-0.7/0.7-0.9/>=0.9: [12, 25, 37, 9]
+  inplace  fires  35 | accurate<=20  35  <=30  35 | inaccurate>30  0 | e_ver p50   5.5 p95  14.0 max  15.4 | accurate by true-vf band <0.5/0.5-0.7/0.7-0.9/>=0.9: [7, 10, 13, 5]
+  PRIMARY (accurate <= 20 mm) paired on 181 common timeouts: BEST 83 vs INPLACE 35  Δ +0.2652 (+48)  Tango95 [+0.1858,+0.3449]  discordant 66 | veto (max<=30, n>30=0): OK
+  U-VERIFY on the dev pool (sizing, not confirmation): WINS (Tango lb > 0 AND Δ >= +6 AND veto)

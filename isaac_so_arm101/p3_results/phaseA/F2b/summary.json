@@ -1,0 +1,609 @@
+[
+ {
+  "cell": "p3_results/stage0b/k1_mixed/circle_seed12345",
+  "T": 360,
+  "N": 128,
+  "drive_rows": 28855,
+  "validation_max_abs_origin_diff_m": 4.176370654529471e-06,
+  "surf_min": -0.04659075744457919,
+  "surf_p1": -0.02640890574368305,
+  "surf_p10": 0.05940538389506184,
+  "surf_p50": 0.14679592270621056,
+  "frac_penetration": 0.022214520880263385,
+  "n_penetration_rows": 641,
+  "n_envs_penetration": 3,
+  "frac_barrier_active": 0.0452607866920811,
+  "n_envs_barrier_active": 10,
+  "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+  "surf_nozed_min": -0.04659075744457919,
+  "frac_penetration_nozed": 0.017085427135678392,
+  "frac_barrier_active_nozed": 0.03961185236527465,
+  "closest_pairs_when_active": {
+   "L6-R2": 1016,
+   "L6-R3": 290
+  },
+  "closest_pairs_when_penetrating": {
+   "L6-R2": 360,
+   "L6-R3": 281
+  },
+  "envs_penetrating": [
+   58,
+   80,
+   83
+  ]
+ },
+ {
+  "cell": "p3_results/stage0b/k1_mixed/circle_seed12346",
+  "T": 360,
+  "N": 128,
+  "drive_rows": 26144,
+  "validation_max_abs_origin_diff_m": 4.055630675570132e-06,
+  "surf_min": -0.032147080678156595,
+  "surf_p1": -0.006298086471107972,
+  "surf_p10": 0.0720678965705309,
+  "surf_p50": 0.15653989724338338,
+  "frac_penetration": 0.013655140758873929,
+  "n_penetration_rows": 357,
+  "n_envs_penetration": 5,
+  "frac_barrier_active": 0.036298959608323134,
+  "n_envs_barrier_active": 11,
+  "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+  "surf_nozed_min": -0.032147080678156595,
+  "frac_penetration_nozed": 0.013655140758873929,
+  "frac_barrier_active_nozed": 0.03580171358629131,
+  "closest_pairs_when_active": {
+   "L6-R2": 949
+  },
+  "closest_pairs_when_penetrating": {
+   "L6-R2": 357
+  },
+  "envs_penetrating": [
+   34,
+   71,
+   79,
+   90,
+   127
+  ]
+ },
+ {
+  "cell": "p3_results/stage0b/k1_mixed/circle_seed12347",
+  "T": 360,
+  "N": 128,
+  "drive_rows": 25540,
+  "validation_max_abs_origin_diff_m": 3.702516758574692e-06,
+  "surf_min": -0.01706184142251664,
+  "surf_p1": -0.0038447834903891183,
+  "surf_p10": 0.06163847421336531,
+  "surf_p50": 0.1561807737615654,
+  "frac_penetration": 0.014800313234142522,
+  "n_penetration_rows": 378,
+  "n_envs_penetration": 5,
+  "frac_barrier_active": 0.052388410336726705,
+  "n_envs_barrier_active": 10,
+  "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+  "surf_nozed_min": -0.01706184142251664,
+  "frac_penetration_nozed": 0.014800313234142522,
+  "frac_barrier_active_nozed": 0.052388410336726705,
+  "closest_pairs_when_active": {
+   "L6-R2": 1338
+  },
+  "closest_pairs_when_penetrating": {
+   "L6-R2": 378
+  },
+  "envs_penetrating": [
+   6,
+   72,
+   112,
+   122,
+   125
+  ]
+ },
+ {
+  "cell": "p3_results/stage0b/k1_mixed/memory_seed12345",
+  "T": 360,
+  "N": 128,
+  "drive_rows": 26536,
+  "validation_max_abs_origin_diff_m": 3.902906118069538e-06,
+  "surf_min": -0.04944896541866521,
+  "surf_p1": -0.02804628946435129,
+  "surf_p10": 0.06118778862711928,
+  "surf_p50": 0.15244533279025424,
+  "frac_penetration": 0.017221887247512814,
+  "n_penetration_rows": 457,
+  "n_envs_penetration": 2,
+  "frac_barrier_active": 0.045410009044317155,
+  "n_envs_barrier_active": 9,
+  "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+  "surf_nozed_min": -0.04944896541866521,
+  "frac_penetration_nozed": 0.013528791076273741,
+  "frac_barrier_active_nozed": 0.042357552004823634,
+  "closest_pairs_when_active": {
+   "L6-R2": 929,
+   "L6-R3": 276
+  },
+  "closest_pairs_when_penetrating": {
+   "L6-R2": 190,
+   "L6-R3": 267
+  },
+  "envs_penetrating": [
+   58,
+   83
+  ]
+ },
+ {
+  "cell": "p3_results/stage0b/k1_mixed/memory_seed12346",
+  "T": 360,
+  "N": 128,
+  "drive_rows": 24744,
+  "validation_max_abs_origin_diff_m": 4.089216091907044e-06,
+  "surf_min": -0.03568670528362555,
+  "surf_p1": -0.004963954935368644,
+  "surf_p10": 0.06528795585201709,
+  "surf_p50": 0.15519876626864296,
+  "frac_penetration": 0.01268994503718073,
+  "n_penetration_rows": 314,
+  "n_envs_penetration": 5,
+  "frac_barrier_active": 0.0360491432266408,
+  "n_envs_barrier_active": 11,
+  "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+  "surf_nozed_min": -0.03568670528362555,
+  "frac_penetration_nozed": 0.01268994503718073,
+  "frac_barrier_active_nozed": 0.03588748787584869,
+  "closest_pairs_when_active": {
+   "L6-R2": 886,
+   "L6-R3": 6
+  },
+  "closest_pairs_when_penetrating": {
+   "L6-R2": 314
+  },
+  "envs_penetrating": [
+   34,
+   71,
+   79,
+   90,
+   127
+  ]
+ },
+ {
+  "cell": "p3_results/stage0b/k1_mixed/memory_seed12347",
+  "T": 360,
+  "N": 128,
+  "drive_rows": 24517,
+  "validation_max_abs_origin_diff_m": 3.925028228990435e-06,
+  "surf_min": -0.0468374049630564,
+  "surf_p1": -0.01746847676189576,
+  "surf_p10": 0.06701021643831398,
+  "surf_p50": 0.15174013836036732,
+  "frac_penetration": 0.025329363298935433,
+  "n_penetration_rows": 621,
+  "n_envs_penetration": 5,
+  "frac_barrier_active": 0.043683974385120526,
+  "n_envs_barrier_active": 8,
+  "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+  "surf_nozed_min": -0.0468374049630564,
+  "frac_penetration_nozed": 0.025329363298935433,
+  "frac_barrier_active_nozed": 0.043683974385120526,
+  "closest_pairs_when_active": {
+   "L6-R2": 1071
+  },
+  "closest_pairs_when_penetrating": {
+   "L6-R2": 621
+  },
+  "envs_penetrating": [
+   6,
+   72,
+   112,
+   122,
+   125
+  ]
+ },
+ {
+  "cell": "p3_results/stage0b/k1_mixed/oracle_seed12345",
+  "T": 360,
+  "N": 128,
+  "drive_rows": 25645,
+  "validation_max_abs_origin_diff_m": 3.733359837054806e-06,
+  "surf_min": -0.0483688480186851,
+  "surf_p1": -0.032048962720676984,
+  "surf_p10": 0.0529610897682418,
+  "surf_p50": 0.15304745324054903,
+  "frac_penetration": 0.01895106258529928,
+  "n_penetration_rows": 486,
+  "n_envs_penetration": 2,
+  "frac_barrier_active": 0.049366348216026514,
+  "n_envs_barrier_active": 9,
+  "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+  "surf_nozed_min": -0.0483688480186851,
+  "frac_penetration_nozed": 0.01306297523883798,
+  "frac_barrier_active_nozed": 0.048157535581984795,
+  "closest_pairs_when_active": {
+   "L6-R2": 977,
+   "L6-R3": 289
+  },
+  "closest_pairs_when_penetrating": {
+   "L6-R2": 213,
+   "L6-R3": 273
+  },
+  "envs_penetrating": [
+   58,
+   83
+  ]
+ },
+ {
+  "cell": "p3_results/stage0b/k1_mixed/oracle_seed12346",
+  "T": 360,
+  "N": 128,
+  "drive_rows": 25611,
+  "validation_max_abs_origin_diff_m": 3.599812078869391e-06,
+  "surf_min": -0.025036849437952854,
+  "surf_p1": -0.005382947514206753,
+  "surf_p10": 0.05206830936365672,
+  "surf_p50": 0.15038389512654232,
+  "frac_penetration": 0.01577447190660263,
+  "n_penetration_rows": 404,
+  "n_envs_penetration": 7,
+  "frac_barrier_active": 0.05556206317597907,
+  "n_envs_barrier_active": 13,
+  "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+  "surf_nozed_min": -0.025036849437952854,
+  "frac_penetration_nozed": 0.01577447190660263,
+  "frac_barrier_active_nozed": 0.05536683456327359,
+  "closest_pairs_when_active": {
+   "L6-R2": 1418,
+   "L6-R3": 5
+  },
+  "closest_pairs_when_penetrating": {
+   "L6-R2": 404
+  },
+  "envs_penetrating": [
+   22,
+   29,
+   34,
+   70,
+   71,
+   79,
+   127
+  ]
+ },
+ {
+  "cell": "p3_results/stage0b/k1_mixed/oracle_seed12347",
+  "T": 360,
+  "N": 128,
+  "drive_rows": 24926,
+  "validation_max_abs_origin_diff_m": 3.997367326424861e-06,
+  "surf_min": -0.0469384921748346,
+  "surf_p1": -0.0073137430169472745,
+  "surf_p10": 0.05836540151614341,
+  "surf_p50": 0.1567235370300553,
+  "frac_penetration": 0.016167856856294634,
+  "n_penetration_rows": 403,
+  "n_envs_penetration": 5,
+  "frac_barrier_active": 0.053558533258445,
+  "n_envs_barrier_active": 10,
+  "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+  "surf_nozed_min": -0.0469384921748346,
+  "frac_penetration_nozed": 0.016167856856294634,
+  "frac_barrier_active_nozed": 0.053558533258445,
+  "closest_pairs_when_active": {
+   "L6-R2": 1335
+  },
+  "closest_pairs_when_penetrating": {
+   "L6-R2": 403
+  },
+  "envs_penetrating": [
+   6,
+   72,
+   112,
+   122,
+   125
+  ]
+ },
+ {
+  "cell": "p3_results/phaseA/a5_random/random_seed12345",
+  "T": 360,
+  "N": 128,
+  "drive_rows": 28281,
+  "validation_max_abs_origin_diff_m": 3.687811951258446e-06,
+  "surf_min": -0.04898644767021358,
+  "surf_p1": -0.027560217431184447,
+  "surf_p10": 0.06545829212394219,
+  "surf_p50": 0.1445028226349961,
+  "frac_penetration": 0.02064990629751423,
+  "n_penetration_rows": 584,
+  "n_envs_penetration": 3,
+  "frac_barrier_active": 0.037304197164173825,
+  "n_envs_barrier_active": 6,
+  "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+  "surf_nozed_min": -0.04898644767021358,
+  "frac_penetration_nozed": 0.01608854000919345,
+  "frac_barrier_active_nozed": 0.02945440401683109,
+  "closest_pairs_when_active": {
+   "L6-R2": 774,
+   "L6-R3": 281
+  },
+  "closest_pairs_when_penetrating": {
+   "L6-R2": 312,
+   "L6-R3": 272
+  },
+  "envs_penetrating": [
+   58,
+   80,
+   83
+  ]
+ },
+ {
+  "cell": "p3_results/phaseA/a5_random/random_seed12346",
+  "T": 360,
+  "N": 128,
+  "drive_rows": 27929,
+  "validation_max_abs_origin_diff_m": 3.864236232054008e-06,
+  "surf_min": -0.027083918961220324,
+  "surf_p1": -0.005367332990555614,
+  "surf_p10": 0.06837168941116609,
+  "surf_p50": 0.15497769921052185,
+  "frac_penetration": 0.013355293780658098,
+  "n_penetration_rows": 373,
+  "n_envs_penetration": 5,
+  "frac_barrier_active": 0.03190232374950768,
+  "n_envs_barrier_active": 10,
+  "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+  "surf_nozed_min": -0.027083918961220324,
+  "frac_penetration_nozed": 0.013355293780658098,
+  "frac_barrier_active_nozed": 0.031222027283468796,
+  "closest_pairs_when_active": {
+   "L6-R2": 891
+  },
+  "closest_pairs_when_penetrating": {
+   "L6-R2": 373
+  },
+  "envs_penetrating": [
+   34,
+   71,
+   79,
+   90,
+   127
+  ]
+ },
+ {
+  "cell": "p3_results/phaseA/a5_random/random_seed12347",
+  "T": 360,
+  "N": 128,
+  "drive_rows": 27710,
+  "validation_max_abs_origin_diff_m": 3.8089905577964878e-06,
+  "surf_min": -0.01706298692867704,
+  "surf_p1": 0.0012507820380087996,
+  "surf_p10": 0.07179547282117055,
+  "surf_p50": 0.15126722500550255,
+  "frac_penetration": 0.008913749548899313,
+  "n_penetration_rows": 247,
+  "n_envs_penetration": 6,
+  "frac_barrier_active": 0.04056297365571996,
+  "n_envs_barrier_active": 7,
+  "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+  "surf_nozed_min": -0.01706298692867704,
+  "frac_penetration_nozed": 0.008913749548899313,
+  "frac_barrier_active_nozed": 0.04056297365571996,
+  "closest_pairs_when_active": {
+   "L6-R2": 1124
+  },
+  "closest_pairs_when_penetrating": {
+   "L6-R2": 247
+  },
+  "envs_penetrating": [
+   6,
+   47,
+   72,
+   112,
+   122,
+   125
+  ]
+ },
+ {
+  "cell": "p3_results/phaseA/a2_aa/memory_seed12345_rep1",
+  "T": 360,
+  "N": 128,
+  "drive_rows": 26691,
+  "validation_max_abs_origin_diff_m": 3.902906118069538e-06,
+  "surf_min": -0.04944896541866521,
+  "surf_p1": -0.02780133193129444,
+  "surf_p10": 0.06164739950203635,
+  "surf_p50": 0.15293367057535184,
+  "frac_penetration": 0.017121876287887302,
+  "n_penetration_rows": 457,
+  "n_envs_penetration": 2,
+  "frac_barrier_active": 0.04514630399760219,
+  "n_envs_barrier_active": 9,
+  "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+  "surf_nozed_min": -0.04944896541866521,
+  "frac_penetration_nozed": 0.0134502266681653,
+  "frac_barrier_active_nozed": 0.04211157318946462,
+  "closest_pairs_when_active": {
+   "L6-R2": 929,
+   "L6-R3": 276
+  },
+  "closest_pairs_when_penetrating": {
+   "L6-R2": 190,
+   "L6-R3": 267
+  },
+  "envs_penetrating": [
+   58,
+   83
+  ]
+ },
+ {
+  "cell": "p3_results/phaseA/a2_aa/memory_seed12345_rep2",
+  "T": 360,
+  "N": 128,
+  "drive_rows": 26596,
+  "validation_max_abs_origin_diff_m": 3.902906118069538e-06,
+  "surf_min": -0.04944896541866521,
+  "surf_p1": -0.027852081705068574,
+  "surf_p10": 0.06136425807929108,
+  "surf_p50": 0.15304593646925452,
+  "frac_penetration": 0.017183035042863587,
+  "n_penetration_rows": 457,
+  "n_envs_penetration": 2,
+  "frac_barrier_active": 0.04530756504737554,
+  "n_envs_barrier_active": 9,
+  "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+  "surf_nozed_min": -0.04944896541866521,
+  "frac_penetration_nozed": 0.013498270416604001,
+  "frac_barrier_active_nozed": 0.042261994284854866,
+  "closest_pairs_when_active": {
+   "L6-R2": 929,
+   "L6-R3": 276
+  },
+  "closest_pairs_when_penetrating": {
+   "L6-R2": 190,
+   "L6-R3": 267
+  },
+  "envs_penetrating": [
+   58,
+   83
+  ]
+ },
+ {
+  "cell": "p3_results/phaseA/a2_aa/memory_seed12345_rep3",
+  "T": 360,
+  "N": 128,
+  "drive_rows": 26594,
+  "validation_max_abs_origin_diff_m": 3.902906118069538e-06,
+  "surf_min": -0.04944896541866521,
+  "surf_p1": -0.02785855529704466,
+  "surf_p10": 0.06128801289358233,
+  "surf_p50": 0.15312541010927497,
+  "frac_penetration": 0.017184327291870347,
+  "n_penetration_rows": 457,
+  "n_envs_penetration": 2,
+  "frac_barrier_active": 0.04531097239978943,
+  "n_envs_barrier_active": 9,
+  "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+  "surf_nozed_min": -0.04944896541866521,
+  "frac_penetration_nozed": 0.013499285553132286,
+  "frac_barrier_active_nozed": 0.04226517259532225,
+  "closest_pairs_when_active": {
+   "L6-R2": 929,
+   "L6-R3": 276
+  },
+  "closest_pairs_when_penetrating": {
+   "L6-R2": 190,
+   "L6-R3": 267
+  },
+  "envs_penetrating": [
+   58,
+   83
+  ]
+ },
+ {
+  "cell": "p3_results/phaseA/a4_student/circle_seed12345",
+  "T": 360,
+  "N": 128,
+  "drive_rows": 29291,
+  "validation_max_abs_origin_diff_m": 3.665705762212479e-06,
+  "surf_min": -0.046293211238274706,
+  "surf_p1": -0.03222746339464899,
+  "surf_p10": 0.05623185161092441,
+  "surf_p50": 0.1465735842846999,
+  "frac_penetration": 0.025332013246389676,
+  "n_penetration_rows": 742,
+  "n_envs_penetration": 6,
+  "frac_barrier_active": 0.05701409989416544,
+  "n_envs_barrier_active": 11,
+  "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+  "surf_nozed_min": -0.046293211238274706,
+  "frac_penetration_nozed": 0.025332013246389676,
+  "frac_barrier_active_nozed": 0.05551193199276228,
+  "closest_pairs_when_active": {
+   "L5-R2": 129,
+   "L6-R2": 1251,
+   "L6-R3": 290
+  },
+  "closest_pairs_when_penetrating": {
+   "L6-R2": 499,
+   "L6-R3": 243
+  },
+  "envs_penetrating": [
+   12,
+   29,
+   58,
+   80,
+   83,
+   107
+  ]
+ },
+ {
+  "cell": "p3_results/phaseA/a4_student/circle_seed12346",
+  "T": 360,
+  "N": 128,
+  "drive_rows": 27198,
+  "validation_max_abs_origin_diff_m": 3.7934731876854144e-06,
+  "surf_min": -0.05182279252639711,
+  "surf_p1": -0.007820955020898461,
+  "surf_p10": 0.06332513044413206,
+  "surf_p50": 0.15285080339108567,
+  "frac_penetration": 0.016655636443856165,
+  "n_penetration_rows": 453,
+  "n_envs_penetration": 9,
+  "frac_barrier_active": 0.05794543716449739,
+  "n_envs_barrier_active": 14,
+  "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+  "surf_nozed_min": -0.05182279252639711,
+  "frac_penetration_nozed": 0.015662916390911098,
+  "frac_barrier_active_nozed": 0.056364438561658944,
+  "closest_pairs_when_active": {
+   "L6-R2": 1511,
+   "L6-R3": 65
+  },
+  "closest_pairs_when_penetrating": {
+   "L6-R2": 434,
+   "L6-R3": 19
+  },
+  "envs_penetrating": [
+   22,
+   34,
+   70,
+   71,
+   79,
+   86,
+   90,
+   98,
+   127
+  ]
+ },
+ {
+  "cell": "p3_results/phaseA/a4_student/circle_seed12347",
+  "T": 360,
+  "N": 128,
+  "drive_rows": 25782,
+  "validation_max_abs_origin_diff_m": 3.845270391322764e-06,
+  "surf_min": -0.04942348717837501,
+  "surf_p1": -0.018729882605858023,
+  "surf_p10": 0.04476542841903195,
+  "surf_p50": 0.15513095420432785,
+  "frac_penetration": 0.02831432782561477,
+  "n_penetration_rows": 730,
+  "n_envs_penetration": 8,
+  "frac_barrier_active": 0.08149096268714608,
+  "n_envs_barrier_active": 14,
+  "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+  "surf_nozed_min": -0.04942348717837501,
+  "frac_penetration_nozed": 0.02831432782561477,
+  "frac_barrier_active_nozed": 0.08098673493134745,
+  "closest_pairs_when_active": {
+   "L6-R2": 2101
+  },
+  "closest_pairs_when_penetrating": {
+   "L6-R2": 730
+  },
+  "envs_penetrating": [
+   4,
+   6,
+   9,
+   72,
+   80,
+   112,
+   122,
+   125
+  ]
+ }
+]

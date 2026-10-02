@@ -1,0 +1,9 @@
+{
+ "cell": "p3_results/phaseA/a5_random/random_seed12345",
+ "n": 128,
+ "correct_stop_at_300": 35,
+ "true_clear_at_300": 56,
+ "false_stop": 16,
+ "timeout": 77,
+ "correct_stop_at_150": 29
+}

@@ -1,0 +1,3 @@
+  obs_v1.npz present: live-loop equivalence PASS
+RL_AP_OBS_SPEC_V1 on policy_f3_val22345: rows 360x128 dim 17; arrays read ['b_fed', 'c_hat', 'claim', 'claim_run', 'dirs', 'latched', 'r_fed', 'src', 'stop_run', 'v_cmd', 'v_exec', 'vf_hat']; stop_hot rows 14115/46080; online==offline YES
+  PASS

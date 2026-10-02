@@ -1,0 +1,19 @@
+row      plant  rule      A    B    C clear
+circle   0.15   v1      161   32  191   224
+circle   vel15  v1      145   28  211   216
+random   0.15   v1      148   30  206   200
+random   vel15  v1      121   26  237   174
+
+=== paired, same scenes: vel15 - 0.15 under first_stop_v1 (plant axis, descriptive) ===
+circle   A 161 -> 145  Δ -0.0417 (-16)  Tango95 [-0.0936,+0.0100]  | ever-clear 224 -> 216  (vel15 A/A band ±0.99 pp per driver, measured under 1.2)
+random   A 148 -> 121  Δ -0.0703 (-27)  Tango95 [-0.1158,-0.0261]  | ever-clear 200 -> 174  (vel15 A/A band ±0.99 pp per driver, measured under 1.2)
+
+circle - random on vel15 under first_stop_v1: 145 vs 121  Δ +0.0625 Tango95 [+0.0237,+0.1033]   (0.15: 161 vs 148)
+
+=== the vel15 line's registered comparator rows (validation pool 22345-7, 384 scenes) ===
+  first_stop_v1 (1.036): circle 145 / random 121   |   acceptance_v2 (1.2): circle 168 / random 140   |   0.15 line under v1: circle 161 / random 148
+
+=== descriptive: the 1.036 upper gate on vel15 — per-frame refusals by the upper bound among in-band-otherwise frames ===
+circle : claim & vf_hat >= 0.90 frames 41869; of which vf_hat > 1.036 (refused by v1's upper gate, admitted by v2): 5778 (13.8 %) | A under 1.2 (live) 168 vs under 1.036 (live) 145
+random : claim & vf_hat >= 0.90 frames 39496; of which vf_hat > 1.036 (refused by v1's upper gate, admitted by v2): 5658 (14.3 %) | A under 1.2 (live) 140 vs under 1.036 (live) 121
+circle on 0.15 (validation rows): claim & vf_hat >= 0.90 frames 34175; vf_hat > 1.036: 4604 (13.5 %)

@@ -1,0 +1,295 @@
+--- git status ---
+On branch dev/hw-mainset
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   isaac_so_arm101/PROJECT_STATE_AP_2026-09-13.md
+	modified:   oscbf-piper-fork/oscbf/dual_arm/dual_config.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	AIOS/
+	isaac_so_arm101/HANDOFF_STEP82_where_the_budget_goes_levers_sized_offline_2026-09-13.md
+	isaac_so_arm101/HANDOFF_STEP83_session2_wd1_wt0_seed1_complete_2026-09-14.md
+	isaac_so_arm101/HANDOFF_STEP84_session3_wd1_wt0_seed2_crash_vf_evaluator_window_2026-09-14.md
+	isaac_so_arm101/HANDOFF_STEP85_plateau_diagnosis_obs_carries_no_direction_literature_2026-09-14.md
+	isaac_so_arm101/HANDOFF_STEP86_session3_wd1_wt0_seed2_complete_three_seeds_compared_2026-09-14.md
+	isaac_so_arm101/HANDOFF_STEP87_session4_wd1_wt0_seed0_retrain_complete_four_rules_one_number_2026-09-15.md
+	isaac_so_arm101/HANDOFF_STEP88_state_reload_and_can_the_literature_help_2026-09-15.md
+	isaac_so_arm101/HANDOFF_STEP89_whole_situation_AP_line_2026-09-15.md
+	isaac_so_arm101/HANDOFF_STEP90_review_verified_vfhat_gradient_IS_readable_in_2D_2026-09-15.md
+	isaac_so_arm101/HANDOFF_STEP91_seven_point_plan_reviewed_amendments_2026-09-15.md
+	isaac_so_arm101/HANDOFF_vscode_codex_webview_serviceworker_wedge_2026-09-14.md
+	isaac_so_arm101/literature/
+	isaac_so_arm101/p3_results/ap0/
+	isaac_so_arm101/p3_results/ap1/
+	isaac_so_arm101/p3_results/ap1_osc/
+	isaac_so_arm101/p3_results/ap1c/
+	isaac_so_arm101/p3_results/ap2/
+	isaac_so_arm101/p3_results/ap2_run1/
+	isaac_so_arm101/p3_results/ap3/
+	isaac_so_arm101/p3_results/ap31/ceiling/planner_wr1_true_vf_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/ceiling/planner_wr1_true_vf_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap31/ceiling/planner_wr1_true_vf_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap31/ceiling/planner_wr1_vf_hat_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/ceiling/planner_wr1_vf_hat_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap31/ceiling/planner_wr1_vf_hat_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap31/gains/kp1.0_w0.12_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/gains/kp1.0_w0.15_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/gains/kp2.0_w0.12_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/gains/kp2.0_w0.15_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/gains/kp2.0_w0.15_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap31/gains/kp2.0_w0.15_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap31/hold/bitid_sweep_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/hold/env90_jointhold_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/hold/env90_taskhold_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/hold/jointhold_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/hold/jointhold_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap31/hold/jointhold_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap31/radial/bitid_default_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/radial/coupling_rstar_1p10_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/radial/coupling_rstar_r0_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/radial/wr10_a3out_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/radial/wr1_a3out_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/radial/wr2_a3out_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/radial/wr5_a3out_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/stop/aa_live_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/stop/aa_live_seed12345_REPEAT/log.txt
+	isaac_so_arm101/p3_results/ap31/stop/tracked_ref_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/stop/tracked_ref_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap31/stop/tracked_ref_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap31/stop/tracked_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/stop/tracked_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap31/stop/tracked_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap32/ceiling/planner_claimgate_upper_vf_hat_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap32/ceiling/planner_claimgate_upper_vf_hat_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap32/ceiling/planner_claimgate_upper_vf_hat_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm1_live_livegate_true_vf_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm1_live_livegate_true_vf_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm1_live_livegate_true_vf_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm2_live_claimgate_true_vf_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm2_live_claimgate_true_vf_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm2_live_claimgate_true_vf_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm2_live_claimgate_vf_hat_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm2_live_claimgate_vf_hat_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm2_live_claimgate_vf_hat_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm3_perenv_claimgate_true_vf_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm3_perenv_claimgate_true_vf_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm3_perenv_claimgate_true_vf_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm3_perenv_claimgate_vf_hat_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm3_perenv_claimgate_vf_hat_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm3_perenv_claimgate_vf_hat_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/bitid_sweep_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap33/stop/bitid_sweep_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap33/stop/upper_vf_hat_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap33/stop/upper_vf_hat_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap33/stop/upper_vf_hat_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap34/d4/memory_deployable_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap34/d4/memory_deployable_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap34/d4/memory_deployable_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/memory_deploy_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/memory_deploy_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/memory_deploy_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/memory_priv_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/memory_priv_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/memory_priv_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/planner_deploy_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/planner_deploy_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/planner_deploy_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/planner_priv_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/planner_priv_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/planner_priv_seed12347/log.txt
+	isaac_so_arm101/p3_results/live_ap_20260912_225339/
+	isaac_so_arm101/p3_results/live_ap_close_20260912_230352/
+	isaac_so_arm101/p3_results/p4_smoke_p2/20260902_165058_phasereport/
+	isaac_so_arm101/p3_results/p4_smoke_p2/20260902_165123_phasespotcheck/
+	isaac_so_arm101/p3_results/phaseA/
+	isaac_so_arm101/p3_results/phaseC/
+	isaac_so_arm101/p3_results/phaseD/
+	isaac_so_arm101/p3_results/stage0/
+	isaac_so_arm101/p3_results/stage0b/
+	isaac_so_arm101/p3_results/v5s_noise/demo_step37_smoke/
+	isaac_so_arm101/p3_results/v5s_noise/demo_step37_smoke2/
+	isaac_so_arm101/p3_results/v5s_noise/find_step33/acquisition_per_env.csv
+	isaac_so_arm101/p3_results/v5s_noise/find_step33/reachability_per_target.csv
+	isaac_so_arm101/p3_results/v5s_noise/regime_step34/per_env.csv
+	isaac_so_arm101/p3_results/v5s_noise/rest_step35/agg/per_env.csv
+	isaac_so_arm101/p3_results/v5s_noise/rest_step36/agg/per_env.csv
+	isaac_so_arm101/scripts/hw/fix_nvidia_uvm.sh
+	isaac_so_arm101/scripts/rsl_rl/phased_vfhat_gradient_readability.py
+	isaac_so_arm101/scripts/rsl_rl/phased_vfhat_gradient_readability_v2.py
+	oscbf-piper-fork/HANDOFF_AP_session3_relaunch_2026-09-14.md
+	oscbf-piper-fork/REVIEW_AP_plateau_diagnosis_and_related_work_2026-09-14.md
+	oscbf-piper-fork/REVIEW_AP_results_and_next_experiments_2026-09-15.md
+	oscbf-piper-fork/REVIEW_STEP81_first_policy_plateau_2026-09-13.md
+	oscbf-piper-fork/REVIEW_STEP82_budget_and_learning_claims_2026-09-13.md
+	oscbf-piper-fork/artifacts/
+	oscbf-piper-fork/oscbf/dual_arm/ap_coupled.py
+	oscbf-piper-fork/oscbf/dual_arm/ap_coupled_smoke.py
+	oscbf-piper-fork/oscbf/dual_arm/ap_execution_v1.json
+	oscbf-piper-fork/oscbf/dual_arm/ap_isaac_bridge.py
+	oscbf-piper-fork/oscbf/dual_arm/ap_live_yield.py
+	oscbf-piper-fork/oscbf/dual_arm/ap_stored_geometry_audit.py
+	oscbf-piper-fork/oscbf/dual_arm/tests/test_ap_coupled.py
+	oscbf-piper-fork/oscbf/dual_arm/tests/test_ap_isaac_bridge.py
+	tmp/
+
+no changes added to commit (use "git add" and/or "git commit -a") 
+
+
+--- git diff ---
+diff --git a/isaac_so_arm101/PROJECT_STATE_AP_2026-09-13.md b/isaac_so_arm101/PROJECT_STATE_AP_2026-09-13.md
+index 3bcdd6be7..ea2ea65bb 100644
+--- a/isaac_so_arm101/PROJECT_STATE_AP_2026-09-13.md
++++ b/isaac_so_arm101/PROJECT_STATE_AP_2026-09-13.md
+@@ -3,8 +3,8 @@
+ **Purpose of this file.** The operator's "reload memory" entry point. It says where the AP work stands, what is frozen, what
+ was retracted, what is next, and which document is authoritative for each thing. It is a map, not a copy: every number here has
+ a handoff behind it. Update this file at the end of every session (it sits next to the `HANDOFF_STEP*.md` files; the handoffs
+-stay the evidence). Branch `dev/hw-mainset`, git root `/mnt/data`, **last commit `951ff45a8` (STEP73–79 + launcher v2; results/logs stay untracked)**.
+-Updated at the close of 2026-09-13 (STEP80).
++stay the evidence). Branch `dev/hw-mainset`, git root `/mnt/data`, **last commit `31879e43c` (STEP81; the plan pins stay at `951ff45a8`; results/logs untracked)**.
++Updated 2026-09-15 (STEP89).
+ 
+ ---
+ 
+@@ -98,6 +98,76 @@ Updated at the close of 2026-09-13 (STEP80).
+   different pools — first thing to read in the like-for-like validation). D2 candidates recorded, not applied: occluder cue in the obs,
+   exploration floor. Retracted: lr "collapsed" (rounding), Copilot-index leak theory. Handoff HANDOFF_STEP81.
+ 
++- **STEP82 (09-13, evening)** the levers sized OFFLINE on the registered circle/memory/oracle rows: driving is bounded at +7.6 pp over
++  circle; 26–37 % of scenes never reach a clear view in the 10 s / 14 cm window (budget); 15 % reach one and the stop never fires
++  (student claims on only 30–40 % of clear decisions, the 1.036 upper gate rejects 22–30 %); false stops are boundary cases (true vf
++  0.88 vs the 0.90 bar). Recommendation: finish `wd1_wt0` (2 sessions) + validate, decide on the `wd0_wt0` core; open AP-4 contract-v2
++  sizing (claim/upper-gate sweep offline, amplitude/window cells on the VALIDATION pool). Live demo of seed 0 run for the operator
++  (`p3_results/phaseD/live_demo/`, 3/8 correct stops, descriptive). Rev 2 after REVIEW_STEP82: the "+7.6 pp ceiling", "driver-independent 15 %", and "critic EV 0.98" claims RETRACTED; the upper-gate finding sharpened (well-localised true-clear rejects, p95 < 10 mm on every population; needs a DEPLOYABLE discriminator, true CLEAR is privileged). HANDOFF_STEP82 rev 2.
++- **STEP83 (09-14 00:20)** Session 2 COMPLETE: `wd1_wt0_seed1` 3.54 h, disjointness PASS, health clean (A 0.376 / B 0.084 / C 0.540 whole
++  run, last quarter A 0.369; std final 0.23/0.07; |μ|/σ 13.6) — seed 0's plateau REPLICATED in shape (reward flat 0.46–0.50 from it 200,
++  outcome unchanged while std closes). Descriptive only. **Next = Session 3 (`next` → wd1_wt0_seed2)**, then `validate wd1_wt0` once the
++  §6.1 readout is committed. HANDOFF_STEP83.
++- **STEP84 (09-14 15:50)** Session 3 DID NOT RUN: the operator's `next` at 10:16 crashed 22 s in, in `ap_rl_env._validate_vf_evaluator`
++  (`vf evaluator mismatch 0.0 26706`). NOTHING changed (337 pins re-hashed 0 changed, no newer source, log headers differ only in the seed
++  30007 → 30014). Cause verified on CPU: the torch `_vf_core` window is anchored on the projected cube corner and capped at 1248 px, the numpy
++  reference is anchored on the image ±512; with the target ≲ 3 cm from the lens and off-axis the truncated window misses the reference box and
++  UNDER-counts (repro: target (−0.08, 0.03, 0.03) m → torch nv 0 / nf 19923 vs numpy 9 / 103632; fractions agree). Latent, not new: the registered
++  k1_mixed rows record `vf_window_max_px 4992` (the cap). `restart` reproduces it; any fix touches a pinned file → re-pin, new root, seeds 0/1
++  carry-over is the operator's call. Recommended: clip the window to the numpy grid (bit-identical where not truncated), re-score the registered
++  rows. Grid: `wd1_wt0 seed2 INCOMPLETE`, `next` blocked. HANDOFF_STEP84.
++
++- **STEP85 (09-14 evening)** Session 3 relaunched 16:18 in `grid_e0_vfwindow_20260914` (route-1 `_vf_core` fix `62c772abd`; seeds 0/1 NOT
++  carried over, order seed2 → 0 → 1); survived an accidental Claude-session close (the run is not owned by the session); it 1440/2000 at 18:49,
++  0 tracebacks, curve flat (CORRECT_STOP 0.377 first 2000 eps → 0.358 last 2000). **Plateau diagnosed on the stored comparator cells
++  (CPU, `phased_vfhat_gradient_readability.py`): the actor's observation carries no readable direction — per-step vf_hat noise 7.4× the
++  true-vf signal, lag-4 sign agreement 0.68 / corr 0.05, the memory driver's 30-step gradient on vf_hat within 45° of the truth on 0.27
++  (random = 90° median).** So the confidence-keyed rule of STEP81 is the optimum of the contract; the reward grid cannot change it.
++  `occ_sector` (STEP52 (g), deployable, excluded in STEP53 "revisit if direction-starved") is the candidate cue. Literature (Cheng 2018 CoRL,
++  Radmard 2018 T-RO, Observe-Then-Act, AAWR, APPLE, GAC): every working learned viewpoint policy observes the occluder or starts from
++  demonstrations. Recommendation: finish seed 2 + `validate wd1_wt0`, then HALT the grid (adaptive, recorded; optional `wd0_wt0` control),
++  run two scripted controls on the validation pool (gated `occmap` driver; memory driver on vf_hat), and only then pre-register Phase D′.
++  HANDOFF_STEP85.
++
++- **STEP86 (09-14 20:40)** Session 3 COMPLETE: `wd1_wt0_seed2` 3.60 h, disjoint PASS, health no flags (last quarter A 0.373 / B 0.087 /
++  C 0.541); lr at the 1e-5 floor from it 95 for 19.5 % of iterations, σ = (0.72, 0.003) (one-dim collapse, σ₀ still rising), reward up in
++  the last quarter with A flat (dense term). **Three seeds = three different heading rules (claimed: +5° / +72° / +40°), same outcome
++  0.367 / 0.369 / 0.373, bearing lock 0.07–0.22** — the outcome is insensitive to the policy under this observation (STEP85 §1a in
++  empirical form). Launcher: next = `wd1_wt0_seed0` (retrain in this root), then seed1, then `validate`. HANDOFF_STEP86.
++
++- **Session 4 LAUNCHED 2026-09-14 20:47 at the operator's explicit request** ("launch the next session"): `next` → `wd1_wt0_seed0` (retrain in the
++  vfwindow root), STEP80 §4 line, launcher PID 61479 / train_ap PID 61481, session log `p3_results/phaseD/session_20260914-2047.log`, stage log
++  `grid_e0_vfwindow_20260914/stages/wd1_wt0_seed0_train.log`; pre-flight: no Isaac process, MemAvailable 8.6 GB, GPU 0.8 GB. Expected end
++  ≈ 00:20–00:30 (3.5–3.6 h at the observed 6.5–7 s/it). Then `ap_phase_d_health.py grid_e0_vfwindow_20260914/wd1_wt0_seed0` (the plain
++  launcher does NOT auto-run it — only Session 3's wrapper did), then `next` → seed1, then `validate` after the §6.1 readout commit.
++
++- **STEP87 (09-15 00:50)** Session 4 COMPLETE: `wd1_wt0_seed0` retrained in the vfwindow root, 3.46 h, disjoint PASS, health no flags,
++  last-quarter A 0.354 / B 0.082 / C 0.564. Old-root vs new-root seed 0: identical episodes 0–12, diverge at episode 13 (the window fix
++  moves a reset, RNG streams part) — never pool them. **Four trained policies = four heading rules (claimed: +5° / +72° / +40° / +150°),
++  outcomes 0.354–0.373, all inside one A/A band; bearing lock ≤ 0.30.** Launcher: next = `wd1_wt0_seed1`, then `validate`. HANDOFF_STEP87.
++
++- **STEP88 (09-15)** state reload (machine idle, `next` = `wd1_wt0_seed1`, `run.lock` is a flock file, not a block) and the answer to
++  "can the STEP85 research help": YES, structurally — every working learned viewpoint policy observes the occluder or starts from
++  demonstrations; a visibility reward on a blind observation did not help in Cheng 2018 (= our grid). Realised in tiers: **Tier 1** two
++  scripted drivers on the validation pool (`occmap` on `occ_sector`; memory on `vf_hat`) — both are NEW branches in `ap1_osc.py` (no
++  `occmap` driver exists; memory reads TRUE vf), no-op gate after; **Tier 2** privileged-actor ablation (one 3.5 h session, diagnostic);
++  **Tier 3** Phase D′ only if Tier 1 (i) passes (occ_sector in obs, ≥ 1 s memory, heading-native action); **Tier 4** AAWR-style AWR.
++  Not fixed by any of it: the budget ceiling and the stop layer. Correction: exploration collapse is NOT a cause of the plateau (fork
++  review's probe). Nothing run, nothing committed. HANDOFF_STEP88.
++
++- **STEP89 (09-15)** **the whole-situation handoff — read it SECOND after this file.** Adds what STEP88 lacked: PHASE_B §8 forbids halting
++  on a RESULT ("all 18 policies remain mandatory"), so the proposed halt is a post-freeze AMENDMENT resting on the STEP85 readability
++  measurement (made before any validation number), not on the validation; the decision rule is pre-stated in BOTH directions (G1 fails →
++  amend + halt + Tiers 1–2; G1 passes → the inference is falsified, grid continues); the validation tests the outcome, the privileged
++  actor tests the mechanism — read Tier 2 first; the random-direction row does NOT exist on the validation pool (needed for a full G1
++  read); `validate` runs `circle_geometry` first automatically. Nothing run, nothing committed. HANDOFF_STEP89.
++  **17:40 amendment (verified against code after the fork's `REVIEW_AP_results_and_next_experiments_2026-09-15.md`):** the STEP85 LSQ
++  figure 0.27 is WITHDRAWN pending a repaired audit (off-by-one dop/vf pairing + 3-D fit instead of the driver's tangent-plane fit);
++  the 7.4× noise/signal and the lag-4/30 sign-agreement figures stand (they don't use dop); the "ceiling / bounded below 0.65"
++  wording is withdrawn again (STEP82 rev 2 already retracted it). Web research lives in `LITERATURE_AP.md` + `literature_ap.bib`
++  (STEP72, P1–P10), HANDOFF_STEP85 §3, the two fork REVIEW_AP_* files (links), and `literature/cheng2018.{pdf,txt}` (copied from a
++  scratchpad 09-15 so it survives).
++
+ ## 4. Standing rules (the ones that bit us)
+ 
+ 1. Pre-registration before cells; ONE axis per comparison; every comparison paired per scene with Tango; A/A control measured, never
+@@ -119,7 +189,7 @@ Updated at the close of 2026-09-13 (STEP80).
+ 
+ **Operator:** confirm the grid budget (60 h proposed; else §5.3's reduction order: drop w_time first, then w_dense = 5; seeds never
+ below 3). Whether to run memory/random/oracle on the validation pool (only circle exists there). Phase E (coupled executor) deferred.
+-**Next action (operator): Session 1** = `ap_phase_d_grid.py next --root p3_results/phaseD/grid_e0 --execute` (protocol in STEP80 §4), then
++**STEP90 (09-15 evening, read it before acting on STEP85/89's diagnosis): the fork review's point 3 verified — STEP85's "0.27 within 45°" was a 3-D-fit artefact; the driver's 2-D tangent rule reads the vf_hat gradient at 0.49 vs 0.25 chance over 1 s (`phased_vfhat_gradient_readability_v2.py`). "No readable direction" is RETRACTED; the bottleneck is the actor's 100 ms window. Recommendation change: Tier 1 (ii) memory-on-vf_hat first after seed 1 (prediction re-registered: recovers a real fraction of +7.6 pp), Phase D′ lever #1 = memory ≥ 1 s, occ_sector second and separate; GPU line unchanged.** **Next action (operator, after STEP88): unchanged GPU line — `next` → `wd1_wt0_seed1` (≈ 3.5 h, hand-back line in HANDOFF_STEP88 §5), health readout by hand, commit the §6.1 readout, `validate wd1_wt0`. DECISION OPEN: halt the grid after validation (STEP85/STEP88 recommend it) and run Tier 1 (two scripted drivers) + Tier 2 (privileged actor) before any Phase D′. CPU work I can do on request while seed 1 trains: the two driver branches + no-op gate, the Tier 1 pre-registration, the §6.1 readout. Previous (STEP87): GPU free. `next` → `wd1_wt0_seed1` (≈ 3.5 h; hand-back line in HANDOFF_STEP87 §5; the plain launcher does not auto-run the health readout), then commit the §6.1 readout, then `validate wd1_wt0`; the STEP85 halt/Phase D′ decision stays open. Previous: Session 3 is done and the GPU is free. Either continue the frozen order (`next` → `wd1_wt0_seed0`, then seed1, then `validate wd1_wt0`; hand-back line in HANDOFF_STEP86 §4) or take the STEP85 route (halt after the configuration is validated; scripted `occmap` / vf_hat-memory controls; Phase D′ pre-registration). Previous text: let Session 3 finish (`session_result.json` appears in `grid_e0_vfwindow_20260914/`), read the auto-run health readout, commit the §6.1 readout, `validate wd1_wt0`; then DECIDE on the grid halt per HANDOFF_STEP85 §4 (recommended: halt, adaptive, recorded) and whether to run the two scripted controls before any Phase D′.** Superseded text kept for the record: decide the STEP84 route (fix the `_vf_core` window anchoring, recommended, or relax the check) and how `wd1_wt0` seeds 0/1 carry over into a re-pinned plan; then `restart wd1_wt0_seed2` in the NEW root** (a plain `restart` today reproduces the crash); then commit the §6.1 readout; then `validate wd1_wt0`; then decide on the wd0_wt0 core per HANDOFF_STEP82 §6 (any halt recorded as adaptive) = `ap_phase_d_grid.py next --root p3_results/phaseD/grid_e0 --execute` (protocol in STEP80 §4), then
+ `ap_phase_d_health.py` on `wd1_wt0_seed0`; Sessions 2–3 = seeds 1, 2; then (after the readout commit) `validate wd1_wt0`; continue in the
+ frozen order regardless of the interim number. Any edit to a pinned file invalidates the plan (it is refused, not silently used).
+ **Mine, CPU, during Sessions 1–3:** the §6.1 readout, committed BEFORE the first `validate`. **Not built:** the winner's benchmark run +
+@@ -129,7 +199,7 @@ proprioception in the actor (post-Phase-D ablation candidate); a support gate on
+ 
+ ## 6. Reload checklist
+ 
+-Read, in this order: this file → `PHASE_B_PREREG_2026-09-13.md` (§8: the audit amendments + "Phase D EXECUTION") → `HANDOFF_STEP81_*` → `HANDOFF_STEP80_*` → `HANDOFF_STEP79_*` → `HANDOFF_STEP78_*` →
++Read, in this order: this file → **`HANDOFF_STEP89_whole_situation_AP_line_2026-09-15.md` (the standalone situation handoff) → `HANDOFF_STEP90_*` (its §4b retraction)** → `PHASE_B_PREREG_2026-09-13.md` (§8: the audit amendments + "Phase D EXECUTION") → `HANDOFF_STEP81_*` → `HANDOFF_STEP80_*` → `HANDOFF_STEP79_*` → `HANDOFF_STEP78_*` →
+ `HANDOFF_STEP76_*` → `HANDOFF_STEP74_*` §0 → `AP_PLAN_SHARPENED_2026-09-12.md` §1–2; the audit itself is
+ `/mnt/data/oscbf-piper-fork/PHASE_C_ENV_DESIGN_AUDIT_2026-09-13.md`. Then `git -C /mnt/data status --short | grep isaac_so_arm101/scripts/rsl_rl` to see what is
+ still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory index at
+diff --git a/oscbf-piper-fork/oscbf/dual_arm/dual_config.py b/oscbf-piper-fork/oscbf/dual_arm/dual_config.py
+index 6995e2212..5712d407d 100644
+--- a/oscbf-piper-fork/oscbf/dual_arm/dual_config.py
++++ b/oscbf-piper-fork/oscbf/dual_arm/dual_config.py
+@@ -46,7 +46,13 @@ class DualPiperFullConfig(CBFConfig):
+                  inter_arm_margin=INTER_ARM_SAFETY_MARGIN,
+                  alpha_gain=15.0, qdot_max=0.3, objective="identity",
+                  joint_limit_factor=1.0,
+-                 joint_limits_left=None, joint_limits_right=None):
++                 joint_limits_left=None, joint_limits_right=None,
++                 arm_weights=(1.0, 1.0), relax_cbf=True, solver_tol=1e-3):
++        weights = np.asarray(arm_weights, dtype=float)
++        if weights.shape != (2,) or not np.all(np.isfinite(weights)) or np.any(weights <= 0):
++            raise ValueError("arm_weights must contain two finite positive values")
++        self.arm_weights = tuple(float(w) for w in weights)
++        self._weights = tuple(np.repeat(weights, N_DOF))
+         self.left = left_robot
+         self.right = right_robot
+         # (B5) Optional per-arm (lower, upper) limit overrides, as numpy pairs.
+@@ -71,7 +77,8 @@ class DualPiperFullConfig(CBFConfig):
+ 
+         u_max = np.concatenate([np.asarray(left_robot.joint_max_velocities),
+                                 np.asarray(right_robot.joint_max_velocities)])
+-        super().__init__(n=2 * N_DOF, m=2 * N_DOF, u_min=-u_max, u_max=+u_max)
++        super().__init__(n=2 * N_DOF, m=2 * N_DOF, u_min=-u_max, u_max=+u_max,
++                         relax_cbf=relax_cbf, solver_tol=solver_tol)
+         # Certify exactly what we execute (override URDF firmware max)
+         self.u_min = -qdot_max * np.ones(2 * N_DOF)
+         self.u_max =  qdot_max * np.ones(2 * N_DOF)
+@@ -82,12 +89,12 @@ class DualPiperFullConfig(CBFConfig):
+     def g(self, z, *a, **k):
+         return jnp.eye(self.n)
+ 
+-    # Identity-weighted objective (min ||u - u_des||^2)
++    # Weighted nominal tracking. Defaults reproduce the legacy identity objective.
+     def P(self, z, u_des, *a, **k):
+-        return jnp.eye(self.n)
++        return jnp.diag(jnp.asarray(self._weights))
+ 
+     def q(self, z, u_des, *a, **k):
+-        return -jnp.asarray(u_des)
++        return -jnp.asarray(self._weights) * jnp.asarray(u_des)
+ 
+     # ---- per-arm single-arm barrier stack ----
+     def _single_arm_h(self, q, robot, limits=None):

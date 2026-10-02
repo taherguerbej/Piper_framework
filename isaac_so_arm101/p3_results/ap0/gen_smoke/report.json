@@ -1,0 +1,205 @@
+{
+  "frames": 40,
+  "episodes": 4,
+  "num_envs": 4,
+  "seed": 20260905,
+  "seed_policy": "one rng stream per env: default_rng(SeedSequence([seed, env])); probe SeedSequence([seed, 977, env, episode]); split permutation seed+1",
+  "range_envelope": "pilot",
+  "deploy_range": null,
+  "principal_point": {
+    "mode": "nominal",
+    "rendered": [
+      224,
+      126
+    ],
+    "crop_origin": [
+      0,
+      0
+    ],
+    "cropped_cxcy": [
+      112.0,
+      63.0
+    ],
+    "target_cxcy": [
+      112.0,
+      63.0
+    ]
+  },
+  "K": [
+    [
+      85.50663757324219,
+      0.0,
+      112.0
+    ],
+    [
+      0.0,
+      85.50663757324219,
+      63.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "skipped": 0,
+  "env_episodes_skipped": 0,
+  "roll_rejects": 0,
+  "housing_modes": [
+    "hidden"
+  ],
+  "occluder": "leaf",
+  "leaf_k": 6,
+  "leaf_render_check": {
+    "n": 40,
+    "abs_dvf_med": 0.0,
+    "abs_dvf_p90": 0.019483817175775027,
+    "abs_dvf_max": 0.06586826347305391,
+    "regime_agreement": 1.0,
+    "analytic_regime_counts": {
+      "CLEAR": 27,
+      "PARTIAL": 9,
+      "HIDDEN": 4
+    },
+    "frac_green_px_mean": 0.03503047052154195
+  },
+  "regime_counts": {
+    "CLEAR": 27,
+    "PARTIAL": 9,
+    "HIDDEN": 4
+  },
+  "splits": {
+    "test": 10,
+    "train": 30
+  },
+  "range_m": {
+    "min": 0.2887388996887253,
+    "p10": 0.2997542483840359,
+    "med": 0.49011432561273,
+    "p90": 0.8329258630156811,
+    "max": 1.0453224573263564,
+    "frac_gt_1p20": 0.0
+  },
+  "round_trip_clear": {
+    "n": 27,
+    "med_3d_mm": 1.1530599288797343,
+    "p95_3d_mm": 2.385739588705553,
+    "max_3d_mm": 3.3723940567748416,
+    "med_bearing_deg": 0.11467187983685573,
+    "p95_bearing_deg": 0.29107028681234137,
+    "med_range_mm": 0.5711497311736147,
+    "p95_range_mm": 1.086413913179285,
+    "mean_du_px": -0.0833912487096929,
+    "mean_dv_px": 0.03950885361411172,
+    "median_n_core_px": 4.0
+  },
+  "census": {
+    "hidden": {
+      "frac_finite_depth": 0.5381900155895691,
+      "frac_target_px": 0.003108170351473923,
+      "frac_occluder_px": 0.03503047052154195,
+      "frac_structure_px": 0.5000513747165533,
+      "frac_near_field_px": 0.03303925736961451,
+      "min_structure_depth_m": 0.05287456512451172
+    }
+  },
+  "gates": {
+    "G1_p95_3d_mm": {
+      "value": 2.385739588705553,
+      "band": [
+        1.9834,
+        2.521
+      ],
+      "bar": 6.69,
+      "in_band": true,
+      "under_bar": true,
+      "verdict": "PASS",
+      "pilot": 2.1314445321378455
+    },
+    "G2_med_3d_mm": {
+      "value": 1.1530599288797343,
+      "band": [
+        0.9542,
+        1.1428
+      ],
+      "bar": 4.739,
+      "in_band": false,
+      "under_bar": true,
+      "verdict": "INVESTIGATE (under bar, outside band)",
+      "pilot": 1.0916481949695565
+    },
+    "G3_p95_bearing_deg": {
+      "value": 0.29107028681234137,
+      "band": [
+        0.182,
+        0.2124
+      ],
+      "bar": 0.3721,
+      "in_band": false,
+      "under_bar": true,
+      "verdict": "INVESTIGATE (under bar, outside band)",
+      "pilot": 0.20670791780483724
+    },
+    "G4_p95_range_mm": {
+      "value": 1.086413913179285,
+      "band": [
+        1.3591,
+        1.8553
+      ],
+      "bar": 6.444,
+      "in_band": false,
+      "under_bar": true,
+      "verdict": "INVESTIGATE (under bar, outside band)",
+      "pilot": 1.5965700939398528
+    },
+    "G5_mean_du_px": {
+      "value": -0.0833912487096929,
+      "band": [
+        -0.0248,
+        0.0295
+      ],
+      "bar": 0.15,
+      "in_band": false,
+      "under_bar": true,
+      "verdict": "INVESTIGATE (under bar, outside band)",
+      "pilot": 0.009174788327485629
+    },
+    "G5_mean_dv_px": {
+      "value": 0.03950885361411172,
+      "band": [
+        -0.008,
+        0.0273
+      ],
+      "bar": 0.15,
+      "in_band": false,
+      "under_bar": true,
+      "verdict": "INVESTIGATE (under bar, outside band)",
+      "pilot": 0.0016092617484326078
+    }
+  },
+  "G6_cam_pose_residual_mm": {
+    "value": 0.661504174686559,
+    "bar": 1.0,
+    "pass": true
+  },
+  "overall_pass": false,
+  "cost": {
+    "total_s": 12.155054594999456,
+    "ms_per_frame": 303.8763648749864,
+    "split_ms_per_frame": {
+      "settle": 142.655000474997,
+      "plan": 0.7897997249074251,
+      "render": 9.642070649897505,
+      "label": 3.4381233250314835
+    },
+    "extrapolated_h": 12.661515203124432,
+    "extrapolate_frames": 150000,
+    "gpu_power": "NVIDIA GeForce RTX 5070 Laptop GPU, [N/A], 50.00 W, 115.00 W"
+  },
+  "posture_screen": {
+    "tries_median": 1.0,
+    "tries_max": 3,
+    "yield_median": 0.9
+  },
+  "pilot_report": "/mnt/data/datasets/p4/pilot_5k_ld1/report.json"
+}

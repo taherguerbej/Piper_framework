@@ -1,0 +1,19 @@
+NO-OP GATE  ref /mnt/data/isaac_so_arm101/p3_results/ap31/radial/bitid_default_seed12345
+            new /mnt/data/isaac_so_arm101/p3_results/vel15_comparators_2026-09-16/noop_check
+  arrays + scalars compared: 91
+  ADDITIVE (reported, not a failure) -- 14 field(s) the reference predates:
+    json[leaf_k] (new field: 3)
+    json[leaf_place] (new field: 'spec')
+    json[ray_band] (new field: None)
+    json[ray_band_lohi] (new field: None)
+    json[reset_mode] (new field: 'v5s_handoff')
+    json[right_static] (new field: {'cmd_bitwise_constant': True, 'cmd_max_abs_drift_rad': 0.0, 'meas_max_abs_drift_rad': 0.09722518920898438, 'bar_rad': 0.01, 'meas_within_bar': False, 'meas_drift_p50_rad': 0.09379982948303223, 'meas_drift_p90_rad': 0.09485089778900146, 'n_envs_over_bar': 128, 'settle_excluded_steps': 0, 'cmd_mode': 'anchor', 'cmd_vector': [-0.7249000072479248, 2.49399995803833, -2.396199941635132, 1.0887999534606934, 0.76419997215271, -0.2076999992132187], 'anchor': [-0.7249, 2.494, -2.3962, 1.0888, 0.7642, -0.2077], 'calibration': None})
+    json[start_state] (new field: None)
+    per_env.npz[cbf_env] (new array)
+    per_env.npz[inter_all_min] (new array)
+    per_env.npz[inter_arm_min] (new array)
+    per_env.npz[q_right] (new array)
+    per_env.npz[q_right_cmd] (new array)
+    per_env.npz[root_pose] (new array)
+    per_env.npz[tau_right] (new array)
+  PASS -- every array and scalar the reference contains is identical

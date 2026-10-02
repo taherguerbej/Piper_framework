@@ -1,0 +1,6 @@
+D2   latched 293/384 (timeouts 185, of which latched 94) | reach_success  87/384 | given latch 87/293 = 0.297 | err_at_reached p50/p95/max 14.3/18.8/27.3 mm | end err (latched) p50 25.8 max 296 mm | latched but end > 100 mm: 18 | inter_arm_min < 0.05 during reach: 0, < 0.02: 0 | latch est err p50/max 2.8/17.2 mm | t_reach p50 265
+OFF  latched 225/384 (timeouts 186, of which latched 27) | reach_success  69/384 | given latch 69/225 = 0.307 | err_at_reached p50/p95/max 14.3/17.5/21.2 mm | end err (latched) p50 25.2 max 296 mm | latched but end > 100 mm: 14 | inter_arm_min < 0.05 during reach: 0, < 0.02: 0 | latch est err p50/max 2.3/16.4 mm | t_reach p50 265
+
+PRIMARY reach_success paired D2 - OFF on 384 scenes: 87 vs 69  Δ +0.0469 (+18)  Tango95 [+0.0227,+0.0761]  discordant 26
+reach-given-latch: D2 0.297  OFF 0.307  (premise falsifier: OFF < 0.90) | vetoes: VETOED
+DECISION (§4): NOT closed — premise: OFF reach-given-latch < 0.90

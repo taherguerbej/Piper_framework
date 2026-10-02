@@ -1,0 +1,15 @@
+=== BEST (n=384; ref = frozen D2-1b 0.15, new = vel15) ===
+  search: A 172 -> 168 (Δ -4; floor ±3) | B 37 -> 30 | timeouts 175 -> 186 | common timeouts 138
+  joint-4 outside the envelope during SEARCH: 84/384 -> 0/384   (falsifier: >= 20/128 per cell under 1.5 = 0.0 per cell)
+  PRIMARY return_reached on 138 common timeouts: 88 -> 135  Δ +0.3406 (+47)  Tango95 [+0.2668,+0.4230]
+  |dq| at return end (timeouts) p50/p95: 0.0006/1.597 -> 0.0000/0.002 rad
+  verified&accurate<=20 (acceptance_v2): 13 -> 13 (all timeouts) | common: 7 -> 5 Δ -0.0145 [-0.0672,+0.0353] | inaccurate>30: 0 -> 0 | max e_ver 4.7 -> 13.3 mm
+  verified&accurate<=20 (usable_view_v2): 79 -> 96 (all timeouts) | common: 64 -> 59 Δ -0.0362 [-0.1224,+0.0493] | inaccurate>30: 0 -> 0 | max e_ver 18.7 -> 17.2 mm
+  DECISION (§4): DO NOT ADOPT — see the failing clause above
+=== INPLACE (n=384; ref = frozen D2-1b 0.15, new = vel15) ===
+  search: A 172 -> 169 (Δ -3; floor ±3) | B 37 -> 29 | timeouts 175 -> 186 | common timeouts 138
+  joint-4 outside the envelope during SEARCH: 84/384 -> 0/384   (falsifier: >= 20/128 per cell under 1.5 = 0.0 per cell)
+  PRIMARY return_reached on 138 common timeouts: 107 -> 137  Δ +0.2174 (+30)  Tango95 [+0.1567,+0.2934]
+  |dq| at return end (timeouts) p50/p95: 0.0001/0.712 -> 0.0000/0.001 rad
+  verified&accurate<=20 (acceptance_v2): 6 -> 5 (all timeouts) | common: 2 -> 4 Δ +0.0145 [-0.0263,+0.0598] | inaccurate>30: 0 -> 0 | max e_ver 5.3 -> 5.2 mm
+  verified&accurate<=20 (usable_view_v2): 29 -> 32 (all timeouts) | common: 19 -> 25 Δ +0.0435 [-0.0216,+0.1122] | inaccurate>30: 0 -> 0 | max e_ver 8.9 -> 17.5 mm

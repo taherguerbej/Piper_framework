@@ -1,0 +1,22 @@
+[
+  {
+    "src": "/mnt/data/tmp/phasec_followup/HANDOFF_STEP78_phase_c_design_audit_amendments_confirmed_2026-09-13.md",
+    "dst": "/mnt/data/isaac_so_arm101/HANDOFF_STEP78_phase_c_design_audit_amendments_confirmed_2026-09-13.md",
+    "before": "7f7beaf43378b959190674f999aaced56f83826451cfcb760bdd7cf475ae9d0c"
+  },
+  {
+    "src": "/mnt/data/tmp/phasec_followup/test_ap_rl_action.py",
+    "dst": "/mnt/data/isaac_so_arm101/scripts/rsl_rl/test_ap_rl_action.py",
+    "before": "839406a5f4ec15e8cdfc71ee407da87fb7c414c5ff4b007eddda0a8ccb559aeb"
+  },
+  {
+    "src": "/mnt/data/tmp/phasec_followup/ap_rl_isolation_smoke.py",
+    "dst": "/mnt/data/isaac_so_arm101/scripts/rsl_rl/ap_rl_isolation_smoke.py",
+    "before": "cb4b58c22627c58c4c68291fe7447f27635710aa269dd8d3787fbc7f47b6f713"
+  },
+  {
+    "src": "/mnt/data/tmp/phasec_followup/ap_rl_boundary_check.py",
+    "dst": "/mnt/data/isaac_so_arm101/scripts/rsl_rl/ap_rl_boundary_check.py",
+    "before": null
+  }
+]

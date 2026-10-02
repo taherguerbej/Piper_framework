@@ -1,0 +1,165 @@
+--- git status ---
+On branch dev/hw-mainset
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   oscbf-piper-fork/oscbf/dual_arm/dual_config.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	AIOS/
+	isaac_so_arm101/p3_results/ap0/
+	isaac_so_arm101/p3_results/ap1/
+	isaac_so_arm101/p3_results/ap1_osc/
+	isaac_so_arm101/p3_results/ap1c/
+	isaac_so_arm101/p3_results/ap2/
+	isaac_so_arm101/p3_results/ap2_run1/
+	isaac_so_arm101/p3_results/ap3/
+	isaac_so_arm101/p3_results/ap31/ceiling/planner_wr1_true_vf_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/ceiling/planner_wr1_true_vf_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap31/ceiling/planner_wr1_true_vf_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap31/ceiling/planner_wr1_vf_hat_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/ceiling/planner_wr1_vf_hat_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap31/ceiling/planner_wr1_vf_hat_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap31/gains/kp1.0_w0.12_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/gains/kp1.0_w0.15_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/gains/kp2.0_w0.12_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/gains/kp2.0_w0.15_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/gains/kp2.0_w0.15_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap31/gains/kp2.0_w0.15_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap31/hold/bitid_sweep_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/hold/env90_jointhold_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/hold/env90_taskhold_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/hold/jointhold_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/hold/jointhold_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap31/hold/jointhold_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap31/radial/bitid_default_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/radial/coupling_rstar_1p10_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/radial/coupling_rstar_r0_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/radial/wr10_a3out_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/radial/wr1_a3out_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/radial/wr2_a3out_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/radial/wr5_a3out_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/stop/aa_live_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/stop/aa_live_seed12345_REPEAT/log.txt
+	isaac_so_arm101/p3_results/ap31/stop/tracked_ref_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/stop/tracked_ref_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap31/stop/tracked_ref_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap31/stop/tracked_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap31/stop/tracked_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap31/stop/tracked_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap32/ceiling/planner_claimgate_upper_vf_hat_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap32/ceiling/planner_claimgate_upper_vf_hat_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap32/ceiling/planner_claimgate_upper_vf_hat_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm1_live_livegate_true_vf_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm1_live_livegate_true_vf_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm1_live_livegate_true_vf_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm2_live_claimgate_true_vf_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm2_live_claimgate_true_vf_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm2_live_claimgate_true_vf_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm2_live_claimgate_vf_hat_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm2_live_claimgate_vf_hat_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm2_live_claimgate_vf_hat_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm3_perenv_claimgate_true_vf_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm3_perenv_claimgate_true_vf_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm3_perenv_claimgate_true_vf_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm3_perenv_claimgate_vf_hat_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm3_perenv_claimgate_vf_hat_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/arm3_perenv_claimgate_vf_hat_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap32/stop/bitid_sweep_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap33/stop/bitid_sweep_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap33/stop/upper_vf_hat_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap33/stop/upper_vf_hat_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap33/stop/upper_vf_hat_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap34/d4/memory_deployable_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap34/d4/memory_deployable_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap34/d4/memory_deployable_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/memory_deploy_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/memory_deploy_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/memory_deploy_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/memory_priv_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/memory_priv_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/memory_priv_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/planner_deploy_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/planner_deploy_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/planner_deploy_seed12347/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/planner_priv_seed12345/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/planner_priv_seed12346/log.txt
+	isaac_so_arm101/p3_results/ap37/k6/planner_priv_seed12347/log.txt
+	isaac_so_arm101/p3_results/live_ap_20260912_225339/
+	isaac_so_arm101/p3_results/live_ap_close_20260912_230352/
+	isaac_so_arm101/p3_results/p4_smoke_p2/20260902_165058_phasereport/
+	isaac_so_arm101/p3_results/p4_smoke_p2/20260902_165123_phasespotcheck/
+	isaac_so_arm101/p3_results/phaseA/
+	isaac_so_arm101/p3_results/phaseC/
+	isaac_so_arm101/p3_results/phaseD/
+	isaac_so_arm101/p3_results/stage0/
+	isaac_so_arm101/p3_results/stage0b/
+	isaac_so_arm101/p3_results/v5s_noise/demo_step37_smoke/
+	isaac_so_arm101/p3_results/v5s_noise/demo_step37_smoke2/
+	isaac_so_arm101/p3_results/v5s_noise/find_step33/acquisition_per_env.csv
+	isaac_so_arm101/p3_results/v5s_noise/find_step33/reachability_per_target.csv
+	isaac_so_arm101/p3_results/v5s_noise/regime_step34/per_env.csv
+	isaac_so_arm101/p3_results/v5s_noise/rest_step35/agg/per_env.csv
+	isaac_so_arm101/p3_results/v5s_noise/rest_step36/agg/per_env.csv
+	isaac_so_arm101/scripts/hw/fix_nvidia_uvm.sh
+	oscbf-piper-fork/artifacts/
+	oscbf-piper-fork/oscbf/dual_arm/ap_coupled.py
+	oscbf-piper-fork/oscbf/dual_arm/ap_coupled_smoke.py
+	oscbf-piper-fork/oscbf/dual_arm/ap_execution_v1.json
+	oscbf-piper-fork/oscbf/dual_arm/ap_isaac_bridge.py
+	oscbf-piper-fork/oscbf/dual_arm/ap_live_yield.py
+	oscbf-piper-fork/oscbf/dual_arm/ap_stored_geometry_audit.py
+	oscbf-piper-fork/oscbf/dual_arm/tests/test_ap_coupled.py
+	oscbf-piper-fork/oscbf/dual_arm/tests/test_ap_isaac_bridge.py
+	tmp/
+
+no changes added to commit (use "git add" and/or "git commit -a") 
+
+
+--- git diff ---
+diff --git a/oscbf-piper-fork/oscbf/dual_arm/dual_config.py b/oscbf-piper-fork/oscbf/dual_arm/dual_config.py
+index 6995e2212..5712d407d 100644
+--- a/oscbf-piper-fork/oscbf/dual_arm/dual_config.py
++++ b/oscbf-piper-fork/oscbf/dual_arm/dual_config.py
+@@ -46,7 +46,13 @@ class DualPiperFullConfig(CBFConfig):
+                  inter_arm_margin=INTER_ARM_SAFETY_MARGIN,
+                  alpha_gain=15.0, qdot_max=0.3, objective="identity",
+                  joint_limit_factor=1.0,
+-                 joint_limits_left=None, joint_limits_right=None):
++                 joint_limits_left=None, joint_limits_right=None,
++                 arm_weights=(1.0, 1.0), relax_cbf=True, solver_tol=1e-3):
++        weights = np.asarray(arm_weights, dtype=float)
++        if weights.shape != (2,) or not np.all(np.isfinite(weights)) or np.any(weights <= 0):
++            raise ValueError("arm_weights must contain two finite positive values")
++        self.arm_weights = tuple(float(w) for w in weights)
++        self._weights = tuple(np.repeat(weights, N_DOF))
+         self.left = left_robot
+         self.right = right_robot
+         # (B5) Optional per-arm (lower, upper) limit overrides, as numpy pairs.
+@@ -71,7 +77,8 @@ class DualPiperFullConfig(CBFConfig):
+ 
+         u_max = np.concatenate([np.asarray(left_robot.joint_max_velocities),
+                                 np.asarray(right_robot.joint_max_velocities)])
+-        super().__init__(n=2 * N_DOF, m=2 * N_DOF, u_min=-u_max, u_max=+u_max)
++        super().__init__(n=2 * N_DOF, m=2 * N_DOF, u_min=-u_max, u_max=+u_max,
++                         relax_cbf=relax_cbf, solver_tol=solver_tol)
+         # Certify exactly what we execute (override URDF firmware max)
+         self.u_min = -qdot_max * np.ones(2 * N_DOF)
+         self.u_max =  qdot_max * np.ones(2 * N_DOF)
+@@ -82,12 +89,12 @@ class DualPiperFullConfig(CBFConfig):
+     def g(self, z, *a, **k):
+         return jnp.eye(self.n)
+ 
+-    # Identity-weighted objective (min ||u - u_des||^2)
++    # Weighted nominal tracking. Defaults reproduce the legacy identity objective.
+     def P(self, z, u_des, *a, **k):
+-        return jnp.eye(self.n)
++        return jnp.diag(jnp.asarray(self._weights))
+ 
+     def q(self, z, u_des, *a, **k):
+-        return -jnp.asarray(u_des)
++        return -jnp.asarray(self._weights) * jnp.asarray(u_des)
+ 
+     # ---- per-arm single-arm barrier stack ----
+     def _single_arm_h(self, q, robot, limits=None):

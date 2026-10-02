@@ -1,0 +1,19 @@
+  dvh = np.array([np.nanmax(np.abs(adl['vf_hat'][:n[i], i].astype(float) - adc['vf_hat'][:n[i], i].astype(float))) if n[i] > 0 else 0 for i in e])
+################ variant 1.2
+  seed 42345 (i) RULE: live stops vs replay-on-live-arrays: mismatches 1 (hot-from-row-0 9-vs-10: 1; other: 0), label flips 0
+  seed 42345 (ii) RUN-TO-RUN (conf run vs live run, same rule 1.2 replayed on each): same start states True; over the common pre-stop rows: max|dq| 0.00e+00 rad (envs with any dq>1e-6: 0), max|d true vf| 0.00e+00, max|d c_hat| 0.197, max|d vf_hat| 19.457; stop mismatches between the two runs 2, label flips 0; A conf-replay 62 vs live-replay 62 vs live-actual 62
+  seed 42346 (i) RULE: live stops vs replay-on-live-arrays: mismatches 2 (hot-from-row-0 9-vs-10: 2; other: 0), label flips 0
+  seed 42346 (ii) RUN-TO-RUN (conf run vs live run, same rule 1.2 replayed on each): same start states True; over the common pre-stop rows: max|dq| 0.00e+00 rad (envs with any dq>1e-6: 0), max|d true vf| 0.00e+00, max|d c_hat| 0.101, max|d vf_hat| 6.806; stop mismatches between the two runs 5, label flips 0; A conf-replay 62 vs live-replay 62 vs live-actual 62
+  seed 42347 (i) RULE: live stops vs replay-on-live-arrays: mismatches 1 (hot-from-row-0 9-vs-10: 1; other: 0), label flips 0
+  seed 42347 (ii) RUN-TO-RUN (conf run vs live run, same rule 1.2 replayed on each): same start states True; over the common pre-stop rows: max|dq| 0.00e+00 rad (envs with any dq>1e-6: 0), max|d true vf| 0.00e+00, max|d c_hat| 0.255, max|d vf_hat| 3.741; stop mismatches between the two runs 5, label flips 1; A conf-replay 58 vs live-replay 57 vs live-actual 57
+################ variant 1e9
+  seed 42345 (i) RULE: live stops vs replay-on-live-arrays: mismatches 1 (hot-from-row-0 9-vs-10: 1; other: 0), label flips 0
+  seed 42345 (ii) RUN-TO-RUN (conf run vs live run, same rule 1e9 replayed on each): same start states True; over the common pre-stop rows: max|dq| 0.00e+00 rad (envs with any dq>1e-6: 0), max|d true vf| 0.00e+00, max|d c_hat| 0.198, max|d vf_hat| 19.457; stop mismatches between the two runs 3, label flips 0; A conf-replay 63 vs live-replay 63 vs live-actual 63
+  seed 42346 (i) RULE: live stops vs replay-on-live-arrays: mismatches 2 (hot-from-row-0 9-vs-10: 2; other: 0), label flips 0
+  seed 42346 (ii) RUN-TO-RUN (conf run vs live run, same rule 1e9 replayed on each): same start states True; over the common pre-stop rows: max|dq| 0.00e+00 rad (envs with any dq>1e-6: 0), max|d true vf| 0.00e+00, max|d c_hat| 0.102, max|d vf_hat| 6.806; stop mismatches between the two runs 4, label flips 0; A conf-replay 62 vs live-replay 62 vs live-actual 62
+  seed 42347 (i) RULE: live stops vs replay-on-live-arrays: mismatches 1 (hot-from-row-0 9-vs-10: 1; other: 0), label flips 0
+  seed 42347 (ii) RUN-TO-RUN (conf run vs live run, same rule 1e9 replayed on each): same start states True; over the common pre-stop rows: max|dq| 0.00e+00 rad (envs with any dq>1e-6: 0), max|d true vf| 0.00e+00, max|d c_hat| 0.256, max|d vf_hat| 3.741; stop mismatches between the two runs 3, label flips 0; A conf-replay 59 vs live-replay 59 vs live-actual 59
+
+################ VERDICT
+variant 1.2: RULE REPRODUCED (non-reset-edge stop mismatches 0, label flips 0); run-to-run perception noise vs the confirmation run is reported above under (ii) and is NOT a rule defect
+variant 1e9: RULE REPRODUCED (non-reset-edge stop mismatches 0, label flips 0); run-to-run perception noise vs the confirmation run is reported above under (ii) and is NOT a rule defect

@@ -1,0 +1,80 @@
+{
+ "task": "AP-RECOVER-v1 (PHASE_B_PREREG_2026-09-13 \u00a74, E0)",
+ "scene_seed": 30007,
+ "num_envs": 128,
+ "w_dense": 1.0,
+ "w_time": 0.0,
+ "student_spec": "student-gate-base-rd1d-diag",
+ "leaf_k": 1,
+ "start_strata": [
+  0.15,
+  0.15,
+  0.7
+ ],
+ "amplitude": 0.3,
+ "frame_stack": 4,
+ "obs_dim": 17,
+ "regime": {
+  "regime": "R-deploy",
+  "start_pose": "home",
+  "max_right_link6_y": -0.05,
+  "resampling_time_range": [
+   37.0,
+   37.0
+  ],
+  "episode_length_s": 36.0,
+  "fixed_anchor": [
+   -0.7249,
+   2.494,
+   -2.3962,
+   1.0888,
+   0.7642,
+   -0.2077
+  ],
+  "fixed_anchor_right_link6_y": -0.4827003353022392,
+  "fixed_anchor_cmd": [
+   -0.7253,
+   2.3935,
+   -2.4704,
+   1.0927,
+   0.7608,
+   -0.2077
+  ],
+  "home_pose": [
+   -1.4639,
+   0.2013,
+   -0.2473,
+   -1.202,
+   -0.7802,
+   -0.342
+  ],
+  "left_reset_position_range": [
+   1.0,
+   1.0
+  ]
+ },
+ "executor": {
+  "wall_aware": true,
+  "rho": 0.3,
+  "lam": 0.02,
+  "wall_margin": 0.05,
+  "range_setpoint": 0.0,
+  "range_barrier": 0.05,
+  "range_band_hi": 0.1,
+  "a3": -0.3333333333333333,
+  "kr": 2.0,
+  "kp": 1.0,
+  "wmax": 0.12,
+  "w_radial": 1.0,
+  "w_tangential": 1.0,
+  "klim": 4.0,
+  "barrier_alpha": 4.0,
+  "barrier_diag": false
+ },
+ "V_MAX": 0.04662583022815756,
+ "pool_sizes": {
+  "0": 16384,
+  "1": 4096,
+  "2": 4096
+ }
+}

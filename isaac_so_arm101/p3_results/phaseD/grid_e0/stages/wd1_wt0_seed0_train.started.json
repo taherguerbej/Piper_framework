@@ -1,0 +1,29 @@
+{
+  "job": {
+    "command": [
+      "/mnt/data/isaac_so_arm101/.venv/bin/python",
+      "-u",
+      "/mnt/data/isaac_so_arm101/scripts/rsl_rl/train_ap.py",
+      "--w-dense",
+      "1",
+      "--w-time",
+      "0",
+      "--training-seed",
+      "0",
+      "--iters",
+      "2000",
+      "--num-envs",
+      "128",
+      "--outdir",
+      "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0/wd1_wt0_seed0/train"
+    ],
+    "outputs": [
+      "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0/wd1_wt0_seed0/train/model_2000.pt",
+      "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0/wd1_wt0_seed0/train/summary.json",
+      "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0/wd1_wt0_seed0/train/runner_cfg.json",
+      "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0/wd1_wt0_seed0/train/env_cfg.json",
+      "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0/wd1_wt0_seed0/train/train_starts.npz"
+    ]
+  },
+  "started_at": "2026-09-13T15:19:24"
+}

@@ -1,0 +1,6 @@
+driver  orig A  rep A   dA  Tango95           band(pp)  discordant  k1-shifts  per-cell dA
+circle     168    168   +0  [-0.0099,+0.0099]  ±0.99       0           6      [0, 0, 0]
+random     140    140   +0  [-0.0099,+0.0099]  ±0.99       0           2      [0, 0, 0]
+
+pooled (12 cell-pairs, 768 scene-pairs): dA +0  Tango95 [-0.0050,+0.0050]  -> vel15 A/A band ±0.50 pp
+single-cell floor = max |dA| per 128 over the six cells: 0  (per cell [0, 0, 0, 0, 0, 0]; 0.15 line: ~1)

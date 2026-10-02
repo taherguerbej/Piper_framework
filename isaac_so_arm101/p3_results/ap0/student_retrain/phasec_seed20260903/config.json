@@ -1,0 +1,52 @@
+{
+  "launch_id": "phasec_seed20260903",
+  "phase": "c",
+  "args": {
+    "phase": "c",
+    "data": "/mnt/data/datasets/p4/ap0b_leafmix_5k/isaac_smoke.npz",
+    "out_root": "p3_results/ap0/student_retrain",
+    "launch_id": "phasec_seed20260903",
+    "seed": 20260903,
+    "lr": 0.0003,
+    "steps": 6000,
+    "batch": 32,
+    "eval_every": 250,
+    "offset": "ray",
+    "runs": [],
+    "gc2_ref_runs": []
+  },
+  "git_head": "e9c3dbb8b",
+  "host": "guerbej-Crosshair",
+  "device": "cuda",
+  "torch": "2.7.0+cu128",
+  "cudnn_deterministic": false,
+  "cudnn_benchmark": false,
+  "optimizer": "Adam, constant LR, no schedule, no warmup, no augmentation",
+  "reduction": "core_percentile",
+  "core_radius_px": 1.0,
+  "core_percentile": 10.0,
+  "offset": "ray",
+  "r_offset_m": 0.025,
+  "huber_delta_m": 0.02,
+  "thresholds": {
+    "T_range": 0.9,
+    "T_none": 0.1,
+    "T_bearing": 0.15
+  },
+  "checkpoint_selection": "best VAL CLEAR 3-D median, every --eval-every steps; gates reported at that step; best-gate step is ALSO val-selected and is context only",
+  "phase_b_reference_near_clear_test": {
+    "med": [
+      1.47,
+      1.54,
+      1.63
+    ],
+    "p95": [
+      5.11,
+      5.26,
+      5.71
+    ]
+  },
+  "D1": "DEVIATION D1 (task text, echoed verbatim):\n  D1a -- section 4.3's depth route is changed from a single bilinear tap to the adopted\n  core_percentile reduction, reconciling section 4.3 with the P2/P3 depth-reduction\n  contract; motivated by STEP17 section 2 (route floor 4.097 mm with PERFECT GT keypoints\n  vs 1.087 mm core_percentile on the same 64 frames).\n  D1b -- the keypoint logit map is mapped through the ACTUAL scale (H/h, W/w),\n  never a hardcoded x4 (STEP17 section 3A; the /16-vs-/14 lesson from STEP7).\n  The head's architecture -- spatial softmax, keypoint expectation, range offset --\n  is UNCHANGED.\n  NOT changed: section 4.4's term weights. Pre-registered: at the plateau L_heat is\n  ~97.5% of head (b)'s loss, so a weak head-(b) Phase B may reflect term scaling,\n  not the design -- report, do not fix here.\n\nDEVIATION D1c (resume task, 2026-09-02, echoed verbatim):\n  D1c -- section 4.3's range offset is applied ALONG THE RAY (section 4.3 prose, line 368;\n  recover_point_cam), not added to z (section 4.3 formula). The formula contradicts the\n  prose and cannot pass line 368's own <1 mm synthetic-sphere test above ~16deg\n  bearing; STEP20 section 2 measures the discrepancy at r(1/cos(theta)-1) = 3.0 mm\n  median on the Phase A frames. STEP17 section 2's \"3.8x reduction\" attribution is\n  retracted per STEP20 -- the reduction is worth 2.1x on top of the offset fix\n  (1.9x alone), the offset 3.6x.\n  D1a, D1b unchanged. Section 4.4 weights still NOT changed; L_heat-dominance caveat\n  (96% at step 1999, STEP20 section 3) still pre-registered.\n\nSTANDING-RULE ADDITION (resume task): any control must differ from the treatment on\nexactly ONE axis -- a multi-axis control is not a control.\n\nPRE-REGISTERED BEFORE PHASE B (STEP19 section 6):\n  * head (b)'s training loss is noisy on the 485 weighted PARTIAL frames BY DESIGN: the\n    1 px disk has no mask, so a near occluder over the centroid returns the occluder's\n    depth and nothing learnable on the depth route can correct it. Eval is CLEAR-only;\n    the PARTIAL spot-check frames are where it shows.\n  * the stored depth is float16: half-spacing 0.12 / 0.24 / 0.49 mm below 0.5 m /\n    0.5-1 m / 1-2 m. Inside the 0.524 mm GT floor; read long-range p95s with it in mind.\n  * the line-368 unit test lives in perception/tests/test_geometric_route.py and gates\n    the bearing sweep at Z = 0.5 m only (a 1 px disk's sphere-shape floor is 1.38 mm at\n    1.0 m -- P2's KAPPA, reported there, not gated).\n\n",
+  "DECISIONS": "DECISIONS (task text, echoed verbatim):\n  section 4.3 HEAD DECISION -- CLOSED. Geometric head under D1a+D1b+D1c adopted;\n  direct-MSE-XYZ the recorded rejected alternative (STEP21 section 4, pre-registered\n  rule met). Not reopened.\n\n  OUTPUT CONTRACT OC-1 (spec addition; route unchanged): the student emits\n  (1) bearing, always, from the keypoint; (2) range with confidence c_hat;\n  (3) a no-target state. Bearing steers the searcher in every regime (via the\n  FRESH/HOLD/PRIOR gate, keyed on T_bearing); range is consumed by the reacher\n  ONLY when c_hat >= T_range; c_hat < T_none means explore.\n\n  D2 -- confidence head:\n  D2a target = raw visible_fraction from the npz (NOT the section 4.4 table's 1.0/0.0\n       -- they differ on 30 train frames; state it). Loss = section 4.4 term 5,\n       L_conf = BCE(conf, vf), weight 1.0 as section 4.4 states.\n  D2b = the spec's EXISTING head_sc logit (GlobalAvgPool(128) -> MLP(128->128->2)\n       -> [z_learned_raw, confidence_logit]), which HeadGeom already computes and\n       discards. ZERO new parameters; 406,861 byte-identical to Phase B. No\n       separate MLP.\n  D2c thresholds: T_range = 0.90 (== \"predicted CLEAR\": PARTIAL vf <= 0.90 by\n       the contract's tau_hi), T_none = 0.10, T_bearing = 0.15. All reported as\n       sweeps, none tuned here. PRE-REGISTERED EXPECTATION (STEP22 section 2.5): route\n       correctness has a cliff at vf 0.5-0.75, not at 0.9 -- the sweep will show\n       T_range conservative by one bin. Expected, not a discovery.\n  D2d HIDDEN frames TRAIN: L_conf on all 3,590 train frames; position/keypoint/\n       heat terms MASKED BY ROW INDEXING (wgt > 0), never by weight\n       multiplication -- 98 train HIDDEN frames carry NaN uv_star BY DESIGN and\n       NaN*0 = NaN kills the batch. Do NOT nan_to_num the labels. Same masking\n       in the control run.\n\n  LD-1 (filed, not fixed here): the visibility label counts scene occluders only,\n  not the robot's own links -- 15 CLEAR pilot frames (0.5%) have the target\n  behind the arm at 4-28 cm with vf = 1.0; test frame 2014 is a false claim by\n  construction (>200 mm on all Phase B runs). Fix belongs to the label generator\n  before the main set. Phase C proceeds with it inside Gc1's budget.\n\n  DEPLOYMENT ENVELOPE: target < 1.0 m at deployment. Pilot spans 0.29-2.58 m,\n  not regenerated. EVERY metric reported twice: aggregate, and GT range < 1.0 m.\n  Gates judged on < 1.0 m; aggregate is context. Range bins [0.25,.5) [.5,.75)\n  [.75,1.0) [1.0,2.6) for CLEAR error and PARTIAL bearing. Range histogram\n  already in STEP22 section 2.1 -- cite, don't recompute.\n\n",
+  "started": "2026-09-06T12:28:27"
+}

@@ -1,0 +1,136 @@
+{
+ "task": "Isaac-Dual-Piper-Search-v5S",
+ "scene_seed": 22345,
+ "steps_per_s": 3.1961505995409905,
+ "vram_gb": 0.942389965057373,
+ "n_done": 128,
+ "resets": 298,
+ "reset_attempts": 434,
+ "reject_hist": {
+  "wrong_stratum": 70,
+  "vf_out_of_band": 80,
+  "no_ray_plan": 73,
+  "target_out_of_fov": 72,
+  "range_out_of_band": 18
+ },
+ "start_left_q_identical_envs": 128,
+ "ref_cell": "/mnt/data/isaac_so_arm101/p3_results/phaseC/validation/circle_seed22345",
+ "start_vf_identical_envs": 128,
+ "start_vf_max_abs_diff": 2.9735650497464405e-08,
+ "first_episode_stop_and_bucket_agree": "106/128",
+ "disagreements": [
+  [
+   10,
+   [
+    222,
+    "CORRECT_STOP"
+   ],
+   [
+    227,
+    "CORRECT_STOP"
+   ]
+  ],
+  [
+   13,
+   [
+    64,
+    "CORRECT_STOP"
+   ],
+   [
+    30,
+    "CORRECT_STOP"
+   ]
+  ],
+  [
+   28,
+   [
+    228,
+    "FALSE_STOP"
+   ],
+   [
+    300,
+    "TIMEOUT"
+   ]
+  ],
+  [
+   32,
+   [
+    281,
+    "FALSE_STOP"
+   ],
+   [
+    300,
+    "TIMEOUT"
+   ]
+  ],
+  [
+   33,
+   [
+    104,
+    "CORRECT_STOP"
+   ],
+   [
+    106,
+    "CORRECT_STOP"
+   ]
+  ],
+  [
+   38,
+   [
+    123,
+    "FALSE_STOP"
+   ],
+   [
+    132,
+    "FALSE_STOP"
+   ]
+  ],
+  [
+   43,
+   [
+    85,
+    "CORRECT_STOP"
+   ],
+   [
+    86,
+    "CORRECT_STOP"
+   ]
+  ],
+  [
+   49,
+   [
+    54,
+    "CORRECT_STOP"
+   ],
+   [
+    53,
+    "CORRECT_STOP"
+   ]
+  ],
+  [
+   52,
+   [
+    91,
+    "CORRECT_STOP"
+   ],
+   [
+    94,
+    "CORRECT_STOP"
+   ]
+  ],
+  [
+   56,
+   [
+    154,
+    "CORRECT_STOP"
+   ],
+   [
+    12,
+    "CORRECT_STOP"
+   ]
+  ]
+ ],
+ "vf_trace_max_abs_diff_median_over_envs": 2.9437011161981275e-08,
+ "vf_trace_max_abs_diff_p90": 0.0004052080262092361,
+ "vf_trace_max_abs_diff_max": 0.9841359773371104
+}

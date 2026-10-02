@@ -1,0 +1,4 @@
+search stops: 21 envs differ (perception floor expects ~2-5 timing shifts)
+LEFT arm over the common pre-stop rows: max |dq| 8.02e-02 rad on 2 envs (must be 0 on all but the timing-shifted envs)
+RIGHT arm over search rows 30..300, per joint max |dq|: [0.0041, 0.1198, 0.1017, 0.0044, 0.0064, 0.0001]  | joint 5 in the gate cell: 0.761 (clipped 0.70), in D2-1c: 0.766
+GATE 6.1 PASS (left ok, right: joints 1/4/6 <= 0.02, joints 2-3 <= 0.15 (bridge sag): ok)

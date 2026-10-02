@@ -1,0 +1,7 @@
+benchmark: 384 scenes, 384 unique
+validation: 384 scenes, 384 unique
+train: 128 scenes, 128 unique
+benchmark ∩ validation: 0
+benchmark ∩ train: 0
+validation ∩ train: 0
+DISJOINT PASS

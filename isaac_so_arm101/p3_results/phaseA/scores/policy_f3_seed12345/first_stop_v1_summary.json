@@ -1,0 +1,9 @@
+{
+ "cell": "p3_results/phaseC/policy_f3_seed12345",
+ "n": 128,
+ "correct_stop_at_300": 42,
+ "true_clear_at_300": 57,
+ "false_stop": 14,
+ "timeout": 72,
+ "correct_stop_at_150": 30
+}

@@ -1,0 +1,272 @@
+{
+  "summary": {
+    "take-over": {
+      "n_poses": 2304,
+      "frac_med": 1.0,
+      "frac_p10": 0.8125,
+      "frac_mean": 0.9285210503472222,
+      "iso_med": 0.6172071733013003,
+      "frac_all_dirs_ok": 0.5499131944444444,
+      "frac_poses_below_half": 0.0,
+      "ratio_mean": 0.8666017204653009,
+      "ratio_p05": 0.3398928898953341
+    },
+    "HOME": {
+      "n_poses": 2304,
+      "frac_med": 1.0,
+      "frac_p10": 1.0,
+      "frac_mean": 0.99951171875,
+      "iso_med": 0.9650474449355244,
+      "frac_all_dirs_ok": 0.9921875,
+      "frac_poses_below_half": 0.0,
+      "ratio_mean": 0.9812023645053356,
+      "ratio_p05": 0.8946040150614716
+    },
+    "take-over_partial": {
+      "n_poses": 435,
+      "frac_med": 0.875,
+      "frac_mean": 0.919683908045977,
+      "iso_med": 0.2851491211395899
+    },
+    "HOME_partial": {
+      "n_poses": 435,
+      "frac_med": 1.0,
+      "frac_mean": 1.0,
+      "iso_med": 0.9559709521607795
+    },
+    "wall_share_by_joint_takeover": [
+      0.0,
+      0.5,
+      0.026041666666666668,
+      0.5,
+      0.0,
+      0.0
+    ],
+    "range_check_max_mm": 0.0031583977964100285,
+    "decision": "take-over is BELOW HOME: the entry pose is NOT the lever, (d) stops here",
+    "stop": true
+  },
+  "bar": 0.5,
+  "ndir": 16,
+  "rho": 0.3,
+  "lam": 0.02,
+  "wall_margin": 0.05,
+  "cells": [
+    {
+      "set": "take-over",
+      "driver": "circle",
+      "seed": 12345,
+      "n": 128
+    },
+    {
+      "set": "HOME",
+      "driver": "circle",
+      "seed": 12345,
+      "n": 128
+    },
+    {
+      "set": "take-over",
+      "driver": "circle",
+      "seed": 12346,
+      "n": 128
+    },
+    {
+      "set": "HOME",
+      "driver": "circle",
+      "seed": 12346,
+      "n": 128
+    },
+    {
+      "set": "take-over",
+      "driver": "circle",
+      "seed": 12347,
+      "n": 128
+    },
+    {
+      "set": "HOME",
+      "driver": "circle",
+      "seed": 12347,
+      "n": 128
+    },
+    {
+      "set": "take-over",
+      "driver": "spiral",
+      "seed": 12345,
+      "n": 128
+    },
+    {
+      "set": "HOME",
+      "driver": "spiral",
+      "seed": 12345,
+      "n": 128
+    },
+    {
+      "set": "take-over",
+      "driver": "spiral",
+      "seed": 12346,
+      "n": 128
+    },
+    {
+      "set": "HOME",
+      "driver": "spiral",
+      "seed": 12346,
+      "n": 128
+    },
+    {
+      "set": "take-over",
+      "driver": "spiral",
+      "seed": 12347,
+      "n": 128
+    },
+    {
+      "set": "HOME",
+      "driver": "spiral",
+      "seed": 12347,
+      "n": 128
+    },
+    {
+      "set": "take-over",
+      "driver": "cue",
+      "seed": 12345,
+      "n": 128
+    },
+    {
+      "set": "HOME",
+      "driver": "cue",
+      "seed": 12345,
+      "n": 128
+    },
+    {
+      "set": "take-over",
+      "driver": "cue",
+      "seed": 12346,
+      "n": 128
+    },
+    {
+      "set": "HOME",
+      "driver": "cue",
+      "seed": 12346,
+      "n": 128
+    },
+    {
+      "set": "take-over",
+      "driver": "cue",
+      "seed": 12347,
+      "n": 128
+    },
+    {
+      "set": "HOME",
+      "driver": "cue",
+      "seed": 12347,
+      "n": 128
+    },
+    {
+      "set": "take-over",
+      "driver": "cue_neg",
+      "seed": 12345,
+      "n": 128
+    },
+    {
+      "set": "HOME",
+      "driver": "cue_neg",
+      "seed": 12345,
+      "n": 128
+    },
+    {
+      "set": "take-over",
+      "driver": "cue_neg",
+      "seed": 12346,
+      "n": 128
+    },
+    {
+      "set": "HOME",
+      "driver": "cue_neg",
+      "seed": 12346,
+      "n": 128
+    },
+    {
+      "set": "take-over",
+      "driver": "cue_neg",
+      "seed": 12347,
+      "n": 128
+    },
+    {
+      "set": "HOME",
+      "driver": "cue_neg",
+      "seed": 12347,
+      "n": 128
+    },
+    {
+      "set": "take-over",
+      "driver": "memory",
+      "seed": 12345,
+      "n": 128
+    },
+    {
+      "set": "HOME",
+      "driver": "memory",
+      "seed": 12345,
+      "n": 128
+    },
+    {
+      "set": "take-over",
+      "driver": "memory",
+      "seed": 12346,
+      "n": 128
+    },
+    {
+      "set": "HOME",
+      "driver": "memory",
+      "seed": 12346,
+      "n": 128
+    },
+    {
+      "set": "take-over",
+      "driver": "memory",
+      "seed": 12347,
+      "n": 128
+    },
+    {
+      "set": "HOME",
+      "driver": "memory",
+      "seed": 12347,
+      "n": 128
+    },
+    {
+      "set": "take-over",
+      "driver": "oracle",
+      "seed": 12345,
+      "n": 128
+    },
+    {
+      "set": "HOME",
+      "driver": "oracle",
+      "seed": 12345,
+      "n": 128
+    },
+    {
+      "set": "take-over",
+      "driver": "oracle",
+      "seed": 12346,
+      "n": 128
+    },
+    {
+      "set": "HOME",
+      "driver": "oracle",
+      "seed": 12346,
+      "n": 128
+    },
+    {
+      "set": "take-over",
+      "driver": "oracle",
+      "seed": 12347,
+      "n": 128
+    },
+    {
+      "set": "HOME",
+      "driver": "oracle",
+      "seed": 12347,
+      "n": 128
+    }
+  ]
+}

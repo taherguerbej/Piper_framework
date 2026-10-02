@@ -1,0 +1,138 @@
+{
+  "summary": {
+    "i": {
+      "n": 435,
+      "exist": {
+        "2 cm": 0.2,
+        "4 cm": 0.33793103448275863,
+        "5.7 cm (150 steps executed x0.82)": 0.4482758620689655,
+        "6.2 cm (150 steps executed x0.89)": 0.4482758620689655,
+        "7 cm (150 steps nominal)": 0.5103448275862069,
+        "10 cm": 0.5793103448275863,
+        "11.5 cm (300 steps x0.82)": 0.593103448275862,
+        "12.5 cm (300 steps x0.89)": 0.6068965517241379,
+        "14 cm (300 steps nominal)": 0.6206896551724138
+      },
+      "exist_7cm": 0.5103448275862069,
+      "exist_14cm": 0.6206896551724138,
+      "dist_cm_med": 3.7976372580801234,
+      "dist_cm_p90": 8.892285620476475,
+      "unreachable_frac": 0.36551724137931035,
+      "clear_range_m_med": 0.35700079821020125,
+      "student_err_mm_at_med": 1.6
+    },
+    "ii": {
+      "n": 435,
+      "exist": {
+        "2 cm": 0.20689655172413793,
+        "4 cm": 0.34022988505747126,
+        "5.7 cm (150 steps executed x0.82)": 0.5517241379310345,
+        "6.2 cm (150 steps executed x0.89)": 0.5655172413793104,
+        "7 cm (150 steps nominal)": 0.6068965517241379,
+        "10 cm": 0.7586206896551724,
+        "11.5 cm (300 steps x0.82)": 0.8137931034482758,
+        "12.5 cm (300 steps x0.89)": 0.8275862068965517,
+        "14 cm (300 steps nominal)": 0.8620689655172413
+      },
+      "exist_7cm": 0.6068965517241379,
+      "exist_14cm": 0.8620689655172413,
+      "dist_cm_med": 5.0,
+      "dist_cm_p90": 11.0,
+      "unreachable_frac": 0.13793103448275862,
+      "clear_range_m_med": 0.3678530806423029,
+      "student_err_mm_at_med": 1.6
+    },
+    "ii_prime": {
+      "n": 435,
+      "exist": {
+        "2 cm": 0.20689655172413793,
+        "4 cm": 0.3264367816091954,
+        "5.7 cm (150 steps executed x0.82)": 0.5517241379310345,
+        "6.2 cm (150 steps executed x0.89)": 0.5655172413793104,
+        "7 cm (150 steps nominal)": 0.6068965517241379,
+        "10 cm": 0.7586206896551724,
+        "11.5 cm (300 steps x0.82)": 0.8137931034482758,
+        "12.5 cm (300 steps x0.89)": 0.8275862068965517,
+        "14 cm (300 steps nominal)": 0.8620689655172413
+      },
+      "exist_7cm": 0.6068965517241379,
+      "exist_14cm": 0.8620689655172413,
+      "dist_cm_med": 5.0,
+      "dist_cm_p90": 11.0,
+      "unreachable_frac": 0.13793103448275862,
+      "clear_range_m_med": 0.3678530806423029,
+      "student_err_mm_at_med": 1.6
+    },
+    "iii": {
+      "n": 435,
+      "exist": {
+        "2 cm": 0.20689655172413793,
+        "4 cm": 0.3264367816091954,
+        "5.7 cm (150 steps executed x0.82)": 0.5517241379310345,
+        "6.2 cm (150 steps executed x0.89)": 0.5655172413793104,
+        "7 cm (150 steps nominal)": 0.6068965517241379,
+        "10 cm": 0.7586206896551724,
+        "11.5 cm (300 steps x0.82)": 0.8137931034482758,
+        "12.5 cm (300 steps x0.89)": 0.8275862068965517,
+        "14 cm (300 steps nominal)": 0.8620689655172413
+      },
+      "exist_7cm": 0.6068965517241379,
+      "exist_14cm": 0.8620689655172413,
+      "dist_cm_med": 5.0,
+      "dist_cm_p90": 11.0,
+      "unreachable_frac": 0.13793103448275862,
+      "clear_range_m_med": 0.3678530806423029,
+      "student_err_mm_at_med": 1.6
+    },
+    "decision_a3": {
+      "added_points_14cm": 0.0,
+      "p90_cm_ii_prime": 11.0,
+      "p90_cm_iii": 11.0,
+      "n_newly_reachable": 0,
+      "student_err_ratio_added_vs_ii_prime": NaN,
+      "train_a3": false
+    },
+    "outward_effect": {
+      "dvf_max_outward_med": 0.003051579596773102,
+      "dvf_max_outward_p90": 0.010796193119239697,
+      "dvf_max_outward_max": 0.048826715244223634,
+      "frac_probe_poses_clear_only_with_outward_med": 0.0,
+      "frac_states_any_such_pose": 0.23448275862068965
+    }
+  },
+  "gaps": {
+    "barrier (i)->(ii)": -0.2413793103448275,
+    "walls (ii)->(ii')": 0.0,
+    "outward (ii')->(iii)": 0.0
+  },
+  "recon_max_dvf": 0.0009113042080988176,
+  "args": {
+    "out": "p3_results/ap3/c_map",
+    "device": "cuda",
+    "drivers": [
+      "circle",
+      "spiral",
+      "cue",
+      "cue_neg",
+      "memory",
+      "oracle"
+    ],
+    "seeds": [
+      12345,
+      12346,
+      12347
+    ],
+    "leaf_k": 3,
+    "supersample": 4,
+    "ndir": 16,
+    "exec_bar": 0.5,
+    "max_cm": 14.0,
+    "step_cm": 0.5,
+    "band_hi": 0.1,
+    "n_radial": 4,
+    "step_rad": 0.025,
+    "search_rad": 0.5,
+    "chunk": 4,
+    "limit": 0
+  }
+}

@@ -1,0 +1,60 @@
+{
+ "rep": {
+  "best": {
+   "n": 384,
+   "timeouts": 175,
+   "fallback": 77,
+   "reached": 27,
+   "fires": 14,
+   "acc": 14,
+   "false": 0,
+   "e_ver": 14,
+   "e_false": 0,
+   "vf_ver": 14,
+   "regret": 175,
+   "inter_min": 175,
+   "rule_mis": 1,
+   "rule_h0": 5,
+   "reset_ok": true,
+   "has_claim_to": 98,
+   "has_claim_acc": 12,
+   "fb_acc": 2,
+   "dq_end": 175,
+   "dcam_mm": 175
+  },
+  "inplace": {
+   "n": 384,
+   "timeouts": 175,
+   "fallback": 77,
+   "reached": 107,
+   "fires": 8,
+   "acc": 8,
+   "false": 0,
+   "e_ver": 8,
+   "e_false": 0,
+   "vf_ver": 8,
+   "regret": 175,
+   "inter_min": 175,
+   "rule_mis": 1,
+   "rule_h0": 5,
+   "reset_ok": true,
+   "has_claim_to": 98,
+   "has_claim_acc": 8,
+   "fb_acc": 0,
+   "dq_end": 175,
+   "dcam_mm": 175
+  }
+ },
+ "primary": {
+  "best": 14,
+  "inplace": 8,
+  "delta": 0.03428571428571429,
+  "tango95": [
+   -0.008648649079064444,
+   0.08262386835976357
+  ],
+  "n_common": 175,
+  "supported": false,
+  "veto_ok": true
+ }
+}

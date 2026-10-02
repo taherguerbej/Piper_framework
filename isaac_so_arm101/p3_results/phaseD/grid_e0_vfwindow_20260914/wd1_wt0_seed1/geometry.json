@@ -1,0 +1,120 @@
+{
+  "model": "Phase-B F2b: 17 spheres, right camera mirrored; proxy geometry, not mesh contact",
+  "rows": [
+    {
+      "cell": "isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed1/validation_seed22345",
+      "T": 360,
+      "N": 128,
+      "drive_rows": 26049,
+      "validation_max_abs_origin_diff_m": 3.9463530003280844e-06,
+      "surf_min": -0.03811708906272758,
+      "surf_p1": -0.00044584465793134676,
+      "surf_p10": 0.0816383164148933,
+      "surf_p50": 0.1664555658976823,
+      "frac_penetration": 0.010134746055510768,
+      "n_penetration_rows": 264,
+      "n_envs_penetration": 3,
+      "frac_barrier_active": 0.02414680026104649,
+      "n_envs_barrier_active": 8,
+      "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+      "surf_nozed_min": -0.03811708906272758,
+      "frac_penetration_nozed": 0.010134746055510768,
+      "frac_barrier_active_nozed": 0.02291834619371185,
+      "closest_pairs_when_active": {
+        "L6-R2": 629
+      },
+      "closest_pairs_when_penetrating": {
+        "L6-R2": 264
+      },
+      "envs_penetrating": [
+        37,
+        117,
+        126
+      ],
+      "creep_reference_row": 20,
+      "creep_envs_gt_0p015": 0,
+      "max_creep_rad": 0.014872550964355469
+    },
+    {
+      "cell": "isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed1/validation_seed22346",
+      "T": 360,
+      "N": 128,
+      "drive_rows": 26347,
+      "validation_max_abs_origin_diff_m": 3.942946304458239e-06,
+      "surf_min": -0.03613955065931175,
+      "surf_p1": -0.0061971656754474915,
+      "surf_p10": 0.09133289160212318,
+      "surf_p50": 0.16295426052184758,
+      "frac_penetration": 0.013208334914791058,
+      "n_penetration_rows": 348,
+      "n_envs_penetration": 4,
+      "frac_barrier_active": 0.024480965574828255,
+      "n_envs_barrier_active": 5,
+      "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+      "surf_nozed_min": -0.03613955065931175,
+      "frac_penetration_nozed": 0.013208334914791058,
+      "frac_barrier_active_nozed": 0.024480965574828255,
+      "closest_pairs_when_active": {
+        "L2-R2": 42,
+        "L6-R2": 603
+      },
+      "closest_pairs_when_penetrating": {
+        "L2-R2": 1,
+        "L6-R2": 347
+      },
+      "envs_penetrating": [
+        23,
+        49,
+        96,
+        105
+      ],
+      "creep_reference_row": 20,
+      "creep_envs_gt_0p015": 0,
+      "max_creep_rad": 0.014938116073608398
+    },
+    {
+      "cell": "isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed1/validation_seed22347",
+      "T": 360,
+      "N": 128,
+      "drive_rows": 28912,
+      "validation_max_abs_origin_diff_m": 4.1602217942249275e-06,
+      "surf_min": -0.04533237890352962,
+      "surf_p1": -0.01902661973926027,
+      "surf_p10": 0.06745150059128414,
+      "surf_p50": 0.15683790417640817,
+      "frac_penetration": 0.02175567238516879,
+      "n_penetration_rows": 629,
+      "n_envs_penetration": 5,
+      "frac_barrier_active": 0.05246956281128943,
+      "n_envs_barrier_active": 11,
+      "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+      "surf_nozed_min": -0.04533237890352962,
+      "frac_penetration_nozed": 0.02175567238516879,
+      "frac_barrier_active_nozed": 0.04714305478693968,
+      "closest_pairs_when_active": {
+        "L2-R2": 147,
+        "L3-R2": 153,
+        "L5-R2": 18,
+        "L6-R2": 1199
+      },
+      "closest_pairs_when_penetrating": {
+        "L2-R2": 147,
+        "L3-R2": 153,
+        "L5-R2": 3,
+        "L6-R2": 326
+      },
+      "envs_penetrating": [
+        13,
+        27,
+        49,
+        89,
+        97
+      ],
+      "creep_reference_row": 20,
+      "creep_envs_gt_0p015": 3,
+      "max_creep_rad": 0.04109907150268555
+    }
+  ],
+  "penetration_rows": 1241,
+  "creep_envs": 3
+}

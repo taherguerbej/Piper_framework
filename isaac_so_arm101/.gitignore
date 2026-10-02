@@ -95,3 +95,10 @@ p3_results/v5s_noise/**/log.txt
 !p3_results/v5s_noise/phase*.log
 # STEP32 / Phase 0 Phase C launches on the LD-1-fixed pilot: checkpoints regenerable
 p3_results/p4_pilot_ld1/**/*.pt
+
+# raw per-step video frame dumps (wrap-up push, 2026-10-02): ~220 MB / 3,700 PNGs across
+# ap2, ap3, phaseC and the D2 live runs. The D2 ones are already rendered into the committed
+# mp4s under oscbf-piper-fork/artifacts/d2_2026-09-16/video/; all of them stay in the
+# hash-verified backup (C:\PiperBackup_2026-09-30). A directory rule, so the png negation
+# above cannot re-include them.
+p3_results/**/frames/

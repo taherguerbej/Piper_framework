@@ -1,0 +1,10 @@
+=== BEST arm: verify rules on the held window (n returning = 175, reached = 104) ===
+  rule                                           fires VER&ACC false e_ver p50    p95     max | reached: fires VER&ACC false | true vf@fire p50
+  (a) acceptance_v2: claim & 0.90<=vf_hat<=1.2      13      13     0       2.3    4.6       5 |              4       4     0 |            0.996
+  (b) claim only (no band)                          79      79     0       5.7   16.0      19 |             55      55     0 |            0.726
+  (c) claim & vf_hat<=1.2 (upper only)              79      79     0       5.7   16.0      19 |             55      55     0 |            0.726
+=== INPLACE arm: verify rules on the held window (n returning = 175, reached = 132) ===
+  rule                                           fires VER&ACC false e_ver p50    p95     max | reached: fires VER&ACC false | true vf@fire p50
+  (a) acceptance_v2: claim & 0.90<=vf_hat<=1.2       6       6     0       2.8    4.9       5 |              3       3     0 |            0.895
+  (b) claim only (no band)                          29      29     0       5.1    8.6       9 |             23      23     0 |            0.787
+  (c) claim & vf_hat<=1.2 (upper only)              29      29     0       5.1    8.6       9 |             23      23     0 |            0.787

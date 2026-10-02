@@ -1,0 +1,87 @@
+{
+  "args": {
+    "checkpoint": "logs/rsl_rl/dual_piper_search_v5s/2026-08-29_13-39-57/model_399.pt",
+    "student_ckpt": "p3_results/p4_pilot_ld1/phasec_seed20260902/phaseC_seed20260902_selected.pt",
+    "num_envs": 4,
+    "steps": 30,
+    "seed": 12345,
+    "outdir": "p3_results/v5s_noise/demo_step37_smoke",
+    "task": "Isaac-Dual-Piper-Search-v5S",
+    "env_spacing": 12.0,
+    "fps": 15,
+    "right_anchor_q": [
+      -0.7249,
+      2.494,
+      -2.3962,
+      1.0888,
+      0.7642,
+      -0.2077
+    ],
+    "conditions": [
+      "static",
+      "moving"
+    ],
+    "modes": [
+      "A",
+      "B"
+    ],
+    "n_xcheck": 100,
+    "enable_cameras": true,
+    "xr": false,
+    "cpu": false,
+    "verbose": false,
+    "info": false,
+    "rendering_mode": null,
+    "kit_args": "",
+    "anim_recording_enabled": false,
+    "anim_recording_start_time": 0,
+    "anim_recording_stop_time": 10,
+    "headless": true,
+    "hide_ui": true,
+    "create_new_stage": false,
+    "physics_gpu": 0,
+    "active_gpu": 0
+  },
+  "regime": {
+    "regime": "R-deploy",
+    "start_pose": "home",
+    "max_right_link6_y": -0.05,
+    "resampling_time_range": [
+      37.0,
+      37.0
+    ],
+    "episode_length_s": 36.0,
+    "fixed_anchor": [
+      -0.7249,
+      2.494,
+      -2.3962,
+      1.0888,
+      0.7642,
+      -0.2077
+    ],
+    "fixed_anchor_right_link6_y": -0.4827003353022392,
+    "home_pose": [
+      -1.4639,
+      0.2013,
+      -0.2473,
+      -1.202,
+      -0.7802,
+      -0.342
+    ],
+    "left_reset_position_range": [
+      1.0,
+      1.0
+    ]
+  },
+  "T_NONE": 0.1,
+  "T_RANGE": 0.9,
+  "xcheck": {
+    "n": 100,
+    "float64_max_abs": 2.220446049250313e-16,
+    "float64_max_angle_deg": 1.2074182697257333e-06,
+    "float32_term_max_abs": 9.113010690509071e-08,
+    "pass_1e-6_float64": true,
+    "pass_1e-6_float32": true,
+    "v_sign_flip_max_abs_must_be_large": 1.0554552041332332
+  }
+}

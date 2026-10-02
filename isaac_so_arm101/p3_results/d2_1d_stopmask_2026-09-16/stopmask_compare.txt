@@ -1,0 +1,6 @@
+search stops identical: False (first-exited per env; 4 differ) | returning sets identical: True
+returning envs with a spurious `exited` after decision 300: unmasked 13/58 -> masked 0/58  (FIXED)
+joint trajectories (all 790 rows, all envs) max |Δq|: 6.11e-02 rad (differ)
+reached identical: True (57 vs 57)
+verify fires (acceptance_v2 counter): 7 vs 7; envs where the fire decision differs: 0 (perception noise floor ≈ ±1/128)
+best_k identical: True | q_best max |Δ|: 0.00e+00

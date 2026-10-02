@@ -1,0 +1,551 @@
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /mnt/data/isaac_so_arm101/.venv/lib/python3.11/site-packages/isaaclab/apps/isaaclab.python.headless.rendering.kit
+Loading user config located at: '/mnt/data/isaac_so_arm101/.venv/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'
+[Info] [carb] Logging to file: /mnt/data/isaac_so_arm101/.venv/lib/python3.11/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20260916_215408.log
+MESA: warning: Driver does not support the 0x7d67 PCI ID.
+MESA: warning: Driver does not support the 0x7d67 PCI ID.
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 580.173.02    | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA GeForce RTX 5070 Laptop.. | Yes: 0 |     | 8151    MB | 10de      | 0          |
+|     |                                  |        |     |            | 2d18      | 87a7d6ec.. |
+|     |                                  |        |     |            | 1         |            |
+|=============================================================================================|
+| OS: 22.04.5 LTS (Jammy Jellyfish) ubuntu, Version: 22.04.5, Kernel: 6.8.0-138-generic
+| XServer Vendor: The X.Org Foundation, XServer Version: 12101004 (1.21.1.4)
+| Processor: Intel(R) Core(TM) Ultra 7 255HX
+| Cores: 20 | Logical Cores: 20
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 15393 | Free Memory: 10411
+| Total Page/Swap (MB): 2047 | Free Page/Swap: 0
+|---------------------------------------------------------------------------------------------|
+2026-09-16T19:54:09Z [675ms] [Warning] [gpu.foundation.plugin] CPU performance profile is set to powersave. This profile sets the CPU to the lowest frequency reducing performance.
+2026-09-16T19:54:09Z [684ms] [Warning] [gpu.foundation.plugin] PCIe link width current (8) and maximum (16) for device 0 don't match.
+2026-09-16T19:54:09Z [684ms] [Warning] [gpu.foundation.plugin] IOMMU is enabled.
+2026-09-16T19:54:10Z [1,256ms] [Warning] [omni.log] Source: omni.hydra was already registered.
+2026-09-16T19:54:10Z [1,431ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.
+2026-09-16T19:54:10Z [1,445ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+2026-09-16T19:54:11Z [2,730ms] [Warning] [pxr.Semantics] pxr.Semantics is deprecated - please use Semantics instead
+2026-09-16T19:54:11Z [2,808ms] [Warning] [omni.graph.core.plugin] Found duplicate of category 'Replicator' - was 'Annotators', adding 'Fabric Reader'
+2026-09-16T19:54:11Z [2,808ms] [Warning] [omni.graph.core.plugin] Category 'Replicator' not accepted on node type 'omni.replicator.core.FabricReader' in extension 'omni.replicator.core'
+2026-09-16T19:54:11Z [2,808ms] [Warning] [omni.replicator.core.scripts.extension] No material configuration file, adding configuration to material settings directly.
+2026-09-16T19:54:14Z [5,812ms] [Warning] [omni.fabric.plugin] Warning: attribute viewPickingId not found for bucket id 7
+
+[regime] {'regime': 'R-deploy', 'start_pose': 'home', 'max_right_link6_y': -0.05, 'resampling_time_range': (37.0, 37.0), 'episode_length_s': 36.0, 'fixed_anchor': [-0.7249, 2.494, -2.3962, 1.0888, 0.7642, -0.2077], 'fixed_anchor_right_link6_y': -0.4827003353022392, 'fixed_anchor_cmd': [-0.7253, 2.3935, -2.4704, 1.0927, 0.7608, -0.2077], 'home_pose': [-1.4639, 0.2013, -0.2473, -1.202, -0.7802, -0.342], 'left_reset_position_range': (1.0, 1.0)}
+[student] spec student-gate-base-rd1d-diag  ckpt phasec_seed20260901  mask_aware True  latch 10 claims, base-frame < 10.0 mm, border 20.0 px, fk mask True
+Setting seed: 22347
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 22347
+	Physics step-size     : 0.016666666666666666
+	Rendering step-size   : 0.03333333333333333
+	Environment step-size : 0.03333333333333333
+2026-09-16T19:54:15Z [6,952ms] [Warning] [isaacsim.asset.importer.urdf] No mass specified for link base_link
+2026-09-16T19:54:15Z [6,952ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@ <0x573b92e3d700>)
+
+2026-09-16T19:54:15Z [6,952ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:15Z [6,952ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:15Z [6,952ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@ <0x573b92e457a0>)
+
+2026-09-16T19:54:15Z [6,952ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@ <0x573b92e3d700>)
+
+2026-09-16T19:54:15Z [6,952ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:15Z [6,952ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:15Z [6,952ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@ <0x573b92e457a0>)
+
+2026-09-16T19:54:15Z [6,952ms] [Warning] [isaacsim.asset.importer.urdf] Link base_link has no colliders, and no inertia was imported; assigning a small isotropic inertia matrix
+2026-09-16T19:54:15Z [7,144ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@ <0x573b92e3d700>)
+
+2026-09-16T19:54:15Z [7,144ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:15Z [7,144ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:15Z [7,144ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@ <0x573b92e457a0>)
+
+2026-09-16T19:54:15Z [7,144ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@ <0x573b92e3d700>)
+
+2026-09-16T19:54:15Z [7,144ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:15Z [7,144ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:15Z [7,144ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@ <0x573b92e457a0>)
+
+2026-09-16T19:54:15Z [7,147ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@ <0x573b92e3d700>)
+
+2026-09-16T19:54:15Z [7,147ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:15Z [7,147ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:15Z [7,147ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@ <0x573b92e457a0>)
+
+2026-09-16T19:54:15Z [7,147ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@ <0x573b92e3d700>)
+
+2026-09-16T19:54:15Z [7,147ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:15Z [7,147ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:15Z [7,147ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@ <0x573b92e457a0>)
+
+2026-09-16T19:54:15Z [7,149ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@ <0x573b92e3d700>)
+
+2026-09-16T19:54:15Z [7,149ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:15Z [7,149ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:15Z [7,149ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@ <0x573b92e457a0>)
+
+2026-09-16T19:54:15Z [7,149ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@ <0x573b92e3d700>)
+
+2026-09-16T19:54:15Z [7,149ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:15Z [7,149ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:15Z [7,149ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@ <0x573b92e457a0>)
+
+2026-09-16T19:54:15Z [7,150ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@ <0x573b92e3d700>)
+
+2026-09-16T19:54:15Z [7,150ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:15Z [7,150ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:15Z [7,150ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@ <0x573b92e457a0>)
+
+2026-09-16T19:54:15Z [7,150ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@ <0x573b92e3d700>)
+
+2026-09-16T19:54:15Z [7,150ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:15Z [7,150ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:15Z [7,150ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@ <0x573b92e457a0>)
+
+2026-09-16T19:54:15Z [7,151ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@ <0x573b92e3d700>)
+
+2026-09-16T19:54:15Z [7,151ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:15Z [7,152ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:15Z [7,152ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@ <0x573b92e457a0>)
+
+2026-09-16T19:54:15Z [7,152ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@ <0x573b92e3d700>)
+
+2026-09-16T19:54:15Z [7,152ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:15Z [7,152ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:15Z [7,152ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@ <0x573b92e457a0>)
+
+2026-09-16T19:54:16Z [7,199ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,199ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,199ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,199ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,199ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,199ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,200ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,200ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,200ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,200ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,200ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,200ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,201ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,201ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,201ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,201ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,201ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,201ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,202ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,202ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,202ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,202ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,202ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,202ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,202ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,203ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,203ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,203ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,203ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,203ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,203ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,203ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,203ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,203ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,203ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,203ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,204ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,204ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,204ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,204ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,204ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,204ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,205ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,205ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,205ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,205ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,205ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,205ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,206ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,206ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,206ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,206ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,206ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,206ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,207ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,207ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,207ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,207ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,207ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,207ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,208ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,208ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,208ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,208ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,208ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,208ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,209ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,209ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,209ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,209ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,209ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,209ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,210ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,210ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,210ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,210ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,210ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,210ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,210ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,210ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,210ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,210ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,210ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,210ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,211ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,211ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,211ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,211ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,211ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,211ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e2c930>)
+
+2026-09-16T19:54:16Z [7,212ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,212ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,212ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,212ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,212ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,212ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </dual_piper/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @/tmp/IsaacLab/usd_20260916_215415_9311/dual_piper.usd@ <0x573b92e28f40>)
+
+2026-09-16T19:54:16Z [7,320ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </World/envs/env_0/Robot/base_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/base_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/base_link/visuals> (recomposing stage on stage @anon:0x573b830039f0:World0.usd@ <0x573b80bb8f60>)
+
+2026-09-16T19:54:16Z [7,320ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </World/envs/env_0/Robot/left_zed_camera_link/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_camera_link> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_camera_link/visuals> (recomposing stage on stage @anon:0x573b830039f0:World0.usd@ <0x573b80bb8f60>)
+
+2026-09-16T19:54:16Z [7,320ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </World/envs/env_0/Robot/left_zed_left_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame/visuals> (recomposing stage on stage @anon:0x573b830039f0:World0.usd@ <0x573b80bb8f60>)
+
+2026-09-16T19:54:16Z [7,320ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </World/envs/env_0/Robot/left_zed_right_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame_optical/visuals> (recomposing stage on stage @anon:0x573b830039f0:World0.usd@ <0x573b80bb8f60>)
+
+2026-09-16T19:54:16Z [7,320ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </World/envs/env_0/Robot/left_zed_right_camera_frame/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_right_camera_frame> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_right_camera_frame/visuals> (recomposing stage on stage @anon:0x573b830039f0:World0.usd@ <0x573b80bb8f60>)
+
+2026-09-16T19:54:16Z [7,320ms] [Warning] [omni.usd] Warning: in _ReportErrors at line 3172 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- In </World/envs/env_0/Robot/left_zed_left_camera_frame_optical/visuals>: Unresolved reference prim path @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_physics.usd@</visuals/left_zed_left_camera_frame_optical> introduced by @/tmp/IsaacLab/usd_20260916_215415_9311/configuration/dual_piper_base.usd@</dual_piper/left_zed_left_camera_frame_optical/visuals> (recomposing stage on stage @anon:0x573b830039f0:World0.usd@ <0x573b80bb8f60>)
+
+[INFO]: Time taken for scene creation : 1.801081 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 1
+	Environment spacing   : 2.5
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+2026-09-16T19:54:18Z [9,537ms] [Warning] [omni.fabric.plugin] getAttributeCount called on non-existent path /World/envs/env_0/Robot/right_link8/visuals/link8/node_STL_BINARY_
+2026-09-16T19:54:18Z [9,537ms] [Warning] [omni.fabric.plugin] getTypes called on non-existent path /World/envs/env_0/Robot/right_link8/visuals/link8/node_STL_BINARY_
+[INFO]: Time taken for simulation start : 1.519315 seconds
+[INFO] Command Manager:  <CommandManager> contains 1 active terms.
++--------------------------------------------+
+|            Active Command Terms            |
++-------+---------------+--------------------+
+| Index | Name          |        Type        |
++-------+---------------+--------------------+
+|   0   | right_ee_pose | UniformPoseCommand |
++-------+---------------+--------------------+
+
+[INFO] Event Manager:  <EventManager> contains 1 active terms.
++------------------------------------+
+| Active Event Terms in Mode: 'reset' |
++---------+--------------------------+
+|  Index  | Name                     |
++---------+--------------------------+
+|    0    | reset_left_joints        |
++---------+--------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++---------------------+
+| Active Recorder Terms |
++-----------+---------+
+|   Index   | Name    |
++-----------+---------+
++-----------+---------+
+
+[INFO] Action Manager:  <ActionManager> contains 2 active terms.
++--------------------------------------+
+|   Active Action Terms (shape: 12)    |
++-------+------------------+-----------+
+| Index | Name             | Dimension |
++-------+------------------+-----------+
+|   0   | right_arm_action |         6 |
+|   1   | left_arm_action  |         6 |
++-------+------------------+-----------+
+
+[INFO] Observation Manager: <ObservationManager> contains 5 groups.
++-----------------------------------------------------------+
+| Active Observation Terms in Group: 'policy' (shape: (23,)) |
++----------+-------------------------------------+----------+
+|  Index   | Name                                |  Shape   |
++----------+-------------------------------------+----------+
+|    0     | left_q_norm                         |   (6,)   |
+|    1     | left_qdot_norm                      |   (6,)   |
+|    2     | left_last_action                    |   (6,)   |
+|    3     | target_bearing_cam                  |   (3,)   |
+|    4     | target_range_norm                   |   (1,)   |
+|    5     | inter_arm_min_distance              |   (1,)   |
++----------+-------------------------------------+----------+
++-------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (6,)) |
++-------------+---------------------------+-------------+
+|    Index    | Name                      |    Shape    |
++-------------+---------------------------+-------------+
+|      0      | right_q_norm              |     (6,)    |
++-------------+---------------------------+-------------+
++--------------------------------------------------+
+| Active Observation Terms in Group: 'metrics' (shape: (1,)) |
++-----------------+--------------+-----------------+
+|      Index      | Name         |      Shape      |
++-----------------+--------------+-----------------+
+|        0        | v5s          |       (1,)      |
++-----------------+--------------+-----------------+
++-------------------------------------------------------------+
+| Active Observation Terms in Group: 'estimate' (shape: (3,)) |
++----------+---------------------------------------+----------+
+|  Index   | Name                                  |  Shape   |
++----------+---------------------------------------+----------+
+|    0     | estimated_target_position             |   (3,)   |
++----------+---------------------------------------+----------+
++------------------------------------------------------------+
+| Active Observation Terms in Group: 'reacher' (shape: (26,)) |
++-----------+------------------------------------+-----------+
+|   Index   | Name                               |   Shape   |
++-----------+------------------------------------+-----------+
+|     0     | right_q_norm                       |    (6,)   |
+|     1     | right_qdot_norm                    |    (6,)   |
+|     2     | right_last_action                  |    (6,)   |
+|     3     | target_pos_rightbase               |    (3,)   |
+|     4     | ee_to_target                       |    (3,)   |
+|     5     | staleness                          |    (1,)   |
+|     6     | confidence                         |    (1,)   |
++-----------+------------------------------------+-----------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 1 active terms.
++-----------------------------+
+|   Active Termination Terms  |
++-------+----------+----------+
+| Index | Name     | Time Out |
++-------+----------+----------+
+|   0   | time_out |   True   |
++-------+----------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 7 active terms.
++----------------------------------------------+
+|             Active Reward Terms              |
++-------+-----------------------------+--------+
+| Index | Name                        | Weight |
++-------+-----------------------------+--------+
+|   0   | camera_align_coarse         |    1.0 |
+|   1   | camera_align_fine           |    2.0 |
+|   2   | left_camera_pointing_cone   |    1.0 |
+|   3   | inter_arm_collision_penalty |  -10.0 |
+|   4   | action_l2                   |  -0.01 |
+|   5   | action_rate_l2              |  -0.01 |
+|   6   | command_lead                |   -1.0 |
++-------+-----------------------------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+[INFO]: Completed setting up the environment...
+Actor MLP: MLP(
+  (0): Linear(in_features=23, out_features=256, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=256, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=6, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=29, out_features=256, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=256, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=1, bias=True)
+)
+Actor MLP: MLP(
+  (0): Linear(in_features=26, out_features=256, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=256, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=6, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=39, out_features=256, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=256, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=1, bias=True)
+)
+[d2-reach] v5-S (policy 23, critic 6) and v5-R (reacher 26) loaded via policy_loader BEFORE the seed
+[xcheck a] FK vs perception.fk max|dT| 3.886e-16; Jv vs central difference max|dJ| 1.876e-10; Jw vs central difference max|dJ| 2.869e-10; bar 1e-06  PASS
+[limits] OSC box (realised env AND command env; J6 = URDF AND command env):
+    left_joint1: [-2.3562, +2.3562]  width 4.7124
+    left_joint2: [+0.1570, +2.9830]  width 2.8260
+    left_joint3: [-2.8186, -0.1484]  width 2.6703
+    left_joint4: [-1.5705, +1.5705]  width 3.1410
+    left_joint5: [-1.0980, +1.0980]  width 2.1960
+    left_joint6: [-1.8850, +1.8850]  width 3.7699
+[osc] mode ap2  A 0.3  J6 free  V_MAX 0.04663 m/s  |v_tan| 0.01399 m/s  kp 1.0 kr 2.0 rho 0.3 lam 0.02 klim 4.0 wmax 0.12
+[range] barrier law (today's): |r - r0| <= 0.05 r0, alpha 4.0
+[d2-reach] action dim 12 (right 6 | left 6); right hold command [-0.30799999833106995, 0.5830000042915344, -0.7390000224113464, 0.6959999799728394, 0.6930000185966492, -0.10999999940395355]
+[vf] batched evaluator vs occluders.leaf_visible_fraction on 1 live configs: max|dvf| 0.000e+00, max pixel-count difference 0  PASS
+[bridge] k_bridge 5.0, qdot_max 0.15, dt_sim 0.016666666666666666
+[d2-reach] v5-R /mnt/data/isaac_so_arm101/logs/rsl_rl/dual_piper_reach_v5r_j5clip/2026-08-25_17-04-21/model_1499.pt: reach window 600 decisions from k=790 (D2 on)
+[d2] --best-return best: TIMEOUT envs return 400 -> settle 30 -> verify 60 decisions (total rows 1390); stopped envs hold as today
+[ap2] driver circle  drive 0->300, hold ->1390; exit vf >= 0.9; detector = 3 consecutive claims; K = 1 (ray band train [0.20, 0.90))
+[phase] control from step 0
+[strata] target [0, 0, 1] envs in [<0.7, 0.7-0.9, >=0.9]; pool sizes {0: 16384, 1: 4096, 2: 4096}
+[direct-reset] accepted 1/1 within 20 tries; re-resets 0 (acceptance per draw 1.000); reasons {}
+[direct-reset] start vf med 0.378 [0.378, 0.378] | range med 0.333 m | clearance min 0.452 m | exec_frac med 1.00 | nearest-CLEAR med 7.0 cm (none within 14 cm: 0)
+  step     0/1390 src 1 theta med  10.58 in_view 1.000 vf med 0.410  t     5s
+2026-09-16T19:54:23Z [14,331ms] [Warning] [carb] Client gpu.foundation.plugin has acquired [gpu::unstable::IMemoryBudgetManagerFactory v0.1] 100 times. Consider accessing this interface with carb::getCachedInterface() (Performance warning)
+  step   200/1390 src 1 theta med   2.13 in_view 1.000 vf med 0.867  t    11s
+[d2] k=300: 1 TIMEOUT envs return (0 fallback, no claim frame); best row p50 46
+  step   400/1390 src 1 theta med  31.61 in_view 1.000 vf med 0.899  t    17s
+  step   600/1390 src 1 theta med  30.31 in_view 1.000 vf med 0.884  t    23s
+[d2] return window over: reached (max|dq| <= 0.02 rad) 1/1
+[d2] verify window starts at k=730; hold counter reset on 1 envs
+  step   800/1390 src 1 theta med  30.31 in_view 1.000 vf med 0.884  t    29s
+  step  1000/1390 src 1 theta med  30.31 in_view 1.000 vf med 0.884  t    35s
+  step  1200/1390 src 1 theta med  30.31 in_view 1.000 vf med 0.884  t    41s
+[right-arm] q_cmd bitwise constant: False (max|d| 2.134e+00 rad) | MEASURED max drift 1.55361 rad over 1390 steps x 1 envs (p50 1.55361, p90 1.55361); bar 0.01 -> INVESTIGATE (1 env(s) over)
+[adapter] arrays (1390, 1) vs the ap2 log (1390, 1): length PASS, latched identical PASS
+  AP2 [circle] PARTIAL-start 1 (HIDDEN 0, CLEAR 0): stop[vf_hat] 0.000 (0) of which truly CLEAR nan; TRUE success 1.000, t_exit med nan p90 nan, path med nan mm, exec/cmd med 1.000, false exits 1.000 (would-be latch err med 5.6 mm, >20 mm 0.00), latch after exit 0.000 (delay med nan), LIVE 1.000, band 1/1; success at 300: 0.000
+  WALL exec/cmd mean 1.000 p05 1.000; blocked 0.000; dir err med 0.00 deg; walls/step 0.00
+  in_view_frac                                 1.0
+  tight_lt15_frac                              0.16618705035971224
+  range_drift_rel_p90                          0.051963222399353984
+  v_tan_realised_over_cmd                      0.0002759907008472127
+  radial_share_p50                             0.05070352715209846
+  frac_cbf_steps                               0.025299760191846515
+  j6_range_per_env_med                         0.8714876174926758
+  vf_mean                                      0.8674253225326538
+  frac_partial_start_reaching_CLEAR_in_1rev    1.0
+  wrote /mnt/data/isaac_so_arm101/p3_results/d2_2_live_2026-09-16/scan_seed22347  47 s

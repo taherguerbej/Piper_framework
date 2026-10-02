@@ -1,0 +1,26 @@
+{
+ "iters": 2000,
+ "num_envs": 128,
+ "scene_seed": 30007,
+ "training_seed": 1,
+ "w_dense": 1.0,
+ "w_time": 0.0,
+ "wall_build_s": 11.114552594000088,
+ "wall_learn_s": 12731.258050069999,
+ "s_per_iter": 6.365629025034999,
+ "env_steps": 48000,
+ "env_steps_per_s": 3.770247984230913,
+ "vram_peak_gb": 0.942389965057373,
+ "resets": 29315,
+ "reset_attempts": 43514,
+ "reset_tries_max": 3,
+ "reject_hist": {
+  "wrong_stratum": 7391,
+  "vf_out_of_band": 8156,
+  "no_ray_plan": 7712,
+  "target_out_of_fov": 7714,
+  "range_out_of_band": 1224,
+  "inter_arm_clearance": 31
+ },
+ "checkpoint": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0/wd1_wt0_seed1/train/model_2000.pt"
+}

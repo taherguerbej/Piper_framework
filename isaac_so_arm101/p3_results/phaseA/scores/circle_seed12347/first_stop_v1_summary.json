@@ -1,0 +1,9 @@
+{
+ "cell": "p3_results/stage0b/k1_mixed/circle_seed12347",
+ "n": 128,
+ "correct_stop_at_300": 50,
+ "true_clear_at_300": 72,
+ "false_stop": 17,
+ "timeout": 61,
+ "correct_stop_at_150": 43
+}

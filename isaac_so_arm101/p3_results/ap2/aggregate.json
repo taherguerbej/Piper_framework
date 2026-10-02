@@ -1,0 +1,534 @@
+{
+  "pooled": [
+    {
+      "driver": "circle",
+      "label": "D1 circle",
+      "n_partial": 72,
+      "n_hidden": 15,
+      "n_clear": 297,
+      "success": 0.2777777777777778,
+      "n_success": 20,
+      "success_full": 0.4166666666666667,
+      "n_success_full": 30,
+      "drive": 300,
+      "horizon": 150,
+      "t_exit_med": 79.0,
+      "t_exit_p90": 127.20000000000002,
+      "n_exit_after_drive": 12,
+      "n_transient": 5,
+      "n_beyond": 15,
+      "success_beyond_transient": 0.22388059701492538,
+      "wouldbe_latch_med": 5.4260102889406365,
+      "wouldbe_latch_p90": 10.51689896461144,
+      "wouldbe_latch_gt20": 0.038461538461538464,
+      "point_err_fe_med": 5.299911975860596,
+      "path_mm_med": 43.17903523734465,
+      "path_drive_mm_med_fail": 81.40946127957764,
+      "ratio_med": 0.824113911249299,
+      "ratio_p10": 0.5624139735590171,
+      "false_exit": 0.7222222222222222,
+      "false_exit_vf_med": 0.7730657160282135,
+      "false_exit_step_med": 2.0,
+      "latch_after_exit": 1.0,
+      "latch_delay_med": 9.0,
+      "latch_delay_p90": 9.0,
+      "clear_latch": 1.0,
+      "hidden_exit": 0.06666666666666667,
+      "dvf_fail_med": -0.05323806405067444,
+      "turns_med": 0.0,
+      "n_seeds": 3
+    },
+    {
+      "driver": "spiral",
+      "label": "D2 spiral",
+      "n_partial": 73,
+      "n_hidden": 14,
+      "n_clear": 297,
+      "success": 0.2876712328767123,
+      "n_success": 21,
+      "success_full": 0.4657534246575342,
+      "n_success_full": 34,
+      "drive": 300,
+      "horizon": 150,
+      "t_exit_med": 75.0,
+      "t_exit_p90": 124.0,
+      "n_exit_after_drive": 14,
+      "n_transient": 5,
+      "n_beyond": 16,
+      "success_beyond_transient": 0.23529411764705882,
+      "wouldbe_latch_med": 5.514822055950011,
+      "wouldbe_latch_p90": 11.494460798442818,
+      "wouldbe_latch_gt20": 0.03773584905660377,
+      "point_err_fe_med": 5.5823750495910645,
+      "path_mm_med": 42.498350677161106,
+      "path_drive_mm_med_fail": 75.37920427613138,
+      "ratio_med": 0.84456646892387,
+      "ratio_p10": 0.5642494252333321,
+      "false_exit": 0.726027397260274,
+      "false_exit_vf_med": 0.7686116695404053,
+      "false_exit_step_med": 2.0,
+      "latch_after_exit": 0.9523809523809523,
+      "latch_delay_med": 9.0,
+      "latch_delay_p90": 9.0,
+      "clear_latch": 1.0,
+      "hidden_exit": 0.0,
+      "dvf_fail_med": -0.05138665437698364,
+      "turns_med": 0.0,
+      "n_seeds": 3
+    },
+    {
+      "driver": "cue",
+      "label": "D3 cue-follower",
+      "n_partial": 72,
+      "n_hidden": 14,
+      "n_clear": 298,
+      "success": 0.2638888888888889,
+      "n_success": 19,
+      "success_full": 0.3333333333333333,
+      "n_success_full": 24,
+      "drive": 300,
+      "horizon": 150,
+      "t_exit_med": 78.0,
+      "t_exit_p90": 128.2,
+      "n_exit_after_drive": 7,
+      "n_transient": 5,
+      "n_beyond": 14,
+      "success_beyond_transient": 0.208955223880597,
+      "wouldbe_latch_med": 5.894701424267474,
+      "wouldbe_latch_p90": 11.388405649816654,
+      "wouldbe_latch_gt20": 0.037037037037037035,
+      "point_err_fe_med": 5.783693552017212,
+      "path_mm_med": 46.042194235830024,
+      "path_drive_mm_med_fail": 64.71464086896096,
+      "ratio_med": 0.8909878188953018,
+      "ratio_p10": 0.735369103279071,
+      "false_exit": 0.75,
+      "false_exit_vf_med": 0.7667917907238007,
+      "false_exit_step_med": 2.0,
+      "latch_after_exit": 1.0,
+      "latch_delay_med": 9.0,
+      "latch_delay_p90": 12.999999999999996,
+      "clear_latch": 1.0,
+      "hidden_exit": 0.0,
+      "dvf_fail_med": -0.013707876205444336,
+      "turns_med": 19.5,
+      "n_seeds": 3
+    },
+    {
+      "driver": "cue_neg",
+      "label": "D3- sign control",
+      "n_partial": 72,
+      "n_hidden": 15,
+      "n_clear": 297,
+      "success": 0.18055555555555555,
+      "n_success": 13,
+      "success_full": 0.3055555555555556,
+      "n_success_full": 22,
+      "drive": 300,
+      "horizon": 150,
+      "t_exit_med": 24.0,
+      "t_exit_p90": 108.4,
+      "n_exit_after_drive": 9,
+      "n_transient": 5,
+      "n_beyond": 8,
+      "success_beyond_transient": 0.11940298507462686,
+      "wouldbe_latch_med": 5.865954910272824,
+      "wouldbe_latch_p90": 12.0781953807791,
+      "wouldbe_latch_gt20": 0.07692307692307693,
+      "point_err_fe_med": 6.084021329879761,
+      "path_mm_med": 20.04450592111114,
+      "path_drive_mm_med_fail": 64.4435617546065,
+      "ratio_med": 0.8439421663472471,
+      "ratio_p10": 0.6610801040017217,
+      "false_exit": 0.7222222222222222,
+      "false_exit_vf_med": 0.7666414380073547,
+      "false_exit_step_med": 2.0,
+      "latch_after_exit": 1.0,
+      "latch_delay_med": 9.0,
+      "latch_delay_p90": 9.0,
+      "clear_latch": 1.0,
+      "hidden_exit": 0.06666666666666667,
+      "dvf_fail_med": -0.016634047031402588,
+      "turns_med": 20.0,
+      "n_seeds": 3
+    },
+    {
+      "driver": "memory",
+      "label": "D4 memory ascent",
+      "n_partial": 73,
+      "n_hidden": 14,
+      "n_clear": 297,
+      "success": 0.3424657534246575,
+      "n_success": 25,
+      "success_full": 0.5616438356164384,
+      "n_success_full": 41,
+      "drive": 300,
+      "horizon": 150,
+      "t_exit_med": 70.0,
+      "t_exit_p90": 140.0,
+      "n_exit_after_drive": 18,
+      "n_transient": 5,
+      "n_beyond": 20,
+      "success_beyond_transient": 0.29411764705882354,
+      "wouldbe_latch_med": 6.326142749862196,
+      "wouldbe_latch_p90": 10.70811895380838,
+      "wouldbe_latch_gt20": 0.034482758620689655,
+      "point_err_fe_med": 6.225465536117554,
+      "path_mm_med": 42.08920209547956,
+      "path_drive_mm_med_fail": 64.22478890159478,
+      "ratio_med": 0.8569088303078551,
+      "ratio_p10": 0.6038216016021638,
+      "false_exit": 0.7945205479452054,
+      "false_exit_vf_med": 0.7411248683929443,
+      "false_exit_step_med": 2.0,
+      "latch_after_exit": 0.96,
+      "latch_delay_med": 9.0,
+      "latch_delay_p90": 9.0,
+      "clear_latch": 1.0,
+      "hidden_exit": 0.0,
+      "dvf_fail_med": 0.05464264750480652,
+      "turns_med": 3.0,
+      "n_seeds": 3
+    },
+    {
+      "driver": "oracle",
+      "label": "D5 greedy oracle",
+      "n_partial": 73,
+      "n_hidden": 14,
+      "n_clear": 297,
+      "success": 0.3835616438356164,
+      "n_success": 28,
+      "success_full": 0.5753424657534246,
+      "n_success_full": 42,
+      "drive": 300,
+      "horizon": 150,
+      "t_exit_med": 67.0,
+      "t_exit_p90": 137.2,
+      "n_exit_after_drive": 15,
+      "n_transient": 6,
+      "n_beyond": 22,
+      "success_beyond_transient": 0.3283582089552239,
+      "wouldbe_latch_med": 6.161664988917281,
+      "wouldbe_latch_p90": 11.348012899153874,
+      "wouldbe_latch_gt20": 0.05172413793103448,
+      "point_err_fe_med": 5.7663633823394775,
+      "path_mm_med": 41.55248257082736,
+      "path_drive_mm_med_fail": 72.84814638867141,
+      "ratio_med": 0.882918834216873,
+      "ratio_p10": 0.48687243929782825,
+      "false_exit": 0.7945205479452054,
+      "false_exit_vf_med": 0.742713451385498,
+      "false_exit_step_med": 2.0,
+      "latch_after_exit": 0.9642857142857143,
+      "latch_delay_med": 9.0,
+      "latch_delay_p90": 9.0,
+      "clear_latch": 1.0,
+      "hidden_exit": 0.07142857142857142,
+      "dvf_fail_med": 0.08323276042938232,
+      "turns_med": 0.0,
+      "n_seeds": 3
+    }
+  ],
+  "per_seed": [
+    {
+      "driver": "circle",
+      "label": "D1 circle",
+      "n_partial": [
+        24,
+        27,
+        21
+      ],
+      "success": [
+        0.19047619047619047,
+        0.4074074074074074
+      ],
+      "ratio": [
+        0.8119564938055606,
+        0.8744848297022285
+      ],
+      "false_exit": [
+        0.6666666666666666,
+        0.7777777777777778
+      ],
+      "latch_after_exit": [
+        1.0,
+        1.0
+      ],
+      "live": [
+        1.0,
+        1.0
+      ],
+      "in_view": [
+        1.0,
+        1.0
+      ],
+      "band": [
+        "24/24",
+        "27/27",
+        "21/21"
+      ],
+      "inter": [
+        0.4106483459472656,
+        0.4190957546234131
+      ],
+      "min_r": [
+        0.9176865816116333,
+        0.920052707195282
+      ],
+      "max_r": [
+        1.052564263343811,
+        1.0627236366271973
+      ]
+    },
+    {
+      "driver": "spiral",
+      "label": "D2 spiral",
+      "n_partial": [
+        24,
+        28,
+        21
+      ],
+      "success": [
+        0.19047619047619047,
+        0.42857142857142855
+      ],
+      "ratio": [
+        0.7996183404872237,
+        0.8699353434957272
+      ],
+      "false_exit": [
+        0.6666666666666666,
+        0.7857142857142857
+      ],
+      "latch_after_exit": [
+        0.9166666666666666,
+        1.0
+      ],
+      "live": [
+        0.9841549295774648,
+        0.9955357142857143
+      ],
+      "in_view": [
+        1.0,
+        1.0
+      ],
+      "band": [
+        "24/24",
+        "28/28",
+        "21/21"
+      ],
+      "inter": [
+        0.40043511986732483,
+        0.41121402382850647
+      ],
+      "min_r": [
+        0.9174578189849854,
+        0.9200918078422546
+      ],
+      "max_r": [
+        1.0525528192520142,
+        1.0645040273666382
+      ]
+    },
+    {
+      "driver": "cue",
+      "label": "D3 cue-follower",
+      "n_partial": [
+        24,
+        27,
+        21
+      ],
+      "success": [
+        0.16666666666666666,
+        0.4074074074074074
+      ],
+      "ratio": [
+        0.8339509298918178,
+        0.9089750856170057
+      ],
+      "false_exit": [
+        0.6666666666666666,
+        0.8148148148148148
+      ],
+      "latch_after_exit": [
+        1.0,
+        1.0
+      ],
+      "live": [
+        1.0,
+        1.0
+      ],
+      "in_view": [
+        1.0,
+        1.0
+      ],
+      "band": [
+        "24/24",
+        "27/27",
+        "21/21"
+      ],
+      "inter": [
+        0.41764160990715027,
+        0.4276985824108124
+      ],
+      "min_r": [
+        0.9174883961677551,
+        0.9200915694236755
+      ],
+      "max_r": [
+        1.0526201725006104,
+        1.0557975769042969
+      ]
+    },
+    {
+      "driver": "cue_neg",
+      "label": "D3- sign control",
+      "n_partial": [
+        24,
+        27,
+        21
+      ],
+      "success": [
+        0.14285714285714285,
+        0.2222222222222222
+      ],
+      "ratio": [
+        0.7946982365578796,
+        0.8806084405986564
+      ],
+      "false_exit": [
+        0.6666666666666666,
+        0.7777777777777778
+      ],
+      "latch_after_exit": [
+        1.0,
+        1.0
+      ],
+      "live": [
+        1.0,
+        1.0
+      ],
+      "in_view": [
+        1.0,
+        1.0
+      ],
+      "band": [
+        "24/24",
+        "27/27",
+        "21/21"
+      ],
+      "inter": [
+        0.41773298382759094,
+        0.43412548303604126
+      ],
+      "min_r": [
+        0.917519211769104,
+        0.9202146530151367
+      ],
+      "max_r": [
+        1.0553185939788818,
+        1.0684576034545898
+      ]
+    },
+    {
+      "driver": "memory",
+      "label": "D4 memory ascent",
+      "n_partial": [
+        24,
+        28,
+        21
+      ],
+      "success": [
+        0.23809523809523808,
+        0.5
+      ],
+      "ratio": [
+        0.7930306680239032,
+        0.8881114187139076
+      ],
+      "false_exit": [
+        0.7142857142857143,
+        0.8333333333333334
+      ],
+      "latch_after_exit": [
+        0.9285714285714286,
+        1.0
+      ],
+      "live": [
+        0.9950189280733214,
+        1.0
+      ],
+      "in_view": [
+        1.0,
+        1.0
+      ],
+      "band": [
+        "24/24",
+        "28/28",
+        "21/21"
+      ],
+      "inter": [
+        0.4161042869091034,
+        0.4346708059310913
+      ],
+      "min_r": [
+        0.9177418351173401,
+        0.9195803999900818
+      ],
+      "max_r": [
+        1.052552580833435,
+        1.0559989213943481
+      ]
+    },
+    {
+      "driver": "oracle",
+      "label": "D5 greedy oracle",
+      "n_partial": [
+        24,
+        28,
+        21
+      ],
+      "success": [
+        0.2916666666666667,
+        0.42857142857142855
+      ],
+      "ratio": [
+        0.7769791114963795,
+        0.9231175633680873
+      ],
+      "false_exit": [
+        0.7619047619047619,
+        0.8214285714285714
+      ],
+      "latch_after_exit": [
+        0.9166666666666666,
+        1.0
+      ],
+      "live": [
+        0.9979711909109353,
+        1.0
+      ],
+      "in_view": [
+        1.0,
+        1.0
+      ],
+      "band": [
+        "24/24",
+        "28/28",
+        "21/21"
+      ],
+      "inter": [
+        0.41919422149658203,
+        0.421976238489151
+      ],
+      "min_r": [
+        0.9173134565353394,
+        0.9201685190200806
+      ],
+      "max_r": [
+        1.0526230335235596,
+        1.055991291999817
+      ]
+    }
+  ]
+}

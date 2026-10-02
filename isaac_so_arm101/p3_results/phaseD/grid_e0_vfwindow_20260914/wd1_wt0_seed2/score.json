@@ -1,0 +1,27 @@
+{
+  "rows": [
+    {
+      "seed": 22345,
+      "n": 128,
+      "correct": 58,
+      "false_stop": 9,
+      "timeout": 61
+    },
+    {
+      "seed": 22346,
+      "n": 128,
+      "correct": 51,
+      "false_stop": 14,
+      "timeout": 63
+    },
+    {
+      "seed": 22347,
+      "n": 128,
+      "correct": 44,
+      "false_stop": 11,
+      "timeout": 73
+    }
+  ],
+  "correct": 153,
+  "n": 384
+}

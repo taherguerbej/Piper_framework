@@ -1,0 +1,184 @@
+{
+ "circle": {
+  "n_clear_timeout": 56,
+  "classes": {
+   "stop_blind": 25,
+   "run_broken": 26,
+   "unstable": 2,
+   "late_clear": 3
+  },
+  "dominant_cause": {
+   "border": 17,
+   "c_hat_low": 13,
+   "fk_blocked": 14,
+   "vf_hat_low": 2,
+   "vf_hat_high": 8,
+   "run_broken": 2
+  },
+  "cause_steps_total": {
+   "c_hat_none": 112,
+   "border": 1265,
+   "c_hat_low": 1786,
+   "fk_blocked": 1226,
+   "claim_other": 0,
+   "vf_hat_low": 53,
+   "vf_hat_high": 1420,
+   "not_live_other": 0,
+   "hot": 438
+  },
+  "t_first_clear": {
+   "p0": 4.0,
+   "p10": 10.0,
+   "p50": 96.5,
+   "p90": 265.5,
+   "p100": 300.0,
+   "n": 56
+  },
+  "budget_left": {
+   "p0": 0.0,
+   "p10": 34.5,
+   "p50": 203.5,
+   "p90": 290.0,
+   "p100": 296.0,
+   "n": 56
+  },
+  "longest_clear_run": {
+   "p0": 1.0,
+   "p10": 11.0,
+   "p50": 86.5,
+   "p90": 228.5,
+   "p100": 291.0,
+   "n": 56
+  },
+  "longest_hot_run": {
+   "p0": 0.0,
+   "p10": 0.0,
+   "p50": 1.0,
+   "p90": 7.0,
+   "p100": 9.0,
+   "n": 56
+  },
+  "clear_at_s300": 35
+ },
+ "memory": {
+  "n_clear_timeout": 55,
+  "classes": {
+   "late_clear": 3,
+   "run_broken": 33,
+   "stop_blind": 15,
+   "unstable": 4
+  },
+  "dominant_cause": {
+   "border": 10,
+   "c_hat_low": 16,
+   "vf_hat_high": 16,
+   "vf_hat_low": 4,
+   "fk_blocked": 8,
+   "run_broken": 1
+  },
+  "cause_steps_total": {
+   "c_hat_none": 180,
+   "border": 1144,
+   "c_hat_low": 2128,
+   "fk_blocked": 1077,
+   "claim_other": 0,
+   "vf_hat_low": 311,
+   "vf_hat_high": 2285,
+   "not_live_other": 0,
+   "hot": 525
+  },
+  "t_first_clear": {
+   "p0": 4.0,
+   "p10": 10.4,
+   "p50": 114.0,
+   "p90": 270.8,
+   "p100": 297.0,
+   "n": 55
+  },
+  "budget_left": {
+   "p0": 3.0,
+   "p10": 29.200000000000003,
+   "p50": 186.0,
+   "p90": 289.6,
+   "p100": 296.0,
+   "n": 55
+  },
+  "longest_clear_run": {
+   "p0": 2.0,
+   "p10": 5.800000000000001,
+   "p50": 136.0,
+   "p90": 275.6,
+   "p100": 295.0,
+   "n": 55
+  },
+  "longest_hot_run": {
+   "p0": 0.0,
+   "p10": 0.0,
+   "p50": 2.0,
+   "p90": 8.0,
+   "p100": 9.0,
+   "n": 55
+  },
+  "clear_at_s300": 47
+ },
+ "oracle": {
+  "n_clear_timeout": 56,
+  "classes": {
+   "run_broken": 31,
+   "stop_blind": 22,
+   "unstable": 3
+  },
+  "dominant_cause": {
+   "c_hat_low": 16,
+   "border": 17,
+   "vf_hat_low": 3,
+   "vf_hat_high": 8,
+   "fk_blocked": 12
+  },
+  "cause_steps_total": {
+   "c_hat_none": 136,
+   "border": 1032,
+   "c_hat_low": 2279,
+   "fk_blocked": 1543,
+   "claim_other": 0,
+   "vf_hat_low": 198,
+   "vf_hat_high": 1582,
+   "not_live_other": 0,
+   "hot": 570
+  },
+  "t_first_clear": {
+   "p0": 4.0,
+   "p10": 11.0,
+   "p50": 102.0,
+   "p90": 227.0,
+   "p100": 286.0,
+   "n": 56
+  },
+  "budget_left": {
+   "p0": 14.0,
+   "p10": 73.0,
+   "p50": 198.0,
+   "p90": 289.0,
+   "p100": 296.0,
+   "n": 56
+  },
+  "longest_clear_run": {
+   "p0": 2.0,
+   "p10": 21.0,
+   "p50": 124.5,
+   "p90": 240.5,
+   "p100": 293.0,
+   "n": 56
+  },
+  "longest_hot_run": {
+   "p0": 0.0,
+   "p10": 0.0,
+   "p50": 1.5,
+   "p90": 8.0,
+   "p100": 9.0,
+   "n": 56
+  },
+  "clear_at_s300": 39
+ },
+ "self_check_pass": true
+}

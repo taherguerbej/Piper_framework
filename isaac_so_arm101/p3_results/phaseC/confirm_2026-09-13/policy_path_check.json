@@ -1,0 +1,23 @@
+Actor MLP: MLP(
+  (0): Linear(in_features=68, out_features=256, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=256, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=2, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=74, out_features=256, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=256, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=1, bias=True)
+)
+{
+ "cell": "p3_results/phaseC/confirm_2026-09-13/policy_f3_val22345",
+ "driving_rows": 25370,
+ "max_abs_dir_diff": 3.2705323577686407e-06,
+ "p99": 6.802770630021126e-07,
+ "rows_within_1e-5": 1.0,
+ "dead_zone_rows": 116,
+ "PASS": true
+}

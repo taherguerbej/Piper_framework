@@ -1,0 +1,25 @@
+control steps 960; barrier hit (mean frac of envs/step) 0.1885, late 0.1986
+h_bar mean (m, >0 = inside band) +0.00307; residual gap after correction / before: 2.020e-04 / 8.254e-04  -> removed 75.53%
+
+per joint, mean over envs and control steps AFTER step 150 (the steady tail):
+joint     intended |Δqd|  realised |Δqd|  survives  rate headroom  frac within 0.05 rad of bound
+j1              0.002210        0.002164     0.979       0.159827                          0.004
+j2              0.002265        0.001086     0.479       0.083767                          0.682
+j3              0.002265        0.002136     0.943       0.146969                          0.379
+j4              0.001775        0.001737     0.978       0.108567                          0.557
+j5              0.001390        0.000197     0.142       0.123911                          0.194
+j6              0.000363        0.000157     0.431       0.140263                          0.064
+
+whole-vector correction surviving the clamp: mean 0.734, p10 0.666, p90 0.803
+j4 specifically: intended 0.001775 rad/s, realised 0.001737, SURVIVES 97.8%
+j4 share of the intended correction: 17.3%; of the realised: 23.2%
+j4 rate headroom in the push direction: 0.108567 rad/s (vs QDOT_MAX 0.15); j4 within 0.05 rad of a bound on 55.7% of env-steps
+
+=== where the range actually sits, relative to the 5 % band (A=0, seed 12345) ===
+  |r-r0|/r0  p50: 0.0458  (92 % of the band)
+  |r-r0|/r0  p75: 0.0499  (100 % of the band)
+  |r-r0|/r0  p90: 0.0506  (101 % of the band)
+  |r-r0|/r0  p95: 0.0525  (105 % of the band)
+  |r-r0|/r0  p99: 0.0570  (114 % of the band)
+  mean 0.0418 (84 % of the band); frac of env-steps OUTSIDE the band 0.1651
+  h_bar (band margin) mean +0.00307 m of a 0.0185 m half-width -> the range rides at 83 % of the way to the bound

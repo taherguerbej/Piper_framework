@@ -1,0 +1,250 @@
+{
+  "circle_correct_stop_at_300": 161,
+  "arms": {
+    "3": {
+      "correct_stop_at_300": 148,
+      "buckets": {
+        "A": 148,
+        "B": 30,
+        "C": 206
+      },
+      "per_scene_seed": [
+        58,
+        51,
+        39
+      ],
+      "true_clear_at_300": 192,
+      "stall_envs": 103,
+      "controller": {
+        "eligible_frac_of_driving": [
+          0.6045476614338889,
+          0.6472647036445256,
+          0.6136555401802288
+        ],
+        "floor_pass_frac_of_eligible": [
+          0.9961183241868559,
+          0.9957681909016104,
+          0.996590034099659
+        ],
+        "raw_eig_ratio_med": [
+          0.0006506444862558554,
+          0.0007023076103371618,
+          0.0007149585684928186
+        ],
+        "abs_heading_change_deg_p50": [
+          61.03726412500584,
+          60.44350460863403,
+          58.630298315412475
+        ],
+        "stuck_turns_per_env": [
+          0.71875,
+          0.984375,
+          1.2578125
+        ]
+      },
+      "vs_circle": {
+        "correct_stop_at_300": {
+          "a": 126,
+          "b": 22,
+          "c": 35,
+          "d": 201,
+          "n": 384,
+          "n_discordant": 57,
+          "delta_hat": -0.033854166666666664,
+          "net_envs": -13,
+          "tango95": [
+            -0.07367194451109547,
+            0.004815011402252942
+          ],
+          "exact_mcnemar_p": 0.11116111910399348,
+          "nam_superiority_p": 0.9574554635918981,
+          "lower_gt_zero": false
+        },
+        "true_clear_at_300": {
+          "a": 170,
+          "b": 22,
+          "c": 37,
+          "d": 155,
+          "n": 384,
+          "n_discordant": 59,
+          "delta_hat": -0.0390625,
+          "net_envs": -15,
+          "tango95": [
+            -0.07952287824555468,
+            0.0001466651938539126
+          ],
+          "exact_mcnemar_p": 0.06744461190078899,
+          "nam_superiority_p": 0.9745803459652491,
+          "lower_gt_zero": false
+        },
+        "correct_stop_at_150": {
+          "a": 99,
+          "b": 17,
+          "c": 16,
+          "d": 252,
+          "n": 384,
+          "n_discordant": 33,
+          "delta_hat": 0.0026041666666666665,
+          "net_envs": 1,
+          "tango95": [
+            -0.027970340943392888,
+            0.03337286330105669
+          ],
+          "exact_mcnemar_p": 1.0,
+          "nam_superiority_p": 0.4309022165245054,
+          "lower_gt_zero": false
+        }
+      }
+    },
+    "30": {
+      "correct_stop_at_300": 162,
+      "buckets": {
+        "A": 162,
+        "B": 25,
+        "C": 197
+      },
+      "per_scene_seed": [
+        65,
+        50,
+        47
+      ],
+      "true_clear_at_300": 202,
+      "stall_envs": 72,
+      "controller": {
+        "eligible_frac_of_driving": [
+          0.43064811729423524,
+          0.4869402285928424,
+          0.4806196141366919
+        ],
+        "floor_pass_frac_of_eligible": [
+          0.9971950865654319,
+          0.9960751115899646,
+          0.9964430894308943
+        ],
+        "raw_eig_ratio_med": [
+          0.03673669756111929,
+          0.03634585103734096,
+          0.04364471303048861
+        ],
+        "abs_heading_change_deg_p50": [
+          11.838434586559593,
+          12.230009975886972,
+          11.913600841363111
+        ],
+        "stuck_turns_per_env": [
+          0.1484375,
+          0.2265625,
+          0.3046875
+        ]
+      },
+      "vs_circle": {
+        "correct_stop_at_300": {
+          "a": 132,
+          "b": 30,
+          "c": 29,
+          "d": 193,
+          "n": 384,
+          "n_discordant": 59,
+          "delta_hat": 0.0026041666666666665,
+          "net_envs": 1,
+          "tango95": [
+            -0.03741448538805834,
+            0.04270463621816559
+          ],
+          "exact_mcnemar_p": 1.0,
+          "nam_superiority_p": 0.4482084838336567,
+          "lower_gt_zero": false
+        },
+        "true_clear_at_300": {
+          "a": 179,
+          "b": 23,
+          "c": 28,
+          "d": 154,
+          "n": 384,
+          "n_discordant": 51,
+          "delta_hat": -0.013020833333333334,
+          "net_envs": -5,
+          "tango95": [
+            -0.05067950411036135,
+            0.024111399258402135
+          ],
+          "exact_mcnemar_p": 0.5758493477318467,
+          "nam_superiority_p": 0.7580800743032159,
+          "lower_gt_zero": false
+        },
+        "correct_stop_at_150": {
+          "a": 103,
+          "b": 23,
+          "c": 12,
+          "d": 246,
+          "n": 384,
+          "n_discordant": 35,
+          "delta_hat": 0.028645833333333332,
+          "net_envs": 11,
+          "tango95": [
+            -0.0016307989336116187,
+            0.06094284599885712
+          ],
+          "exact_mcnemar_p": 0.0895310789346695,
+          "nam_superiority_p": 0.03148952560722761,
+          "lower_gt_zero": false
+        }
+      }
+    }
+  },
+  "scope": "validation pool reused prospectively for diagnostics; no tuning; not confirmatory",
+  "long_vs_short": {
+    "correct_stop_at_300": {
+      "a": 133,
+      "b": 29,
+      "c": 15,
+      "d": 207,
+      "n": 384,
+      "n_discordant": 44,
+      "delta_hat": 0.036458333333333336,
+      "net_envs": 14,
+      "tango95": [
+        0.002708078704041892,
+        0.07209506614613018
+      ],
+      "exact_mcnemar_p": 0.048766765904474596,
+      "nam_superiority_p": 0.017404239405933563,
+      "lower_gt_zero": true
+    },
+    "true_clear_at_300": {
+      "a": 173,
+      "b": 29,
+      "c": 19,
+      "d": 163,
+      "n": 384,
+      "n_discordant": 48,
+      "delta_hat": 0.026041666666666668,
+      "net_envs": 10,
+      "tango95": [
+        -0.00963939347489803,
+        0.06289067623456013
+      ],
+      "exact_mcnemar_p": 0.19341265286193732,
+      "nam_superiority_p": 0.07445733658938286,
+      "lower_gt_zero": false
+    },
+    "correct_stop_at_150": {
+      "a": 105,
+      "b": 21,
+      "c": 11,
+      "d": 247,
+      "n": 384,
+      "n_discordant": 32,
+      "delta_hat": 0.026041666666666668,
+      "net_envs": 10,
+      "tango95": [
+        -0.002992913389726414,
+        0.05713079607371754
+      ],
+      "exact_mcnemar_p": 0.11018416518345475,
+      "nam_superiority_p": 0.038549935871770885,
+      "lower_gt_zero": false
+    }
+  },
+  "prereg_support": false
+}

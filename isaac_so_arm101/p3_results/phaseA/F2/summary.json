@@ -1,0 +1,49 @@
+{
+ "r_sum": 0.1,
+ "margin": 0.03,
+ "collision_bar": 0.13,
+ "frac_below_0.20_drive_all": 0.19766341916966487,
+ "cells_below_collision_bar": [
+  [
+   "stage0b/creep/n64_seed12345",
+   0.11196629703044891
+  ],
+  [
+   "stage0b/k1_mixed/circle_seed12345",
+   0.09546946734189987
+  ],
+  [
+   "stage0b/k1_mixed/circle_seed12346",
+   0.06302038580179214
+  ],
+  [
+   "stage0b/k1_mixed/circle_seed12347",
+   0.08285900205373764
+  ],
+  [
+   "stage0b/k1_mixed/memory_seed12345",
+   0.08340150862932205
+  ],
+  [
+   "stage0b/k1_mixed/memory_seed12346",
+   0.0681842640042305
+  ],
+  [
+   "stage0b/k1_mixed/memory_seed12347",
+   0.059300582855939865
+  ],
+  [
+   "stage0b/k1_mixed/oracle_seed12345",
+   0.09270517528057098
+  ],
+  [
+   "stage0b/k1_mixed/oracle_seed12346",
+   0.06604867428541183
+  ],
+  [
+   "stage0b/k1_mixed/oracle_seed12347",
+   0.07382906228303909
+  ]
+ ],
+ "deferral_stands": false
+}

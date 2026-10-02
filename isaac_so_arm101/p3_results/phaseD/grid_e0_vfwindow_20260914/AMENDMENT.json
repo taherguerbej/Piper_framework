@@ -1,0 +1,47 @@
+{
+  "date": "2026-09-14",
+  "authorization": "Operator: \"ok just relaunch the session\" after the evaluator fix and seed carryover issue were explained.",
+  "scope": "Launch only training seed 2, then scene-disjointness and CPU health checks. No automatic validation or additional training.",
+  "reason": "Original seed 2 failed before iteration 0 in visibility-evaluator startup validation; existing verified raster-window fix committed.",
+  "original_root": "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0",
+  "original_plan_sha256": "b4de39513165e3bf0b19f03bc18333c104c294bd8b507f6a74ce045d94070f57",
+  "commit": "62c772abd44c8133ad556d31461ec7ed14f6b63e",
+  "sequence_change": "Seed 2 scheduled first in this new root to fulfill Session 3 relaunch; all other policies remain NOT_STARTED.",
+  "legacy_seeds": "Seeds 0/1 and the failed seed-2 attempt remain unchanged in the old root. No legacy COMPLETE markers imported or relabelled.",
+  "comparability": "Old/new evaluator equivalence across historical training trajectories is unproven. Do not report these as three seeds trained under identical source pins.",
+  "verification": {
+    "training_launched": false,
+    "existing_seed2_status": "INCOMPLETE: earlier startup failure",
+    "existing_evaluator_patch": "Pre-existing working-tree change, not edited by this review",
+    "source_sha256": {
+      "/mnt/data/isaac_so_arm101/scripts/rsl_rl/ap1_common.py": "7dee301b811d1b4e1fa6c5b1c0d9156704d411613739bb050c2f7dcc74c87c99",
+      "/mnt/data/isaac_so_arm101/scripts/rsl_rl/test_ap1_vf_window.py": "3466caba07fa8a33b0c53eee10e30533aeafca6b911cb0be389688e136482a5b"
+    },
+    "cpu_regression": {
+      "exit_code": 0,
+      "passed": [
+        "test_step84_repro_and_table",
+        "test_random_poses_with_leaves",
+        "test_tiling_path_equals_unchunked",
+        "test_window_never_exceeds_cap"
+      ]
+    },
+    "live_diagnostic": {
+      "all_pass": true,
+      "n_checks": 19,
+      "scene_seed": 30014,
+      "num_envs": 128,
+      "wall_s": 21.31085298800008
+    },
+    "remaining": [
+      "Full Phase C confirmation and old/new comparator impact audit before repinning",
+      "Explicit experiment amendment deciding treatment of completed seeds 0 and 1",
+      "New pinned plan before resuming official training"
+    ],
+    "unchanged": [
+      "Original grid and completed checkpoints",
+      "Existing source patch and regression test"
+    ]
+  },
+  "remaining_before_confirmatory_use": "Full confirmation/comparator impact audit and required readout; future training/validation is not launched by this supervisor."
+}

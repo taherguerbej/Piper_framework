@@ -1,0 +1,128 @@
+{
+  "model": "Phase-B F2b: 17 spheres, right camera mirrored; proxy geometry, not mesh contact",
+  "rows": [
+    {
+      "cell": "isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed2/validation_seed22345",
+      "T": 360,
+      "N": 128,
+      "drive_rows": 25570,
+      "validation_max_abs_origin_diff_m": 3.995227289332881e-06,
+      "surf_min": -0.05621655643091081,
+      "surf_p1": -0.030667663020356787,
+      "surf_p10": 0.05742351521496372,
+      "surf_p50": 0.16046064874208665,
+      "frac_penetration": 0.034454438795463435,
+      "n_penetration_rows": 881,
+      "n_envs_penetration": 4,
+      "frac_barrier_active": 0.05338287055142745,
+      "n_envs_barrier_active": 10,
+      "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+      "surf_nozed_min": -0.05621655643091081,
+      "frac_penetration_nozed": 0.03073914743840438,
+      "frac_barrier_active_nozed": 0.052092295658975364,
+      "closest_pairs_when_active": {
+        "L6-R2": 1365
+      },
+      "closest_pairs_when_penetrating": {
+        "L6-R2": 881
+      },
+      "envs_penetrating": [
+        37,
+        77,
+        117,
+        126
+      ],
+      "creep_reference_row": 20,
+      "creep_envs_gt_0p015": 1,
+      "max_creep_rad": 0.01546621322631836
+    },
+    {
+      "cell": "isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed2/validation_seed22346",
+      "T": 360,
+      "N": 128,
+      "drive_rows": 26021,
+      "validation_max_abs_origin_diff_m": 4.114884211314784e-06,
+      "surf_min": -0.03444430727262192,
+      "surf_p1": -0.011821571269161014,
+      "surf_p10": 0.0684027569504668,
+      "surf_p50": 0.1521134701755248,
+      "frac_penetration": 0.021521079128396296,
+      "n_penetration_rows": 560,
+      "n_envs_penetration": 4,
+      "frac_barrier_active": 0.03477960109142616,
+      "n_envs_barrier_active": 6,
+      "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+      "surf_nozed_min": -0.03444430727262192,
+      "frac_penetration_nozed": 0.021521079128396296,
+      "frac_barrier_active_nozed": 0.03477960109142616,
+      "closest_pairs_when_active": {
+        "L2-R2": 89,
+        "L6-R2": 816
+      },
+      "closest_pairs_when_penetrating": {
+        "L2-R2": 1,
+        "L6-R2": 559
+      },
+      "envs_penetrating": [
+        23,
+        49,
+        96,
+        105
+      ],
+      "creep_reference_row": 20,
+      "creep_envs_gt_0p015": 2,
+      "max_creep_rad": 0.05191206932067871
+    },
+    {
+      "cell": "isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed2/validation_seed22347",
+      "T": 360,
+      "N": 128,
+      "drive_rows": 29653,
+      "validation_max_abs_origin_diff_m": 3.7905893032763593e-06,
+      "surf_min": -0.040353943152695304,
+      "surf_p1": -0.034580827317298585,
+      "surf_p10": 0.04420450084017008,
+      "surf_p50": 0.14574649986430133,
+      "frac_penetration": 0.03864701716521094,
+      "n_penetration_rows": 1146,
+      "n_envs_penetration": 11,
+      "frac_barrier_active": 0.0783394597511213,
+      "n_envs_barrier_active": 14,
+      "frac_below_0p20_origin_proxy_note": "origin-to-origin numbers are F2's; this file is surfaces",
+      "surf_nozed_min": -0.040353943152695304,
+      "frac_penetration_nozed": 0.03706201733382794,
+      "frac_barrier_active_nozed": 0.07334839645229825,
+      "closest_pairs_when_active": {
+        "L2-R2": 176,
+        "L3-R2": 124,
+        "L5-R2": 19,
+        "L6-R2": 1977,
+        "L6-R3": 27
+      },
+      "closest_pairs_when_penetrating": {
+        "L2-R2": 176,
+        "L3-R2": 124,
+        "L5-R2": 3,
+        "L6-R2": 843
+      },
+      "envs_penetrating": [
+        7,
+        9,
+        13,
+        27,
+        49,
+        75,
+        77,
+        88,
+        89,
+        97,
+        114
+      ],
+      "creep_reference_row": 20,
+      "creep_envs_gt_0p015": 4,
+      "max_creep_rad": 0.044043540954589844
+    }
+  ],
+  "penetration_rows": 2587,
+  "creep_envs": 7
+}

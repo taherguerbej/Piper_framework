@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/mnt/data/isaac_so_arm101/.venv/bin/python",
+    "-u",
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/train_ap.py",
+    "--w-dense",
+    "1",
+    "--w-time",
+    "0",
+    "--training-seed",
+    "2",
+    "--iters",
+    "2000",
+    "--num-envs",
+    "128",
+    "--outdir",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed2/train"
+  ],
+  "sha256": {
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed2/train/model_2000.pt": "b9ebf2e4cd78a3d44a7ac15915e44dc094c201cf7bfae3a4ea991bd8655fcd96",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed2/train/summary.json": "460feb86246654d29659b5719ea8228d705e78905c90381f047c3cd3143024bc",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed2/train/runner_cfg.json": "9d209d6b7587c3033c507e569ea41ed8cd69ac8fec3361ad64692fd857c88843",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed2/train/env_cfg.json": "7d056728887f85117237758addaaebdd8195950472280cf5dd49fda9793632b4",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed2/train/train_starts.npz": "0b17dcac86be8e3e3608850bd13b4a74e4824860e79ecbb25ce1e6afc0fe3045"
+  },
+  "wall_s": 12959.492380618
+}

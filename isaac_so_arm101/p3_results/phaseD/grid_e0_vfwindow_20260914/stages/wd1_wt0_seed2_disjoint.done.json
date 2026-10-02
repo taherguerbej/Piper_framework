@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/mnt/data/isaac_so_arm101/.venv/bin/python",
+    "/mnt/data/isaac_so_arm101/scripts/rsl_rl/test_ap_scene_disjoint.py",
+    "--train",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0_vfwindow_20260914/wd1_wt0_seed2/train/train_starts.npz",
+    "--validation",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseC/validation/circle_seed22345",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseC/validation/circle_seed22346",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseC/validation/circle_seed22347"
+  ],
+  "sha256": {},
+  "wall_s": 0.1606666879997647
+}

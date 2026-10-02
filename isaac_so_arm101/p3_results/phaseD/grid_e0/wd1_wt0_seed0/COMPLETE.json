@@ -1,0 +1,13 @@
+{
+  "policy": "wd1_wt0_seed0",
+  "commit": "951ff45a84cfe52e9c145cf46a10a44b4cd725bb",
+  "completed_at": "2026-09-13T19:21:05",
+  "wall_h": 4.028070787022778,
+  "sha256": {
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0/wd1_wt0_seed0/train/model_2000.pt": "db572ff84a618bd8ec3f563720960cdf5c3aeaa0a79a759b6953a429fc639075",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0/wd1_wt0_seed0/train/summary.json": "b6548131fdb636fb9141ef604be8e016bbb747ee9e0f976de4423ec6712b4183",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0/wd1_wt0_seed0/train/runner_cfg.json": "07d96bf655352df60411f07c55bed177742f91ded3d8222f98a680a747a75444",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0/wd1_wt0_seed0/train/env_cfg.json": "5ff5b0695c8dcc62ad9de97944a680f0c1966c1a617de7689d0509f39d5c7786",
+    "/mnt/data/isaac_so_arm101/p3_results/phaseD/grid_e0/wd1_wt0_seed0/train/train_starts.npz": "1a14d13fb636ed24f2f61f30dca1e4841ea7e9a5b29640ed140c05563031c1a4"
+  }
+}
