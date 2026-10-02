@@ -46,7 +46,13 @@ class DualPiperFullConfig(CBFConfig):
                  inter_arm_margin=INTER_ARM_SAFETY_MARGIN,
                  alpha_gain=15.0, qdot_max=0.3, objective="identity",
                  joint_limit_factor=1.0,
-                 joint_limits_left=None, joint_limits_right=None):
+                 joint_limits_left=None, joint_limits_right=None,
+                 arm_weights=(1.0, 1.0), relax_cbf=True, solver_tol=1e-3):
+        weights = np.asarray(arm_weights, dtype=float)
+        if weights.shape != (2,) or not np.all(np.isfinite(weights)) or np.any(weights <= 0):
+            raise ValueError("arm_weights must contain two finite positive values")
+        self.arm_weights = tuple(float(w) for w in weights)
+        self._weights = tuple(np.repeat(weights, N_DOF))
         self.left = left_robot
         self.right = right_robot
         # (B5) Optional per-arm (lower, upper) limit overrides, as numpy pairs.
@@ -71,7 +77,8 @@ class DualPiperFullConfig(CBFConfig):
 
         u_max = np.concatenate([np.asarray(left_robot.joint_max_velocities),
                                 np.asarray(right_robot.joint_max_velocities)])
-        super().__init__(n=2 * N_DOF, m=2 * N_DOF, u_min=-u_max, u_max=+u_max)
+        super().__init__(n=2 * N_DOF, m=2 * N_DOF, u_min=-u_max, u_max=+u_max,
+                         relax_cbf=relax_cbf, solver_tol=solver_tol)
         # Certify exactly what we execute (override URDF firmware max)
         self.u_min = -qdot_max * np.ones(2 * N_DOF)
         self.u_max =  qdot_max * np.ones(2 * N_DOF)
@@ -82,12 +89,12 @@ class DualPiperFullConfig(CBFConfig):
     def g(self, z, *a, **k):
         return jnp.eye(self.n)
 
-    # Identity-weighted objective (min ||u - u_des||^2)
+    # Weighted nominal tracking. Defaults reproduce the legacy identity objective.
     def P(self, z, u_des, *a, **k):
-        return jnp.eye(self.n)
+        return jnp.diag(jnp.asarray(self._weights))
 
     def q(self, z, u_des, *a, **k):
-        return -jnp.asarray(u_des)
+        return -jnp.asarray(self._weights) * jnp.asarray(u_des)
 
     # ---- per-arm single-arm barrier stack ----
     def _single_arm_h(self, q, robot, limits=None):
