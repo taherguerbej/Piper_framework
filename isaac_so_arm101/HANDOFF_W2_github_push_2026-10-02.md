@@ -63,3 +63,5 @@ Operator decision (via the external review): skip the seed-0 run, close it in LI
   aborted 09-17 launch, zero iterations". That file was overwritten on 09-30 16:10 and records the 09-30 launch. Pushed history is not
   rewritten; this line is the correction.
 - `main` fast-forwarded to `dev/hw-mainset` (it was an ancestor, 108+ commits behind) so the GitHub landing page shows START_HERE.md.
+- **Supervisor added as a collaborator by the operator (2026-10-02).** The repository is now the hand-over. Still open: verify the Windows
+  backup against its sha256 manifest, then decide on `git gc`.
