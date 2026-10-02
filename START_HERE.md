@@ -1,6 +1,6 @@
 # START HERE — dual-arm Piper: active perception and reaching (internship record, 2026)
 
-**Author:** Mohamed Taher Guerbej (SIGMA Clermont). **Branch to read:** `dev/hw-mainset` (the latest state; `main` stops at 2026-07-31).
+**Author:** Mohamed Taher Guerbej (SIGMA Clermont). **Branch to read:** `main` (the latest state; `dev/hw-mainset` is the working branch and points to the same commit at hand-over).
 **Status:** closed in simulation, wrap-up in progress. Everything reported here is **Isaac Sim only**. Nothing was measured on the physical rig.
 
 ## What the project is
