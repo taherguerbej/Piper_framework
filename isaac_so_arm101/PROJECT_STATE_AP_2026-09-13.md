@@ -407,3 +407,5 @@ still uncommitted, and `pgrep -af ap1_osc` to see nothing is running. The memory
   stated for the operator. Provenance fact: every Phase-D policy trained on 0.15 by construction (no task arg existed). HANDOFF_STEP113.
 
 - **STEP93 (2026-09-15, Codex):** CPU preparation committed as `283f41e1a`; seed1 still running under PID 20044 supervisor. V-HALT supplement/readout frozen before validation; STEP92 offline compatibility accepted with all-1536-s0 supplement, confirmation PASS. Original training pins unchanged. Full detail in HANDOFF_STEP93 and fork HANDOFF_AP_session5_preparation_frozen_2026-09-15.md. Next = completion + automatic health, then random support and one-time validation. No extra GPU session launched.
+
+- **W0 (2026-09-30)** **Wrap-up started; state audit only.** Nothing changed since 09-17 10:26; seed 0 = aborted launch (killed ≤ 60 s, zero iterations); runner needs the aborted `wd1_wt0_seed0/` moved aside; prereg non-halt branch needs an amendment; FIVE out-of-repo deps (add `ap0b_leafmix_5k`). **Read `PROJECT_STATE_FINAL_2026-09-30.md` first from now on.** HANDOFF_W0.
