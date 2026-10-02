@@ -23,7 +23,7 @@ rule written before the numbers: 156 / 161 / 153 vs circle 161 and random 148, a
 measured, corrected once (G20), and then tested: the cue is readable over 1 s but not at the actor's 100 ms window (E16); a 30-step memory on
 the estimated cue is a real effect over a 3-step one (+3.65 pp) yet still does not beat the blind circle (E17); and the acceptance cross-tab
 (E18) locates the remaining headroom outside the driver. Four trained policies converge to four different heading rules and one outcome (E13).
-Bounded by H13 (the 0.15 plant was later shown defective; F10 is the single-seed replication on the faithful plant — status per W1) and H10
+Bounded by H13 (the 0.15 plant was later shown defective; its replication on the faithful plant, F10, was never completed, so the result is untested there) and H10
 (seeds 1–2 withdrawn).
 
 ## (iv) A closed find → remember → return → verify → reach pipeline with a verified return that is reacher-grade
@@ -47,4 +47,4 @@ numbers in this thesis are allowed to mean.
 
 ## What is NOT claimed
 Hardware performance of any kind (H1); hand-eye calibration (H2); a learned viewpoint policy that helps (iii is negative); generality beyond
-K ≤ 6 leaves, one target, one rig (H7); that the vel15 negative result is plant-independent unless F10 halts under its own rule (H10/H13).
+K ≤ 6 leaves, one target, one rig (H7); that the negative result is plant-independent: its vel15 replication (F10) was never completed (H10/H13).

@@ -7,8 +7,11 @@
    that the searcher's world-frame hold is flat to 20° of hand-eye error (B7). The camera intrinsics are trusted from `camera_info` (A2).
 3. **The plant used for the RL negative result was later shown defective.** The 0.15 rad/s clamp on the left wrist-pitch joint (E26, F1)
    low-pass-filtered every driver's motion; the negative result (E14) and the acceptance-layer finding (E18–E22) were measured on that plant.
-   The faithful plant (vel15) carries the pipeline result (F6) and the comparator rows (F3, F9); the RL replication on it is a single seed
-   (F10) — its status is whatever W1 recorded, and seeds 1–2 are withdrawn (amendment `0357fa609`). **0.15 and vel15 numbers are never in
+   The faithful plant (vel15) carries the pipeline result (F6) and the comparator rows (F3, F9); the RL replication on it
+   (F10) was never completed. vel15-RL seed 0 was pre-registered (`VEL15_RL_PREREG_2026-09-17.md`; amendment 1 `0357fa609` withdrew
+   seeds 1–2), built and gated (STEP113; gate (b)'s numeric bar was set after its value was seen, as STEP113 discloses), and launched
+   twice without finishing: on 2026-09-17 it died at iteration 0, and on 2026-09-30 it trained 194 of 2000 iterations before the machine
+   was powered off (16:34:20). No validation cell was run. **Whether the Phase-D negative result holds on the vel15 plant is therefore untested.** **0.15 and vel15 numbers are never in
    one row**; the one paired cross-plant row is the plant-effect measurement itself (F1).
 4. **The pointing executor is privileged.** The tangent-frame direction the RL actor and every scripted driver command is computed from the
    TRUE target; the deployable (student) frame was rejected at A4 (E11, p95 12–36°). Contribution (i) is therefore a contract, not a

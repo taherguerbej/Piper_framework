@@ -52,5 +52,7 @@ Ask the author for them. Check any copy you receive against these hashes:
 Reading the results needs none of these. Re-running any experiment needs them.
 
 ## Open at hand-over
-- The single-seed RL replication on the corrected plant (vel15-RL seed 0) was built and gated, but never run. See `isaac_so_arm101/HANDOFF_W1_prep_2026-09-30.md`.
+- The single-seed RL replication on the corrected plant (vel15-RL seed 0) was pre-registered, built and gated, but never completed.
+  It was launched twice, and the second run stopped at iteration 194 of 2000 when the machine was powered off. No validation cell was run.
+  Whether the negative RL result holds on the corrected plant is therefore untested. See `isaac_so_arm101/LIMITATIONS.md` item 3.
 - The hardware path has an open fault: joint feedback reads all zeros after a reset from standby. See `LIMITATIONS.md` item 1.

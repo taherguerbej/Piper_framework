@@ -23,7 +23,7 @@ After a fetch, all six branches equal their `origin/` counterparts; `push --tags
   small local tweak to `scripts/simple_move.py` (+ a copy and a prompt note) — early HW test, left in place, not pushed.
 
 ## 4. Still open (unchanged)
-W1 (vel15-RL seed 0) never ran; the planned tags `wrapup-manifest-2026-09-30` / `vel15-rl-seed0-*` / `project-wrapup-*` were not made.
+~~W1 (vel15-RL seed 0) never ran~~ **RETRACTED in §6: it was launched twice and never completed;** the planned tags `wrapup-manifest-2026-09-30` / `vel15-rl-seed0-*` / `project-wrapup-*` were not made.
 `.git` still 19.8 GB of unreachable packs. **RETRACTED (same day): "`git gc` is safe now" was wrong.** Unreachable objects are the only
 copy of anything committed and later discarded. Hold `gc` until (1) a fresh clone is verified [done, §5], (2) the Windows backup is
 re-checked against its sha256 manifest [NOT done: the partition was not mounted on 10-02], (3) the wrap-up tags exist [1 of 3, §5].
@@ -47,3 +47,19 @@ re-checked against its sha256 manifest [NOT done: the partition was not mounted 
   name for the W5 final commit, and the tag message says so. `vel15-rl-seed0-*` and `project-wrapup-*` not made (W1 not run, W5 not done).
 - **Not done, operator's:** add the supervisor as a read-only collaborator (needs their GitHub username; Settings → Collaborators);
   choose a private Release of the checkpoints vs the note already in START_HERE; re-verify the Windows backup; decide on W1.
+
+## 6. Seed-0 status corrected; limitations closed out; `main` fast-forwarded (2026-10-02, later)
+Operator decision (via the external review): skip the seed-0 run, close it in LIMITATIONS, fast-forward `main`.
+- **RETRACTION (mine):** §4 and my 10-02 report said W1 "never ran". It ran. `p3_results/vel15_rl_2026-09-17/wd1_wt0_seed0/` was
+  relaunched 2026-09-30 16:10:10 (runner log: gates OK, "1. train seed 0 16:10:11") and trained to **iteration 194/2000** (`train.log`,
+  `model_0.pt`, `model_100.pt`, last write 16:34). journald: `systemd-logind: System is powering down` at **16:34:20** from the desktop
+  session's end-session dialog → the run was killed by the power-off, not by an error. No validation cell, no readout.
+- The review's suggested wording "never launched" was also wrong (two launches: 09-17 died at iteration 0; 09-30 above), and "all §5 gates
+  passed" is only true with STEP113's disclosure that gate (b)'s numeric bar was set after its value was seen. The committed wording keeps
+  the review's key sentence verbatim in substance: *whether the Phase-D negative result holds on the vel15 plant is untested.*
+- Edited: LIMITATIONS item 3; CONTRIBUTIONS (iii) bound + "What is NOT claimed"; RESULTS_REGISTER F10 (status running → **not completed —
+  untested**) and H10; START_HERE open items.
+- **Commit-message error on the record:** commit B (`a6a749f7d`) calls `artifacts/vel15_rl_2026-09-17/run_vel15_rl_seed0.log` "the
+  aborted 09-17 launch, zero iterations". That file was overwritten on 09-30 16:10 and records the 09-30 launch. Pushed history is not
+  rewritten; this line is the correction.
+- `main` fast-forwarded to `dev/hw-mainset` (it was an ancestor, 108+ commits behind) so the GitHub landing page shows START_HERE.md.
